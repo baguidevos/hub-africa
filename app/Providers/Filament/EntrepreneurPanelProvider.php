@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Providers\Filament;
+
+use App\Filament\Admin\Widgets\StatsTest;
+use App\Filament\Entrepreneur\Auth\EntrepreneurRegister;
+use App\Filament\Entrepreneur\Pages\EntrepreneurDashboard;
+use Filament\Http\Middleware\Authenticate;
+use Filament\Http\Middleware\AuthenticateSession;
+use Filament\Http\Middleware\DisableBladeIconComponents;
+use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Pages\Dashboard;
+use Filament\Panel;
+use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
+use Filament\Widgets\AccountWidget;
+use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Session\Middleware\StartSession;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
+
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
+
+class EntrepreneurPanelProvider extends PanelProvider
+{
+    public function panel(Panel $panel): Panel
+    {
+
+        // FilamentView::registerRenderHook(
+        //     PanelsRenderHook::TOPBAR_LOGO_AFTER,
+        //     fn(): View => view('logo_views.logo_view_admin'),
+        // );
+        return $panel
+            ->id('entrepreneur')
+            ->path('entrepreneur')
+            ->spa(hasPrefetching: true)
+            ->colors([
+                'primary' => Color::Amber,
+            ])
+            ->authGuard('entrepreneur')
+            ->login()
+            ->registration(EntrepreneurRegister::class)
+            ->databaseNotifications()
+            ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
+            ->viteTheme('resources/css/filament/entrepreneur/theme.css')
+            ->sidebarWidth(Auth::guest() ?? '0rem')
+            ->discoverResources(in: app_path('Filament/Entrepreneur/Resources'), for: 'App\Filament\Entrepreneur\Resources')
+            ->discoverPages(in: app_path('Filament/Entrepreneur/Pages'), for: 'App\Filament\Entrepreneur\Pages')
+            ->pages([
+                //                Dashboard::class,
+                EntrepreneurDashboard::class
+            ])
+            ->discoverWidgets(in: app_path('Filament/Entrepreneur/Widgets'), for: 'App\Filament\Entrepreneur\Widgets')
+            ->widgets([
+                // AccountWidget::class,
+                // FilamentInfoWidget::class,
+                StatsTest::class
+            ])
+            ->middleware([
+                EncryptCookies::class,
+                AddQueuedCookiesToResponse::class,
+                StartSession::class,
+                AuthenticateSession::class,
+                ShareErrorsFromSession::class,
+                VerifyCsrfToken::class,
+                SubstituteBindings::class,
+                DisableBladeIconComponents::class,
+                DispatchServingFilamentEvent::class,
+            ])
+            ->authMiddleware([
+                Authenticate::class,
+            ]);
+    }
+}

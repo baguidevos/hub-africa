@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class ProgrammeAccompagnement extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'programme_accompagnements';
+
+    protected $fillable = [
+        'sae_id',
+        'formulaire_id',
+        'date_debut',
+        'date_fin',
+        'debut_inscription',
+        'fin_inscription',
+        'nom_du_programme',
+        'description_du_programme',
+    ];
+
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
+    }
+
+    public function projets(): BelongsToMany
+    {
+        return $this->belongsToMany(Projet::class, 'projet_prog_accomp', 'programme_accompagnement_id', 'projet_id');
+    }
+
+    public function formulaire(): BelongsTo
+    {
+        return $this->belongsTo(Formulaire::class,);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'date_debut' => 'date',
+            'date_fin' => 'date',
+        ];
+    }
+}
