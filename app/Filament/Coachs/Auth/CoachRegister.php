@@ -191,8 +191,8 @@ class CoachRegister extends Page implements HasActions, HasSchemas
             return $user;
         });
 
-        ds()->model($user);
-        ds(\filament()->getPanel('coachs')?->getUrl());
+        // ds()->model($user);
+        // ds(\filament()->getPanel('coachs')?->getUrl());
 
         //rediriger vers une page de message invitant a attendre a être approuvé
         return to_route('filament.coachs.pages.coach-dashboard');

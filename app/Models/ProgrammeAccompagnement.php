@@ -23,11 +23,17 @@ class ProgrammeAccompagnement extends Model
         'fin_inscription',
         'nom_du_programme',
         'description_du_programme',
+        'etat_de_fermeture'
     ];
 
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);
+    }
+
+    public function demandeAccompagnement()
+    {
+        return $this->hasMany(DemandeAccompagnement::class);
     }
 
     public function projets(): BelongsToMany
@@ -45,6 +51,7 @@ class ProgrammeAccompagnement extends Model
         return [
             'date_debut' => 'date',
             'date_fin' => 'date',
+            'etat_de_fermeture' => 'boolean',
         ];
     }
 }

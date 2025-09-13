@@ -11,6 +11,8 @@ class ReponseFormulaire extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'reponse_prog_accomp';
+
     protected $fillable = [
         'formulaire_id',
         'entrepreneur_id',

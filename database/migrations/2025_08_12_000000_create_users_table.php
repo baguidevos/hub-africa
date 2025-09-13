@@ -12,8 +12,8 @@ return new class extends Migration {
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\TypeUser::class)->constrained()->nullOnDelete();
-            $table->foreignIdFor(\App\Models\Sae::class)->constrained()->nullOnDelete();
+            $table->foreignIdFor(\App\Models\TypeUser::class);
+            $table->foreignIdFor(\App\Models\Sae::class);
             $table->string('name')->index();
             $table->string('prenom')->index()->nullable();
             $table->string('email')->unique();

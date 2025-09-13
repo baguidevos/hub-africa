@@ -41,7 +41,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->path('entrepreneur')
             ->spa(hasPrefetching: true)
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Purple,
             ])
             ->authGuard('entrepreneur')
             ->login()
@@ -58,7 +58,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Entrepreneur/Widgets'), for: 'App\Filament\Entrepreneur\Widgets')
             ->widgets([
-                // AccountWidget::class,
+                 AccountWidget::class,
                 // FilamentInfoWidget::class,
                 StatsTest::class
             ])

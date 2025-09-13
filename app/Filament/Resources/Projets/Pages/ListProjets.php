@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\ProjetResource\Pages;
+namespace App\Filament\Resources\Projets\Pages;
 
 use App\Filament\Resources\Projets\ProjetResource;
 use Filament\Actions\CreateAction;
@@ -13,7 +13,7 @@ class ListProjets extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            // CreateAction::make(),
         ];
     }
 }

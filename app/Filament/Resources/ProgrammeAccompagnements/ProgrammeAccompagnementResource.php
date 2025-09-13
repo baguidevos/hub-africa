@@ -7,6 +7,8 @@ use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\Form
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
 use App\Models\ProgrammeAccompagnement;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -24,11 +26,16 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\CheckboxColumn;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class ProgrammeAccompagnementResource extends Resource
 {
@@ -36,19 +43,30 @@ class ProgrammeAccompagnementResource extends Resource
 
     protected static ?string $slug = 'programme_accompagnements';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::AcademicCap;
+
+    protected static string | \UnitEnum | null $navigationGroup = 'Appels a candidature';
+
+    protected static ?string $navigationLabel  = "Programme d'accompagnements";
+
+
+    public static function canAccess(): bool
+    {
+        return !Auth::guest();
+    }
+
 
     public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-//                TextEntry::make('updated_at')
-//                    ->label('Last Modified Date')
-//                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
-//
-//                TextEntry::make('created_at')
-//                    ->label('Created Date')
-//                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
+                //                TextEntry::make('updated_at')
+                //                    ->label('Last Modified Date')
+                //                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
+                //
+                //                TextEntry::make('created_at')
+                //                    ->label('Created Date')
+                //                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
 
                 Grid::make(1)
                     ->columnSpanFull()
@@ -81,11 +99,11 @@ class ProgrammeAccompagnementResource extends Resource
 
 
                 Hidden::make('formulaire_id')
-                    ->default(fn() => \Auth::user()->sae->formulaire->id),
+                    ->default(fn() => FacadesAuth::user()->sae->formulaire->id),
 
                 Hidden::make('sae_id')
                     ->required()
-                    ->default(fn() => \Auth::user()->sae->id),
+                    ->default(fn() => Auth::user()->sae->id),
             ]);
     }
 
@@ -93,6 +111,10 @@ class ProgrammeAccompagnementResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('sae.nom_sae'),
+                TextColumn::make('formulaire.titre_formulaire'),
+                TextColumn::make('nom_du_programme'),
+
                 TextColumn::make('fin_inscription')
                     ->date(),
 
@@ -105,18 +127,31 @@ class ProgrammeAccompagnementResource extends Resource
                 TextColumn::make('date_debut')
                     ->date(),
 
-                TextColumn::make('formulaire.titre_formulaire'),
+                IconColumn::make('etat_de_fermeture')
+                    ->label('Etat de fermeture')
+                ->boolean(),
 
-                TextColumn::make('sae.nom_sae'),
+
             ])
             ->filters([
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-                RestoreAction::make(),
-                ForceDeleteAction::make(),
+                Action::make('FermetureAction')
+                    ->label(fn($record) => $record->etat_de_fermeture ? 'Fermer le programme' : 'Rouvrir le programme')
+                    ->action(function($record){
+//                        ds($record->etat_de_fermeture, );
+                         $record->etat_de_fermeture ? $record->update(['etat_de_fermeture' => false]) : $record->update(['etat_de_fermeture' => true]);
+//                         $record->save();
+                    })
+                    ->color(fn($record) => $record->etat_de_fermeture ? 'danger' : 'success')
+                    ->button(),
+                ActionGroup::make([
+                    EditAction::make(),
+                    DeleteAction::make(),
+                    RestoreAction::make(),
+                    ForceDeleteAction::make(),
+                ])
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -147,6 +182,7 @@ class ProgrammeAccompagnementResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
+            ->where('sae_id', Auth::user()->sae_id)
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]);

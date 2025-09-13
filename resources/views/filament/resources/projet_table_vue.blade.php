@@ -1,12 +1,12 @@
 
     <!-- Card -->
-@ds(\Illuminate\Support\Facades\Storage::url($getRecord()->logo))
+{{--@ds(\Illuminate\Support\Facades\Storage::url($getRecord()->logo))--}}
 
         <div
-            class="max-w-md w-full bg-white rounded-xl overflow-hidden transform transition duration-500 hover:scale-105">
+            class="max-w-md w-full rounded-xl overflow-hidden transform transition duration-500 hover:scale-105">
             <div class="relative">
                 <img class="w-full h-64 object-cover"
-                     src="{{\Illuminate\Support\Facades\Storage::temporaryUrl($getRecord()->logo,  3600) }}"
+                     src="{{\Illuminate\Support\Facades\Storage::temporaryUrl($getRecord()?->affiche ?? asset('placeholder.jpg'),  3600) }}"
                      alt="Nature scene">
                 <div class="absolute top-0 right-0 text-white px-2 py-1 m-2 rounded-md text-sm font-semibold">
                     <x-filament::badge>
@@ -15,24 +15,26 @@
                 </div>
             </div>
             <div class="p-6">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">{{ $getRecord()->nom_du_projet }}</h2>
-                <h3>Problématique</h3>
-                <p class="text-gray-600 mb-4">{{ \Filament\Schemas\Components\Html::make(str()->limit($getRecord()->problematique, 100)) }}</p>
-{{--                <div class="flex items-center mb-4">--}}
-{{--                    <svg class="h-5 w-5 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20">--}}
-{{--                        <path--}}
-{{--                            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">--}}
-{{--                        </path>--}}
-{{--                    </svg>--}}
-{{--                    <span class="text-gray-600 ml-1">4.9 (128 reviews)</span>--}}
-{{--                </div>--}}
+                <div class="flex items-center gap-6 mb-4 justify-start">
+                    <img class="size-16 rounded-full object-cover"
+                         src="{{\Illuminate\Support\Facades\Storage::temporaryUrl($getRecord()?->logo ?? asset('placeholder.jpg'),  3600) }}"
+                         alt="Nature scene">
+
+                    <h6 class="dark:text-white text-gray-800">
+                        <span>Titre</span><br>
+                        <span class="font-bold">
+                            {{ $getRecord()->nom_du_projet }}
+                        </span>
+                    </h6>
+                </div>
+                <h3>
+                    <span>Problématique</span>
+                </h3>
+                <p class="text-gray-600 dark:text-white mb-4">{{ \Filament\Schemas\Components\Html::make(str()->limit($getRecord()?->problematique, 100)) }}</p>
                 <div class="flex justify-between items-center">
-                    <span class="text-xl font-semibold text-gray-800">Porteur: </span>
-                    <span class="text-xl font-semibold text-gray-800">{{ $getRecord()->entrepreneur->nom }}</span>
-{{--                    <button--}}
-{{--                        class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-75 transition duration-300 ease-in-out">--}}
-{{--                        Book Now--}}
-{{--                    </button>--}}
+                    <span class="text-xl font-semibold text-gray-800 dark:text-white">Porteur: </span>
+                    <span class="text-xl font-semibold text-gray-800 dark:text-white">{{ $getRecord()?->entrepreneur?->nom }}</span>
+
                 </div>
             </div>
         </div>

@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Entrepreneurs\Schemas;
 
 use App\Enums\GenreEnum;
 use App\Helper\CompoenentHelper;
+use App\Models\Sae;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -74,6 +75,11 @@ class EntrepreneurForm
                         ->required()
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->dehydrated(false),
+                    Select::make('sae_provenance')
+                    ->options(
+                        Sae::pluck('nom_sae','id')
+                    )
+                    ->searchable()
 
 
                 ])->columns(2)->skipRenderAfterStateUpdated(),

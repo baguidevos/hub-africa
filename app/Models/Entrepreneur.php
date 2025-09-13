@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
 use Filament\Models\Contracts\HasName;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -38,6 +40,11 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
             ->withPivot(['rejoint_le'])->withTimestamps();
     }
 
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class, 'sae_id', 'id', );
+    }
+
 //    public function lastSae()
 //    {
 //        return $this->belongsToMany(Sae::class)->latest();
@@ -52,6 +59,11 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
     {
         return "{$this->nom} {$this->prenom}";
     }
+//    public function getFilamentAvatarUrl(): string
+//    {
+//        return $this->avatar_url;
+//    }
+
 
 
 }

@@ -8,6 +8,8 @@ use Filament\Panel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -34,7 +36,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        if ($panel->getId() === 'saes' ) {
+        if ($panel->getId() === 'saes') {
             return true;
         }
 
@@ -49,7 +51,7 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        return  false;
+        return false;
     }
 
     public function typeUser(): BelongsTo
@@ -58,10 +60,15 @@ class User extends Authenticatable implements FilamentUser
     }
 
 
-    public function sae() : BelongsTo
+    public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);
 
+    }
+
+    public function opportunites(): HasMany
+    {
+        return $this->hasMany(Opportunite::class);
     }
 
     /**
@@ -73,6 +80,11 @@ class User extends Authenticatable implements FilamentUser
         'password',
         'remember_token',
     ];
+
+    public function projets(): BelongsToMany
+    {
+        return $this->belongsToMany(Projet::class, 'projet_user', 'user_id', 'projet_id')->withPivot(['id']);
+    }
 
     /**
      * Get the attributes that should be cast.

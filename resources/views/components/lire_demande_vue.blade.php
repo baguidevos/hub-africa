@@ -1,0 +1,3 @@
+<div>
+    {!! $record->commentaire !!}
+</div>

@@ -11,15 +11,15 @@ class DocumentsSae extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = [
-        'type_document_sae_id',
-        'titre_document',
-        'chemin_document',
-        'lien_drive',
-    ];
+    protected $guarded = [];
 
-    public function typeDocumentSae(): BelongsTo
+    public function type_de_document(): BelongsTo
     {
-        return $this->belongsTo(TypeDocumentSae::class);
+        return $this->belongsTo(TypeDocumentSae::class, 'type_document_sae_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

@@ -10,6 +10,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\DetachAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
@@ -23,6 +24,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -56,14 +58,14 @@ class ProjetsRelationManager extends RelationManager
                 TextColumn::make('odd'),
                 TextColumn::make('etape_actuelle'),
                 self::getTextColumnTableComponent('problematique'),
-                self::getTextColumnTableComponent('presentation_produit_service'),
-                self::getTextColumnTableComponent('segments_clients'),
-                self::getTextColumnTableComponent('proposition_valeur'),
-                self::getTextColumnTableComponent('resume_projet'),
-                self::getTextColumnTableComponent('pitch_projet'),
-                self::getTextColumnTableComponent('prochaines_etapes'),
-                self::getTextColumnTableComponent('ce_que_vous_avez_realise'),
-                self::getTextColumnTableComponent('blocages'),
+//                self::getTextColumnTableComponent('presentation_produit_service'),
+//                self::getTextColumnTableComponent('segments_clients'),
+//                self::getTextColumnTableComponent('proposition_valeur'),
+//                self::getTextColumnTableComponent('resume_projet'),
+//                self::getTextColumnTableComponent('pitch_projet'),
+//                self::getTextColumnTableComponent('prochaines_etapes'),
+//                self::getTextColumnTableComponent('ce_que_vous_avez_realise'),
+//                self::getTextColumnTableComponent('blocages'),
                 IconColumn::make('a_leve_des_fonds')
                 ->boolean(),
                 TextColumn::make('montant_levee_fonds'),
@@ -88,6 +90,10 @@ class ProjetsRelationManager extends RelationManager
                     ->label('Accompagné un projet')
             ])
             ->recordActions([
+                DetachAction::make()
+                ->label('Retirer du programme')
+                ->button()
+                ->icon(Heroicon::ArrowLeft),
                 EditAction::make(),
                 DeleteAction::make(),
                 RestoreAction::make(),

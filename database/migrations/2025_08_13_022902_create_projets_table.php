@@ -12,7 +12,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignIdFor(Entrepreneur::class)->constrained('entrepreneurs');
 
-            $table->text('logo')->nullable();//p
+            $table->text('logo')->nullable();//projet
             $table->text('affiche')->nullable();//p
 
 

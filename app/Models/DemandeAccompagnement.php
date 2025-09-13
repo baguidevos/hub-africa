@@ -2,19 +2,22 @@
 
 namespace App\Models;
 
+use Filament\Panel\Concerns\HasNotifications;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 class DemandeAccompagnement extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasNotifications;
 
     protected $fillable = [
         'entrepreneur_id',
         'programme_accompagnement_id',
         'statut_acceptation',
+        'commentaire'
     ];
 
     public function entrepreneur(): BelongsTo
@@ -24,7 +27,10 @@ class DemandeAccompagnement extends Model
 
     public function programmeAccompagnement(): BelongsTo
     {
-        return $this->belongsTo(Sae::class, 'programme_accompagnement_id');
+        return $this->belongsTo(ProgrammeAccompagnement::class, 'programme_accompagnement_id')
+//            ->whereHas('sae')
+//            ->where('sae_id', Auth::guard('entrepreneur')->user()->saes->last()->id)
+            ;
     }
 
     protected function casts(): array

@@ -12,6 +12,7 @@ Route::get('/', function () {
 //Route::get('/entrepreneurs/register', \App\Livewire\Auth\Register\EntrepreneurRegister::class)->name('entrepreneurs.register');
 //Route::get('/admin/register', \App\Livewire\Auth\Register\AdminRegister::class)->name('admin.register');
 //Route::get('/partenaires/register', \App\Livewire\Auth\Register\SaeRegister::class)->name('partenaires.register');
+Route::get('/entrepreneur/projet/{record}/view', \App\Livewire\Filament\Entrepreneur\ProjectView::class)->name('entrepreneur.projet-record.view');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');

@@ -3,10 +3,15 @@
 namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
+use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
 use App\Models\Projet;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Auth;
 
 class Pojet extends Page
@@ -15,10 +20,35 @@ class Pojet extends Page
 
 //    protected static ?string $navigationLabel = 'Projet';
 
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentMagnifyingGlass;
+
     /**
      * @var array<string, mixed> | null
      */
     public ?array $data = [];
+
+    public static function canAccess(): bool
+    {
+        return !Auth::guest();
+    }
+
+    protected function getHeaderActions(): array
+    {
+        ds($this->getRecord()->id);
+        return [
+            Action::make('aff_projet')
+                ->label('Afficher le projet')
+//            ->url(route('entrepreneur.projet-record.view',['record' => $this->getRecord()->id ?? 'null'] )
+                ->slideOver()
+                ->modalHeading("Demande d'accompagnement de {$this->getRecord()?->nom_du_proje}")
+                ->modalSubmitAction(false)
+                ->modalFooterActions([])
+//            ->modalContent()
+                ->schema(fn(Schema $schema) => ProjetInfolist::configure($schema)->record($this->getRecord()))
+//->button()
+
+        ];
+    }
 
     public function mount(): void
     {
@@ -40,7 +70,7 @@ class Pojet extends Page
 
         $record = $this->getRecord();
 
-        if (! $record) {
+        if (!$record) {
             $record = new Projet();
         }
 

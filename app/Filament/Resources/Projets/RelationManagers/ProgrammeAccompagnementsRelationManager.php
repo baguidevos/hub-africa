@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\ProjetResource\RelationManagers;
+namespace App\Filament\Resources\Projets\RelationManagers;
 
 use App\Models\ProgrammeAccompagnement;
 use Filament\Actions\BulkActionGroup;

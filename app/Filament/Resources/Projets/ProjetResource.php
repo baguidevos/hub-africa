@@ -3,8 +3,9 @@
 namespace App\Filament\Resources\Projets;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
-use App\Filament\Resources\ProjetResource\Pages;
-use App\Filament\Resources\ProjetResource\RelationManagers\ProgrammeAccompagnementsRelationManager;
+use App\Filament\Resources\Projets\Pages;
+use App\Filament\Resources\Projets\RelationManagers\ProgrammeAccompagnementsRelationManager;
+use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Resources\Projets\Tables\ProjetsTable;
 use App\Models\Projet;
 use BackedEnum;
@@ -15,6 +16,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Auth;
 
 class ProjetResource extends Resource
 {
@@ -22,7 +24,10 @@ class ProjetResource extends Resource
 
     protected static ?string $slug = 'projets';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Document;
+
+    protected static string | \UnitEnum | null $navigationGroup = 'Gestion de projets';
+
 
     public static function form(Schema $schema): Schema
     {
@@ -32,6 +37,16 @@ class ProjetResource extends Resource
     public static function table(Table $table): Table
     {
         return ProjetsTable::configure($table);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return ProjetInfolist::configure($schema);
+    }
+
+    public static function canAccess(): bool
+    {
+        return !Auth::guest();
     }
 
     public static function getRelations(): array

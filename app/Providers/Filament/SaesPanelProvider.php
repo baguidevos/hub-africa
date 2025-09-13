@@ -42,9 +42,9 @@ class SaesPanelProvider extends PanelProvider
             ->path('saes')
             ->login()
             ->registration(RegistrationForm::class)
-            ->profile()
-                ->renderHook(
-                    PanelsRenderHook::FOOTER,
+            ->profile(isSimple: false)
+            ->renderHook(
+                PanelsRenderHook::FOOTER,
                 fn(): View => \view('components.global_loader')
             )
             ->spa(hasPrefetching: true)
@@ -61,12 +61,12 @@ class SaesPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
 //                Dashboard::class,
-            DashBoardSae::class
-            ])->sidebarWidth( Auth::guest() ?? '0rem')
+                DashBoardSae::class
+            ])->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+                // FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TypeUserEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,10 +21,20 @@ class Projet extends Model
         return $this->belongsTo(Entrepreneur::class);
     }
 
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'projet_user', 'projet_id', 'user_id')->withPivot(['id'])
+            ->where('type_user_id', '=',TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
+    }
+
+
+
     public function livrables(): HasMany
     {
         return $this->hasMany(LivrableProjet::class);
     }
+
+    
 
     public function programmeAccompagnements(): BelongsToMany
     {

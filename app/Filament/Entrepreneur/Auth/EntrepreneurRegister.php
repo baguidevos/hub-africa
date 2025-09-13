@@ -123,11 +123,18 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 //            dd($data, $this->findSae($data['sae']));
 
             $sae = $this->findSae($data['sae']);
+
+            $sae_provenance = $this->findSae($data['sae_provenance']);
 //            $user = $this->createUser($data);
 
+
+            /** @var Entrepreneur $entrepreneur */
             $entrepreneur = $this->createEntrepreneur($data);
 
+
+
             $sae->entrepreneurs()->attach($entrepreneur);
+            $entrepreneur->sae()->associate($sae_provenance);
 
             $this->createProject($data, $entrepreneur);
 
@@ -153,8 +160,8 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
             return $entrepreneur;
         });
 
-        ds()->model($user);
-        ds(\filament()->getPanel('entrepreneur')?->getUrl());
+        // ds()->model($user);
+        // ds(\filament()->getPanel('entrepreneur')?->getUrl());
 
         //rediriger vers une page de message invitant a attendre a être approuvé
 //        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
@@ -167,7 +174,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 
         if ($id) {
 
-            ds(Sae::firstWhere('id',$id), $id);
+            // ds(Sae::firstWhere('id',$id), $id);
             return Sae::firstWhere('id',$id);
         } else {
             Notification::make('Notif')
@@ -225,10 +232,10 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
     /**
      * Création du projet
      * @param array $data
-     * @param Entrepreneur $entrepreneur
+     * @param mixed $entrepreneur
      * @return void
      */
-    private function createProject(array $data, Entrepreneur $entrepreneur): void
+    private function createProject(array $data, mixed $entrepreneur): void
     {
        $entrepreneur->projet()->create([
             'nom_du_projet' => $data['nom_du_projet'],

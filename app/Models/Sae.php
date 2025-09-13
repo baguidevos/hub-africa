@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TypeUserEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -33,9 +34,21 @@ class Sae extends Model
     {
         return $this->hasMany(User::class);
     }
+
+
+    public function coachs()
+    {
+        return $this->users()->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
+    }
+
+
+    /**
+     * Les entrepreneurs qui sont du sae
+     * @return HasMany
+     */
     public function entrepreneurs2(): HasMany
     {
-        return $this->hasMany(Entrepreneur::class);
+        return $this->hasMany(Entrepreneur::class, 'sae_id', 'id');
     }
 
     public function formulaire() : HasOne
@@ -49,4 +62,15 @@ class Sae extends Model
             ->withPivot(['rejoint_le'])
             ->withTimestamps();
     }
+
+    public function programmeAccompagnements()
+    {
+        return $this->hasMany(ProgrammeAccompagnement::class);
+    }
+
+    public function programmeAccompagnementActifs()
+    {
+        return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
+    }
+
 }

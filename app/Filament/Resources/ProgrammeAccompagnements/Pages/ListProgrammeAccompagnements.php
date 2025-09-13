@@ -10,10 +10,13 @@ class ListProgrammeAccompagnements extends ListRecords
 {
     protected static string $resource = ProgrammeAccompagnementResource::class;
 
+    protected ?string $heading = 'Listes de vos programmes d\'accompagnements';
+
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+            ->label('Lancer un programme'),
         ];
     }
 }

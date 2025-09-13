@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projets\Schemas;
 
 use App\Models\Projet;
 use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
@@ -22,9 +23,9 @@ class ProjetForm
                     ->searchable()
                     ->required(),
 
-                TextInput::make('logo'),
+                FileUpload::make('logo'),
 
-                TextInput::make('affiche'),
+                FileUpload::make('affiche'),
 
                 TextInput::make('problematique'),
 

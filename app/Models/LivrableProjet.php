@@ -12,7 +12,7 @@ class LivrableProjet extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'entrepreneur_id',
+        'type_livrable_entrepreneur_id',
         'projet_id',
         'titre_livrable',
         'chemin_livrable',
@@ -27,5 +27,10 @@ class LivrableProjet extends Model
     public function projet(): BelongsTo
     {
         return $this->belongsTo(Projet::class);
+    }
+
+    public function typeProjet(): BelongsTo
+    {
+        return $this->belongsTo(TypeLivrableEntrepreneur::class);
     }
 }
