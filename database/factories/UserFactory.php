@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Sae;
+use App\Models\TypeUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -24,8 +26,20 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'type_user_id' => TypeUser::count() >0 ? TypeUser::inRandomOrder()->first()?->id : \App\Models\TypeUser::factory(),
+            'sae_id' => Sae::count() >0 ? Sae::inRandomOrder()->first()?->id : \App\Models\Sae::factory(),
+            'name' => fake()->lastName(),
+            'prenom' => fake()->firstName(),
             'email' => fake()->unique()->safeEmail(),
+            'telephone' => fake()->unique()->phoneNumber(),
+            'genre' => fake()->randomElement(['male', 'female']),
+            'is_active' => fake()->boolean(),
+            'statut_approbation' => fake()->boolean(),
+            'profession' => fake()->jobTitle(),
+            'nationalite' => fake()->country(),
+            'adresse' => fake()->address(),
+            'pays_residence' => fake()->country(),
+            'conditions_utilisation' => true,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),

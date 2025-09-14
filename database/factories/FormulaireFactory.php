@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Formulaire;
-use App\Models\ProgrammeAccompagnement;
+use App\Models\Sae;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -14,15 +14,16 @@ class FormulaireFactory extends Factory
     public function definition(): array
     {
         return [
-            'titre_formulaire' => $this->faker->word(),
-            'description' => $this->faker->text(),
-            'image' => $this->faker->word(),
-            'fichiers' => $this->faker->words(),
+            'sae_id' => Sae::factory(),
+            'titre_formulaire' => $this->faker->sentence(),
+            'description' => $this->faker->paragraph(),
+            'image' => $this->faker->imageUrl(),
+            'fichiers' => json_encode([$this->faker->word()]),
             'statut_archivage' => $this->faker->boolean(),
+            'corps' => json_encode(['question' => $this->faker->sentence()]),
+            'sections' => json_encode(['title' => $this->faker->sentence()]),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-
-            'programme_accompagnement_id' => ProgrammeAccompagnement::factory(),
         ];
     }
 }

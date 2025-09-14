@@ -13,7 +13,7 @@ class TypeUserFactory extends Factory
     public function definition(): array
     {
         return [
-            'libelle' => $this->faker->word(),
+            'libelle' => $this->faker->jobTitle(),
             'description' => $this->faker->text(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

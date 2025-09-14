@@ -12,7 +12,7 @@ class CreateCoursTable extends Migration
             $table->id();
             $table->foreignIdFor(\App\Models\Sae::class)->constrained()->cascadeOnDelete();
             $table->string('nom_du_cours');
-            $table->string('resume_du_cours');
+            $table->longText('resume_du_cours');
             $table->boolean('est_public');
             $table->string('etape_accompagnement');
             $table->timestamps();

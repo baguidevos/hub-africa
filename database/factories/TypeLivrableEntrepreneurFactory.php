@@ -14,12 +14,11 @@ class TypeLivrableEntrepreneurFactory extends Factory
     public function definition(): array
     {
         return [
-            'libelle' => $this->faker->word(),
+            'sae_id' => Sae::factory(),
+            'libelle' => $this->faker->sentence(3),
             'est_obligatoire' => $this->faker->boolean(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-
-            'sae_id' => Sae::factory(),
         ];
     }
 }

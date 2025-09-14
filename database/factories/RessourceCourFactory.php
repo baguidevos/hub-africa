@@ -1,9 +1,4 @@
-<?php
-
-namespace Database\Factories;
-
 use App\Models\Cour;
-use App\Models\RessourceCour;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -14,13 +9,12 @@ class RessourceCourFactory extends Factory
     public function definition(): array
     {
         return [
-            'chemin_de_la_ressource' => $this->faker->word(),
-            'lien_drive_de_la_ressource' => $this->faker->word(),
-            'type_de_la_ressource' => $this->faker->word(),
+            'cour_id' => Cour::count()>0 ? Cour::inRandomOrder()->first()?->id : Cour::factory(),
+            'chemin_de_la_ressource' => $this->faker->filePath(),
+            'lien_drive_de_la_ressource' => $this->faker->url(),
+            'type_de_la_ressource' => $this->faker->randomElement(['video', 'pdf', 'image']),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-
-            'cours_id' => Cour::factory(),
         ];
     }
 }

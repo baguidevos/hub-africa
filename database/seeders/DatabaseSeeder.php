@@ -2,22 +2,62 @@
 
 namespace Database\Seeders;
 
+use App\Enums\TypeUserEnum;
+use App\Models\Cour;
+use App\Models\Entrepreneur;
+use App\Models\ProgrammeAccompagnement;
+use App\Models\Projet;
+use App\Models\Sae;
+use App\Models\TypeUser;
 use App\Models\User;
+use Illuminate\Support\Str;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
+
+    protected static ?string $password;
+
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+
+        $type_users = array_column(TypeUserEnum::cases(), 'value');
+        foreach ($type_users as $type_user) {
+            TypeUser::create([
+                'libelle' => $type_user,
+            ]);
+        }
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'type_user_id' => TypeUser::count() > 0 ? TypeUser::inRandomOrder()->first()?->id : \App\Models\TypeUser::factory(),
+            'sae_id' => \App\Models\Sae::factory(),
+            'name' => "HIDA",
+            'prenom' => "David",
+            'email' => "davidadmin@gmail.com",
+            'telephone' => "+228 92407089",
+            'genre' => fake()->randomElement(['male', 'female']),
+            'is_active' => fake()->boolean(),
+            'statut_approbation' => fake()->boolean(),
+            'profession' => fake()->jobTitle(),
+            'nationalite' => fake()->country(),
+            'adresse' => fake()->address(),
+            'pays_residence' => fake()->country(),
+            'conditions_utilisation' => true,
+            'email_verified_at' => now(),
+            'password' => static::$password ??= Hash::make('password'),
+            'remember_token' => Str::random(10),
         ]);
+
+        Sae::factory(5)->create();
+        User::factory(10)->create();
+        Entrepreneur::factory(10)->create();
+        Projet::factory(10)->create();
+        ProgrammeAccompagnement::factory(5)->create();
+        Cour::factory(10)->create();
     }
 }

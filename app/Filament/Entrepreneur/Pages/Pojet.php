@@ -34,7 +34,6 @@ class Pojet extends Page
 
     protected function getHeaderActions(): array
     {
-        ds($this->getRecord()->id);
         return [
             Action::make('aff_projet')
                 ->label('Afficher le projet')

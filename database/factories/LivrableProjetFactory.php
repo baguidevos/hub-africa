@@ -1,10 +1,5 @@
-<?php
-
-namespace Database\Factories;
-
-use App\Models\Entrepreneur;
-use App\Models\LivrableProjet;
 use App\Models\Projet;
+use App\Models\TypeLivrableEntrepreneur;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
@@ -15,14 +10,14 @@ class LivrableProjetFactory extends Factory
     public function definition(): array
     {
         return [
-            'titre_livrable' => $this->faker->word(),
-            'chemin_livrable' => $this->faker->word(),
-            'lien_drive' => $this->faker->word(),
+            'projet_id' => Projet::factory(),
+            'type_livrable_entrepreneur_id' => TypeLivrableEntrepreneur::factory(),
+            'titre_livrable' => $this->faker->sentence(),
+            'chemin_livrable' => $this->faker->filePath(),
+            'text_du_lien' => $this->faker->word(),
+            'lien_drive' => $this->faker->url(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
-
-            'entrepreneur_id' => Entrepreneur::factory(),
-            'projet_id' => Projet::factory(),
         ];
     }
 }
