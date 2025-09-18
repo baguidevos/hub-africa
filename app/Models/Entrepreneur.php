@@ -31,9 +31,6 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
 
 
 
-
-
-
     public function saes(): BelongsToMany
     {
         return $this->belongsToMany(Sae::class, 'sae_entrepreneur', 'entrepreneur_id', 'sae_id')

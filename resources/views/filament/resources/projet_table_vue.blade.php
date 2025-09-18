@@ -37,4 +37,22 @@
 
                 </div>
             </div>
+{{-- 
+            <x-filament::modal width="xs">
+                <x-slot name="trigger">
+                    Trigger Content
+                </x-slot>
+
+                <x-slot name="heading">
+                    Modal Heading
+                </x-slot>
+
+                Modal content
+
+                <x-slot name="footer">
+                    <x-filament::button wire:click="confirmAction">
+                        Confirm
+                    </x-filament::button>
+                </x-slot>
+            </x-filament::modal> --}}
         </div>

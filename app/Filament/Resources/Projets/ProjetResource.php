@@ -8,6 +8,7 @@ use App\Filament\Resources\Projets\RelationManagers\ProgrammeAccompagnementsRela
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Resources\Projets\Tables\ProjetsTable;
 use App\Models\Projet;
+use App\Models\Sae;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -66,9 +67,11 @@ class ProjetResource extends Resource
         ];
     }
 
+
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()
+        return static::getModel()::query()
+        ->whereAttachedTo(Auth::user()->sae, 'saes')
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]);

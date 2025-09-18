@@ -73,4 +73,10 @@ class Sae extends Model
         return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
     }
 
+
+    public function projets()
+    {
+        return $this->belongsToMany(Projet::class)->withPivot(['rejoint_le', 'sorti_le']);
+    }
+
 }

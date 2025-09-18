@@ -23,25 +23,27 @@ class Projet extends Model
 
     public function users(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'projet_user', 'projet_id', 'user_id')->withPivot(['id'])
-            ->where('type_user_id', '=',TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
+        return $this->belongsToMany(User::class, 'projet_user', 'projet_id', 'user_id')
+            ->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
     }
-
-
 
     public function livrables(): HasMany
     {
         return $this->hasMany(LivrableProjet::class);
     }
 
-    
+    public function saes()
+    {
+        return $this->belongsToMany(Sae::class, 'projet_sae',);
+    }
 
     public function programmeAccompagnements(): BelongsToMany
     {
         return $this->belongsToMany(ProgrammeAccompagnement::class,
             'projet_prog_accomp',
             'projet_id',
-            'programme_accompagnement_id')
+            'programme_accompagnement_id'
+        )
             ->as('accompagnement');
     }
 }

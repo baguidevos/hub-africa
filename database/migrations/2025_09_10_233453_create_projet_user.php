@@ -13,6 +13,10 @@ class CreateProjetUser extends Migration
             $table->id();
             $table->foreignIdFor(User::class)->constrained('users');
             $table->foreignIdFor(\App\Models\Projet::class)->constrained('projets');
+
+
+
+            $table->comment('La table qui sert a enrégistrer les projet suivi par un coach');
         });
     }
 

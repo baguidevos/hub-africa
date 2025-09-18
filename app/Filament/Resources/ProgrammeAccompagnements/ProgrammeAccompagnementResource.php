@@ -99,11 +99,11 @@ class ProgrammeAccompagnementResource extends Resource
 
 
                 Hidden::make('formulaire_id')
-                    ->default(fn() => FacadesAuth::user()->sae->formulaire->id),
+                    ->default(fn() => FacadesAuth::user()->sae->formulaire?->id),
 
                 Hidden::make('sae_id')
                     ->required()
-                    ->default(fn() => Auth::user()->sae->id),
+                    ->default(fn() => Auth::user()->sae?->id),
             ]);
     }
 

@@ -25,6 +25,11 @@ class LivrableProjetResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'titre_livrable';
 
+    public static function canAccess(): bool
+    {
+        return !\Auth::guard('entrepreneur')->guest();
+    }
+
     public static function form(Schema $schema): Schema
     {
         return LivrableProjetForm::configure($schema);

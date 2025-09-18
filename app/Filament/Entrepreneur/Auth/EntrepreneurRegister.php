@@ -124,7 +124,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 
             $sae = $this->findSae($data['sae']);
 
-            $sae_provenance = $this->findSae($data['sae_provenance']);
+            $sae_provenance = Sae::whereNomSae($data['sae_provenance'])->first();
 //            $user = $this->createUser($data);
 
 
@@ -138,6 +138,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 
             $this->createProject($data, $entrepreneur);
 
+//            session()->regenerate();
 
             Filament::auth()->login($entrepreneur);
 
@@ -154,7 +155,6 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
                 ->success()
                 ->send();
 
-            session()->regenerate();
 
 //            $this->form->model($user)->saveRelationships();
             return $entrepreneur;

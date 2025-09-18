@@ -12,18 +12,15 @@ class DemandeAccompagnementInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('entrepreneur.id')
+                TextEntry::make('entrepreneur.nom')
                     ->numeric(),
-                TextEntry::make('programmeAccompagnement.id')
+                TextEntry::make('programmeAccompagnement.nom_du_programme')
                     ->numeric(),
-                IconEntry::make('statut_acceptation')
-                    ->boolean(),
-                TextEntry::make('created_at')
-                    ->dateTime(),
-                TextEntry::make('updated_at')
-                    ->dateTime(),
-                TextEntry::make('deleted_at')
-                    ->dateTime(),
+                TextEntry::make('statut_demande')
+                    ->badge(),
+                    TextEntry::make('feedback')
+                    ->inlineLabel()
+                    ->markdown()->columnSpanFull(),
             ]);
     }
 }

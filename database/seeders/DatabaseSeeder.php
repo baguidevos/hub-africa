@@ -26,19 +26,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
 
-        $type_users = array_column(TypeUserEnum::cases(), 'value');
-        foreach ($type_users as $type_user) {
-            TypeUser::create([
-                'libelle' => $type_user,
-            ]);
-        }
+        collect(array_column(TypeUserEnum::cases(), 'value'))
+            ->each(fn ($type_user) => TypeUser::firstOrCreate(['libelle' => $type_user]));
 
-        User::factory()->create([
+        $sae = \App\Models\Sae::factory()->create();
+
+        User::firstOrCreate([
+            'email' => "davidadmin@gmail.com",
+        ], [
             'type_user_id' => TypeUser::count() > 0 ? TypeUser::inRandomOrder()->first()?->id : \App\Models\TypeUser::factory(),
-            'sae_id' => \App\Models\Sae::factory(),
+            'sae_id' => $sae->id,
             'name' => "HIDA",
             'prenom' => "David",
-            'email' => "davidadmin@gmail.com",
             'telephone' => "+228 92407089",
             'genre' => fake()->randomElement(['male', 'female']),
             'is_active' => fake()->boolean(),
@@ -59,5 +58,8 @@ class DatabaseSeeder extends Seeder
         Projet::factory(10)->create();
         ProgrammeAccompagnement::factory(5)->create();
         Cour::factory(10)->create();
+
+        $this->call(PostSeeder::class);
+        
     }
 }

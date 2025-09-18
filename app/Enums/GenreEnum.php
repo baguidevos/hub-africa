@@ -6,6 +6,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasDescription;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
+use Filament\Support\Icons\Heroicon;
 
 enum GenreEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
 {
@@ -30,7 +31,7 @@ enum GenreEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
      public function getIcon(): ?string
     {
         return match ($this) {
-            self::Masculin => 'heroicon-m-pencil',
+            self::Masculin => Heroicon::DocumentCurrencyRupee,
             self::Feminin => 'heroicon-m-eye',
         };
     }
