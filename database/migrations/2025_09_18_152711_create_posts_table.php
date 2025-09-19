@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Sae;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,13 +14,14 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->foreignIdFor(Sae::class)->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('post_category_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->string('slug')->unique();
             $table->longText('content');
             $table->string('thumbnail')->nullable();
-            $table->string('status')->default('draft');
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('post_category_id')->constrained()->cascadeOnDelete();
+            $table->string('status')->default('brouillon');
             $table->timestamps();
         });
     }
