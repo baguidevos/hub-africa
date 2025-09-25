@@ -232,7 +232,7 @@ Js
                 ->success()
                 ->sendToDatabase(Auth::user());
 
-                 Notification::make('enregistrement')
+            Notification::make('enregistrement')
                 ->title('Enrégistrement effectué')
                 ->body('Votre compte a été créer avec succès')
                 ->success()
@@ -255,7 +255,7 @@ Js
 
         if (isset($data['sae'])) {
             $sae = $data['sae'];
-        }else{
+        } else {
             $sae = Sae::create([
                 'email_sae' => $data['email_sae'],
                 'nom_sae' => $data['nom_sae'],
@@ -284,7 +284,7 @@ Js
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], //Il reste les conditions d'utilisation
-            'telephone' => '('.$data['indicatif'].')'.$data['telephone'],
+            'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
             'nationalite' => $data['nationalite'],

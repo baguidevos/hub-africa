@@ -41,13 +41,14 @@ class CoachsPanelProvider extends PanelProvider
             ])
             ->spa(hasPrefetching: true)
             ->login()
-            ->registrationRouteSlug('coach-register')
+            ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
             ->databaseNotifications()
             ->brandLogo(fn()=>view('filament.coach.logo_view_coach'))
             ->viteTheme('resources/css/filament/coachs/theme.css')
             ->discoverResources(in: app_path('Filament/Coachs/Resources'), for: 'App\Filament\Coachs\Resources')
             ->discoverPages(in: app_path('Filament/Coachs/Pages'), for: 'App\Filament\Coachs\Pages')
+            ->discoverClusters(app_path('Filament/Coachs/Clusters'), 'App\Filament\Coachs\Clusters')
             ->pages([
 //                Dashboard::class,
             CoachDashboard::class

@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\CoursResource\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 
 class CoursTable
@@ -20,15 +24,25 @@ class CoursTable
 
                 TextColumn::make('resume_du_cours')
                     ->label('Cours')
-                    ->formatStateUsing(fn($state) => str($state)->limit(100))
-                ->markdown(),
+                    ->formatStateUsing(fn($state) => str($state)->limit(10))
+                    ->markdown(),
 
-//                TextColumn::make('ressources_du_cours'),
+                ImageColumn::make('lien_video')
+                    ->getStateUsing(function ($record) {
+                        $final_url = "https://img.youtube.com/vi/" . basename(parse_url($record->lien_video, PHP_URL_PATH)) . "/0.jpg";
+
+                        return $final_url;
+                    })
+//                ->getStateUsing(fn() => asset('play.webp'))
+                    ->url(fn($record) => $record->lien_video)
+                    ->openUrlInNewTab()
+                    ->square(),
 
                 IconColumn::make('est_public')
-                ->boolean(),
+                    ->boolean(),
 
-                TextColumn::make('etape_accompagnement'),
+                TextColumn::make('etape_accompagnement')
+                    ->label('Niveau'),
             ])
             ->filters([
                 //
@@ -36,6 +50,7 @@ class CoursTable
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
+                ViewAction::make()
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

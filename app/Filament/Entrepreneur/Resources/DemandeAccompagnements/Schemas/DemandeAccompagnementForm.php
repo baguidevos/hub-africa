@@ -37,7 +37,7 @@ class DemandeAccompagnementForm
                     ->options(function (Get $get){
 
                        return Sae::find($get('sae'))?->programmeAccompagnementActifs
-                           ->pluck('nom_du_programme', 'id')->toArray();
+                           ->pluck('nom_du_programme', 'id');
 
                     })
 //                    ->relationship('programmeAccompagnement', 'nom_du_programme')

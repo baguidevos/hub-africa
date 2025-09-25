@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\CoursResource\Schemas;
 
-use App\Enums\EtapeAccompagnementEnum;
+use App\Enums\NiveauAccompagnementEnum;
 use App\Enums\TypeRessourceEnum;
 use App\Models\Cour;
 use App\Models\RessourceCour;
@@ -30,12 +30,14 @@ class CourForm
                 TextInput::make('nom_du_cours')
                     ->required(),
                 Select::make('etape_accompagnement')
-                    ->options(EtapeAccompagnementEnum::class)
+                    ->options(NiveauAccompagnementEnum::class)
                     ->belowContent(
                         Html::make(str("**L'étudiant verra le cours uniquemant s'il est à cette étape**")
                             ->markdown()
                             ->sanitizeHtml())
                     )->required(),
+                TextInput::make('lien_video')
+                    ->label('Lien de la vidéo du cours'),
 
                 MarkdownEditor::make('resume_du_cours')
                     ->columnSpanFull()
@@ -57,7 +59,7 @@ class CourForm
                         ->schema([
                             FileUpload::make('chemin_de_la_ressource')
                                 ->preserveFilenames()
-                                ->directory(fn(?RessourceCour $record) => "cours/".\Auth::user()->sae->nom_sae.$record?->cour?->nom_du_cours)
+                                ->directory(fn(?RessourceCour $record) => "cours/" . \Auth::user()->sae->nom_sae . $record?->cour?->nom_du_cours)
                                 ->visibility('public')
                                 ->disk('public')
                                 ->label('Votre ressource'),

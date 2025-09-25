@@ -42,7 +42,7 @@ class SaesPanelProvider extends PanelProvider
             ->path('saes')
             ->login()
             ->registration(RegistrationForm::class)
-            ->profile(isSimple: false)
+//            ->profile(isSimple: false)
             ->renderHook(
                 PanelsRenderHook::FOOTER,
                 fn(): View => \view('components.global_loader')
@@ -50,15 +50,19 @@ class SaesPanelProvider extends PanelProvider
             ->spa(hasPrefetching: true)
 //            ->simplePageMaxContentWidth('2rem')
             ->colors([
-                'primary' => Color::generatePalette('#FAF1F8'),
+               // 'primary' => Color::generatePalette('#FAF1F8'),
+                'primary' => Color::generatePalette('#9AE600'),
+                // 'primary' => Color::generatePalette('#FF2600'),
             ])
 //            ->registrationRouteSlug()
             ->databaseNotifications()
 //            ->databaseNotificationsPolling(10)
             ->brandLogo(fn() => view('filament.sae.logo_view_sae'))
+            ->sidebarCollapsibleOnDesktop()
             ->viteTheme('resources/css/filament/saes/theme.css')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->discoverClusters(app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
             ->pages([
 //                Dashboard::class,
                 DashBoardSae::class

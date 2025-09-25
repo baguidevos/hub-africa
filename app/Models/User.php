@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use function PHPUnit\Framework\matches;
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -53,6 +54,11 @@ class User extends Authenticatable implements FilamentUser
 
         return false;
     }
+
+//    public function getPanel()
+//    {
+//        return matches()
+//    }
 
     public function typeUser(): BelongsTo
     {

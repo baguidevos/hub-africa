@@ -13,19 +13,18 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
-
-use Filament\Support\Facades\FilamentView;
-use Filament\View\PanelsRenderHook;
-use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class EntrepreneurPanelProvider extends PanelProvider
 {
@@ -40,6 +39,9 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->id('entrepreneur')
             ->path('entrepreneur')
             ->spa(hasPrefetching: true)
+            ->spaUrlExceptions([
+                '*/entrepreneur/livrable-projets/*',
+            ])
             ->colors([
                 'primary' => Color::Purple,
             ])
@@ -47,20 +49,20 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->login()
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
-            ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
+            ->brandLogo(fn () => view('filament.entrepreneur.logo_view_entrepreneur'))
             ->viteTheme('resources/css/filament/entrepreneur/theme.css')
             ->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverResources(in: app_path('Filament/Entrepreneur/Resources'), for: 'App\Filament\Entrepreneur\Resources')
             ->discoverPages(in: app_path('Filament/Entrepreneur/Pages'), for: 'App\Filament\Entrepreneur\Pages')
             ->pages([
                 //                Dashboard::class,
-                EntrepreneurDashboard::class
+                EntrepreneurDashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Entrepreneur/Widgets'), for: 'App\Filament\Entrepreneur\Widgets')
             ->widgets([
-                 AccountWidget::class,
+                AccountWidget::class,
                 // FilamentInfoWidget::class,
-                StatsTest::class
+                StatsTest::class,
             ])
             ->middleware([
                 EncryptCookies::class,

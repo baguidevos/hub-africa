@@ -34,8 +34,11 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
 
     protected ?string $heading = "Entrepreneurs";
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::UserGroup;
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::OutlinedUser;
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::User;
+    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Users;
+
+    protected static string | \UnitEnum | null $navigationGroup = 'Gestion de projets';
+
 
 
     protected string $view = 'livewire.projet.data-group';

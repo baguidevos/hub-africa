@@ -26,8 +26,7 @@ class DemandeAccompagnementsTable
                 TextColumn::make('programmeAccompagnement.nom_du_programme')
                     ->numeric()
                     ->sortable(),
-                IconColumn::make('statut_acceptation')
-                    ->boolean(),
+                TextColumn::make('statut_demande'),
                 TextColumn::make('commentaire')->formatStateUsing(fn($state) => Html::make(str($state)->limit(50))),
                 TextColumn::make('created_at')
                     ->dateTime()

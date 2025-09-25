@@ -10,10 +10,15 @@ class ListLivrableProjets extends ListRecords
 {
     protected static string $resource = LivrableProjetResource::class;
 
+    protected ?string $heading = "Data group";
+
+    protected static ?string $breadcrumb = 'Liste des fichiers du projet';
+
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+//            CreateAction::make(),
+            LivrableProjetResource::joinFileAction()
         ];
     }
 }

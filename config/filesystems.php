@@ -33,9 +33,11 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
+            // 'url' => env('APP_URL').'/private',
             'serve' => true,
             'throw' => false,
             'report' => false,
+            // 'visibility' => 'public',
         ],
 
         'public' => [
@@ -75,6 +77,7 @@ return [
 
     'links' => [
         public_path('storage') => storage_path('app/public'),
+        public_path('private') => storage_path('app/private'),
     ],
 
 ];
