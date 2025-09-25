@@ -5,7 +5,9 @@ namespace App\Filament\Resources\Projets\Tables;
 use App\Enums\TypeUserEnum;
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
+use App\Helper\NotificationHelper;
 use App\Models\Sae;
+use App\Models\TypeLivrableEntrepreneur;
 use App\Models\TypeUser;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -20,11 +22,22 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Facades\Filament;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Html;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Exceptions\Halt;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\View;
+use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
 class ProjetsTable
@@ -36,44 +49,156 @@ class ProjetsTable
             ->columns([
 
                 View::make('filament.resources.projet_table_vue'),
-                ProjetsRelationManager::getTextColumnTableComponent('blocages'),
+//                ProjetsRelationManager::getTextColumnTableComponent('blocages'),
 
             ])->contentGrid(['xs' => 1, 'md' => 2, 'lg' => 3])->extraAttributes(['class' => 'p-0'])
             ->filters([
                 TrashedFilter::make(),
             ])
+            ->recordActionsAlignment('center')
             ->recordActions([
-                AttachAction::make('Coach')
-                    ->label('Attribuer un coach')
-                    ->preloadRecordSelect()
-                    ->schema([
-                        Select::make('coach_id')
-                            ->label('Nom du coach')
-                            ->relationship('users', 'name'),
-                        //                        ->options(User::whereTypeUserId(TypeUser::whereLibelle(TypeUserEnum::Coach)->first()->id)->pluck('name', 'id'))
-                        //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
-                    ])
-                    ->attachAnother(false)
-                    ->modalHeading("Attribution d'un coach au projet")
-                    ->action(function ($data, $record) {
-                        $coach = User::find($data['coach_id']);
+                ActionGroup::make([
+                    AttachAction::make('Coach')
+                        ->label('Attribuer un coach')
+                        ->preloadRecordSelect()
+                        ->schema([
+                            Select::make('coach_id')
+                                ->label('Nom du coach')
+                                ->searchable()
+                                ->preload()
+                                ->relationship('users', 'name'),
+                            //                        ->options(User::whereTypeUserId(TypeUser::whereLibelle(TypeUserEnum::Coach)->first()->id)->pluck('name', 'id'))
+                            //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
+                        ])
+                        ->attachAnother(false)
+                        ->modalHeading("Attribution d'un coach au projet")
+                        ->action(function ($data, $record) {
+                            $coach = User::find($data['coach_id']);
 
 
 
-                        Notification::make('evnoi_coach_attibution')
-                            ->title('Attibution de projet')
-                            ->body('Un projet vient de vous être attribué')
-                            ->actions([
-                                Action::make("consulter{$record->id}")
-                                    ->label('Consulter')
-                                    ->url(ProjetResource::getUrl('view', ['record' => $record], panel: filament()->getPanel('coachs')->getId())),
-                            ])->sendToDatabase($coach);
+                            Notification::make('evnoi_coach_attibution')
+                                ->title('Attibution de projet')
+                                ->body('Un projet vient de vous être attribué')
+                                ->actions([
+                                    Action::make("consulter{$record->id}")
+                                        ->label('Consulter')
+                                        ->url(ProjetResource::getUrl('view', ['record' => $record], panel: filament()->getPanel('coachs')->getId())),
+                                ])->sendToDatabase($coach);
 
-                    })
+                        })
+                        ->button()
+                        ->icon(Heroicon::Newspaper)
+                        ->color('info')
+                        ->size('lg')
+                        ->modalSubmitActionLabel('Attribuer'),
+                    Action::make('jointure')
+                        ->icon(Heroicon::Link)
+                        ->label('Joindre un livrable')
+                        ->button()
+                        ->color('warning')
+                        ->schema(
+                            [
+                                Grid::make(3)
+                                    ->columnSpanFull()
+                                    ->components([
+                                        TextInput::make('titre_livrable')
+                                            ->label('Nom du livrable')
+                                            ->required(),
+                                        Select::make('type_livrable_entrepreneur_id')
+                                            ->label('Type Livrable')
+                                            ->searchable()
+                                            ->hiddenLabel()
+                                            ->aboveContent("Veuillez choisir le type")
+                                            ->reactive()
+                                            ->options(TypeLivrableEntrepreneur::pluck('libelle', 'id'))
+                                            ->belowContent(
+                                                fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
+                                            )
+                                            ->required(fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
+                                        TextInput::make('lien_drive')
+                                            ->nullable(),
+                                    ]),
+                                FileUpload::make('chemin_livrable')
+                                    ->label('Livrable')
+                                    ->required()
+                                    ->live()
+                                    ->visibility('private')
+                                    ->preserveFilenames()
+                                    ->moveFiles()
+                                    // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
+                                    ->directory(
+                                        function (?Model $record) {
+                                            // dd($record->entrepreneur);
+                                            if (Filament::getCurrentPanel()->getId() == 'coachs') {
+                                                $nom_sae = Auth::user()->sae?->nom_sae;
+
+                                                return $nom_sae.'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
+                                            }
+                                        }
+                                    )
+                                    ->columnSpanFull(),
+                                //                TextInput::make('text_du_lien')
+                                //                ->nullable(),
+                            ]
+                        )->action(function (array $data, Action $action, ?Model $record) {
+
+                            if (isset($data['chemin_livrable'])) {
+                                $dernier_element = explode('/', $data['chemin_livrable']);
+
+                                // $livrable = LivrableProjet::create([
+                                //     'chemin_livrable' => $data['chemin_livrable'],
+                                //     'lien_drive' => $data['chemin_livrable'],
+                                //     'type_livrable_entrepreneur_id' => $data['chemin_livrable'],
+                                //     'titre_livrable' => end($dernier_element)
+                                // ]);
+
+                                /**
+                                 * @var Projet
+                                 */
+                                $record->livrables()->create([
+                                    'titre_livrable' => $data['titre_livrable'],
+                                    'chemin_livrable' => $data['chemin_livrable'],
+                                    'lien_drive' => $data['lien_drive'],
+                                    'type_livrable_entrepreneur_id' => $data['type_livrable_entrepreneur_id'],
+                                    'text_du_lien' => end($dernier_element)
+                                ]);
+                                // dd($data, $record, );
+
+                                NotificationHelper::displayNotification(
+                                    'Soumission livrable',
+                                    "Le livrable a été soumis avec succès",
+                                    Heroicon::CheckCircle,
+                                    'success'
+                                )->iconSize(IconSize::TwoExtraLarge);
+                            }
+
+                            if(!isset($data['chemin_livrable']))
+                            {
+
+                                // le content du modal lors de l'erreur (bug)
+                                $action->modalContent(Html::make("Erreur"));
+
+                                // Notif pour erreur
+                                Notification::make('erreur_fichier_manquant')
+                                    ->title('Fichier manquant')
+                                    ->body("Votre fichier manque, rechoisir le fichier")
+                                    ->icon(Heroicon::ExclamationTriangle)
+                                    ->iconColor("danger")
+                                    ->iconSize(IconSize::ExtraLarge)
+                                    ->color('danger')
+                                    ->send();
+
+                                //Arrêt sans fermer le modal
+                                throw new Halt();
+                            }
+
+                        }),
+                ])
+                    ->label('Actions sur le projet')
                     ->button()
-                    ->color('info')
-                    ->size('lg')
-                    ->modalSubmitActionLabel('Attribuer'),
+                    ->icon(Heroicon::MagnifyingGlass)
+                    ->dropdownPlacement(placement: 'right'),
                 ActionGroup::make([
                     EditAction::make(),
                     DeleteAction::make(),
@@ -81,6 +206,9 @@ class ProjetsTable
                     RestoreAction::make(),
                     ForceDeleteAction::make(),
                 ])
+                    ->color('danger')
+                    ->dropdownPlacement('right')
+                    ->badge()
                     ->label('Actions')
                     ->button(),
             ])

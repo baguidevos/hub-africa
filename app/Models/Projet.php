@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\NiveauAccompagnementEnum;
 use App\Enums\TypeUserEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -45,5 +46,12 @@ class Projet extends Model
             'programme_accompagnement_id'
         )
             ->as('accompagnement');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'niveau_accompagnement' => NiveauAccompagnementEnum::class,
+        ];
     }
 }

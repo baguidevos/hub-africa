@@ -19,6 +19,7 @@ class FormulairePage extends Page
     protected static string | BackedEnum | null $navigationIcon = Heroicon::ClipboardDocumentList;
     protected static ?string $navigationLabel = 'Formulaire';
 
+
     /**
      * @var array<string, mixed> | null
      */

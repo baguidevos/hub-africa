@@ -24,6 +24,11 @@ class TypeLivrableEntrepreneurResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCheck;
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Documentation';
+
+    protected static ?string $navigationLabel = "Type Livrable Entrepreneurs";
+
+
     protected static ?string $recordTitleAttribute = 'libelle';
 
     public static function form(Schema $schema): Schema

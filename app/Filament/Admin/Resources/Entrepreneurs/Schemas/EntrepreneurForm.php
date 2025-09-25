@@ -79,6 +79,7 @@ class EntrepreneurForm
                     ->options(
                         Sae::pluck('nom_sae','id')
                     )
+                        ->required()
                     ->searchable()
 
 

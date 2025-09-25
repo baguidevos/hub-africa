@@ -122,20 +122,21 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
             $data = $this->form->getState();
 //            dd($data, $this->findSae($data['sae']));
 
+            // Recherche du sae choisi
             $sae = $this->findSae($data['sae']);
 
-            $sae_provenance = Sae::whereNomSae($data['sae_provenance'])->first();
-//            $user = $this->createUser($data);
 
-
-            /** @var Entrepreneur $entrepreneur */
+            /** @var Entrepreneur $entrepreneur
+             * Création de l'entrepreneur
+             */
             $entrepreneur = $this->createEntrepreneur($data);
 
 
-
+            // Association aux Sae choisi
             $sae->entrepreneurs()->attach($entrepreneur);
-            $entrepreneur->sae()->associate($sae_provenance);
+//            $entrepreneur->sae()->associate($sae_provenance); // L'association est fait directement
 
+            // Création du projet
             $this->createProject($data, $entrepreneur);
 
 //            session()->regenerate();
@@ -205,8 +206,9 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
      */
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
-
+//dd($this->findSae($data['sae_provenance']));
         return Entrepreneur::create([
+            'sae_id' => $this->findSae($data['sae_provenance'])->id,
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],

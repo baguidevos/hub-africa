@@ -10,7 +10,9 @@ class ListDemandeAccompagnements extends ListRecords
 {
     protected static string $resource = DemandeAccompagnementResource::class;
 
-    protected ?string $heading = "Liste de tes demandes aux Saes";
+    protected ?string $heading = "Demandes aux Saes";
+
+    protected static ?string $breadcrumb = "Liste des demandes";
 
     protected function getHeaderActions(): array
     {

@@ -64,6 +64,7 @@ class ProjetResource extends Resource
             'create' => Pages\CreateResponseProjet::route('/create'),
             'edit' => Pages\EditProjet::route('/{record}/edit'),
             'view' => Pages\ViewProjet::route('/{record}/view'),
+            'datagroup' => Pages\DataGroupDetailProjet::route('/{record}/datagroup'),
         ];
     }
 

@@ -79,4 +79,9 @@ class Sae extends Model
         return $this->belongsToMany(Projet::class)->withPivot(['rejoint_le', 'sorti_le']);
     }
 
+    public function evenements(): HasMany
+    {
+        return $this->hasMany(Evenement::class);
+    }
+
 }

@@ -51,6 +51,7 @@ class CoursResource extends Resource
             'index' => Pages\ListCours::route('/'),
             'create' => Pages\CreateCours::route('/create'),
             'edit' => Pages\EditCours::route('/{record}/edit'),
+            'view' => Pages\ViewCour::route('/{record}/view'),
         ];
     }
 

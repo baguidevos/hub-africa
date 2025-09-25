@@ -2,9 +2,12 @@
 
 namespace App\Filament\Resources\ProgrammeAccompagnements;
 
+use App\Filament\Pages\FormulairePage;
+use App\Filament\Resources\Formulaires\FormulaireResource;
 use App\Filament\Resources\ProgrammeAccompagnementResource\Pages;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\FormulairesRelationManager;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
+use App\Helper\NotificationHelper;
 use App\Models\ProgrammeAccompagnement;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -35,7 +38,6 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class ProgrammeAccompagnementResource extends Resource
 {
@@ -45,9 +47,9 @@ class ProgrammeAccompagnementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::AcademicCap;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Appels a candidature';
+    protected static string|\UnitEnum|null $navigationGroup = 'Appels a candidature';
 
-    protected static ?string $navigationLabel  = "Programme d'accompagnements";
+    protected static ?string $navigationLabel = "Programme d'accompagnements";
 
 
     public static function canAccess(): bool
@@ -68,14 +70,37 @@ class ProgrammeAccompagnementResource extends Resource
                 //                    ->label('Created Date')
                 //                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
 
-                Grid::make(1)
+                Grid::make(2)
                     ->columnSpanFull()
                     ->components([
                         TextInput::make('nom_du_programme')
                             ->label('Nom du programme')
                             ->required(),
+                        TextInput::make('formulaire_id')
+                            ->readOnly()
+                            ->required()
+                            ->belowContent(Auth::user()->sae->formulaire ? "" :Action::make('formulaire')
+                                ->label("Créer un formulaire")
+                                ->url(FormulairePage::getUrl())
+                                ->icon(Heroicon::ClipboardDocument)
+                                ->button()
+                            )
+                            ->default(function() {
+
+                                if (Auth::user()->sae->formulaire) {
+                                    return Auth::user()->sae->formulaire->id;
+                                } else {
+                                    NotificationHelper::displayNotification(
+                                        title: 'Manque de formulaire',
+                                        message: 'Vous ne possedez pas de formulaire, Veuillez en créer un !',
+                                        icon: Heroicon::ExclamationTriangle,
+                                        color: 'danger');
+                                    return null;
+                                }
+                            }),
                         MarkdownEditor::make('description_du_programme')
                             ->label('Description du programme')
+                        ->columnSpanFull()
                     ]),
 
                 DatePicker::make('debut_inscription')
@@ -96,10 +121,6 @@ class ProgrammeAccompagnementResource extends Resource
                     ->label('Date de fin du programme')
                     ->required()
                     ->native(false),
-
-
-                Hidden::make('formulaire_id')
-                    ->default(fn() => FacadesAuth::user()->sae->formulaire?->id),
 
                 Hidden::make('sae_id')
                     ->required()
@@ -129,7 +150,7 @@ class ProgrammeAccompagnementResource extends Resource
 
                 IconColumn::make('etat_de_fermeture')
                     ->label('Etat de fermeture')
-                ->boolean(),
+                    ->boolean(),
 
 
             ])
@@ -139,9 +160,9 @@ class ProgrammeAccompagnementResource extends Resource
             ->recordActions([
                 Action::make('FermetureAction')
                     ->label(fn($record) => $record->etat_de_fermeture ? 'Fermer le programme' : 'Rouvrir le programme')
-                    ->action(function($record){
+                    ->action(function ($record) {
 //                        ds($record->etat_de_fermeture, );
-                         $record->etat_de_fermeture ? $record->update(['etat_de_fermeture' => false]) : $record->update(['etat_de_fermeture' => true]);
+                        $record->etat_de_fermeture ? $record->update(['etat_de_fermeture' => false]) : $record->update(['etat_de_fermeture' => true]);
 //                         $record->save();
                     })
                     ->color(fn($record) => $record->etat_de_fermeture ? 'danger' : 'success')

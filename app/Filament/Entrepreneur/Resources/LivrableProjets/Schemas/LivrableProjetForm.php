@@ -41,16 +41,17 @@ class LivrableProjetForm
                 FileUpload::make('chemin_livrable')
                     ->label('Livrable')
                     ->required()
-                    ->live()
-                    ->afterStateUpdated(fn($record) => dd($record))
+                    ->preserveFilenames()
+                    ->disk('public')
+                    ->visibility('public')
+                    ->acceptedFileTypes(['application/pdf', 'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
                     ->directory(
-                        function ($record) {
-                            dd($record);
-                            if (Filament::getCurrentPanel()->getId() == "coachs") {
-                                $nom_sae = Auth::user()->sae->nom_sae;
+                        function () {
+//                            if (Filament::getCurrentPanel()->getId() == 'entrepreneur') {
+                                $nom_sae = Auth::guard('entrepreneur')->user()->sae?->nom_sae;
 
-                                return "Livrable_projet/" . $nom_sae . "/";
-                            }
+                                return str($nom_sae)->slug().'/'.'Livrable_projet/'.Auth::guard('entrepreneur')->user()->nom.'_'.Auth::guard('entrepreneur')->user()->prenom;
+//                            }
                         }
                     )
                     ->columnSpanFull(),

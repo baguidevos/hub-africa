@@ -9,19 +9,30 @@ use App\Filament\Entrepreneur\Resources\LivrableProjets\Pages\ViewLivrableProjet
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetForm;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetInfolist;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Tables\LivrableProjetsTable;
+use App\Helper\NotificationHelper;
+use App\Models\Projet;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Html;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Exceptions\Halt;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Auth;
 
 class LivrableProjetResource extends Resource
 {
     protected static ?string $model = \App\Models\LivrableProjet::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::Folder;
+    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::FolderOpen;
+
+    protected static ?string $navigationLabel = "DataGroup";
 
     protected static ?string $recordTitleAttribute = 'titre_livrable';
 
@@ -56,7 +67,7 @@ class LivrableProjetResource extends Resource
     {
         return [
             'index' => ListLivrableProjets::route('/'),
-            'create' => CreateLivrableProjet::route('/create'),
+//            'create' => CreateLivrableProjet::route('/create'),
             'view' => ViewLivrableProjet::route('/{record}'),
             'edit' => EditLivrableProjet::route('/{record}/edit'),
         ];
@@ -68,5 +79,63 @@ class LivrableProjetResource extends Resource
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]);
+    }
+
+
+    public static function joinFileAction()
+    {
+        return Action::make('jointure')
+            ->icon(Heroicon::Link)
+            ->label('Joindre un livrable')
+            ->button()
+            ->color('warning')
+            ->schema(
+                fn(Schema $schema) => LivrableProjetForm::configure($schema)
+            )->action(function (array $data, Action $action) {
+
+                if (isset($data['chemin_livrable'])) {
+                    $dernier_element = explode('/', $data['chemin_livrable']);
+
+                    /**
+                     * @var Projet
+                     * */
+                    Auth::guard('entrepreneur')->user()->projet->livrables()->create([
+                        'titre_livrable' => $data['titre_livrable'],
+                        'chemin_livrable' => $data['chemin_livrable'],
+                        'lien_drive' => $data['lien_drive'],
+                        'type_livrable_entrepreneur_id' => $data['type_livrable_entrepreneur_id'],
+                        'text_du_lien' => end($dernier_element)
+                    ]);
+                    // dd($data, $record, );
+
+                    NotificationHelper::displayNotification(
+                        'Soumission livrable',
+                        "Le livrable a été soumis avec succès",
+                        Heroicon::CheckCircle,
+                        'success'
+                    )->iconSize(IconSize::TwoExtraLarge);
+                }
+
+                if(!isset($data['chemin_livrable']))
+                {
+
+                    // le content du modal lors de l'erreur (bug)
+                    $action->modalContent(Html::make("Erreur"));
+
+                    // Notif pour erreur
+                    Notification::make('erreur_fichier_manquant')
+                        ->title('Fichier manquant')
+                        ->body("Votre fichier manque, rechoisir le fichier")
+                        ->icon(Heroicon::ExclamationTriangle)
+                        ->iconColor("danger")
+                        ->iconSize(IconSize::ExtraLarge)
+                        ->color('danger')
+                        ->send();
+
+                    //Arrêt sans fermer le modal
+                    throw new Halt();
+                }
+
+            });
     }
 }

@@ -16,4 +16,6 @@
 
     </div>
 
+    @livewire('notifications')
+
 </x-filament-panels::page>
