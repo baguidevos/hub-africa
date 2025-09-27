@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+use App\Models\DemandeAccompagnement;
+use App\Models\Entrepreneur;
+use App\Models\ProgrammeAccompagnement;
+use App\Models\Projet;
+use App\Models\User;
+use Carbon\Carbon;
+use Filament\Widgets\StatsOverviewWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+class SAEStatsOverview extends StatsOverviewWidget
+{
+     protected static ?int $sort = 1;
+
+    protected function getStats(): array
+    {
+        return [
+            // Performance Globale
+            Stat::make('Entrepreneurs Accompagnés', Entrepreneur::count())
+                ->description('Total des entrepreneurs')
+                ->descriptionIcon('heroicon-m-arrow-trending-up')
+                ->color('primary')
+                ->icon('heroicon-o-users'),
+
+            Stat::make('Projets Créés', Projet::count())
+                ->description('Total des projets')
+                ->descriptionIcon('heroicon-m-arrow-trending-up')
+                ->color('success')
+                ->icon('heroicon-o-light-bulb'),
+
+            Stat::make('Taux Validation Projets',
+                number_format(
+                    (Projet::where('status_validation', 'validé')->count() / max(Projet::count(), 1)) * 100,
+                    1
+                ) . '%'
+            )
+                ->description('Projets validés')
+                ->descriptionIcon('heroicon-m-check-circle')
+                ->color('success')
+                ->icon('heroicon-o-check-circle'),
+
+            Stat::make('Accompagnateurs Actifs', User::where('user_actif', 1)->count())
+                ->description('Utilisateurs actifs')
+                ->descriptionIcon('heroicon-m-user-group')
+                ->color('info')
+                ->icon('heroicon-o-user-group'),
+
+            // Activité Mensuelle
+            Stat::make('Nouveaux Entrepreneurs',
+                Entrepreneur::where('created_at', '>=', Carbon::now()->subDays(30))->count()
+            )
+                ->description('Ce mois')
+                ->descriptionIcon('heroicon-m-arrow-trending-up')
+                ->color('primary')
+                ->icon('heroicon-o-user-plus'),
+
+            Stat::make('Projets ce Mois',
+                Projet::where('created_at', '>=', Carbon::now()->subDays(30))->count()
+            )
+                ->description('Nouveaux projets')
+                ->descriptionIcon('heroicon-m-plus-circle')
+                ->color('success')
+                ->icon('heroicon-o-plus-circle'),
+
+            // Accompagnement
+            Stat::make('Demandes en Cours',
+                DemandeAccompagnement::where('status_demande', 'en_cours')->count()
+            )
+                ->description('À traiter')
+                ->descriptionIcon('heroicon-m-clock')
+                ->color('warning')
+                ->icon('heroicon-o-clock'),
+
+            Stat::make('Programmes Actifs',
+                ProgrammeAccompagnement::where('status_inscription', 'active')->count()
+            )
+                ->description('En cours')
+                ->descriptionIcon('heroicon-m-academic-cap')
+                ->color('success')
+                ->icon('heroicon-o-academic-cap'),
+
+            // // Business Intelligence
+            // Stat::make('CA Moyen Prévu',
+            //     number_format(BusinessPlan::avg('ca_annee_1'), 0, ',', ' ') . ' €'
+            // )
+            //     ->description('Année 1')
+            //     ->descriptionIcon('heroicon-m-currency-dollar')
+            //     ->color('success')
+            //     ->icon('heroicon-o-currency-dollar'),
+        ];
+    }
+
+    protected function getColumns(): int
+    {
+        return 3;
+    }
+}

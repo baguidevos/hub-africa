@@ -22,7 +22,8 @@ class BusinessPlanResource extends Resource
 {
     public static function canAccess(): bool
     {
-        return !auth()->guest();
+        // return !auth()->guest();
+        return false;
     }
 
     protected static ?string $model = BusinessPlan::class;

@@ -64,12 +64,12 @@ class SaesPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverClusters(app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
             ->pages([
-//                Dashboard::class,
+            //    Dashboard::class,
                 DashBoardSae::class
             ])->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
+                // AccountWidget::class,
                 // FilamentInfoWidget::class,
             ])
             ->middleware([
@@ -84,6 +84,8 @@ class SaesPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
                 RedirectToPanelMiddleware::class
             ])
+            ->resourceEditPageRedirect('index')
+            ->resourceCreatePageRedirect('index')
             ->authMiddleware([
                 Authenticate::class,
             ]);

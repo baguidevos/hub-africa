@@ -14,6 +14,8 @@ class LivrableProjetInfolist
             ->components([
                 //
             PdfDisplayEntry::make('chemin_livrable')
+            ->hiddenLabel()
+            ->columnSpanFull()
 //                TextEntry::make('lien_drive')
             ]);
     }

@@ -71,6 +71,7 @@ class ProjetsTable
                             //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
                         ])
                         ->attachAnother(false)
+                        // ->disabled(fn($record)=> )
                         ->modalHeading("Attribution d'un coach au projet")
                         ->action(function ($data, $record) {
                             $coach = User::find($data['coach_id']);
@@ -87,7 +88,7 @@ class ProjetsTable
                                 ])->sendToDatabase($coach);
 
                         })
-                        ->button()
+                        // ->button()
                         ->icon(Heroicon::Newspaper)
                         ->color('info')
                         ->size('lg')
@@ -95,7 +96,7 @@ class ProjetsTable
                     Action::make('jointure')
                         ->icon(Heroicon::Link)
                         ->label('Joindre un livrable')
-                        ->button()
+                        // ->button()
                         ->color('warning')
                         ->schema(
                             [

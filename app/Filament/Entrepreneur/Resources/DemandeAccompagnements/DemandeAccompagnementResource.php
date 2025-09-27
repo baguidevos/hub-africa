@@ -18,12 +18,20 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 class DemandeAccompagnementResource extends Resource
 {
     protected static ?string $model = DemandeAccompagnement::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Envelope;
+
+
+    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::EnvelopeOpen;
+
+    protected static string | UnitEnum | null $navigationGroup = 'Projet';
+
+
 
     public static function form(Schema $schema): Schema
     {

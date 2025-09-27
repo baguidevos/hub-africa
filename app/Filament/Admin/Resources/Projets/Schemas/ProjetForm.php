@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Projets\Schemas;
 
+use App\Enums\NiveauAccompagnementEnum;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -58,7 +59,9 @@ class ProjetForm
                             ->components([
                                 TextInput::make('domaine_projet'),
                                 TextInput::make('odd'),
-                                TextInput::make('etape_actuelle'),
+                                Select::make('etape_actuelle')
+                                    ->native(false)
+                                ->options(NiveauAccompagnementEnum::class),
                             ])->columnSpanFull(),
                         self::getRichEditorComponent('problematique'),
                         self::getRichEditorComponent('presentation_produit_service'),

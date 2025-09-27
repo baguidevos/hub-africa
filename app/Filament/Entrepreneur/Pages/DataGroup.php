@@ -47,6 +47,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
+use UnitEnum;
 
 class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 {
@@ -55,6 +56,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
     use InteractsWithSchemas;
 
     protected static string $resource = ProjetResource::class;
+    protected static string | UnitEnum | null $navigationGroup = 'Projet';
     public Projet $projet;
     protected string $view = 'livewire.projet.datagroupdetailprojet';
 

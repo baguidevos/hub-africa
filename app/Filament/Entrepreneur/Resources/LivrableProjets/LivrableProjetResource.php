@@ -24,6 +24,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 class LivrableProjetResource extends Resource
 {
@@ -31,6 +32,8 @@ class LivrableProjetResource extends Resource
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::Folder;
     protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::FolderOpen;
+    protected static string | UnitEnum | null $navigationGroup = 'Projet';
+
 
     protected static ?string $navigationLabel = "DataGroup";
 
@@ -38,7 +41,7 @@ class LivrableProjetResource extends Resource
 
     public static function canAccess(): bool
     {
-        return !\Auth::guard('entrepreneur')->guest();
+        return !Auth::guard('entrepreneur')->guest();
     }
 
     public static function form(Schema $schema): Schema

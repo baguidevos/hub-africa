@@ -28,7 +28,7 @@ class CourInfolist
                             ->components([
                                 Section::make()
                                     ->compact()
-                                    ->heading('Info génrales')
+                                    ->heading('Infos générales')
                                     ->columns(1)
                                     ->components([
                                         TextEntry::make('nom_du_cours')
@@ -36,7 +36,7 @@ class CourInfolist
                                             ->weight(FontWeight::Bold),
                                         TextEntry::make('etape_accompagnement'),
                                     ]),
-                                Section::make('Ressources')
+                                Section::make('Les ressources')
                                     ->compact()
                                 ->components([
                                     RepeatableEntry::make('ressources')
@@ -51,6 +51,7 @@ class CourInfolist
                             ]),
                         Section::make('Contenu vidéo et texte')
                             ->columnSpan(2)
+                            ->compact()
                             ->components([
                                 VideoPlayerEntry::make('lien_video')
                                     ->label('Video')

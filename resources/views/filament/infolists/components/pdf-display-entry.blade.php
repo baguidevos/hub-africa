@@ -7,13 +7,13 @@
     $link3 = Storage::disk('local')->url($getState());
     // $link2 = asset('private/'.$getState());
     $url = urlencode($link2);
-    dump($link2);
+    // dump($link2);
 
 @endphp
 
 <x-dynamic-component :component="$getEntryWrapperView()" :entry="$entry">
     <div {{ $getExtraAttributeBag() }}>
-        {{ $getState() }}
+        {{-- {{ $getState() }} --}}
 
 
         {{-- <iframe src="https://mozilla.github.io/pdf.js/web/viewer.html?file={{ $link2 }}"
@@ -22,11 +22,11 @@
         {{-- <iframe id="pdfViewer" width="100%" height="500px"></iframe> --}}
 
         @if ($fileExtension == 'pdf')
-            <embed class="w-full" src="{{ $link2 }}" type="application/pdf" width="100%" height="1000px" />
+            <embed src="{{ $link2 }}" type="application/pdf" width="100%" height="800px" />
             <script src="{{ asset('js/pdfJs.js') }}"></script>
-            <div id="pdf-container" style="width: 100%; height: 600px;"></div>
+            {{-- <div id="pdf-container" style="width: 100%; height: 600px;"></div> --}}
             {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script> --}}
-            <script>
+            {{-- <script>
                 const url = '{{ $link2 }}'; // Remplace par ton chemin
                 const container = document.getElementById('pdf-container');
                 pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ asset('js/pdfWorker.js') }}';
@@ -54,7 +54,7 @@
                         page.render(renderContext);
                     });
                 });
-            </script>
+            </script> --}}
         @endif
 
         @if ($fileExtension == 'docx')

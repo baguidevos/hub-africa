@@ -3,7 +3,7 @@
 namespace App\Filament\Entrepreneur\Clusters\Profile\Pages;
 
 use App\Enums\GenreEnum;
-use App\Filament\Coachs\Clusters\Profile\ProfileCluster;
+use App\Filament\Entrepreneur\Clusters\Profile\ProfileCluster;
 use Filament\Actions\Action;
 use Filament\Actions\AttachAction;
 use Filament\Forms\Components\Checkbox;
@@ -67,6 +67,7 @@ class AutresInfos extends Page implements HasSchemas
                         Select::make('genre')
                             ->options(GenreEnum::class)
                             ->required()
+                            ->native(false)
                             ->validationMessages(['required' => 'Ce champ est obligatoire']),
                         TextInput::make('profession')
                             ->required()

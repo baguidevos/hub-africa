@@ -12,5 +12,7 @@ class ProfileCluster extends Cluster
     protected static ?string $navigationLabel = "Profile";
     protected static ?string $slug = "profile-responsable";
     protected static string | \UnitEnum | null $navigationGroup = "Profile";
+    protected static ?int $navigationSort = 30;
+
 
 }

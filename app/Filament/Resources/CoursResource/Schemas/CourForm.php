@@ -30,6 +30,7 @@ class CourForm
                 TextInput::make('nom_du_cours')
                     ->required(),
                 Select::make('etape_accompagnement')
+                    ->native(false)
                     ->options(NiveauAccompagnementEnum::class)
                     ->belowContent(
                         Html::make(str("**L'étudiant verra le cours uniquemant s'il est à cette étape**")
@@ -71,9 +72,12 @@ class CourForm
                                 ),
                             Select::make('type_de_la_ressource')
                                 ->label('Types de la ressource')
+                                ->native(false)
                                 ->options(TypeRessourceEnum::class),
 //                                ])
-                        ])
+                        ])->defaultItems(0)
+                        ->reorderable()
+                    ->cloneable()
                 ])->columnSpanFull()
 
 

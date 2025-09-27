@@ -4,24 +4,25 @@ namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
-use App\Models\Projet;
+use App\Models\Projet as ModelsProjet;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\ViewEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
-class Pojet extends Page
+class Projet extends Page
 {
     protected string $view = 'filament.entrepreneur.pages.pojet';
 
-//    protected static ?string $navigationLabel = 'Projet';
+    //    protected static ?string $navigationLabel = 'Projet';
+    protected static string|UnitEnum|null $navigationGroup = 'Projet';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentMagnifyingGlass;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
 
     /**
      * @var array<string, mixed> | null
@@ -30,7 +31,7 @@ class Pojet extends Page
 
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 
     protected function getHeaderActions(): array
@@ -45,8 +46,8 @@ class Pojet extends Page
                 ->modalFooterActions([])
                 ->modalCancelAction(false)
 //            ->modalContent()
-                ->schema(fn(Schema $schema) => ProjetInfolist::configure($schema)->record($this->getRecord()))
-//->button()
+                ->schema(fn (Schema $schema) => ProjetInfolist::configure($schema)->record($this->getRecord())),
+            // ->button()
 
         ];
     }
@@ -71,8 +72,8 @@ class Pojet extends Page
 
         $record = $this->getRecord();
 
-        if (!$record) {
-            $record = new Projet();
+        if (! $record) {
+            $record = new ModelsProjet;
         }
 
         $record->fill($data);
@@ -88,21 +89,20 @@ class Pojet extends Page
             ->send();
     }
 
-    public function getRecord(): ?Projet
+    public function getRecord(): ?ModelsProjet
     {
-        return Projet::query()
+        return ModelsProjet::query()
             ->where('entrepreneur_id', Auth::guard('entrepreneur')->user()->id)
             ->first();
     }
 
     public static function getCustumTextEntry(string $field)
     {
-        return  TextEntry::make($field)->inlineLabel()
-            ->extraAttributes(['class' => "block w-full max-w-none rounded-lg bg-gray-50 px-3 py-3 text-gray-800 shadow-sm ring-1 ring-gray-950/10 dark:prose-invert dark:bg-transparent dark:text-gray-400 dark:ring-white/10 sm:text-sm [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8"])
+        return TextEntry::make($field)->inlineLabel()
+            ->extraAttributes(['class' => 'block w-full max-w-none rounded-lg bg-gray-50 px-3 py-3 text-gray-800 shadow-sm ring-1 ring-gray-950/10 dark:prose-invert dark:bg-transparent dark:text-gray-400 dark:ring-white/10 sm:text-sm [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8'])
             // ->extraEntryWrapperAttributes(['class' => "prose block w-full max-w-none rounded-lg bg-gray-50 px-3 py-3 text-gray-500 shadow-sm ring-1 ring-gray-950/10 dark:prose-invert dark:bg-transparent dark:text-gray-400 dark:ring-white/10 sm:text-sm"])
             // ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state))
             ->columnSpanFull()
             ->markdown();
     }
-
 }

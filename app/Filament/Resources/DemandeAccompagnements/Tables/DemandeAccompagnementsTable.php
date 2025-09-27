@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\DemandeAccompagnements\Tables;
 
+use App\Enums\PanelEnum;
 use App\Enums\StatutDemandeEnum;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
+use App\Filament\Resources\Projets\ProjetResource;
+use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
 use App\Helper\CompoenentHelper;
 use Filament\Actions\Action;
-use Filament\Actions\AssociateAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -19,7 +21,11 @@ use Filament\Forms\Components\Select;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ViewEntry;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -37,7 +43,7 @@ class DemandeAccompagnementsTable
                 TextColumn::make('programmeAccompagnement.nom_du_programme')
                     ->sortable(),
                 CompoenentHelper::htmlTableColumn('commentaire')
-                    ->label("Demande"),
+                    ->label('Demande'),
                 TextColumn::make('statut_demande')->badge(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -62,12 +68,11 @@ class DemandeAccompagnementsTable
                 Action::make('Accepter')
                     ->button()
                     ->label('Refuser / Accepter')
-                    ->disabled(fn($record) => $record->statut_demande != StatutDemandeEnum::En_Attente)
-                    ->color(fn($record) => $record->statut_demande != StatutDemandeEnum::En_Attente ? 'gray' : 'info')
+                    ->disabled(fn ($record) => $record->statut_demande != StatutDemandeEnum::En_Attente)
+                    ->color(fn ($record) => $record->statut_demande != StatutDemandeEnum::En_Attente ? 'gray' : 'info')
                     ->action(function ($record, $data) {
-                        ds($data);
                         // dd($record->entrepreneur->projet);
-                        if (!$record->entrepreneur->projet) {
+                        if (! $record->entrepreneur->projet) {
                             Notification::make('Pas de projet')
                                 ->title('Projet inexistant')
                                 ->body("Cet entrepreneur n'a aucun projet soumis !")
@@ -79,13 +84,16 @@ class DemandeAccompagnementsTable
 
                             $record->update([
                                 'statut_demande' => $data['statut_demande'],
-                                'feedback' => $data['feedback']
+                                'feedback' => $data['feedback'],
                             ]);
 
-                            if($record->statut_demande == StatutDemandeEnum::Accepte){
+                            if ($record->statut_demande == StatutDemandeEnum::Accepte) {
 
+                                // Ajoût dans le programme
                                 $record->programmeAccompagnement()->associate($record->entrepreneur->projet);
+                                // Ajoût de l'entrepreneur aux entrepreneur accompagné par la SAE
                                 Auth::user()->sae->entrepreneurs()->attach($record->entrepreneur_id);
+                                // Ajoût du projet aux projets accompagnés par la SAE
                                 Auth::user()->sae->projets()->attach($record->entrepreneur->projet);
                                 // dd($record->entrepreneur_id);
 
@@ -94,13 +102,12 @@ class DemandeAccompagnementsTable
                                     ->body('Invitation a rejoindre la cohorte')
                                     ->actions([
                                         Action::make('consulter_feedback')
-                                        ->label('Feddback')
-                                        ->url(fn()=>DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId()))
+                                            ->label('Feddback')
+                                            ->url(fn () => DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId())),
                                     ])
                                     ->sendToDatabase($record->entrepreneur);
 
-
-                                Notification::make("demande_acceptee")
+                                Notification::make('demande_acceptee')
                                     ->title('Demande Accepté')
                                     ->body("Vous avez accepté d'accompagner le projet {$record->entrepreneur->projet->nom_du_projet}")
                                     ->send();
@@ -120,13 +127,19 @@ class DemandeAccompagnementsTable
                     ]),
                 Action::make('Lire la demande')
                     ->label('Demande')
-                    ->modalHeading(fn($record) => "Demande d'accompagnement de {$record->entrepreneur->nom}")
+                    ->modalHeading(fn ($record) => "Demande d'accompagnement de {$record->entrepreneur->nom}")
                     ->modalSubmitAction(false)
+                    ->modalCancelAction(false)
                     ->slideOver()
-                    ->schema([
-                        ViewEntry::make('demande_slider')
-                            ->view('components.lire_demande_vue', fn($record) => compact('record')),
-                    ])->button(),
+                    ->modalWidth(Width::Full)
+                    ->schema(
+                        [
+//                            Action::make('voir projet')->url(fn ($record) => ProjetResource::getUrl('view', ['record' => $record->entrepreneur->projet], panel: filament()->getPanel(PanelEnum::SAE->value)->getId())),
+                            ViewEntry::make('demande_slider')
+                                ->view('components.lire_demande_vue', fn ($record) => compact('record')),
+
+                        ]
+                    )->button(),
                 //                EditAction::make(),
             ])
             ->toolbarActions([

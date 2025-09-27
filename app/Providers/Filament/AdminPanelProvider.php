@@ -59,6 +59,8 @@ class AdminPanelProvider extends PanelProvider
                 //                RedirectToPanelMiddleware::class
 
             ])
+            ->resourceEditPageRedirect('index')
+            ->resourceCreatePageRedirect('index')
             ->authMiddleware([
                 Authenticate::class,
             ]);

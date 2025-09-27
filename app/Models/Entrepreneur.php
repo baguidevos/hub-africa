@@ -24,6 +24,17 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
 
     protected $guarded = [];
 
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+
     public function projet(): HasOne
     {
         return $this->hasOne(Projet::class);
@@ -61,6 +72,38 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
 //        return $this->avatar_url;
 //    }
 
+
+    /**
+     * Accesseur pour le nom complet
+     */
+    public function getNomCompletAttribute(): string
+    {
+        return $this->prenom . ' ' . $this->nom;
+    }
+
+    /**
+     * Accesseur pour les initiales
+     */
+    public function getInitialesAttribute(): string
+    {
+        return substr($this->prenom, 0, 1) . substr($this->nom, 0, 1);
+    }
+
+    /**
+     * Scope pour filtrer par pays
+     */
+    public function scopeByPays($query, $pays)
+    {
+        return $query->where('pays_residence', $pays);
+    }
+
+    /**
+     * Scope pour filtrer par profession
+     */
+    public function scopeByProfession($query, $profession)
+    {
+        return $query->where('profession', 'like', '%' . $profession . '%');
+    }
 
 
 }

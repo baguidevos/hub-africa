@@ -2,7 +2,7 @@
 
 namespace App\Filament\Entrepreneur\Clusters\Profile\Pages;
 
-use App\Filament\Coachs\Clusters\Profile\ProfileCluster;
+use App\Filament\Entrepreneur\Clusters\Profile\ProfileCluster;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\Page;
@@ -38,7 +38,7 @@ class Compte extends Page implements HasSchemas
         return $schema->components([
             Section::make('Informations de compte')
                 ->schema([
-                    TextInput::make('name')
+                    TextInput::make('nom')
                         ->label(__('Nom'))
                         ->required()
                         ->validationMessages(['required' => 'Ce champ est obligatoire']),
@@ -52,7 +52,7 @@ class Compte extends Page implements HasSchemas
                         ->required()
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->maxLength(255)
-                        ->unique('users', 'email'),
+                        ->unique('entrepreneurs', 'email'),
                     $this->sauvegarder(),
 
                 ])
@@ -75,6 +75,7 @@ class Compte extends Page implements HasSchemas
     {
 
         return Action::make('Sauvegarder')
+            //TODO: Implémenter cette fonctionnalité de modification côté SAE, COACH et entrepreneur
             ->action(function (){
         $data = $this->form->getState();
                 dd($this->data);

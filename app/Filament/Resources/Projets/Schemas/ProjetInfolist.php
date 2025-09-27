@@ -19,30 +19,33 @@ class ProjetInfolist
     public static function configure(Schema $schema) : Schema
     {
         return $schema->components([
-            Flex::make([
-
-                ImageEntry::make('logo')->circular()->disk('public'),
-
-                ImageEntry::make('affiche')->disk('public')
-                ->columnSpanFull(),
-            ])->columnSpanFull()->extraAttributes(['class' => 'justify-start items-center']),
-
-            TextEntry::make('nom_du_projet')
-                ->inlineLabel()
-                ->extraAttributes(['class' => 'underline'])
-                ->size(TextSize::Large)
-                ->weight(FontWeight::Bold),
-            self::getCustumTextEntry('problematique'),
-            self::getCustumTextEntry('presentation_produit_service'),
-            self::getCustumTextEntry('segments_clients'),
-            self::getCustumTextEntry('proposition_valeur'),
-            self::getCustumTextEntry('domaine_projet'),
-            self::getCustumTextEntry('resume_projet'),
-            self::getCustumTextEntry('pitch_projet'),
-            self::getCustumTextEntry('etape_actuelle'),
-            self::getCustumTextEntry('prochaines_etapes'),
-            self::getCustumTextEntry('ce_que_vous_avez_realise'),
-            self::getCustumTextEntry('blocages'),
+//            Flex::make([
+//
+//                ImageEntry::make('logo')->circular()->disk('public'),
+//
+//                ImageEntry::make('affiche')->disk('public')
+//                ->columnSpanFull(),
+//            ])->columnSpanFull()->extraAttributes(['class' => 'justify-start items-center']),
+//
+//            TextEntry::make('nom_du_projet')
+//                ->inlineLabel()
+//                ->extraAttributes(['class' => 'underline'])
+//                ->size(TextSize::Large)
+//                ->weight(FontWeight::Bold),
+//            self::getCustumTextEntry('problematique'),
+//            self::getCustumTextEntry('presentation_produit_service'),
+//            self::getCustumTextEntry('segments_clients'),
+//            self::getCustumTextEntry('proposition_valeur'),
+//            self::getCustumTextEntry('domaine_projet'),
+//            self::getCustumTextEntry('resume_projet'),
+//            self::getCustumTextEntry('pitch_projet'),
+//            self::getCustumTextEntry('etape_actuelle'),
+//            self::getCustumTextEntry('prochaines_etapes'),
+//            self::getCustumTextEntry('ce_que_vous_avez_realise'),
+//            self::getCustumTextEntry('blocages'),
+            ViewEntry::make('projet')
+            ->view('components.vue-projet-entrepreneur', fn ($record) => compact('record'))
+            ->columnSpanFull()
         ]);
     }
 

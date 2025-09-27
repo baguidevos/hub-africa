@@ -71,7 +71,6 @@ class FormulairePage extends Page
     {
         // ds(Formulaire::where('sae_id', Auth::user()->sae->id)->get(), Auth::user()->sae->id);
         return Formulaire::query()
-            ->where('sae_id', Auth::user()->sae->id)
-            ->first();
+            ->firstWhere('sae_id', Auth::user()->sae->id);
     }
 }

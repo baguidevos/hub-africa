@@ -2,6 +2,8 @@
 
 namespace App\Filament\Clusters\Blog\Resources\Posts\Schemas;
 
+use App\Enums\PostStatusEnum;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -17,19 +19,27 @@ class PostForm
                     ->required(),
                 TextInput::make('slug')
                     ->required(),
-                Textarea::make('content')
+                RichEditor::make('content')
                     ->required()
                     ->columnSpanFull(),
                 TextInput::make('thumbnail'),
-                TextInput::make('status')
+                Select::make('status')
+                ->options(PostStatusEnum::class)
+                ->native(false)
                     ->required()
-                    ->default('draft'),
+                    ->default(PostStatusEnum::DRAFT),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->native(false)
+                    ->searchable()
+                    ->preload()
                     ->required(),
-                TextInput::make('post_category_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('post_category_id')
+                ->relationship('category', 'name')
+                ->native(false)
+                ->searchable()
+                ->preload()
+                    ->required(),
             ]);
     }
 }

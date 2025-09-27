@@ -5,5 +5,71 @@
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../resources/views/**/*';
 
+/* Styles complémentaires pour l'affichage des projets */
+
+/* Animation pour les transitions de tabs */
+[x-cloak] {
+    display: none !important;
+}
+
+.filament-tabs {
+    @apply border-b border-gray-200 dark:border-gray-700;
+}
+
+.filament-tabs-item {
+    @apply px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300;
+    transition: all 0.2s ease-in-out;
+}
+
+.filament-tabs-item[aria-selected="true"] {
+    @apply text-blue-600 border-blue-600 border-b-2;
+}
+
+/* Cartes avec gradient subtil */
+.gradient-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.dark .gradient-card {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+/* Animation hover pour les cartes */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress bar pour les montants */
+.progress-bar {
+    height: 4px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #059669);
+    transition: width 0.3s ease;
+}
+
+/* Badges personnalisés */
+.badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200;
+}
+
+.badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200;
+}
+
+.badge-info {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200;
+}
+
 
 

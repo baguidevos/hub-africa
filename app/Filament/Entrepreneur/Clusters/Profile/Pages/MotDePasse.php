@@ -2,7 +2,7 @@
 
 namespace App\Filament\Entrepreneur\Clusters\Profile\Pages;
 
-use App\Filament\Coachs\Clusters\Profile\ProfileCluster;
+use App\Filament\Entrepreneur\Clusters\Profile\ProfileCluster;
 use Filament\Actions\Action;
 use Filament\Actions\AttachAction;
 use Filament\Forms\Components\TextInput;

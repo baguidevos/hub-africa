@@ -19,9 +19,9 @@ class PostResource extends Resource
 {
     protected static ?string $model = Post::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::Hashtag;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Newspaper;
 
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::H1;
+    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Hashtag;
 
     protected static ?string $recordTitleAttribute = 'title';
 

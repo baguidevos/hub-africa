@@ -17,6 +17,13 @@ class Projet extends Model
 
     protected $guarded = [];
 
+
+    protected $casts = [
+        'a_leve_des_fonds' => 'boolean',
+        'montant_levee_fonds' => 'decimal:2',
+        'montant_investi' => 'decimal:2',
+    ];
+
     public function entrepreneur(): BelongsTo
     {
         return $this->belongsTo(Entrepreneur::class);
@@ -53,5 +60,39 @@ class Projet extends Model
         return [
             'niveau_accompagnement' => NiveauAccompagnementEnum::class,
         ];
+    }
+
+
+
+    /**
+     * Accesseur pour formater le montant levé
+     */
+    public function getMontantLeveFormateAttribute(): string
+    {
+        return number_format($this->montant_levee_fonds, 0, ',', ' ') . ' €';
+    }
+
+    /**
+     * Accesseur pour formater le montant investi
+     */
+    public function getMontantInvestiFormateAttribute(): string
+    {
+        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ') . ' €' : 'N/A';
+    }
+
+    /**
+     * Scope pour filtrer par domaine
+     */
+    public function scopeByDomaine($query, $domaine)
+    {
+        return $query->where('domaine_projet', $domaine);
+    }
+
+    /**
+     * Scope pour les projets ayant levé des fonds
+     */
+    public function scopeAvecFonds($query)
+    {
+        return $query->where('a_leve_des_fonds', true);
     }
 }

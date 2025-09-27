@@ -39,6 +39,8 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
     protected static ?string $slug = "livrable-entrepreneur";
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::OutlinedFolderOpen;
+    protected static string | \UnitEnum | null $navigationGroup = "Documentation";
+
 
 
     protected string $view = 'livewire.projet.data-group';

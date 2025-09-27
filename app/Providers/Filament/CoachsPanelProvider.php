@@ -70,6 +70,8 @@ class CoachsPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->resourceEditPageRedirect('index')
+            ->resourceCreatePageRedirect('index')
             ->authMiddleware([
                 Authenticate::class,
             ]);

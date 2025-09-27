@@ -35,4 +35,10 @@ class Cour extends Model
     {
         return $this->hasMany(RessourceCour::class, 'cour_id', 'id');
     }
+
+    public function sae()
+    {
+        return $this->belongsTo(Sae::class);
+
+    }
 }

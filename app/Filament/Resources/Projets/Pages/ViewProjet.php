@@ -10,6 +10,7 @@ class ViewProjet extends ViewRecord
 {
     protected static string $resource = ProjetResource::class;
 
+
     protected function getHeaderActions(): array
     {
         return [

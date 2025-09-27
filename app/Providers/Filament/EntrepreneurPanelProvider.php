@@ -58,7 +58,10 @@ class EntrepreneurPanelProvider extends PanelProvider
                 //                Dashboard::class,
                 EntrepreneurDashboard::class,
             ])
+            ->resourceEditPageRedirect('index')
+            ->resourceCreatePageRedirect('index')
             ->discoverWidgets(in: app_path('Filament/Entrepreneur/Widgets'), for: 'App\Filament\Entrepreneur\Widgets')
+            ->discoverClusters(app_path('Filament/Entrepreneur/Clusters'), 'App\Filament\Entrepreneur\Clusters')
             ->widgets([
                 AccountWidget::class,
                 // FilamentInfoWidget::class,

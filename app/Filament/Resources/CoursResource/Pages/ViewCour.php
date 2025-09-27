@@ -13,11 +13,11 @@ class ViewCour extends ViewRecord
 //    protected ?string $heading = "Liste des cours";
 
 
-//    protected function getHeaderActions(): array
-//    {
-//        return [
-//            CreateAction::make()
-//            ->label('Ajouter un cours'),
-//        ];
-//    }
+    protected function getHeaderActions(): array
+    {
+        return [
+            CreateAction::make()
+            ->label('Ajouter un cours'),
+        ];
+    }
 }
