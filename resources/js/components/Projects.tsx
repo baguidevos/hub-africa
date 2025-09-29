@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
-import SimpleAnimate from './SimpleAnimate';
 
 interface ProjectData {
     id: number;
@@ -98,7 +97,7 @@ export default function Projects() {
                     <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
                         Projets inspirants
                     </span>
-                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6 animate-fade-in-up delay-200">
+                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
                         Découvrez les <span className="text-lime-600">projets innovants</span>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
@@ -126,7 +125,7 @@ export default function Projects() {
                     <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
                         Projets inspirants
                     </span>
-                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6 animate-fade-in-up delay-200">
+                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
                         Découvrez les <span className="text-lime-600">projets innovants</span>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -137,84 +136,82 @@ export default function Projects() {
                 {/* Projects grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {projects.slice(0, 6).map((project) => (
-                        <SimpleAnimate key={project.id}>
-                            <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                                {/* Image avec overlay minimal */}
-                                <div className="relative h-48 overflow-hidden">
-                                    <img 
-                                        src={project.image} 
-                                        alt={project.title} 
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gray-100"></div>
-                                    
-                                    {/* Tag minimaliste */}
-                                    <div className="absolute top-4 left-4">
-                                        <span className="inline-flex items-center px-3 py-1 text-xs font-medium bg-lime-400/20 text-lime-600 backdrop-blur-sm">
-                                            <div className="w-1.5 h-1.5 bg-current mr-2"></div>
-                                            {project.tag}
-                                        </span>
+                        <div key={project.id} className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            {/* Image avec overlay minimal */}
+                            <div className="relative h-48 overflow-hidden">
+                                <img 
+                                    src={project.image} 
+                                    alt={project.title} 
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                />
+                                <div className="absolute inset-0 bg-gray-100"></div>
+                                
+                                {/* Tag minimaliste */}
+                                <div className="absolute top-4 left-4">
+                                    <span className="inline-flex items-center px-3 py-1 text-xs font-medium bg-lime-400/20 text-lime-600 backdrop-blur-sm">
+                                        <div className="w-1.5 h-1.5 bg-current mr-2"></div>
+                                        {project.tag}
+                                    </span>
+                                </div>
+                                
+                                {/* Progress minimal */}
+                                <div className="absolute bottom-4 left-4 right-4">
+                                    <div className="flex items-center justify-between text-white text-xs font-medium mb-1">
+                                        <span>Progression</span>
+                                        <span>{project.progress}%</span>
+                                    </div>
+                                    <div className="w-full bg-white/20 h-1">
+                                        <div 
+                                            className="h-1 bg-white transition-all duration-500"
+                                            style={{ width: `${project.progress}%` }}
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* Contenu principal */}
+                            <div className="p-6">
+                                {/* Titre */}
+                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2">
+                                    {project.title}
+                                </h3>
+                                
+                                {/* Description */}
+                                <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
+                                    {project.description}
+                                </p>
+                                
+                                {/* Informations créateur */}
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center">
+                                        <div className="w-8 h-8 bg-gray-100 flex items-center justify-center mr-3">
+                                            <UserAvatar />
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-medium text-gray-900">{project.creator.name}</p>
+                                            <p className="text-xs text-gray-500">{project.creator.role}</p>
+                                        </div>
                                     </div>
                                     
-                                    {/* Progress minimal */}
-                                    <div className="absolute bottom-4 left-4 right-4">
-                                        <div className="flex items-center justify-between text-white text-xs font-medium mb-1">
-                                            <span>Progression</span>
-                                            <span>{project.progress}%</span>
-                                        </div>
-                                        <div className="w-full bg-white/20 h-1">
-                                            <div 
-                                                className="h-1 bg-white transition-all duration-500"
-                                                style={{ width: `${project.progress}%` }}
-                                            ></div>
-                                        </div>
+                                    {/* Statut */}
+                                    <div className="flex items-center text-xs text-gray-500">
+                                        <div className="w-2 h-2 bg-lime-600 mr-2"></div>
+                                        <span>{project.tag}</span>
                                     </div>
                                 </div>
                                 
-                                {/* Contenu principal */}
-                                <div className="p-6">
-                                    {/* Titre */}
-                                    <h3 className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2">
-                                        {project.title}
-                                    </h3>
-                                    
-                                    {/* Description */}
-                                    <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-                                        {project.description}
-                                    </p>
-                                    
-                                    {/* Informations créateur */}
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="flex items-center">
-                                            <div className="w-8 h-8 bg-gray-100 flex items-center justify-center mr-3">
-                                                <UserAvatar />
-                                            </div>
-                                            <div>
-                                                <p className="text-xs font-medium text-gray-900">{project.creator.name}</p>
-                                                <p className="text-xs text-gray-500">{project.creator.role}</p>
-                                            </div>
-                                        </div>
-                                        
-                                        {/* Statut */}
-                                        <div className="flex items-center text-xs text-gray-500">
-                                            <div className="w-2 h-2 bg-lime-600 mr-2"></div>
-                                            <span>{project.tag}</span>
-                                        </div>
-                                    </div>
-                                    
-                                    {/* Bouton d'action minimaliste */}
-                                    <a 
-                                        href={`/projet/${project.id}`}
-                                        className="w-full group/btn flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg transition-all duration-200"
-                                    >
-                                        <span className="text-sm font-medium text-gray-700 group-hover:text-black">Voir le projet</span>
-                                        <svg className="w-4 h-4 ml-2 text-gray-400 group-hover:text-black group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </a>
-                                </div>
+                                {/* Bouton d'action minimaliste */}
+                                <a 
+                                    href={`/projet/${project.id}`}
+                                    className="w-full group/btn flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg transition-all duration-200"
+                                >
+                                    <span className="text-sm font-medium text-gray-700 group-hover:text-black">Voir le projet</span>
+                                    <svg className="w-4 h-4 ml-2 text-gray-400 group-hover:text-black group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </a>
                             </div>
-                        </SimpleAnimate>
+                        </div>
                     ))}
                 </div>
                 

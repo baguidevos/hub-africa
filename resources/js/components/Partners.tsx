@@ -16,14 +16,13 @@ export default function Partners() {
                     {partners.map((partner) => (
                         <div key={partner.id} className="flex flex-col items-center text-center">
                             {/* Logo */}
-                                <img 
-                                    src={partner.logo} 
-                                    alt={`${partner.name} logo`} 
-                                    className="w-48 object-contain"
-                                />
+                            <img 
+                                src={partner.logo} 
+                                alt={`${partner.name} logo`} 
+                                className="w-48 object-contain"
+                            />
                             
                             {/* Partner Name */}
-                         
                         </div>
                     ))}
                 </div>

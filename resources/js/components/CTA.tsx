@@ -15,7 +15,7 @@ export default function CTA() {
                         <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
                             Prêt à transformer votre idée ?
                         </span>
-                        <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6 animate-fade-in-up delay-200">
+                        <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
                             Découvrez la <span className="text-lime-600">méthode Koworkers</span>
                         </h2>
                         <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0">

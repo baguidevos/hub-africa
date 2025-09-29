@@ -124,7 +124,7 @@ export default function AllStructures() {
         return (
             <div className="min-h-screen bg-white font-jakarta-sans">
                 <Head title="Toutes les structures d'accompagnement" />
-                <AppBar showBackButton={true} backHref="/" backText="Retour à l'accueil" />
+                <AppBar showBackButton={false} />
                 
                 <main className="py-24 px-6 lg:px-16 relative bg-gray-50">
                     <div className="max-w-7xl mx-auto relative z-10">
@@ -158,7 +158,7 @@ export default function AllStructures() {
     return (
         <div className="min-h-screen bg-white font-jakarta-sans">
             <Head title="Toutes les structures d'accompagnement" />
-            <AppBar showBackButton={true} backHref="/" backText="Retour à l'accueil" />
+            <AppBar showBackButton={false} />
             
             <main className="py-24 px-6 lg:px-16 relative bg-gray-50">
                 {/* Decorative elements */}

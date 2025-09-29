@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
-import SimpleAnimate from './SimpleAnimate';
 
 interface Article {
     id: number;
@@ -103,47 +102,45 @@ export default function Articles() {
                 {/* Articles Grid */}
                 <div className="grid md:grid-cols-3 gap-8">
                     {articles.map((article) => (
-                        <SimpleAnimate key={article.id}>
-                            <div className="bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                                {/* Article Image */}
-                                <div className="w-full h-48 overflow-hidden">
-                                    <img 
-                                        src={article.image} 
-                                        alt={article.title}
-                                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                                    />
-                                </div>
-                                
-                                {/* Article Content */}
-                                <div className="p-6">
-                                    {/* Article Date */}
-                                    <div className="text-sm text-gray-500 mb-2">
-                                        {article.created_at}
-                                    </div>
-
-                                    {/* Article Title */}
-                                    <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 leading-tight hover:text-[] transition-colors">
-                                        {article.title}
-                                    </h3>
-                                    
-                                    {/* Article Description */}
-                                    <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                                        {article.description}
-                                    </p>
-                                    
-                                    {/* Read More Button */}
-                                    <Link 
-                                        href={`/article/${article.slug}`}
-                                        className="inline-flex items-center px-4 py-2 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-black shadow-sm hover:shadow-lg transition-all duration-200"
-                                    >
-                                        <span className="text-sm font-medium">Lire l'article</span>
-                                        <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                        </svg>
-                                    </Link>
-                                </div>
+                        <div key={article.id} className="bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            {/* Article Image */}
+                            <div className="w-full h-48 overflow-hidden">
+                                <img 
+                                    src={article.image} 
+                                    alt={article.title}
+                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                />
                             </div>
-                        </SimpleAnimate>
+                            
+                            {/* Article Content */}
+                            <div className="p-6">
+                                {/* Article Date */}
+                                <div className="text-sm text-gray-500 mb-2">
+                                    {article.created_at}
+                                </div>
+
+                                {/* Article Title */}
+                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 leading-tight hover:text-[] transition-colors">
+                                    {article.title}
+                                </h3>
+                                
+                                {/* Article Description */}
+                                <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                                    {article.description}
+                                </p>
+                                
+                                {/* Read More Button */}
+                                <Link 
+                                    href={`/article/${article.slug}`}
+                                    className="inline-flex items-center px-4 py-2 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-black shadow-sm hover:shadow-lg transition-all duration-200"
+                                >
+                                    <span className="text-sm font-medium">Lire l'article</span>
+                                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </Link>
+                            </div>
+                        </div>
                     ))}
                 </div>
                 

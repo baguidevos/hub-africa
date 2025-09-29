@@ -11,7 +11,7 @@ interface AppBarProps {
 export default function AppBar({ 
     showBackButton = false, 
     backHref = "/", 
-    backText = "Retour à l'accueil" 
+    backText = "Retour" 
 }: AppBarProps) {
     const { url } = usePage();
     const isHomePage = url === '/';

@@ -71,3 +71,5 @@ Les couleurs sont définies dans `resources/css/app.css` :
 --color-secondary-custom: #F9B104;
 ```
 
+
+

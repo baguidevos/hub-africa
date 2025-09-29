@@ -1,4 +1,3 @@
-import SimpleAnimate from './SimpleAnimate';
 
 export default function ToolsSection() {
     const tools = [
@@ -63,7 +62,7 @@ export default function ToolsSection() {
                     <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
                         Ressources exclusives
                     </span>
-                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6 animate-fade-in-up delay-200">
+                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
                         Accédez à nos <span className="text-lime-600">outils innovants</span>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -75,34 +74,32 @@ export default function ToolsSection() {
                 {/* Tools grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {tools.map((tool, index) => (
-                        <SimpleAnimate key={tool.id}>
-                            <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                                {/* Tool content */}
-                                <div className="p-6">
-                                    {/* Icon with background */}
-                                    <div className="w-16 h-16 bg-lime-400/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                                        {tool.icon}
-                                    </div>
-                                    
-                                    <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 group-hover:text-white transition-colors">{tool.title}</h3>
-                                    <p className="text-sm text-gray-600 mb-6 line-clamp-3 leading-relaxed">{tool.description}</p>
-                                    
-                                    {/* Resources count and action button */}
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-xs text-gray-500">{tool.resources}</span>
-                                        <a 
-                                            href="#" 
-                                            className="flex items-center text-sm font-medium text-gray-700 hover:text-white transition-colors group-hover:text-white"
-                                        >
-                                            Explorer
-                                            <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                            </svg>
-                                        </a>
-                                    </div>
+                        <div key={tool.id} className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            {/* Tool content */}
+                            <div className="p-6">
+                                {/* Icon with background */}
+                                <div className="w-16 h-16 bg-lime-400/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                                    {tool.icon}
+                                </div>
+                                
+                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 group-hover:text-white transition-colors">{tool.title}</h3>
+                                <p className="text-sm text-gray-600 mb-6 line-clamp-3 leading-relaxed">{tool.description}</p>
+                                
+                                {/* Resources count and action button */}
+                                <div className="flex items-center justify-between">
+                                    <span className="text-xs text-gray-500">{tool.resources}</span>
+                                    <a 
+                                        href="#" 
+                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-white transition-colors group-hover:text-white"
+                                    >
+                                        Explorer
+                                        <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                        </svg>
+                                    </a>
                                 </div>
                             </div>
-                        </SimpleAnimate>
+                        </div>
                     ))}
                 </div>
                 

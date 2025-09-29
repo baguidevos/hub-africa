@@ -7,7 +7,7 @@ export default function LandingPage() {
             {/* Left Side - Content */}
             <div className="flex-1 bg-white flex flex-col justify-center px-8 lg:px-16 py-12 lg:py-24">
                 {/* Top Banner */}
-                <div className="mb-8 animate-fade-in-simple">
+                <div className="mb-8">
                     <div className="inline-flex items-center bg-lime-400 px-6 py-2 rounded-sm shadow-lg hover:shadow-xl transition-all duration-300">
                         <span className="text-black font-semibold text-sm uppercase tracking-wide">
                             ONLINE
@@ -20,18 +20,18 @@ export default function LandingPage() {
 
                 {/* Main Content */}
                 <div className="max-w-xl">
-                    <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight mb-6 animate-fade-in-simple" style={{ animationDelay: '0.2s' }}>
+                    <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight mb-6">
                         Nous créons<br />
                         des opportunités<br />
                         pour:
                     </h1>
                     
-                    <h2 className="text-xl lg:text-2xl text-gray-600 font-light mb-12 animate-fade-in-simple" style={{ animationDelay: '0.4s' }}>
+                    <h2 className="text-xl lg:text-2xl text-gray-600 font-light mb-12">
                         Formation à distance
                     </h2>
 
                     {/* Action Buttons */}
-                    <div className="space-y-4 animate-fade-in-simple" style={{ animationDelay: '0.6s' }}>
+                    <div className="space-y-4">
                         <Link
                             href="/projets"
                             className="w-full max-w-md flex items-center justify-center px-6 py-4 border-2 border-gray-800 text-gray-800 font-medium text-sm uppercase tracking-wide hover:bg-gray-800 hover:text-white transition-all duration-300 group"

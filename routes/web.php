@@ -238,6 +238,12 @@ Route::get('/api/projets/{id}', function ($id) {
 
 Route::get('/api/events', [\App\Http\Controllers\Api\EventController::class, 'index'])->name('api.events');
 
+Route::get('/api/events/{id}', [\App\Http\Controllers\Api\EventController::class, 'show'])->name('api.events.detail');
+
+Route::get('/event-detail', function () {
+    return Inertia::render('event-detail');
+})->name('event.detail');
+
 Route::get('/api/articles', [\App\Http\Controllers\Api\ArticleController::class, 'index'])->name('api.articles');
 
 Route::get('/account-type-selection', function () {

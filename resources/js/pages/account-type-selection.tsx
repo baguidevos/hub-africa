@@ -25,7 +25,7 @@ export default function AccountTypeSelection() {
             registerPath: '/entrepreneur/register'
         },
         {
-            id: 'sae',
+            id: 'saes',
             title: 'SAE',
             description: 'Structure d\'Accompagnement à l\'Entrepreneuriat, participez à l\'écosystème entrepreneurial et accompagnez les projets.',
             icon: (
@@ -39,11 +39,11 @@ export default function AccountTypeSelection() {
                 'Tableau de bord complet',
                 'Rapports et analyses'
             ],
-            loginPath: '/sae/login',
-            registerPath: '/sae/register'
+            loginPath: '/saes/login',
+            registerPath: '/saes/register'
         },
         {
-            id: 'coach',
+            id: 'coachs',
             title: 'Coach',
             description: 'Expert en entrepreneuriat, partagez votre expertise et accompagnez les entrepreneurs dans leur parcours de création.',
             icon: (
@@ -124,7 +124,7 @@ export default function AccountTypeSelection() {
 
                                     {/* Action Buttons */}
                                     <div className="space-y-3">
-                                        <Link 
+                                        <a 
                                             href={type.registerPath}
                                             className="w-full inline-flex items-center justify-center px-6 py-3 bg-lime-400 hover:bg-lime-600 text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
@@ -132,9 +132,9 @@ export default function AccountTypeSelection() {
                                             <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                             </svg>
-                                        </Link>
+                                        </a>
                                         
-                                        <Link 
+                                        <a 
                                             href={type.loginPath}
                                             className="w-full inline-flex items-center justify-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
@@ -142,7 +142,7 @@ export default function AccountTypeSelection() {
                                             <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                                             </svg>
-                                        </Link>
+                                        </a>
                                     </div>
                                 </div>
                             </SimpleAnimate>
@@ -159,7 +159,7 @@ export default function AccountTypeSelection() {
                                 Chaque profil offre des fonctionnalités adaptées à votre rôle dans l'écosystème entrepreneurial. 
                                 N'hésitez pas à nous contacter si vous avez des questions.
                             </p>
-                            <Link 
+                            <a 
                                 href="/contact"
                                 className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                             >
@@ -167,7 +167,7 @@ export default function AccountTypeSelection() {
                                 <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                                 </svg>
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 </div>

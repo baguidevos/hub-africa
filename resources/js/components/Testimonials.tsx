@@ -1,4 +1,3 @@
-import SimpleAnimate from './SimpleAnimate';
 
 export default function Testimonials() {
     // SVG component for user avatar
@@ -79,40 +78,38 @@ export default function Testimonials() {
                 {/* Testimonial cards */}
                 <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
                     {testimonials.map((testimonial, index) => (
-                        <SimpleAnimate key={testimonial.id}>
-                            <div className="bg-white shadow-sm overflow-hidden group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2">
-                                {/* Card header with lime accent */}
-                                <div className="h-3 bg-lime-400"></div>
+                        <div key={testimonial.id} className="bg-white shadow-sm overflow-hidden group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2">
+                            {/* Card header with lime accent */}
+                            <div className="h-3 bg-lime-400"></div>
+                            
+                            <div className="p-8">
+                                {/* Quote Icon */}
+                                <div className="mb-6 flex justify-between items-center">
+                                    <svg className="w-10 h-10 text-gray-200" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                    </svg>
+                                    <StarRating rating={testimonial.rating} />
+                                </div>
                                 
-                                <div className="p-8">
-                                    {/* Quote Icon */}
-                                    <div className="mb-6 flex justify-between items-center">
-                                        <svg className="w-10 h-10 text-gray-200" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-                                        </svg>
-                                        <StarRating rating={testimonial.rating} />
+                                {/* Testimonial Text */}
+                                <p className="text-gray-700 leading-relaxed mb-8 italic">
+                                    "{testimonial.text}"
+                                </p>
+                                
+                                {/* Profile Header */}
+                                <div className="flex items-center">
+                                    <div className="w-12 h-12 bg-lime-400 flex items-center justify-center mr-4 shadow-sm text-sm">
+                                        <UserAvatar initials={testimonial.initials} />
                                     </div>
-                                    
-                                    {/* Testimonial Text */}
-                                    <p className="text-gray-700 leading-relaxed mb-8 italic">
-                                        "{testimonial.text}"
-                                    </p>
-                                    
-                                    {/* Profile Header */}
-                                    <div className="flex items-center">
-                                        <div className="w-12 h-12 bg-lime-400 flex items-center justify-center mr-4 shadow-sm text-sm">
-                                            <UserAvatar initials={testimonial.initials} />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-base font-poppins-bold text-gray-900">{testimonial.name}</h3>
-                                            <p className="text-sm text-gray-500">
-                                                {testimonial.role}, <span className="font-medium">{testimonial.company}</span>
-                                            </p>
-                                        </div>
+                                    <div>
+                                        <h3 className="text-base font-poppins-bold text-gray-900">{testimonial.name}</h3>
+                                        <p className="text-sm text-gray-500">
+                                            {testimonial.role}, <span className="font-medium">{testimonial.company}</span>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
-                        </SimpleAnimate>
+                        </div>
                     ))}
                 </div>
                 

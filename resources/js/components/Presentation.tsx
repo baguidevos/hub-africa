@@ -11,8 +11,24 @@ import Articles from './Articles';
 import Contact from './Contact';
 import Footer from './Footer';
 import AppBar from './AppBar';
+import { motion } from 'framer-motion';
 
 export default function Presentation() {
+    // Variantes d'animation Framer Motion avec blur
+    const fadeInUp = {
+        initial: { opacity: 0, y: 60, filter: 'blur(20px)' },
+        animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        transition: { duration: 0.8, ease: 'linear' }
+    };
+
+
+    const staggerContainer = {
+        animate: {
+            transition: {
+                staggerChildren: 0.2
+            }
+        }
+    };
 
     // Animations maintenant gérées par Framer Motion
     const animationStyles = `
@@ -32,17 +48,15 @@ export default function Presentation() {
         }
         
         @keyframes zoom-pulse {
-            0% { transform: scale(1); }
+            0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
         }
         
         @keyframes drift {
-            0% { transform: translateX(0px) translateY(0px); }
-            25% { transform: translateX(10px) translateY(-5px); }
-            50% { transform: translateX(-5px) translateY(10px); }
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(10px) translateY(-10px); }
+            50% { transform: translateX(-5px) translateY(5px); }
             75% { transform: translateX(-10px) translateY(-5px); }
-            100% { transform: translateX(0px) translateY(0px); }
         }
         
         @keyframes shimmer {
@@ -50,190 +64,195 @@ export default function Presentation() {
             100% { background-position: 200% 0; }
         }
         
-        .image-container {
-            animation: zoom-pulse 8s ease-in-out infinite;
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
         }
         
-        .floating-element {
-            animation: drift 6s ease-in-out infinite;
+        .spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+        
+        .zoom-pulse {
+            animation: zoom-pulse 4s ease-in-out infinite;
+        }
+        
+        .drift {
+            animation: drift 8s ease-in-out infinite;
         }
         
         .shimmer-effect {
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
             background-size: 200% 100%;
-            animation: shimmer 3s infinite;
+            animation: shimmer 2s infinite;
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .image-container:hover::before {
+            left: 100%;
         }
     `;
     
     return (
-        <div className="min-h-screen bg-white font-poppins">
-            <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
+        <div className="min-h-screen bg-white">
+            <style>{animationStyles}</style>
             
-            {/* Modern App Bar */}
+            {/* AppBar */}
             <AppBar />
 
-            {/* Hero Section avec style split-screen exact */}
-            <main className="min-h-screen flex flex-col lg:flex-row">
-                {/* Left Side - Content */}
-                <div className="flex-1 bg-white flex flex-col justify-center px-8 lg:px-16 py-12 lg:py-24">
-                    <div className="max-w-xl">
-                
-                        
-                        {/* Green Banner with diagonal design */}
-                        <div className="mb-8">
-                            <div className="relative inline-flex items-center h-12 bg-lime-400 overflow-hidden">
-                                {/* Left section - ONLINE */}
-                                <div className="flex items-center justify-center px-6 py-3 bg-lime-400 h-full">
-                                    <span className="text-black font-semibold text-sm uppercase tracking-wide">
-                                        ONLINE
-                                    </span>
-                                </div>
-                                
-                                {/* Right section with diagonal cut */}
-                                <div className="relative flex items-center justify-center px-6 py-3 bg-lime-400 h-full">
-                                    {/* Diagonal cut effect */}
-                                    <div className="absolute left-0 top-0 w-0 h-0 border-l-8 border-l-lime-400 border-t-12 border-t-transparent border-b-12 border-b-transparent"></div>
-                                    
-                                    <span className="text-black font-bold text-sm ml-4">
-                                        Digital Plus<sup className="text-xs">⁺</sup> Programs
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Main Content */}
-                        <div className="space-y-8">
-                            {/* Titre principal */}
-                            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-black leading-tight">
-                                Nous créons<br />
-                                des opportunités<br />
-                                pour:
-                            </h1>
-                            
-                            {/* Sous-titre */}
-                            <h2 className="text-xl lg:text-2xl text-black font-normal">
-                                Accompagnement entrepreneurial
-                            </h2>
-
-                            {/* Action Buttons */}
-                            <div className="space-y-4">
-                                <a href="#structures" className="w-full max-w-md flex items-center justify-center px-6 py-4 border-2 border-lime-400 text-black font-medium text-sm uppercase tracking-wide hover:bg-lime-400 hover:text-black transition-all duration-300 group">
-                                    <svg className="w-5 h-5 mr-3 group-hover:text-black" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
-                                    </svg>
-                                    DÉCOUVRIR SAE
-                                </a>
-
-                                <a href="/account-type-selection" className="w-full max-w-md flex items-center justify-center px-6 py-4 border-2 border-lime-400 text-black font-medium text-sm uppercase tracking-wide hover:bg-lime-400 hover:text-black transition-all duration-300 group">
-                                    <svg className="w-5 h-5 mr-3 group-hover:text-black" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
-                                    </svg>
-                                    REJOINDRE COMME ENTREPRENEUR
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+            {/* Hero Section */}
+            <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+                {/* Background decorative elements */}
+                <div className="absolute inset-0 overflow-hidden">
+                    <div className="absolute top-20 left-10 w-32 h-32 bg-lime-400/20 rounded-full floating-element"></div>
+                    <div className="absolute top-40 right-20 w-24 h-24 bg-gray-200/30 rounded-full drift"></div>
+                    <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-lime-400/10 rounded-full zoom-pulse"></div>
+                    <div className="absolute bottom-40 right-1/3 w-28 h-28 bg-gray-300/20 rounded-full floating-element"></div>
                 </div>
 
-                {/* Right Side - Image with Overlays */}
-                <div className="flex-1 relative min-h-96 lg:min-h-screen overflow-hidden">
-                    {/* Main Image Container */}
-                    <div className="relative w-full h-full group image-container">
-                        <img 
-                            src="/images/co-working.jpg" 
-                            alt="Co-working space" 
-                            className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-110 group-hover:rotate-1"
-                        />
-                        
-                        {/* Shimmer Effect */}
-                        <div className="absolute inset-0 shimmer-effect opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        
-                        {/* Overlay Effects */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        
-                        {/* Floating Elements */}
-                        <div className="absolute top-8 right-8 w-16 h-16 bg-lime-400/20 rounded-full animate-pulse group-hover:animate-bounce floating-element"></div>
-                        <div className="absolute bottom-12 left-8 w-12 h-12 bg-white/30 rounded-full animate-ping group-hover:animate-pulse floating-element"></div>
-                        
-                        {/* Animated Border */}
-                        <div className="absolute inset-0 border-4 border-lime-400/0 group-hover:border-lime-400/50 transition-all duration-500 rounded-lg"></div>
-                        
-                        {/* Parallax Elements */}
-                        <div className="absolute top-1/4 left-1/4 w-8 h-8 bg-lime-400 transform -translate-x-1/2 -translate-y-1/2 opacity-60 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700 floating-element"></div>
-                        <div className="absolute bottom-1/3 right-1/3 w-6 h-6 bg-white transform translate-x-1/2 translate-y-1/2 opacity-40 group-hover:opacity-80 group-hover:scale-125 transition-all duration-700 floating-element"></div>
-                        
-                        {/* Interactive Hover Effects */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-lime-400/0 via-transparent to-lime-400/0 opacity-0 group-hover:opacity-20 transition-opacity duration-700"></div>
-                        
-                        {/* Floating Text Overlay */}
-                        <div className="absolute bottom-8 left-8 text-white opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                            <p className="text-sm font-medium bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm">
-                                Espace collaboratif
-                            </p>
-                        </div>
-                        
-                        {/* Additional Interactive Elements */}
-                        <div className="absolute top-1/2 left-1/2 w-4 h-4 bg-lime-400/60 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-200 transition-all duration-1000 transform -translate-x-1/2 -translate-y-1/2"></div>
-                    </div>
-                    
-                    {/* Additional Animation Layers */}
-                    <div className="absolute inset-0 pointer-events-none">
-                        {/* Moving Particles */}
-                        <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-lime-400 rounded-full animate-ping opacity-30" style={{ animationDelay: '0s', animationDuration: '3s' }}></div>
-                        <div className="absolute top-1/3 right-1/4 w-1 h-1 bg-white rounded-full animate-ping opacity-50" style={{ animationDelay: '1s', animationDuration: '4s' }}></div>
-                        <div className="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-lime-400 rounded-full animate-ping opacity-40" style={{ animationDelay: '2s', animationDuration: '2.5s' }}></div>
-                    </div>
-                </div>
-            </main>
+                <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 text-center">
+                <motion.div 
+                    variants={staggerContainer}
+                    initial="initial"
+                    animate="animate"
+                        className="space-y-8"
+                    >
+                        {/* Badge */}
+                        <motion.div
+                            variants={fadeInUp}
+                            className="inline-flex items-center bg-white text-gray-800 px-8 py-3 rounded-2xl text-sm font-medium shadow-[0_8px_32px_rgba(0,0,0,0.12)] shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-gray-200/50"
+                        >
+                            <svg className="w-4 h-4 text-gray-800 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span className="font-bold">Plateforme d'Accompagnement</span>
+                            <div className="ml-3 bg-lime-400 text-black px-3 py-1 rounded-lg text-sm font-light italic shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-lime-300/30">
+                                Entrepreneurial
+                            </div>
+                        </motion.div>
 
-            {/* Rest of the content sections */}
-            <div className="bg-white">
+                        {/* Main Headline */}
+                            <motion.h1 
+                            variants={fadeInUp}
+                            className="text-3xl lg:text-5xl font-poppins-bold text-gray-900 leading-tight"
+                        >
+                            Transformez votre{' '}
+                            <span className="text-lime-600">idée</span>
+                            <br />
+                            en <span className="text-lime-600">projet rentable</span>
+                        </motion.h1>
+
+                        {/* Subtitle */}
+                        <motion.p
+                            variants={fadeInUp}
+                            className="lg:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed"
+                        >
+                            Koworkers <span className="font-medium text-lime-600">unifie</span> l'écosystème <span className="font-medium text-lime-600">entrepreneurial</span> du Togo et met en relation 
+                            <span className="font-medium text-lime-600"> structures d'accompagnement, entrepreneurs, coachs et partenaires</span> pour 
+                            créer un réseau dynamique d'innovation.
+                        </motion.p>
+
+                        {/* CTA Buttons */}
+                        <motion.div
+                                variants={fadeInUp}
+                            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+                        >
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => window.location.href = '/account-type-selection'}
+                                className="bg-lime-400 text-black px-8 py-4  font-semibold text-lg hover:bg-lime-500 transition-colors shadow-lg"
+                            >
+                                Démarrer mon projet
+                            </motion.button>
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' })}
+                                className="bg-gray-100 text-gray-700 px-8 py-4  font-semibold text-lg border hover:text-black transition-colors"
+                            >
+                                Découvrir nos outils
+                            </motion.button>
+                </motion.div>
+
+                        {/* Stats */}
+                <motion.div 
+                            variants={fadeInUp}
+                            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto"
+                        >
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-lime-600 mb-2">50+</div>
+                                <div className="text-gray-600">Projets accompagnés</div>
+                        </div>
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-lime-600 mb-2">15</div>
+                                <div className="text-gray-600">Outils disponibles</div>
+                    </div>
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-lime-600 mb-2">100%</div>
+                                <div className="text-gray-600">Gratuit</div>
+                    </div>
+                </motion.div>
+                    </motion.div>
+                </div>
+
+                {/* Floating elements */}
+                <div className="absolute top-1/4 left-10 w-16 h-16 bg-lime-400/20 rounded-full floating-element"></div>
+                <div className="absolute top-1/3 right-16 w-12 h-12 bg-gray-300/30 rounded-full drift"></div>
+                <div className="absolute bottom-1/4 left-20 w-20 h-20 bg-lime-400/15 rounded-full zoom-pulse"></div>
+            </section>
+
                 {/* Events Section */}
-                <div id="events">
                     <Events />
-                </div>
-
-                {/* CTA Section */}
-                <CTA />
 
                 {/* Tools Section */}
-                <div id="tools">
-                    <ToolsSection />
-                </div>
+                    <div id="tools-section">
+                        <ToolsSection />
+                    </div>
+
+            {/* Projects Section */}
+            <Projects />
 
                 {/* Support Structures Section */}
-                <div id="structures">
                     <SupportStructures />
-                </div>
-
-                {/* Projects Section */}
-                <div id="projects">
-                    <Projects />
-                </div>
 
                 {/* Testimonials Section */}
-                <Testimonials />
+                    <Testimonials />
 
                 {/* Mission Section */}
-                <Mission />
+                    <Mission />
 
                 {/* FAQ Section */}
-                <FAQ />
+                    <FAQ />
 
                 {/* Partners Section */}
-                <Partners />
+                    <Partners />
 
                 {/* Articles Section */}
-                <Articles />
+                    <Articles />
+
+            {/* CTA Section */}
+            <CTA />
 
                 {/* Contact Section */}
-                <div id="contact">
                     <Contact />
-                </div>
 
                 {/* Footer */}
-                <Footer />
-            </div>
+                    <Footer />
         </div>
     );
 }

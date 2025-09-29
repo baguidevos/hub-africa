@@ -1,101 +1,85 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface AnimateOnScrollProps {
     children: React.ReactNode;
-    animation?: 'fadeInUp' | 'fadeInLeft' | 'fadeInRight' | 'scaleIn' | 'slideInUp';
-    delay?: number;
-    duration?: number;
     className?: string;
-    useBlur?: boolean; // Nouveau paramètre pour contrôler l'effet blur
+    delay?: number;
+    direction?: 'up' | 'down' | 'left' | 'right';
+    distance?: number;
 }
 
-const AnimateOnScroll: React.FC<AnimateOnScrollProps> = ({
-    children,
-    animation = 'fadeInUp',
+const AnimateOnScroll: React.FC<AnimateOnScrollProps> = ({ 
+    children, 
+    className = '', 
     delay = 0,
-    duration = 0.6,
-    className = '',
-    useBlur = false, // Par défaut, pas de blur
+    direction = 'up',
+    distance = 50
 }) => {
-    const animationVariants = {
-        fadeInUp: {
-            hidden: { 
-                opacity: 0, 
-                y: 60,
-                ...(useBlur && { filter: 'blur(10px)' })
+    const [isVisible, setIsVisible] = useState(false);
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                }
             },
-            visible: { 
-                opacity: 1, 
-                y: 0,
-                ...(useBlur && { filter: 'blur(0px)' })
+            { threshold: 0.1 }
+        );
+
+        if (ref.current) {
+            observer.observe(ref.current);
+        }
+
+        return () => {
+            if (ref.current) {
+                observer.unobserve(ref.current);
             }
-        },
-        fadeInLeft: {
-            hidden: { 
-                opacity: 0, 
-                x: -60,
-                ...(useBlur && { filter: 'blur(10px)' })
-            },
-            visible: { 
-                opacity: 1, 
-                x: 0,
-                ...(useBlur && { filter: 'blur(0px)' })
-            }
-        },
-        fadeInRight: {
-            hidden: { 
-                opacity: 0, 
-                x: 60,
-                ...(useBlur && { filter: 'blur(10px)' })
-            },
-            visible: { 
-                opacity: 1, 
-                x: 0,
-                ...(useBlur && { filter: 'blur(0px)' })
-            }
-        },
-        scaleIn: {
-            hidden: { 
-                opacity: 0, 
-                scale: 0.8,
-                ...(useBlur && { filter: 'blur(10px)' })
-            },
-            visible: { 
-                opacity: 1, 
-                scale: 1,
-                ...(useBlur && { filter: 'blur(0px)' })
-            }
-        },
-        slideInUp: {
-            hidden: { 
-                opacity: 0, 
-                y: 40,
-                ...(useBlur && { filter: 'blur(10px)' })
-            },
-            visible: { 
-                opacity: 1, 
-                y: 0,
-                ...(useBlur && { filter: 'blur(0px)' })
-            }
+        };
+    }, []);
+
+    const getInitialPosition = () => {
+        switch (direction) {
+            case 'up':
+                return { y: distance, opacity: 0 };
+            case 'down':
+                return { y: -distance, opacity: 0 };
+            case 'left':
+                return { x: distance, opacity: 0 };
+            case 'right':
+                return { x: -distance, opacity: 0 };
+            default:
+                return { y: distance, opacity: 0 };
+        }
+    };
+
+    const getAnimatePosition = () => {
+        switch (direction) {
+            case 'up':
+                return { y: 0, opacity: 1 };
+            case 'down':
+                return { y: 0, opacity: 1 };
+            case 'left':
+                return { x: 0, opacity: 1 };
+            case 'right':
+                return { x: 0, opacity: 1 };
+            default:
+                return { y: 0, opacity: 1 };
         }
     };
 
     return (
         <motion.div
+            ref={ref}
             className={className}
-            variants={animationVariants[animation]}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ 
-                once: true, 
-                amount: 0.2,
-                margin: "-50px"
-            }}
+            initial={getInitialPosition()}
+            animate={isVisible ? getAnimatePosition() : getInitialPosition()}
             transition={{
-                duration: duration,
-                delay: delay,
-                ease: [0.25, 0.46, 0.45, 0.94]
+                duration: 0.6,
+                delay: delay / 1000,
+                ease: "easeOut"
             }}
         >
             {children}
