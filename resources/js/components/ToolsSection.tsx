@@ -49,11 +49,11 @@ export default function ToolsSection() {
     ];
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
+        <section className="py-24 px-6 lg:px-16 relative bg-white">
             {/* Decorative elements */}
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
+                <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
             </div>
             
             <div className="max-w-7xl mx-auto relative z-10">
@@ -82,7 +82,7 @@ export default function ToolsSection() {
                                     {tool.icon}
                                 </div>
                                 
-                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 group-hover:text-white transition-colors">{tool.title}</h3>
+                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 group-hover:text-lime-600 transition-colors">{tool.title}</h3>
                                 <p className="text-sm text-gray-600 mb-6 line-clamp-3 leading-relaxed">{tool.description}</p>
                                 
                                 {/* Resources count and action button */}
@@ -90,7 +90,7 @@ export default function ToolsSection() {
                                     <span className="text-xs text-gray-500">{tool.resources}</span>
                                     <a 
                                         href="#" 
-                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-white transition-colors group-hover:text-white"
+                                        className="flex items-center text-sm font-medium text-gray-700 hover:text-lime-600 transition-colors group-hover:text-lime-600"
                                     >
                                         Explorer
                                         <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,15 +103,6 @@ export default function ToolsSection() {
                     ))}
                 </div>
                 
-                {/* Bottom CTA */}
-                <div className="mt-20 text-center">
-                    <button className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5">
-                        <span>Voir tous les outils</span>
-                        <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                        </svg>
-                    </button>
-                </div>
             </div>
         </section>
     );

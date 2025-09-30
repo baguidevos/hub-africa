@@ -81,7 +81,7 @@ export default function AccountTypeSelection() {
                             Rejoignez notre communauté
                         </span>
                         <h1 className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6">
-                            Choisissez votre <span className="text-lime-600">profil</span>
+                            <span className="font-bold">Choisissez votre</span> <span className="text-lime-600">profil</span>
                         </h1>
                         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                             Sélectionnez le type de compte qui correspond le mieux à votre rôle dans l'écosystème entrepreneurial.
@@ -126,7 +126,7 @@ export default function AccountTypeSelection() {
                                     <div className="space-y-3">
                                         <a 
                                             href={type.registerPath}
-                                            className="w-full inline-flex items-center justify-center px-6 py-3 bg-lime-400 hover:bg-lime-600 text-white shadow-sm hover:shadow-lg transition-all duration-200"
+                                            className="w-full inline-flex items-center justify-center px-6 py-3 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
                                             <span className="font-medium">Rejoindre</span>
                                             <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

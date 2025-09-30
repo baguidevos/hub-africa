@@ -8,6 +8,16 @@
 @import '@fontsource/poppins/800.css';
 @import '@fontsource/poppins/900.css';
 
+@import '@fontsource/dm-sans/100.css';
+@import '@fontsource/dm-sans/200.css';
+@import '@fontsource/dm-sans/300.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-sans/800.css';
+@import '@fontsource/dm-sans/900.css';
+
 @import 'tailwindcss';
 
 @plugin 'tailwindcss-animate';
@@ -22,6 +32,7 @@
         'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --font-poppins: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-dm-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
     /* Palette de couleurs rouges personnalisées */
     --cal-poly-red: #ff2600;
@@ -172,6 +183,10 @@
     /* Classes de polices personnalisées */
     .font-poppins {
         font-family: var(--font-poppins);
+    }
+    
+    .font-dm-sans {
+        font-family: var(--font-dm-sans);
     }
     
     /* Classes pour les poids de police Poppins */

@@ -10,7 +10,7 @@ export default function Partners() {
     ];
 
     return (
-        <section className="bg-office-red-2 py-16 px-6 lg:px-16">
+        <section className="bg-black py-16 px-6 lg:px-16">
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col lg:flex-row items-center justify-center space-y-8 lg:space-y-0 lg:space-x-8">
                     {partners.map((partner) => (

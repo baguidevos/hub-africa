@@ -12,20 +12,12 @@ interface Event {
     author: string;
     created_at: string | null;
     slug: string;
-    date?: string;
-    location?: string;
-    price?: string;
+    date_debut?: string;
+    date_fin?: string;
+    lieu?: string;
+    statut?: string;
     max_participants?: number;
     current_participants?: number;
-    requirements?: string[];
-    agenda?: string[];
-    speakers?: Array<{
-        name: string;
-        title: string;
-        company: string;
-        bio: string;
-        image?: string;
-    }>;
 }
 
 export default function EventDetail() {
@@ -40,27 +32,23 @@ export default function EventDetail() {
 
         const fetchEvent = async () => {
             try {
-                const response = await fetch(`/api/events/${eventId}`);
-                const data = await response.json();
-                setEvent(data);
-            } catch (error) {
-                console.error('Erreur lors du chargement de l\'événement:', error);
                 // Récupérer les événements depuis l'API pour trouver celui correspondant
-                try {
-                    const eventsResponse = await fetch('/api/events');
-                    const events = await eventsResponse.json();
-                    const foundEvent = events.find((e: Event) => e.id.toString() === eventId);
-                    
-                    if (foundEvent) {
-                        // Utiliser uniquement les données récupérées de la BD
-                        setEvent(foundEvent);
-                    } else {
-                        setEvent(null);
-                    }
-                } catch (fallbackError) {
-                    console.error('Erreur lors du chargement de fallback:', fallbackError);
+                const eventsResponse = await fetch('/api/events');
+                const events = await eventsResponse.json();
+                console.log('Events récupérés:', events);
+                console.log('EventId recherché:', eventId);
+                
+                const foundEvent = events.find((e: Event) => e.id.toString() === eventId);
+                console.log('Event trouvé:', foundEvent);
+                
+                if (foundEvent) {
+                    setEvent(foundEvent);
+                } else {
                     setEvent(null);
                 }
+            } catch (error) {
+                console.error('Erreur lors du chargement des événements:', error);
+                setEvent(null);
             } finally {
                 setLoading(false);
             }
@@ -106,6 +94,7 @@ export default function EventDetail() {
                     <div className="max-w-4xl mx-auto text-center">
                         <h1 className="text-2xl font-bold text-gray-900 mb-4">Événement non trouvé</h1>
                         <p className="text-gray-600 mb-8">L'événement que vous recherchez n'existe pas ou a été supprimé.</p>
+                        <p className="text-sm text-gray-500">Vérifiez l'ID dans l'URL ou consultez la console pour plus de détails.</p>
                     </div>
                 </div>
             </div>
@@ -132,33 +121,6 @@ export default function EventDetail() {
                             {event.title}
                         </h1>
                         
-                        <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-6">
-                            {event.date && (
-                                <div className="flex items-center">
-                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
-                                    </svg>
-                                    {event.date}
-                                </div>
-                            )}
-                            {event.location && (
-                                <div className="flex items-center">
-                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                                    </svg>
-                                    {event.location}
-                                </div>
-                            )}
-                            {event.price && (
-                                <div className="flex items-center">
-                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
-                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clipRule="evenodd" />
-                                    </svg>
-                                    {event.price}
-                                </div>
-                            )}
-                        </div>
                     </div>
 
                     {/* Image */}
@@ -166,7 +128,7 @@ export default function EventDetail() {
                         <img 
                             src={event.image} 
                             alt={event.title}
-                            className="w-full h-64 lg:h-80 object-cover rounded-lg shadow-lg"
+                            className="w-full h-64 lg:h-80 object-cover shadow-lg"
                         />
                     </div>
 
@@ -178,13 +140,110 @@ export default function EventDetail() {
                         </p>
                     </div>
 
+                    {/* Informations de l'événement */}
+                    <div className="mb-8">
+                        <h2 className="text-xl font-semibold text-gray-900 mb-6">Informations de l'événement</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {/* Date de début */}
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center mb-3">
+                                    <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
+                                        <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span className="text-sm font-medium text-gray-600">Date de début</span>
+                                </div>
+                                <p className="text-gray-900 font-bold text-lg">
+                                    {event.date_debut ? new Date(event.date_debut).toLocaleDateString('fr-FR') : 'Non définie'}
+                                </p>
+                            </div>
+                            
+                            {/* Date de fin */}
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center mb-3">
+                                    <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
+                                        <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span className="text-sm font-medium text-gray-600">Date de fin</span>
+                                </div>
+                                <p className="text-gray-900 font-bold text-lg">
+                                    {event.date_fin ? new Date(event.date_fin).toLocaleDateString('fr-FR') : 'Non définie'}
+                                </p>
+                            </div>
+                            
+                            {/* Lieu */}
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center mb-3">
+                                    <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
+                                        <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span className="text-sm font-medium text-gray-600">Lieu</span>
+                                </div>
+                                <p className="text-gray-900 font-bold text-lg">{event.lieu || 'Non défini'}</p>
+                            </div>
+                            
+                            {/* Statut */}
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center mb-3">
+                                    <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
+                                        <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <span className="text-sm font-medium text-gray-600">Statut</span>
+                                </div>
+                                <p className="text-gray-900 font-bold text-lg capitalize">
+                                    {event.statut ? event.statut.toLowerCase().replace('_', ' ') : 'Non défini'}
+                                </p>
+                            </div>
+                            
+                            {/* Max participants */}
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center mb-3">
+                                    <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
+                                        <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                                        </svg>
+                                    </div>
+                                    <span className="text-sm font-medium text-gray-600">Max participants</span>
+                                </div>
+                                <p className="text-gray-900 font-bold text-lg">{event.max_participants || 'Non défini'}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Informations pratiques */}
+                    {event.max_participants && (
+                        <div className="mb-8">
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Participants</h2>
+                            <div className="bg-white p-6 shadow-sm">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="text-sm text-gray-600">Inscrits</span>
+                                    <span className="font-semibold text-lime-600">
+                                        {event.current_participants || 0} / {event.max_participants}
+                                    </span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                    <div 
+                                        className="bg-lime-400 h-2 rounded-full" 
+                                        style={{ width: `${((event.current_participants || 0) / event.max_participants) * 100}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Bouton d'inscription */}
                     <div className="text-center">
                         <button
                             onClick={handleParticipate}
                             disabled={participating || (event.max_participants && (event.current_participants || 0) >= event.max_participants)}
-                            className={`px-8 py-4 rounded-lg font-semibold text-lg transition-colors ${
+                            className={`px-8 py-4 font-semibold text-lg transition-colors ${
                                 participating 
                                     ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
                                     : (event.max_participants && (event.current_participants || 0) >= event.max_participants)
@@ -200,6 +259,7 @@ export default function EventDetail() {
                             }
                         </button>
                     </div>
+
                 </div>
             </div>
 

@@ -13,7 +13,7 @@ export default function Testimonials() {
             {[...Array(5)].map((_, i) => (
                 <svg 
                     key={i} 
-                    className={`w-4 h-4 ${i < rating ? 'text-lime-400' : 'text-gray-300'}`} 
+                    className={`w-4 h-4 ${i < rating ? 'text-[#F8B81D]' : 'text-gray-300'}`} 
                     fill="currentColor" 
                     viewBox="0 0 20 20"
                 >
@@ -54,21 +54,21 @@ export default function Testimonials() {
     ];
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
+        <section className="py-24 px-6 lg:px-16 relative bg-white">
             {/* Decorative elements */}
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
+                <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Section header */}
                 <div className="text-center mb-20">
-                    <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
+                    <span className="inline-block px-3 py-1 text-sm font-medium mb-4" style={{ backgroundColor: '#F8B81D20', color: '#F8B81D' }}>
                         Témoignages
                     </span>
                     <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
-                        Ce qu'en disent <span className="text-lime-600">nos entrepreneurs</span>
+                        Ce qu'en disent <span style={{ color: '#F8B81D' }}>nos entrepreneurs</span>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                         Découvrez les histoires de réussite de notre communauté d'entrepreneurs
@@ -79,8 +79,8 @@ export default function Testimonials() {
                 <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
                     {testimonials.map((testimonial, index) => (
                         <div key={testimonial.id} className="bg-white shadow-sm overflow-hidden group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2">
-                            {/* Card header with lime accent */}
-                            <div className="h-3 bg-lime-400"></div>
+                            {/* Card header with yellow accent */}
+                            <div className="h-3" style={{ backgroundColor: '#F8B81D' }}></div>
                             
                             <div className="p-8">
                                 {/* Quote Icon */}
@@ -98,7 +98,7 @@ export default function Testimonials() {
                                 
                                 {/* Profile Header */}
                                 <div className="flex items-center">
-                                    <div className="w-12 h-12 bg-lime-400 flex items-center justify-center mr-4 shadow-sm text-sm">
+                                    <div className="w-12 h-12 flex items-center justify-center mr-4 shadow-sm text-sm" style={{ backgroundColor: '#F8B81D' }}>
                                         <UserAvatar initials={testimonial.initials} />
                                     </div>
                                     <div>
@@ -117,7 +117,10 @@ export default function Testimonials() {
                 <div className="mt-16 text-center">
                     <a 
                         href="#" 
-                        className="inline-flex items-center px-6 py-3 shadow-sm text-base font-medium text-gray-700 bg-white hover:bg-lime-400 hover:shadow-lg hover:text-black transition-all duration-200"
+                        className="inline-flex items-center px-6 py-3 shadow-sm text-base font-medium text-gray-700 bg-white hover:shadow-lg hover:text-black transition-all duration-200"
+                        style={{ '--hover-bg': '#F8B81D' } as React.CSSProperties}
+                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#F8B81D'}
+                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'white'}
                     >
                         Voir plus de témoignages
                         <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

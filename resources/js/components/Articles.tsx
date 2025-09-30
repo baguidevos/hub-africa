@@ -67,7 +67,7 @@ export default function Articles() {
 
     if (loading) {
         return (
-            <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
+            <section className="py-24 px-6 lg:px-16 relative bg-white">
                 <div className="max-w-7xl mx-auto relative z-10">
                     <h2 className="text-4xl font-poppins-bold text-gray-900 mb-16 text-center">ACTUALITÉS</h2>
                     <div className="grid md:grid-cols-3 gap-8">
@@ -88,11 +88,11 @@ export default function Articles() {
     }
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
+        <section className="py-24 px-6 lg:px-16 relative bg-white">
             {/* Decorative elements */}
             <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
+                <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
             </div>
             
             <div className="max-w-7xl mx-auto relative z-10">

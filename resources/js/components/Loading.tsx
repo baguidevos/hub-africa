@@ -14,10 +14,10 @@ const Loading: React.FC<LoadingProps> = ({ message = "Chargement..." }) => {
                         height: 64px;
                         position: relative;
                         background-image:
-                          linear-gradient(#FFF 16px, transparent 0) ,
-                          linear-gradient(#FF3D00 16px, transparent 0) ,
-                          linear-gradient(#FF3D00 16px, transparent 0) ,
-                          linear-gradient(#FFF 16px, transparent 0);
+                          linear-gradient(#000 16px, transparent 0) ,
+                          linear-gradient(#84cc16 16px, transparent 0) ,
+                          linear-gradient(#84cc16 16px, transparent 0) ,
+                          linear-gradient(#000 16px, transparent 0);
                         background-repeat: no-repeat;
                         background-size: 16px 16px;
                         background-position: left top , left bottom , right top , right bottom;

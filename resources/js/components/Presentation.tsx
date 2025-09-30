@@ -115,13 +115,13 @@ export default function Presentation() {
             <AppBar />
 
             {/* Hero Section */}
-            <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 to-white">
+            <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
                 {/* Background decorative elements */}
                 <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-20 left-10 w-32 h-32 bg-lime-400/20 rounded-full floating-element"></div>
-                    <div className="absolute top-40 right-20 w-24 h-24 bg-gray-200/30 rounded-full drift"></div>
-                    <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-lime-400/10 rounded-full zoom-pulse"></div>
-                    <div className="absolute bottom-40 right-1/3 w-28 h-28 bg-gray-300/20 rounded-full floating-element"></div>
+                    <div className="absolute top-20 left-10 w-32 h-32 rounded-full floating-element" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
+                    <div className="absolute top-40 right-20 w-24 h-24 rounded-full drift" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
+                    <div className="absolute bottom-20 left-1/4 w-40 h-40 rounded-full zoom-pulse" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
+                    <div className="absolute bottom-40 right-1/3 w-28 h-28 rounded-full floating-element" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
                 </div>
 
                 <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 text-center">
@@ -166,6 +166,20 @@ export default function Presentation() {
                             créer un réseau dynamique d'innovation.
                         </motion.p>
 
+                        {/* Togo Badge */}
+                        <motion.div
+                            variants={fadeInUp}
+                            className="flex items-center justify-start bg-white text-gray-800 pl-2 pr-10 py-2 rounded-full text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-gray-200/50 w-fit mx-auto"
+                        >
+                            {/* Togo Flag */}
+                            <img 
+                                src="https://vectorflags.s3.amazonaws.com/flags/tg-circle-01.png" 
+                                alt="Drapeau du Togo" 
+                                className="w-6 h-6 mr-3 rounded-full object-cover flex-shrink-0"
+                            />
+                            <span className="font-bold text-gray-900">Togo</span>
+                        </motion.div>
+
                         {/* CTA Buttons */}
                         <motion.div
                                 variants={fadeInUp}
@@ -175,15 +189,16 @@ export default function Presentation() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => window.location.href = '/account-type-selection'}
-                                className="bg-lime-400 text-black px-8 py-4  font-semibold text-lg hover:bg-lime-500 transition-colors shadow-lg"
+                                className="bg-lime-400 text-black px-8 py-3  font-semibold hover:bg-lime-500 transition-colors shadow-lg"
                             >
+                                
                                 Démarrer mon projet
                             </motion.button>
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="bg-gray-100 text-gray-700 px-8 py-4  font-semibold text-lg border hover:text-black transition-colors"
+                                className="bg-gray-100 text-gray-700 px-8 py-3  font-semibold border hover:text-black transition-colors"
                             >
                                 Découvrir nos outils
                             </motion.button>
@@ -211,30 +226,36 @@ export default function Presentation() {
                 </div>
 
                 {/* Floating elements */}
-                <div className="absolute top-1/4 left-10 w-16 h-16 bg-lime-400/20 rounded-full floating-element"></div>
-                <div className="absolute top-1/3 right-16 w-12 h-12 bg-gray-300/30 rounded-full drift"></div>
-                <div className="absolute bottom-1/4 left-20 w-20 h-20 bg-lime-400/15 rounded-full zoom-pulse"></div>
+                <div className="absolute top-1/4 left-10 w-16 h-16 rounded-full floating-element" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
+                <div className="absolute top-1/3 right-16 w-12 h-12 rounded-full drift" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
+                <div className="absolute bottom-1/4 left-20 w-20 h-20 rounded-full zoom-pulse" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
             </section>
 
+                {/* Mission Section */}
+                    <Mission />
+
                 {/* Events Section */}
-                    <Events />
+                    <div id="events">
+                        <Events />
+                    </div>
 
                 {/* Tools Section */}
-                    <div id="tools-section">
+                    <div id="tools">
                         <ToolsSection />
                     </div>
 
             {/* Projects Section */}
-            <Projects />
+            <div id="projects">
+                <Projects />
+            </div>
 
                 {/* Support Structures Section */}
-                    <SupportStructures />
+                    <div id="structures">
+                        <SupportStructures />
+                    </div>
 
                 {/* Testimonials Section */}
                     <Testimonials />
-
-                {/* Mission Section */}
-                    <Mission />
 
                 {/* FAQ Section */}
                     <FAQ />
@@ -249,7 +270,9 @@ export default function Presentation() {
             <CTA />
 
                 {/* Contact Section */}
-                    <Contact />
+                    <div id="contact">
+                        <Contact />
+                    </div>
 
                 {/* Footer */}
                     <Footer />
