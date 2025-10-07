@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Filament\Forms\Components;
+
+use App\Models\Sae;
+use Filament\Forms\Components\Field;
+
+class ImageRadioGroup extends Field
+{
+    protected string $view = 'filament.forms.components.image-radio-group';
+
+    public array $options = [];
+
+    public bool $disabled = false;
+
+
+    public function options(array $options): static
+    {
+        $this->options = $options;
+
+        return $this;
+    }
+
+    public function getOptions(): array
+    {
+        return $this->options;
+    }
+
+}
+
+

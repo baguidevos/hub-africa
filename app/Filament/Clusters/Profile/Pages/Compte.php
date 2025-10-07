@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Filament\Clusters\Profile\Pages;
+
+use App\Filament\Clusters\Profile\ProfileCluster;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\TextInput;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Concerns\InteractsWithSchemas;
+use Filament\Schemas\Contracts\HasSchemas;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Auth;
+
+class Compte extends Page implements HasSchemas
+{
+
+    use InteractsWithSchemas;
+
+    protected string $view = 'filament.coachs.pages.compte';
+
+    protected static ?string $cluster = ProfileCluster::class;
+
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::User;
+
+    protected static ?string $navigationLabel = "Informations de compte";
+
+    protected ?string $heading = "Informations de compte";
+
+    public ?array $data = [];
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make('Informations de compte')
+                ->schema([
+                    TextInput::make('name')
+                        ->label(__('Nom'))
+                        ->required()
+                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                    TextInput::make('prenom')
+                        ->label(__('Prénom'))
+                        ->required()
+                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                    TextInput::make('email')
+                        ->label(__('filament-panels::auth/pages/register.form.email.label'))
+                        ->email()
+                        ->required()
+                        ->validationMessages(['required' => 'Ce champ est obligatoire'])
+                        ->maxLength(255)
+                        ->unique('users', 'email'),
+                    $this->sauvegarder(),
+
+                ])
+                ->icon(Heroicon::OutlinedUser)
+                ->iconSize(IconSize::TwoExtraLarge)
+                ->iconColor('info')
+                ->columnSpanFull(),
+        ])
+            ->statePath('data')
+            ->record(Auth::user());
+    }
+
+    public function mount(): void
+    {
+
+        $this->form->fill(Auth::user()->attributesToArray());
+    }
+
+    public function sauvegarder()
+    {
+
+        return Action::make('Sauvegarder')
+            ->action(function (){
+        $data = $this->form->getState();
+                dd($this->data);
+            });
+    }
+
+
+}
