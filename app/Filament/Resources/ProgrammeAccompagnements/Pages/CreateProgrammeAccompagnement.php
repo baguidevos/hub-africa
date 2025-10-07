@@ -1,6 +1,6 @@
 <?php
+namespace App\Filament\Resources\ProgrammeAccompagnements\Pages;
 
-namespace App\Filament\Resources\ProgrammeAccompagnementResource\Pages;
 
 use App\Filament\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource;
 use App\Helper\NotificationHelper;
@@ -19,6 +19,15 @@ class CreateProgrammeAccompagnement extends CreateRecord
         return [
 
         ];
+    }
+
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+
+
+        // dd($data);
+
+        return $data;
     }
 
 }

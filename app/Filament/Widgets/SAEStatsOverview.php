@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Enums\StatutDemandeEnum;
 use App\Models\DemandeAccompagnement;
 use App\Models\Entrepreneur;
 use App\Models\ProgrammeAccompagnement;
@@ -10,6 +11,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Auth;
 
 class SAEStatsOverview extends StatsOverviewWidget
 {
@@ -17,6 +19,7 @@ class SAEStatsOverview extends StatsOverviewWidget
 
     protected function getStats(): array
     {
+        $sae = Auth::user()->sae;
         return [
             // Performance Globale
             Stat::make('Entrepreneurs Accompagnés', Entrepreneur::count())
@@ -31,22 +34,22 @@ class SAEStatsOverview extends StatsOverviewWidget
                 ->color('success')
                 ->icon('heroicon-o-light-bulb'),
 
-            Stat::make('Taux Validation Projets',
-                number_format(
-                    (Projet::where('status_validation', 'validé')->count() / max(Projet::count(), 1)) * 100,
-                    1
-                ) . '%'
-            )
-                ->description('Projets validés')
-                ->descriptionIcon('heroicon-m-check-circle')
-                ->color('success')
-                ->icon('heroicon-o-check-circle'),
+            // Stat::make('Taux Validation Projets',
+            //     number_format(
+            //         (Projet::where('status_validation', 'validé')->count() / max(Projet::count(), 1)) * 100,
+            //         1
+            //     ) . '%'
+            // )
+            //     ->description('Projets validés')
+            //     ->descriptionIcon('heroicon-m-check-circle')
+            //     ->color('success')
+            //     ->icon('heroicon-o-check-circle'),
 
-            Stat::make('Accompagnateurs Actifs', User::where('user_actif', 1)->count())
-                ->description('Utilisateurs actifs')
-                ->descriptionIcon('heroicon-m-user-group')
-                ->color('info')
-                ->icon('heroicon-o-user-group'),
+            // Stat::make('Accompagnateurs Actifs', User::where('user_actif', 1)->count())
+            //     ->description('Utilisateurs actifs')
+            //     ->descriptionIcon('heroicon-m-user-group')
+            //     ->color('info')
+            //     ->icon('heroicon-o-user-group'),
 
             // Activité Mensuelle
             Stat::make('Nouveaux Entrepreneurs',
@@ -67,7 +70,7 @@ class SAEStatsOverview extends StatsOverviewWidget
 
             // Accompagnement
             Stat::make('Demandes en Cours',
-                DemandeAccompagnement::where('status_demande', 'en_cours')->count()
+                DemandeAccompagnement::where('statut_demande', StatutDemandeEnum::En_Attente)->count()
             )
                 ->description('À traiter')
                 ->descriptionIcon('heroicon-m-clock')
@@ -75,7 +78,7 @@ class SAEStatsOverview extends StatsOverviewWidget
                 ->icon('heroicon-o-clock'),
 
             Stat::make('Programmes Actifs',
-                ProgrammeAccompagnement::where('status_inscription', 'active')->count()
+                ProgrammeAccompagnement::where('etat_de_fermeture', false)->count()
             )
                 ->description('En cours')
                 ->descriptionIcon('heroicon-m-academic-cap')

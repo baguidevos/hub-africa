@@ -16,7 +16,7 @@ class ProgrammeAccompagnement extends Model
 
     protected $fillable = [
         'sae_id',
-        'formulaire_id',
+        'form_id',
         'date_debut',
         'date_fin',
         'debut_inscription',
@@ -38,12 +38,12 @@ class ProgrammeAccompagnement extends Model
 
     public function projets(): BelongsToMany
     {
-        return $this->belongsToMany(Projet::class, 'projet_prog_accomp', 'programme_accompagnement_id', 'projet_id');
+        return $this->belongsToMany(Projet::class, 'projet_programme', 'programme_accompagnement_id', 'projet_id');
     }
 
-    public function formulaire(): BelongsTo
+    public function form(): BelongsTo
     {
-        return $this->belongsTo(Formulaire::class,);
+        return $this->belongsTo(Form::class,);
     }
 
     protected function casts(): array

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Sae extends Model
 {
@@ -25,6 +24,8 @@ class Sae extends Model
         'description',
     ];
 
+    //Relations
+
     public function typeSaes(): BelongsToMany
     {
         return $this->belongsToMany(TypeSae::class, 'sae_type_sae', 'sae_id', 'type_sae_id');
@@ -35,25 +36,22 @@ class Sae extends Model
         return $this->hasMany(User::class);
     }
 
-
     public function coachs()
     {
         return $this->users()->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
     }
 
-
     /**
      * Les entrepreneurs qui sont du sae
-     * @return HasMany
      */
     public function entrepreneurs2(): HasMany
     {
         return $this->hasMany(Entrepreneur::class, 'sae_id', 'id');
     }
 
-    public function formulaire() : HasOne
+    public function formulaires(): HasMany
     {
-      return $this->hasOne(Formulaire::class);
+        return $this->hasMany(Form::class);
     }
 
     public function entrepreneurs(): BelongsToMany
@@ -67,12 +65,6 @@ class Sae extends Model
     {
         return $this->hasMany(ProgrammeAccompagnement::class);
     }
-
-    public function programmeAccompagnementActifs()
-    {
-        return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
-    }
-
 
     public function projets()
     {
@@ -89,4 +81,13 @@ class Sae extends Model
         return $this->hasMany(Cour::class);
     }
 
+
+
+
+
+    //Methodes utiles
+    public function programmeAccompagnementActifs()
+    {
+        return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
+    }
 }

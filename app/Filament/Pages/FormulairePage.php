@@ -2,7 +2,9 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\Forms\Schemas\FormForm;
 use App\Filament\Resources\Formulaires\Schemas\FormulaireForm;
+use App\Models\Form;
 use App\Models\Formulaire;
 use BackedEnum;
 use Filament\Notifications\Notification;
@@ -27,7 +29,8 @@ class FormulairePage extends Page
 
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        // return !Auth::guest();
+        return false;
     }
 
     public function mount(): void
@@ -37,7 +40,7 @@ class FormulairePage extends Page
 
     public function form(Schema $schema): Schema
     {
-        return FormulaireForm::configure($schema)
+        return FormForm::configure($schema)
             ->record($this->getRecord())
             ->statePath('data');
     }
@@ -47,11 +50,14 @@ class FormulairePage extends Page
         $data = $this->form->getState();
 
         $data['sae_id'] = Auth::user()->sae->id;
+        $data['user_id'] = Auth::user()->id;
+
+        // dd($data);
 
         $record = $this->getRecord();
 
         if (! $record) {
-            $record = new Formulaire();
+            $record = new Form();
         }
 
         $record->fill($data);
@@ -67,10 +73,10 @@ class FormulairePage extends Page
             ->send();
     }
 
-    public function getRecord(): ?Formulaire
+    public function getRecord(): ?Form
     {
-        // ds(Formulaire::where('sae_id', Auth::user()->sae->id)->get(), Auth::user()->sae->id);
-        return Formulaire::query()
+        // ds(Form::where('sae_id', Auth::user()->sae->id)->get(), Auth::user()->sae->id);
+        return Form::query()
             ->firstWhere('sae_id', Auth::user()->sae->id);
     }
 }

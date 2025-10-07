@@ -360,9 +360,9 @@
                     Vision et Problématique
                 </h3>
                 <div class="space-y-4">
-                    <div>
+                    <div class="[&>ol]:list-decimal  [&>ul]:list-disc [&>ol]:list-inside">
                         <h4 class="font-medium text-gray-500  dark:text-gray-300 mb-2">Problématique</h4>
-                        <p class="text-gray-600 dark:text-gray-300">{!! str($projet->problematique)->markdown()->sanitizeHtml() !!}</p>
+                        <p class="text-gray-600 dark:text-gray-300">{!! $projet->problematique     !!}</p>
                     </div>
                     <div>
                         <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Présentation du produit/service</h4>

@@ -1,6 +1,6 @@
 <?php
+namespace App\Filament\Resources\ProgrammeAccompagnements\Pages;
 
-namespace App\Filament\Resources\ProgrammeAccompagnementResource\Pages;
 
 use App\Filament\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource;
 use Filament\Actions\CreateAction;

@@ -18,7 +18,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
+use LaraDumps\LaraDumps\Livewire\Attributes\Ds;
 
+#[Ds()]
 class DemandeAccompagnementResource extends Resource
 {
     protected static ?string $model = DemandeAccompagnement::class;

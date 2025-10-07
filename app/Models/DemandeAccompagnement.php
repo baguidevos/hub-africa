@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StatutAccompagnementActifEnum;
 use App\Enums\StatutDemandeEnum;
 use Filament\Panel\Concerns\HasNotifications;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,17 +15,27 @@ class DemandeAccompagnement extends Model
 {
     use HasFactory, SoftDeletes, HasNotifications;
 
-    protected $fillable = [
+        protected $fillable = [
         'entrepreneur_id',
+        'sae_id',
         'programme_accompagnement_id',
         'statut_demande',
-        'feedback',
-        'commentaire'
+        'date_demande'
+    ];
+
+    protected $casts = [
+        'date_demande' => 'datetime',
+        'statut' => StatutDemandeEnum::class
     ];
 
     public function entrepreneur(): BelongsTo
     {
         return $this->belongsTo(Entrepreneur::class);
+    }
+
+      public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
     }
 
     public function programmeAccompagnement(): BelongsTo
@@ -35,10 +46,40 @@ class DemandeAccompagnement extends Model
             ;
     }
 
-    protected function casts(): array
+    public function notation()
     {
-        return [
-            'statut_demande' => StatutDemandeEnum::class,
-        ];
+        return $this->hasOne(Notation::class);
+    }
+
+    // Scopes
+    public function scopeNonRefusees($query)
+    {
+        return $query->where('statut_demande', '!=', StatutDemandeEnum::Refuse->value);
+    }
+
+    public function scopeEnAttente($query)
+    {
+        return $query->where('statut_demande', StatutDemandeEnum::En_Attente->value);
+    }
+
+    public function scopeAcceptees($query)
+    {
+        return $query->where('statut_demande', StatutDemandeEnum::Accepte->value);
+    }
+
+    // Méthodes de logique métier
+    public function estRefusee(): bool
+    {
+        return $this->statut === StatutDemandeEnum::Refuse;
+    }
+
+    public function estAcceptee(): bool
+    {
+        return $this->statut === StatutDemandeEnum::Accepte;
+    }
+
+    public function estEnAttente(): bool
+    {
+        return $this->statut === StatutDemandeEnum::En_Attente;
     }
 }

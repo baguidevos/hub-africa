@@ -9,14 +9,18 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('projet_prog_accomp', function (Blueprint $table) {
-            $table->foreignIdFor(Projet::class)->constrained();
-            $table->foreignIdFor(ProgrammeAccompagnement::class)->constrained();
+        Schema::create('projet_programme', function (Blueprint $table) {
+            $table->id();
+            $table->foreignIdFor(Projet::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(ProgrammeAccompagnement::class)->constrained()->cascadeOnDelete();
+            $table->date('rejoint_le')->nullable();
+            $table->date('sorti_le')->nullable();
+            $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('projet_prog_accomp');
+        Schema::dropIfExists('projet_programme');
     }
 };

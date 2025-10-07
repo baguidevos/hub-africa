@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Models\Sae;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -10,6 +10,7 @@ return new class extends Migration {
     {
         Schema::create('entrepreneurs', function (Blueprint $table) {
             $table->id();
+            $table->foreignIdFor(Sae::class)->nullable()->constrained('saes')->nullOnDelete(); // Provenance, le met a nul quand le sae est supprimé
             $table->string('nom');
             $table->string('prenom');
             $table->string('email');
@@ -22,13 +23,14 @@ return new class extends Migration {
             $table->string('adresse');
             $table->string('pays_residence');
 
-            $table->string('statut_professionnel')->nullable();//e
-            $table->string('niveau_etude')->nullable();//e
-            $table->string('domaine_etude')->nullable();//e
-            $table->text('passions')->nullable();//e
-            $table->longText('realisations_personnelles')->nullable();//e
-            $table->longText('motivation_projet')->nullable();//e
-            $table->text('plus_grande_faiblesse')->nullable();//e
+            $table->string('statut_professionnel')->nullable();
+            $table->string('niveau_etude')->nullable();
+            $table->string('domaine_etude')->nullable();
+            $table->text('passions')->nullable();
+            $table->longText('realisations_personnelles')->nullable();
+            $table->longText('motivation_projet')->nullable();
+            $table->text('plus_grande_faiblesse')->nullable();
+
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();

@@ -11,8 +11,8 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('projet_sae', function (Blueprint $table) {
-            $table->foreignIdFor(Sae::class)->constrained('saes');
-            $table->foreignIdFor(Projet::class)->constrained('projets');
+            $table->foreignIdFor(Sae::class)->constrained('saes')->cascadeOnDelete();
+            $table->foreignIdFor(Projet::class)->constrained('projets')->cascadeOnDelete();
             $table->timestamps();
 
 

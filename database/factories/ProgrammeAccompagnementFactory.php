@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Form;
 use App\Models\ProgrammeAccompagnement;
 use App\Models\Formulaire;
 use App\Models\Sae;
@@ -16,7 +17,7 @@ class ProgrammeAccompagnementFactory extends Factory
     {
         return [
             'sae_id' => Sae::factory(),
-            'formulaire_id' => Formulaire::factory(),
+            'formulaire_id' => Form::factory(),
             'nom_du_programme' => $this->faker->sentence(),
             'description_du_programme' => $this->faker->paragraph(),
             'date_debut' => $this->faker->date(),

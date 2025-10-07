@@ -20,6 +20,7 @@ class Projet extends Model
 
     protected $casts = [
         'a_leve_des_fonds' => 'boolean',
+        'niveau_accompagnement' => NiveauAccompagnementEnum::class,
         'montant_levee_fonds' => 'decimal:2',
         'montant_investi' => 'decimal:2',
     ];
@@ -48,7 +49,7 @@ class Projet extends Model
     public function programmeAccompagnements(): BelongsToMany
     {
         return $this->belongsToMany(ProgrammeAccompagnement::class,
-            'projet_prog_accomp',
+            'projet_programme',
             'projet_id',
             'programme_accompagnement_id'
         )

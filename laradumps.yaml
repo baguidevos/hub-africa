@@ -23,7 +23,7 @@ observers:
   commands: false
   scheduled_commands: false
   gate: true
-  cache: false
+  cache: true
 xdebug:
   client_host: 0.0.0.0
   client_port: 9003

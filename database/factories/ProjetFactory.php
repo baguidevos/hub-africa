@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\NiveauAccompagnementEnum;
 use App\Models\Entrepreneur;
 use App\Models\Projet;
 use App\Models\ProgrammeAccompagnement;
@@ -27,6 +28,7 @@ class ProjetFactory extends Factory
             'odd' => $this->faker->word,
             'resume_projet' => $this->faker->paragraph,
             'pitch_projet' => $this->faker->paragraph,
+            'niveau_accompagnement' => NiveauAccompagnementEnum::Preincubation->value,
             'etape_actuelle' => $this->faker->word,
             'prochaines_etapes' => $this->faker->paragraph,
             'a_leve_des_fonds' => $this->faker->boolean,

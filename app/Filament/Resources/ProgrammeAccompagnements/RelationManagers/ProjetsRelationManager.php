@@ -1,6 +1,7 @@
 <?php
+namespace App\Filament\Resources\ProgrammeAccompagnements\RelationManagers;
 
-namespace App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers;
+
 
 use App\Filament\Resources\Projets\Schemas\ProjetForm;
 use App\Models\Projet;

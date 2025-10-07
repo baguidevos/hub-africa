@@ -12,8 +12,8 @@ return new class extends Migration {
     {
         Schema::create('reponse_prog_accomp', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(ProgrammeAccompagnement::class)->constrained();
-            $table->foreignIdFor(Entrepreneur::class)->constrained('entrepreneurs');
+            $table->foreignIdFor(ProgrammeAccompagnement::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(Entrepreneur::class)->constrained('entrepreneurs')->cascadeOnDelete();
             $table->json('reponses');
             $table->boolean('statut_validation')->default(false);
             $table->boolean('statut_archivage')->default(false);

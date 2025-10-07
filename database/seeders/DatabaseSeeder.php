@@ -51,15 +51,36 @@ class DatabaseSeeder extends Seeder
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ]);
+        User::firstOrCreate([
+            'email' => "dambe@gmail.com",
+        ], [
+            'type_user_id' => TypeUser::whereLibelle(TypeUserEnum::Responsable->value)->first()->id,
+            'sae_id' => $sae->id,
+            'name' => "Douti",
+            'prenom' => "Dam-be",
+            'telephone' => "+228 92407089",
+            'genre' => fake()->randomElement(['male', 'female']),
+            'is_active' => fake()->boolean(),
+            'statut_approbation' => fake()->boolean(),
+            'profession' => fake()->jobTitle(),
+            'nationalite' => fake()->country(),
+            'adresse' => fake()->address(),
+            'pays_residence' => fake()->country(),
+            'conditions_utilisation' => true,
+            'email_verified_at' => now(),
+            'password' => static::$password ??= Hash::make('password'),
+            'remember_token' => Str::random(10),
+        ]);
 
         Sae::factory(5)->create();
         User::factory(10)->create();
         Entrepreneur::factory(10)->create();
         Projet::factory(10)->create();
-        ProgrammeAccompagnement::factory(5)->create();
+        // ProgrammeAccompagnement::factory(5)->create();
         Cour::factory(10)->create();
 
         $this->call(PostSeeder::class);
-        
+
     }
 }
+

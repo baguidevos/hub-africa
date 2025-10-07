@@ -6,9 +6,12 @@
     <div
         class="flex gap-2"
     >
-        <div class="text-sm hidden sm:block">
-            En cours
-        </div>
+        {{-- <div class="text-sm hidden sm:block">
+
+        </div> --}}
+        <x-filament::badge color="primary" size="lg">
+            Patientez
+    </x-filament::badge>
         <x-filament::loading-indicator class="h-5 w-5"/>
     </div>
     <script>

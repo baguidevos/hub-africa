@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\Projets\Schemas;
 
 use App\Enums\NiveauAccompagnementEnum;
+use App\Models\Sae;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -13,6 +14,7 @@ use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
@@ -38,13 +40,13 @@ class ProjetForm
                         FileUpload::make('logo')
                             ->preserveFilenames()
                             ->disk('public')
-                            ->directory('projets')
+                            ->directory(fn(Get $get) => Sae::find($get('sae_provenance'))?->nom_sae.'/'.'projets/'.$get('nom').'_'.$get('prenom'))
                             ->visibility('public')
                             ->columns(1),
                         FileUpload::make('affiche')
                             ->preserveFilenames()
                             ->disk('public')
-                            ->directory('projets')
+                            ->directory(fn(Get $get) => Sae::find($get('sae_provenance'))?->nom_sae.'/'.'projets/'.$get('nom').'_'.$get('prenom'))
                             ->visibility('public')
                             ->columns(1),
                     ]

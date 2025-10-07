@@ -25,7 +25,7 @@ class ProjetResource extends Resource
 
     protected static ?string $slug = 'projets';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::Document;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
 
     protected static string | \UnitEnum | null $navigationGroup = 'Gestion de projets';
 

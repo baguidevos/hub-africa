@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Formulaire;
+use App\Models\Form;
 use App\Models\Sae;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -11,12 +11,15 @@ return new class extends Migration {
     {
         Schema::create('programme_accompagnements', function (Blueprint $table) {
             $table->id();
+            $table->string('nom_du_programme')->nullable();
+            $table->string('description_du_programme')->nullable();
             $table->foreignIdFor(Sae::class)->constrained('saes')->cascadeOnDelete();
-            $table->foreignIdFor(Formulaire::class)->constrained();
+            $table->foreignIdFor(Form::class)->constrained();
             $table->date('date_debut');
             $table->date('date_fin');
             $table->date('debut_inscription')->nullable();
             $table->date('fin_inscription')->nullable();
+            $table->boolean('etat_de_fermeture')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
