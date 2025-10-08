@@ -51,20 +51,16 @@
 
 namespace App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas;
 
-use App\Models\ProgrammeAccompagnement;
-use App\Models\Sae;
 use App\Models\Entrepreneur;
+use App\Models\Sae;
+use Closure;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
-use Closure;
 
 class DemandeAccompagnementForm
 {
@@ -73,7 +69,7 @@ class DemandeAccompagnementForm
         return $schema
             ->components([
                 Hidden::make('entrepreneur_id')
-                    ->default(fn() => Auth::guard('entrepreneur')->user()->id)
+                    ->default(fn () => Auth::guard('entrepreneur')->user()->id)
                     ->required(),
 
                 Select::make('sae_id')  // NOUVEAU : ajout du champ sae_id
@@ -89,27 +85,31 @@ class DemandeAccompagnementForm
                     })
                     // VALIDATION MÉTIER PRINCIPALE
                     ->rules([
-                        fn (Get $get): Closure => function (string $attribute, $value, Closure $fail) use ($get) {
+                        fn (Get $get, $operation): Closure => function (string $attribute, $value, Closure $fail) use ($get, $operation) {
                             $entrepreneurId = $get('entrepreneur_id');
                             $entrepreneur = Entrepreneur::find($entrepreneurId);
 
-                            if (!$entrepreneur) {
+                            if (! $entrepreneur) {
                                 $fail('Entrepreneur non trouvé.');
+
                                 return;
                             }
 
                             // Vérifier si l'entrepreneur peut faire une nouvelle demande
-                            if (!$entrepreneur->peutFaireNouvelleDemande()) {
-                                if ($entrepreneur->aDemandeNonRefusee()) {
-                                    $fail('❌ Vous avez déjà une demande en cours ou acceptée. Vous ne pouvez pas faire une nouvelle demande tant qu\'elle n\'est pas refusée.');
-                                } elseif ($entrepreneur->aAccompagnementEnCours()) {
-                                    $accompagnement = $entrepreneur->accompagnementEnCours();
-                                    $nomProgramme = $accompagnement->programmeAccompagnement->nom_du_programme;
-                                    $nomSae = $accompagnement->programmeAccompagnement->sae->nom_sae;
-                                    $fail("🚫 Vous êtes actuellement dans le programme '{$nomProgramme}' du SAE '{$nomSae}'. Vous ne pouvez pas faire de demande auprès d'un autre SAE tant que votre accompagnement n'est pas terminé.");
+                            if ($operation == 'create') {
+
+                                if (! $entrepreneur->peutFaireNouvelleDemande()) {
+                                    if ($entrepreneur->aDemandeNonRefusee()) {
+                                        $fail('❌ Vous avez déjà une demande en cours ou acceptée. Vous ne pouvez pas faire une nouvelle demande tant qu\'elle n\'est pas refusée.');
+                                    } elseif ($entrepreneur->aAccompagnementEnCours()) {
+                                        $accompagnement = $entrepreneur->accompagnementEnCours();
+                                        $nomProgramme = $accompagnement->programmeAccompagnement->nom_du_programme;
+                                        $nomSae = $accompagnement->programmeAccompagnement->sae->nom_sae;
+                                        $fail("🚫 Vous êtes actuellement dans le programme '{$nomProgramme}' du SAE '{$nomSae}'. Vous ne pouvez pas faire de demande auprès d'un autre SAE tant que votre accompagnement n'est pas terminé.");
+                                    }
                                 }
                             }
-                        }
+                        },
                     ]),
 
                 Select::make('programme_accompagnement_id')
@@ -118,7 +118,7 @@ class DemandeAccompagnementForm
                     ->label('Programme d\'accompagnement')
                     ->options(function (Get $get) {
                         $saeId = $get('sae_id');  // CHANGÉ : utilise maintenant sae_id au lieu de sae
-                        if (!$saeId) {
+                        if (! $saeId) {
                             return [];
                         }
 
@@ -126,7 +126,7 @@ class DemandeAccompagnementForm
                             ->pluck('nom_du_programme', 'id') ?? [];
                     })
                     ->required()
-                    ->disabled(fn (Get $get): bool => !$get('sae_id'))  // CHANGÉ : sae_id au lieu de sae
+                    ->disabled(fn (Get $get): bool => ! $get('sae_id'))  // CHANGÉ : sae_id au lieu de sae
                     ->live(),
 
                 RichEditor::make('commentaire')
@@ -143,7 +143,7 @@ class DemandeAccompagnementForm
                         'undo',
                         'redo',
                     ])
-                    ->placeholder('Décrivez votre projet, vos besoins et pourquoi vous souhaitez intégrer ce programme d\'accompagnement...')
+                    ->placeholder('Décrivez votre projet, vos besoins et pourquoi vous souhaitez intégrer ce programme d\'accompagnement...'),
             ]);
     }
 }

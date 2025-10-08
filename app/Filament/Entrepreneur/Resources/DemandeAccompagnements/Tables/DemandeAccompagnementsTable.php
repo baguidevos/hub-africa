@@ -2,6 +2,8 @@
 
 namespace App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Tables;
 
+use App\Models\DemandeAccompagnement;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -9,6 +11,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Schemas\Components\Html;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -45,6 +48,14 @@ class DemandeAccompagnementsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
+                Action::make('Voir_evalution')
+                ->label('Evalutaion')
+                ->modalContent( fn($record) => view('components.lire_notation', ['notation'=>  $record->notation]))
+                ->modalSubmitAction(false)
+                ->button()
+                ->color('roseperso')
+                ->icon(Heroicon::NumberedList)
+                ->modalCancelActionLabel('Fermer'),
                 ViewAction::make(),
                 EditAction::make(),
             ])

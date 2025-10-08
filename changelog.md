@@ -21,6 +21,28 @@ Améliorations diverses :
 
 # Journal des modifications
 
+## [Non publié] - 2025-10-08
+
+### Ajouté
+
+-   **Commentaires sur les demandes d'accompagnement :**
+    -   Ajout d'un champ `commentaire` à la table `demande_accompagnements` via une nouvelle migration.
+    -   Mise à jour du formulaire et de l'affichage pour inclure les commentaires.
+-   **Affichage des notations :**
+    -   Ajout du composant `resources/views/components/lire_notation.blade.php` pour visualiser une notation.
+
+### Modifié
+
+-   **Panel Entrepreneur :**
+    -   Mise à jour de la page de gestion de projet (`app/Filament/Entrepreneur/Pages/Projet.php`).
+    -   Amélioration des vues, formulaires et tables pour les demandes d'accompagnement.
+    -   Mise à jour des composants Blade `lire_demande_vue` et `vue-projet-entrepreneur`.
+-   **Modèles :**
+    -   **DemandeAccompagnement :** Ajout du champ `commentaire` aux attributs remplissables (`fillable`).
+    -   **Notation & Entrepreneur :** Mise à jour des modèles pour ajuster les relations et prendre en charge les nouvelles fonctionnalités.
+-   **Documentation :**
+    -   Mise à jour des fichiers `readme.md` et `readme2.md`.
+
 ## [Non publié] - 2025-10-07
 
 ### Ajouté

@@ -13,6 +13,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Facades\FilamentColor;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
@@ -28,6 +29,14 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class EntrepreneurPanelProvider extends PanelProvider
 {
+    public function boot()
+    {
+        FilamentColor::register([
+            'roseperso' => Color::hex('#E44CBC'),
+            // autres couleurs personnalisées
+        ]);
+    }
+
     public function panel(Panel $panel): Panel
     {
 
@@ -35,6 +44,7 @@ class EntrepreneurPanelProvider extends PanelProvider
         //     PanelsRenderHook::TOPBAR_LOGO_AFTER,
         //     fn(): View => view('logo_views.logo_view_admin'),
         // );
+
         return $panel
             ->id('entrepreneur')
             ->path('entrepreneur')
