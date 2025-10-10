@@ -40,7 +40,6 @@ return new class extends Migration
                 $table->datetime('closes_at')->nullable();
 
                 // Relations
-                $table->foreignId('user_id')->constrained()->onDelete('cascade');
                 $table->timestamps();
 
                 // Index d'optimisation
