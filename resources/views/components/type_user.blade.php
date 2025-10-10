@@ -1,4 +1,4 @@
-@auth
+{{-- @auth
     <div class="flex flex-col items-start justify-center">
         <span>
             @auth('entrepreneur')
@@ -21,4 +21,4 @@
             @endif
         </span>
     </div>
-@endauth
+@endauth --}}

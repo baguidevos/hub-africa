@@ -20,7 +20,8 @@ class DemandeAccompagnement extends Model
         'sae_id',
         'programme_accompagnement_id',
         'statut_demande',
-        'date_demande'
+        'date_demande',
+        'commentaire'
     ];
 
     protected $casts = [

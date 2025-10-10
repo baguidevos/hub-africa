@@ -4,6 +4,7 @@ namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet as ModelsProjet;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -17,6 +18,9 @@ use UnitEnum;
 
 class Projet extends Page
 {
+
+    use AccessResourceTrait;
+
     protected string $view = 'filament.entrepreneur.pages.pojet';
 
     //    protected static ?string $navigationLabel = 'Projet';
@@ -24,29 +28,29 @@ class Projet extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
 
+    public ModelsProjet $projet;
+
     /**
      * @var array<string, mixed> | null
      */
     public ?array $data = [];
 
-    public static function canAccess(): bool
-    {
-        return ! Auth::guest();
-    }
+
 
     protected function getHeaderActions(): array
     {
+
         return [
             Action::make('aff_projet')
                 ->label('Afficher le projet')
 //            ->url(route('entrepreneur.projet-record.view',['record' => $this->getRecord()->id ?? 'null'] )
                 ->slideOver()
-                ->modalHeading("Demande d'accompagnement de {$this->getRecord()?->nom_du_proje}")
+                ->modalHeading("Demande d'accompagnement de {$this->projet?->nom_du_proje}")
                 ->modalSubmitAction(false)
                 ->modalFooterActions([])
                 ->modalCancelAction(false)
 //            ->modalContent()
-                ->schema(fn (Schema $schema) => ProjetInfolist::configure($schema)->record($this->getRecord())),
+                ->schema(fn (Schema $schema) => ProjetInfolist::configure($schema)->record($this->projet)),
             // ->button()
 
         ];
@@ -54,13 +58,14 @@ class Projet extends Page
 
     public function mount(): void
     {
-        $this->form->fill($this->getRecord()?->attributesToArray());
+        $this->projet = $this->getRecord();
+        $this->form->fill($this->projet?->attributesToArray());
     }
 
     public function form(Schema $schema): Schema
     {
         return ProjetForm::configure($schema)
-            ->record($this->getRecord())
+            ->record($this->projet)
             ->statePath('data');
     }
 
@@ -70,7 +75,7 @@ class Projet extends Page
 
         $data['entrepreneur_id'] = Auth::guard('entrepreneur')->user()->id;
 
-        $record = $this->getRecord();
+        $record = $this->projet;
 
         if (! $record) {
             $record = new ModelsProjet;

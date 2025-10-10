@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Helper\Resources\Schemas\CoachHelper;
 use BackedEnum;
 use Filament\Actions\CreateAction;
@@ -15,6 +16,9 @@ use UnitEnum;
 
 class Coachs extends Page implements HasTable
 {
+
+    use AccessResourceTrait;
+
     use InteractsWithTable;
     protected string $view = 'filament.pages.coachs';
 

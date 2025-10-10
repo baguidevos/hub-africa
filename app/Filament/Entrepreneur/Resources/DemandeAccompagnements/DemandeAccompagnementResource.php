@@ -9,6 +9,7 @@ use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Pages\ViewDemande
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementForm;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementInfolist;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Tables\DemandeAccompagnementsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\DemandeAccompagnement;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -22,6 +23,8 @@ use UnitEnum;
 
 class DemandeAccompagnementResource extends Resource
 {
+    use AccessResourceTrait;
+
     protected static ?string $model = DemandeAccompagnement::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Envelope;
@@ -48,10 +51,10 @@ class DemandeAccompagnementResource extends Resource
         return DemandeAccompagnementsTable::configure($table);
     }
 
-       public static function canAccess(): bool
-    {
-        return !Auth::guest();
-    }
+    //    public static function canAccess(): bool
+    // {
+    //     return !Auth::guest();
+    // }
 
     public static function getRelations(): array
     {
@@ -74,6 +77,7 @@ class DemandeAccompagnementResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
+            ->with(['entrepreneur', 'programmeAccompagnement', 'notation'])
             ->where('entrepreneur_id', '=',Auth::guard('entrepreneur')->user()->id);
     }
 

@@ -54,7 +54,26 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
             ->query(fn(): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
-                    ImageColumn::make('image')->state(asset('images/icon/word.jpeg'))->alignCenter()->imageSize(100),
+                    ImageColumn::make('image')
+                    ->getStateUsing(function($record) : string {
+                        $fileExtension = pathinfo(storage_path('app/private/' . $record->chemin_livrable), PATHINFO_EXTENSION);
+
+                        if( $fileExtension == "docx")
+                        {
+                            return asset('images/icon/doc.png');
+                        }
+                        if( $fileExtension == "pdf")
+                        {
+                            return asset('images/icon/pdf1.png');
+                        }
+                        if( $fileExtension == "xls")
+                        {
+                            return asset('images/icon/xls.png');
+                        }
+
+                        return asset('images/icon/default.png');
+                        }
+                    )->alignCenter()->imageSize(100),
                     TextColumn::make('titre_livrable')
                         ->weight(FontWeight::ExtraBold)
                         ->alignCenter()

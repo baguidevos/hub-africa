@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CoursResource\Tables;
 
+use App\Filament\Resources\CoursResource\CoursResource;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -46,6 +47,13 @@ class CoursTable
             ])
             ->filters([
                 //
+            ])
+             ->emptyStateHeading('Aucun cour à ce jour')
+            ->emptyStateDescription("Veuillez créer un cour pour commencer !")
+            ->emptyStateActions([
+                Action::make('creer_cours')
+                ->label('Créer un cour')
+                ->url(CoursResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
             ])
             ->recordActions([
                 EditAction::make(),

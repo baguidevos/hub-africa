@@ -2,6 +2,7 @@
 
 namespace App\Filament\Entrepreneur\Resources\Cours\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -52,6 +53,11 @@ class CoursTable
                     ->alignCenter()
                     ->alignment(Alignment::Center)
             ])
+            ->emptyStateHeading('Aucun cour disponible')
+            ->emptyStateDescription('Vous êtes inscrits a aucun cours pour l\'instant !')
+            // ->emptyStateActions([
+            //     Action::make('')
+            // ])
             ->recordActionsAlignment('end')
             ->contentGrid([
                 'md' => 4,

@@ -77,7 +77,7 @@ class EntrepreneurForm
                         ->dehydrated(false),
                     Select::make('sae_provenance')
                     ->options(
-                        Sae::pluck('nom_sae','id')
+                        fn() => Sae::query()->pluck('nom_sae', 'id')
                     )
                         ->required()
                     ->searchable()

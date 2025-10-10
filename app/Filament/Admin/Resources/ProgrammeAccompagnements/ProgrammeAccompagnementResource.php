@@ -19,9 +19,11 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class ProgrammeAccompagnementResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = ProgrammeAccompagnement::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

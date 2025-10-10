@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use Filament\Forms\Components\DatePicker;
 use Filament\Pages\Dashboard;
 use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
@@ -12,12 +13,11 @@ use Filament\Schemas\Schema;
 
 class DashBoardSae extends Dashboard
 {
+
+    use AccessResourceTrait;
+
      use HasFiltersForm;
 //    protected string $view = 'filament.pages.dash-board-sae';
-    public static function canAccess(): bool
-    {
-        return !auth()->guest();
-    }
 
       public function getColumns(): int | array
     {

@@ -29,10 +29,10 @@ class CoachsPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
 
-        FilamentView::registerRenderHook(
-            PanelsRenderHook::USER_MENU_BEFORE,
-            fn () => view('components.type_user'),
-        );
+        // FilamentView::registerRenderHook(
+        //     PanelsRenderHook::USER_MENU_BEFORE,
+        //     fn () => view('components.type_user'),
+        // );
         return $panel
             ->id('coachs')
             ->path('coachs')

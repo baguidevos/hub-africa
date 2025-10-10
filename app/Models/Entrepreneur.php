@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -38,6 +39,17 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
     public function demandesAccompagnement(): HasMany
     {
         return $this->hasMany(DemandeAccompagnement::class);
+    }
+
+     /**
+     * Relation indirecte : Un entrepreneur a plusieurs évaluations via ses demandes
+     */
+    public function evaluations(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            Notation::class,
+            DemandeAccompagnement::class
+        );
     }
 
     public function accompagnementsActifs(): HasMany

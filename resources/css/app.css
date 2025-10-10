@@ -1,3 +1,23 @@
+/* @import '@fontsource/poppins/100.css';
+@import '@fontsource/poppins/200.css';
+@import '@fontsource/poppins/300.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
+@import '@fontsource/poppins/900.css';
+
+@import '@fontsource/dm-sans/100.css';
+@import '@fontsource/dm-sans/200.css';
+@import '@fontsource/dm-sans/300.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-sans/800.css';
+@import '@fontsource/dm-sans/900.css'; */
+
 @import 'tailwindcss';
 
 @plugin 'tailwindcss-animate';
@@ -9,7 +29,26 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-poppins: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-dm-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Palette de couleurs rouges personnalisées */
+    --cal-poly-red: #ff2600;
+    --office-red: #ff2600;
+    --office-red-2: #ff2600;
+    --office-red-3: #ff2600;
+    --kelly-red: #ff2600;
+    --sgbus-red: #ff2600;
+    --spring-red: #ff2600;
+    --lime-red: #ff2600;
+
+    /* Couleur secondaire */
+    --secondary-color: #F9B104;
+
+    /* Couleurs Tailwind personnalisées */
+    --color-secondary-custom: #F9B104;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -137,5 +176,117 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    /* Classes de polices personnalisées */
+    .font-poppins {
+        font-family: var(--font-poppins);
+    }
+
+    .font-dm-sans {
+        font-family: var(--font-dm-sans);
+    }
+
+    /* Classes pour les poids de police Poppins */
+    .font-poppins-thin {
+        font-family: var(--font-poppins);
+        font-weight: 100;
+    }
+
+    .font-poppins-extralight {
+        font-family: var(--font-poppins);
+        font-weight: 200;
+    }
+
+    .font-poppins-light {
+        font-family: var(--font-poppins);
+        font-weight: 300;
+    }
+
+    .font-poppins-normal {
+        font-family: var(--font-poppins);
+        font-weight: 400;
+    }
+
+    .font-poppins-medium {
+        font-family: var(--font-poppins);
+        font-weight: 500;
+    }
+
+    .font-poppins-semibold {
+        font-family: var(--font-poppins);
+        font-weight: 600;
+    }
+
+    .font-poppins-bold {
+        font-family: var(--font-poppins);
+        font-weight: 700;
+    }
+
+    .font-poppins-extrabold {
+        font-family: var(--font-poppins);
+        font-weight: 800;
+    }
+
+    .font-poppins-black {
+        font-family: var(--font-poppins);
+        font-weight: 900;
+    }
+
+    /* Classes de couleurs personnalisées */
+    .text-cal-poly-red { color: var(--cal-poly-red); }
+    .text-office-red { color: var(--office-red); }
+    .text-office-red-2 { color: var(--office-red-2); }
+    .text-office-red-3 { color: var(--office-red-3); }
+    .text-kelly-red { color: var(--kelly-red); }
+    .text-sgbus-red { color: var(--sgbus-red); }
+    .text-spring-red { color: var(--spring-red); }
+    .text-lime-red { color: var(--lime-red); }
+    .text-secondary-color { color: var(--secondary-color); }
+
+    .bg-cal-poly-red { background-color: var(--cal-poly-red); }
+    .bg-office-red { background-color: var(--office-red); }
+    .bg-office-red-2 { background-color: var(--office-red-2); }
+    .bg-office-red-3 { background-color: var(--office-red-3); }
+    .bg-kelly-red { background-color: var(--kelly-red); }
+    .bg-sgbus-red { background-color: var(--sgbus-red); }
+    .bg-spring-red { background-color: var(--spring-red); }
+    .bg-lime-red { background-color: var(--lime-red); }
+    .bg-secondary-color { background-color: var(--secondary-color); }
+
+    .border-cal-poly-red { border-color: var(--cal-poly-red); }
+    .border-office-red { border-color: var(--office-red); }
+    .border-office-red-2 { border-color: var(--office-red-2); }
+    .border-office-red-3 { border-color: var(--office-red-3); }
+    .border-kelly-red { border-color: var(--kelly-red); }
+    .border-sgbus-red { border-color: var(--sgbus-red); }
+    .border-spring-red { border-color: var(--spring-red); }
+    .border-lime-red { border-color: var(--lime-red); }
+    .border-secondary-color { border-color: var(--secondary-color); }
+
+    /* Classes Tailwind personnalisées pour la couleur secondaire */
+    .text-secondary-custom { color: var(--color-secondary-custom); }
+    .bg-secondary-custom { background-color: var(--color-secondary-custom); }
+    .border-secondary-custom { border-color: var(--color-secondary-custom); }
+    .hover\:text-secondary-custom:hover { color: var(--color-secondary-custom); }
+    .hover\:bg-secondary-custom:hover { background-color: var(--color-secondary-custom); }
+    .hover\:border-secondary-custom:hover { border-color: var(--color-secondary-custom); }
+
+    /* Animations simples pour les performances */
+    .animate-fade-in-simple {
+        animation: fadeInSimple 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInSimple {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 }

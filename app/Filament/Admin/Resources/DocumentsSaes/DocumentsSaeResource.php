@@ -18,9 +18,11 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class DocumentsSaeResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = DocumentsSae::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

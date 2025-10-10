@@ -9,7 +9,6 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Html;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
 
@@ -31,10 +30,9 @@ class LivrableProjetForm
                             ->reactive()
                             ->options(TypeLivrableEntrepreneur::pluck('libelle', 'id'))
                             ->belowContent(
-                                fn($get) =>
-                                TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
+                                fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
                             )
-                            ->required(fn($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
+                            ->required(fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
                         TextInput::make('lien_drive')
                             ->nullable(),
                     ]),
@@ -44,14 +42,15 @@ class LivrableProjetForm
                     ->preserveFilenames()
                     ->disk('public')
                     ->visibility('public')
-                    ->acceptedFileTypes(['application/pdf', 'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+                    ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
                     ->directory(
                         function () {
-//                            if (Filament::getCurrentPanel()->getId() == 'entrepreneur') {
-                                $nom_sae = Auth::guard('entrepreneur')->user()->sae?->nom_sae;
+                            //                            if (Filament::getCurrentPanel()->getId() == 'entrepreneur') {
+                            $entrepreneur = Auth::guard('entrepreneur')->user();
+                            $nom_sae = $entrepreneur->user()->sae?->nom_sae;
 
-                                return str($nom_sae)->slug().'/'.'Livrable_projet/'.Auth::guard('entrepreneur')->user()->nom.'_'.Auth::guard('entrepreneur')->user()->prenom;
-//                            }
+                            return str($nom_sae)->slug().'/'.'Livrable_projet/'.$entrepreneur->user()->nom.'_'.$entrepreneur->user()->prenom;
+                            //                            }
                         }
                     )
                     ->columnSpanFull(),

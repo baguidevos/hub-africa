@@ -25,9 +25,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Pojet;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
 {
+    use AccessResourceTrait;
     use InteractsWithActions;
     use InteractsWithTable;
     use InteractsWithSchemas;
@@ -66,6 +68,8 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
             ->filters([
                 //
             ])
+            ->emptyStateHeading('Aucun entrepreneur assigné')
+            ->emptyStateDescription("Veuillez attendre une affectation d\'entrepreneur a suivre !")
             ->headerActions([
                 //
             ])

@@ -71,17 +71,18 @@ class ProjetsTable
                                 ->label('Livrable')
                                 ->required()
                                 ->live()
-                                ->visibility('private')
+                                ->disk('public')
+                                ->visibility('public')
                                 ->preserveFilenames()
                                 ->moveFiles()
                                 // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
                                 ->directory(
                                     function (?Model $record) {
                                         // dd($record->entrepreneur);
-                                        if (Filament::getCurrentPanel()->getId() == 'coachs') {
+                                        if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
                                             $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                            return $nom_sae.'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
+                                            return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
                                         }
                                     }
                                 )

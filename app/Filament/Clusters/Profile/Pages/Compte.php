@@ -8,19 +8,17 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
-use Filament\Schemas\Schema;
-use Filament\Support\Enums\IconSize;
+use App\Filament\Traits\CompteFormTrait;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Auth;
 
-class Compte extends Page implements HasSchemas
+class Compte extends Page
 {
+    // use InteractsWithForms;
+    use CompteFormTrait;
 
-    use InteractsWithSchemas;
-
-    protected string $view = 'filament.coachs.pages.compte';
+    protected string $view = 'filament.pages.profile-form';
 
     protected static ?string $cluster = ProfileCluster::class;
 
@@ -29,56 +27,4 @@ class Compte extends Page implements HasSchemas
     protected static ?string $navigationLabel = "Informations de compte";
 
     protected ?string $heading = "Informations de compte";
-
-    public ?array $data = [];
-
-    public function form(Schema $schema): Schema
-    {
-        return $schema->components([
-            Section::make('Informations de compte')
-                ->schema([
-                    TextInput::make('name')
-                        ->label(__('Nom'))
-                        ->required()
-                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
-                    TextInput::make('prenom')
-                        ->label(__('Prénom'))
-                        ->required()
-                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
-                    TextInput::make('email')
-                        ->label(__('filament-panels::auth/pages/register.form.email.label'))
-                        ->email()
-                        ->required()
-                        ->validationMessages(['required' => 'Ce champ est obligatoire'])
-                        ->maxLength(255)
-                        ->unique('users', 'email'),
-                    $this->sauvegarder(),
-
-                ])
-                ->icon(Heroicon::OutlinedUser)
-                ->iconSize(IconSize::TwoExtraLarge)
-                ->iconColor('info')
-                ->columnSpanFull(),
-        ])
-            ->statePath('data')
-            ->record(Auth::user());
-    }
-
-    public function mount(): void
-    {
-
-        $this->form->fill(Auth::user()->attributesToArray());
-    }
-
-    public function sauvegarder()
-    {
-
-        return Action::make('Sauvegarder')
-            ->action(function (){
-        $data = $this->form->getState();
-                dd($this->data);
-            });
-    }
-
-
 }

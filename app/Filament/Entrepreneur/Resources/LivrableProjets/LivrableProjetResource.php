@@ -9,6 +9,7 @@ use App\Filament\Entrepreneur\Resources\LivrableProjets\Pages\ViewLivrableProjet
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetForm;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetInfolist;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Tables\LivrableProjetsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Helper\NotificationHelper;
 use App\Models\Projet;
 use BackedEnum;
@@ -28,6 +29,8 @@ use UnitEnum;
 
 class LivrableProjetResource extends Resource
 {
+    use AccessResourceTrait;
+
     protected static ?string $model = \App\Models\LivrableProjet::class;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::Folder;
@@ -39,10 +42,10 @@ class LivrableProjetResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'titre_livrable';
 
-    public static function canAccess(): bool
-    {
-        return !Auth::guard('entrepreneur')->guest();
-    }
+    // public static function canAccess(): bool
+    // {
+    //     return !Auth::guard('entrepreneur')->guest();
+    // }
 
     public static function form(Schema $schema): Schema
     {

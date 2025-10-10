@@ -2,11 +2,9 @@
 
 namespace App\Helper\Resources\Schemas;
 
-use App\Enums\TypeRessourceEnum;
-use App\Enums\TypeUserEnum;
+use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Models\Sae;
-use App\Models\TypeUser;
-use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -15,7 +13,6 @@ use Illuminate\Support\Facades\Auth;
 
 class CoachHelper
 {
-
     public static function configure(Table $table): Table
     {
 
@@ -30,14 +27,20 @@ class CoachHelper
                     TextColumn::make('prenom'),
                     TextColumn::make('email'),
                 ]
-            );
+            )
+            ->emptyStateHeading('Aucun projet accepté à ce jour')
+            ->emptyStateDescription('Veuillez accepter un projet et assigne un coach au projet !')
+            ->emptyStateActions([
+                Action::make('acceptation')
+                    ->label('Voir les demandes')
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
+            ]);
     }
 
-
-    public static function formConfigure(Schema $schema) : Schema
+    public static function formConfigure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')
+            TextInput::make('name'),
         ]);
     }
 }

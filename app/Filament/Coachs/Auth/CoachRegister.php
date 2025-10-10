@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 use App\Actions\UserCreateAction;
+use App\Livewire\RegistrationForm;
 
 class CoachRegister extends Page implements HasActions, HasSchemas
 {
@@ -48,6 +49,7 @@ class CoachRegister extends Page implements HasActions, HasSchemas
 
     protected static ?string $title = 'Inscription du coach';
     protected static bool $shouldRegisterNavigation = false;
+public bool $hasFullPageLayout = true;
 
 
     public ?array $data = [];
@@ -105,7 +107,7 @@ class CoachRegister extends Page implements HasActions, HasSchemas
                                 ])->columns(2)->skipRenderAfterStateUpdated(),
 
                             Fieldset::make('Informations supplémentaires')
-                                ->components(PersonaForm::getFormSchema())->columns(2),
+                                ->components(RegistrationForm::getFormSchema())->columns(2),
                         ])->columns(2)->icon(Heroicon::UserCircle),
                     Wizard\Step::make('List des Sae à choisir')
                         ->skipRenderAfterStateUpdated()

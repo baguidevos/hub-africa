@@ -1,9 +1,11 @@
 @php
-$demande = $record->load('entrepreneur');
-$entrepreneur = $demande->entrepreneur->load('projet');
-$projet = $entrepreneur->projet;
+    $demande = $record->load('entrepreneur');
+    $entrepreneur = $demande->entrepreneur->load('projet');
+    $projet = $entrepreneur->projet;
+    $notation = $record->notation;
 
-//dd($demande, $entrepreneur, $projet);
+    //dd($demande, $entrepreneur, $projet);
+
 @endphp
 
 {{-- Vue principale avec les 3 tabs --}}
@@ -13,22 +15,23 @@ $projet = $entrepreneur->projet;
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-4">
-                @if($projet->logo)
+                @if ($projet->logo)
                     <img src="{{ Storage::url($projet->logo) }}" alt="Logo" class="w-16 h-16 rounded-lg object-cover">
                 @else
                     <div class="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                        <x-heroicon-o-building-office class="w-8 h-8 text-gray-400"/>
+                        <x-heroicon-o-building-office class="w-8 h-8 text-gray-400" />
                     </div>
                 @endif
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h1 class="text-2xl font-bold dark:text-white">
                         {{ $projet->nom_du_projet ?? 'Nom du projet' }}
                     </h1>
                     <p class="text-gray-600 dark:text-gray-300">{{ $projet->domaine_projet }}</p>
                 </div>
             </div>
             <div class="text-right">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
                     {{ $projet->etape_actuelle }}
                 </span>
             </div>
@@ -37,36 +40,31 @@ $projet = $entrepreneur->projet;
 
     {{-- Tabs Filament --}}
     <x-filament::tabs>
-        <x-filament::tabs.item
-            @click="activeTab = 'projet'"
-            :alpine-active="'activeTab === \'projet\''"
-            icon="heroicon-o-briefcase">
+        <x-filament::tabs.item @click="activeTab = 'projet'" :alpine-active="'activeTab === \'projet\''" icon="heroicon-o-briefcase">
             Projet
         </x-filament::tabs.item>
 
-        <x-filament::tabs.item
-            @click="activeTab = 'entrepreneur'"
-            :alpine-active="'activeTab === \'entrepreneur\''"
-            icon="heroicon-o-user">
+        <x-filament::tabs.item @click="activeTab = 'entrepreneur'" :alpine-active="'activeTab === \'entrepreneur\''" icon="heroicon-o-user">
             Entrepreneur
         </x-filament::tabs.item>
 
-        <x-filament::tabs.item
-            @click="activeTab = 'demande'"
-            :alpine-active="'activeTab === \'demande\''"
-            icon="heroicon-o-document-text">
+        <x-filament::tabs.item @click="activeTab = 'demande'" :alpine-active="'activeTab === \'demande\''" icon="heroicon-o-document-text">
             Demande
+        </x-filament::tabs.item>
+        <x-filament::tabs.item @click="activeTab = 'notation'" :alpine-active="'activeTab === \'notation\''" icon="heroicon-o-document-text">
+            Notation
         </x-filament::tabs.item>
     </x-filament::tabs>
 
     {{-- Contenu du tab Projet --}}
     <div x-show="activeTab === 'projet'" x-transition>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
+        <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
 
             {{-- Carte Présentation --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-light-bulb class="w-5 h-5 text-yellow-500"/>
+                    <x-heroicon-o-light-bulb class="w-5 h-5 text-yellow-500" />
                     Vision et Problématique
                 </h3>
                 <div class="space-y-4">
@@ -75,7 +73,8 @@ $projet = $entrepreneur->projet;
                         <p class="text-gray-600 dark:text-gray-300">{!! $projet->problematique !!}</p>
                     </div>
                     <div>
-                        <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Présentation du produit/service</h4>
+                        <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Présentation du produit/service
+                        </h4>
                         <p class="text-gray-600 dark:text-gray-300">{!! $projet->presentation_produit_service !!}</p>
                     </div>
                     <div>
@@ -90,7 +89,7 @@ $projet = $entrepreneur->projet;
             {{-- Carte Business Model --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-users class="w-5 h-5 text-blue-500"/>
+                    <x-heroicon-o-users class="w-5 h-5 text-blue-500" />
                     Modèle d'Affaires
                 </h3>
                 <div class="space-y-4">
@@ -100,7 +99,8 @@ $projet = $entrepreneur->projet;
                     </div>
                     <div>
                         <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">ODD</h4>
-                        <span class="inline-flex items-center px-2 py-1 rounded text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                        <span
+                            class="inline-flex items-center px-2 py-1 rounded text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
                             {{ $projet->odd }}
                         </span>
                     </div>
@@ -110,26 +110,27 @@ $projet = $entrepreneur->projet;
             {{-- Carte Financement --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-currency-euro class="w-5 h-5 text-green-500"/>
+                    <x-heroicon-o-currency-euro class="w-5 h-5 text-green-500" />
                     Financement
                 </h3>
                 <div class="space-y-4">
                     <div class="flex items-center gap-2">
                         <span class="font-medium">Levée de fonds :</span>
-                        @if($projet->a_leve_des_fonds)
-                            <span class="inline-flex items-center px-2 py-1 rounded text-sm bg-green-100 text-green-800">
-                                <x-heroicon-s-check class="w-4 h-4 mr-1"/>
+                        @if ($projet->a_leve_des_fonds)
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-sm bg-green-100 text-green-800">
+                                <x-heroicon-s-check class="w-4 h-4 mr-1" />
                                 Oui
                             </span>
                         @else
                             <span class="inline-flex items-center px-2 py-1 rounded text-sm bg-gray-100 text-gray-800">
-                                <x-heroicon-s-x-mark class="w-4 h-4 mr-1"/>
+                                <x-heroicon-s-x-mark class="w-4 h-4 mr-1" />
                                 Non
                             </span>
                         @endif
                     </div>
 
-                    @if($projet->a_leve_des_fonds)
+                    @if ($projet->a_leve_des_fonds)
                         <div class="grid grid-cols-2 gap-4">
                             <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                                 <p class="text-sm text-gray-600 dark:text-gray-300">Montant levé</p>
@@ -137,7 +138,7 @@ $projet = $entrepreneur->projet;
                                     {{ number_format($projet->montant_levee_fonds, 0, ',', ' ') }} FCFA
                                 </p>
                             </div>
-                            @if($projet->montant_investi)
+                            @if ($projet->montant_investi)
                                 <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded">
                                     <p class="text-sm text-gray-600 dark:text-gray-300">Montant investi</p>
                                     <p class="text-lg font-semibold text-blue-600">
@@ -153,7 +154,7 @@ $projet = $entrepreneur->projet;
             {{-- Carte État d'avancement --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 space-y-4">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-chart-bar class="w-5 h-5 text-purple-500"/>
+                    <x-heroicon-o-chart-bar class="w-5 h-5 text-purple-500" />
                     État d'Avancement
                 </h3>
                 <div class="space-y-4">
@@ -165,7 +166,7 @@ $projet = $entrepreneur->projet;
                         <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Prochaines étapes</h4>
                         <p class="text-gray-600 dark:text-gray-300">{!! $projet->prochaines_etapes !!}</p>
                     </div>
-                    @if($projet->blocages)
+                    @if ($projet->blocages)
                         <div>
                             <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2 text-red-600">Blocages</h4>
                             <p class="text-gray-600 dark:text-gray-300">{!! $projet->blocages !!}</p>
@@ -177,13 +178,14 @@ $projet = $entrepreneur->projet;
         </div>
 
         {{-- Carte Pitch (pleine largeur) --}}
-        <div class="space-y-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
+        <div
+            class="space-y-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
             <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                <x-heroicon-o-megaphone class="w-5 h-5 text-indigo-500"/>
+                <x-heroicon-o-megaphone class="w-5 h-5 text-indigo-500" />
                 Pitch du Projet
             </h3>
             <div class="space-y-4">
-                @if($projet->resume_projet)
+                @if ($projet->resume_projet)
                     <div>
                         <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Résumé</h4>
                         <p class="text-gray-700 dark:text-gray-200">{!! $projet->resume_projet !!}</p>
@@ -201,17 +203,19 @@ $projet = $entrepreneur->projet;
 
     {{-- Contenu du tab Entrepreneur --}}
     <div x-show="activeTab === 'entrepreneur'" x-transition x-cloak>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
+        <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
 
             {{-- Carte Profil --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-user-circle class="w-5 h-5 text-blue-500"/>
+                    <x-heroicon-o-user-circle class="w-5 h-5 text-blue-500" />
                     Profil Personnel
                 </h3>
                 <div class="space-y-4">
                     <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
                             <span class="text-white font-semibold text-xl">
                                 {{ substr($entrepreneur->prenom, 0, 1) . substr($entrepreneur->nom, 0, 1) }}
                             </span>
@@ -253,7 +257,7 @@ $projet = $entrepreneur->projet;
             {{-- Carte Parcours Professionnel --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-briefcase class="w-5 h-5 text-green-500"/>
+                    <x-heroicon-o-briefcase class="w-5 h-5 text-green-500" />
                     Parcours Professionnel
                 </h3>
                 <div class="space-y-4">
@@ -264,7 +268,8 @@ $projet = $entrepreneur->projet;
                         </div>
                         <div>
                             <p class="text-sm text-gray-500">Statut</p>
-                            <span class="inline-flex items-center px-2 py-1 rounded text-sm bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-sm bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
                                 {{ $entrepreneur->statut_professionnel }}
                             </span>
                         </div>
@@ -286,20 +291,21 @@ $projet = $entrepreneur->projet;
             {{-- Carte Développement Personnel --}}
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-heart class="w-5 h-5 text-red-500"/>
+                    <x-heroicon-o-heart class="w-5 h-5 text-red-500" />
                     Développement Personnel
                 </h3>
                 <div class="space-y-4">
-                    @if($entrepreneur->passions)
+                    @if ($entrepreneur->passions)
                         <div>
                             <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Passions</h4>
                             <p class="text-gray-600 dark:text-gray-300">{!! $entrepreneur->passions !!}</p>
                         </div>
                     @endif
 
-                    @if($entrepreneur->realisations_personnelles)
+                    @if ($entrepreneur->realisations_personnelles)
                         <div>
-                            <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Réalisations personnelles</h4>
+                            <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Réalisations personnelles
+                            </h4>
                             <p class="text-gray-600 dark:text-gray-300">{!! $entrepreneur->realisations_personnelles !!}</p>
                         </div>
                     @endif
@@ -307,21 +313,23 @@ $projet = $entrepreneur->projet;
             </div>
 
             {{-- Carte Vision et Motivation --}}
-            <div class="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900 rounded-lg shadow p-6">
+            <div
+                class="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900 rounded-lg shadow p-6">
                 <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
-                    <x-heroicon-o-fire class="w-5 h-5 text-orange-500"/>
+                    <x-heroicon-o-fire class="w-5 h-5 text-orange-500" />
                     Vision et Motivation
                 </h3>
                 <div class="space-y-4">
-                    @if($entrepreneur->motivation_projet)
+                    @if ($entrepreneur->motivation_projet)
                         <div>
-                            <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Motivation pour ce projet</h4>
+                            <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Motivation pour ce projet
+                            </h4>
                             <p class="text-gray-700 dark:text-gray-200 text-base leading-relaxed">
                                 {!! $entrepreneur->motivation_projet !!}
                         </div>
                     @endif
 
-                    @if($entrepreneur->plus_grande_faiblesse)
+                    @if ($entrepreneur->plus_grande_faiblesse)
                         <div>
                             <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">Point d'amélioration</h4>
                             <p class="text-gray-700 dark:text-gray-200 text-base leading-relaxed">
@@ -337,17 +345,119 @@ $projet = $entrepreneur->projet;
 
     {{-- Contenu du tab Demande --}}
     <div x-show="activeTab === 'demande'" x-transition x-cloak>
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
+        <div
+            class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
             <div class="text-center py-12">
-{{--                <x-heroicon-o-document-text class="w-16 h-16 text-gray-400 mx-auto mb-4"/>--}}
+                {{--                <x-heroicon-o-document-text class="w-16 h-16 text-gray-400 mx-auto mb-4"/> --}}
                 <h3 class="text-lg font-semibold text-gray-400  dark:text-gray-600 mb-2">
                     Demande
                 </h3>
                 <p class="text-gray-600 dark:text-gray-300">
-{{--                    Cette section sera développée pour afficher les informations de la demande.--}}
-                {!! $demande->commentaire !!}
+                    {{--                    Cette section sera développée pour afficher les informations de la demande. --}}
+                    {!! $demande->commentaire !!}
                 </p>
             </div>
+        </div>
+    </div>
+    {{-- Contenu du tab Notation --}}
+    <div x-show="activeTab === 'notation'" x-transition x-cloak>
+        <div
+            class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8">
+            <!-- resources/views/notations/show.blade.php -->
+            <div class="max-w-3xl mx-auto rounded-xl shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold">
+                        Évaluation d'accompagnement
+                    </h2>
+                    <span class="text-xs text-gray-500">
+                        <x-filament::badge color="info" size="lg">
+                            ID Demande: {{ optional($notation->demandeAccompagnement)->id ?? '—' }}
+                        </x-filament::badge>
+                    </span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase mb-2">Score</div>
+                        <div class="mt-1">
+                            <span
+                                class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-sm font-medium text-gray-800">
+                                {{ $notation->score }}
+                            </span>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="mt-6">
+                    {{-- <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase mb-2">Feedback</div> --}}
+                    {{-- <div
+                        class="mt-2 rounded-lg p-4 prose prose-sm max-w-none border border-gray-600">
+                    </div> --}}
+                    <div class="mb-4">
+                        <x-filament::section>
+                            <x-slot name="heading">
+                                FeedBack
+                            </x-slot>
+
+                            <x-slot name="description">
+                                Feedback du responsable sur le projet
+                            </x-slot>
+
+                            @if (filled($notation->feedback))
+                                {!! $notation->feedback !!}
+                            @else
+                                <p class="text-gray-500 italic">—</p>
+                            @endif
+
+                        </x-filament::section>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    {{-- <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase mb-2">Observations</div> --}}
+                    {{-- <div
+                        class="mt-2 rounded-lg p-4 whitespace-pre-line border border-gray-600">
+                    </div> --}}
+                    <x-filament::section>
+                        <x-slot name="heading">
+                            Observations
+                        </x-slot>
+
+                        <x-slot name="description">
+                            Observation de responsable de la structure
+                        </x-slot>
+
+                        {{ filled($notation->observations) ? $notation->observations : '—' }}
+
+                    </x-filament::section>
+                </div>
+
+                <div class="mt-6">
+                    {{-- <div class="text-xs font-semibold tracking-wide text-gray-500 uppercase mb-2">Actions correctives
+                    </div> --}}
+                    {{-- <div class="mt-2 rounded-lg p-4 prose prose-sm max-w-none border border-gray-600">
+                    </div> --}}
+                    <x-filament::section>
+                        <x-slot name="heading">
+                            Actions correctives
+                        </x-slot>
+
+                        <x-slot name="description">
+                            Les actions a entreprendre pour améliorer son projet
+                        </x-slot>
+
+                        @if (filled($notation->actions_correctives))
+                            {!! $notation->actions_correctives !!}
+                        @else
+                            <p class="text-gray-500 italic">—</p>
+                        @endif
+
+                    </x-filament::section>
+                </div>
+            </div>
+
         </div>
     </div>
 

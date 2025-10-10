@@ -190,6 +190,13 @@ class ProgrammeAccompagnementResource extends Resource
             ->filters([
                 TrashedFilter::make(),
             ])
+             ->emptyStateHeading('Aucun programme d\'accompagnement à ce jour')
+            ->emptyStateDescription("Veuillez lancer un programme !")
+            ->emptyStateActions([
+                Action::make('lancer_programme')
+                ->label('Lancer un programme')
+                ->url(ProgrammeAccompagnementResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
+            ])
             ->recordActions([
                 Action::make('FermetureAction')
                     ->label(fn ($record) => $record->etat_de_fermeture ? 'Rouvrir le programme' : 'Fermer le programme')

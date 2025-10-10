@@ -18,10 +18,12 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 
 class ProjetResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = \App\Models\Projet::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
@@ -36,10 +38,10 @@ class ProjetResource extends Resource
         ->whereAttachedTo(Auth::user(), 'users');
     }
 
-    public static function canAccess(): bool
-    {
-        return !Auth::guest();
-    }
+    // public static function canAccess(): bool
+    // {
+    //     return !Auth::guest();
+    // }
 
     public static function form(Schema $schema): Schema
     {

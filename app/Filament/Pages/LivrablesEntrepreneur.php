@@ -2,9 +2,12 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Filament\Resources\Projets\ProjetResource;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
@@ -33,6 +36,8 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
     use InteractsWithActions;
     use InteractsWithTable;
     use InteractsWithSchemas;
+    use AccessResourceTrait;
+
 
     protected ?string $heading = "Livrables des projets";
 
@@ -73,6 +78,13 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
             ->contentGrid(['xs' => 2, 'md' => 4, 'lg' => 6])
             ->filters([
                 //
+            ])
+             ->emptyStateHeading('Aucun document de projet à ce jour')
+            ->emptyStateDescription("Veuillez accepter un projet !")
+             ->emptyStateActions([
+                Action::make('acceptation')
+                ->label('Voir les demandes')
+                ->url(fn()=> DemandeAccompagnementResource::getUrl())
             ])
             ->headerActions([
                 //
