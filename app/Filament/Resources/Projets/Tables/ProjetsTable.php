@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projets\Tables;
 
 use App\Enums\TypeUserEnum;
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
+use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
 use App\Helper\NotificationHelper;
 use App\Models\Sae;
@@ -55,6 +56,14 @@ class ProjetsTable
             ->filters([
                 TrashedFilter::make(),
             ])
+            ->emptyStateHeading('Aucun projet accepté')
+            ->emptyStateDescription("Veuillez accepter un projet !")
+            ->emptyStateActions([
+                Action::make('acceptation')
+                ->label('Voir les demandes')
+                ->url(fn()=> DemandeAccompagnementResource::getUrl())
+            ])
+            ->emptyStateDescription("Veuillez accepter un projet pour le voir apparaître ici !")
             ->recordActionsAlignment('center')
             ->recordActions([
                 ActionGroup::make([
@@ -124,17 +133,18 @@ class ProjetsTable
                                     ->label('Livrable')
                                     ->required()
                                     ->live()
-                                    ->visibility('private')
+                                    ->disk('public')
+                                ->visibility('public')
                                     ->preserveFilenames()
                                     ->moveFiles()
                                     // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
                                     ->directory(
                                         function (?Model $record) {
                                             // dd($record->entrepreneur);
-                                            if (Filament::getCurrentPanel()->getId() == 'coachs') {
+                                            if (Filament::getCurrentPanel()->getId() == 'coachs' ||Filament::getCurrentPanel()->getId() == 'saes') {
                                                 $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                                return $nom_sae.'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
+                                                return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
                                             }
                                         }
                                     )

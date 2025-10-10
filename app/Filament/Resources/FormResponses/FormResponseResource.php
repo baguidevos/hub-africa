@@ -9,6 +9,7 @@ use App\Filament\Resources\FormResponses\Pages\ViewFormResponse;
 use App\Filament\Resources\FormResponses\Schemas\FormResponseForm;
 use App\Filament\Resources\FormResponses\Schemas\FormResponseInfolist;
 use App\Filament\Resources\FormResponses\Tables\FormResponsesTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\FormResponse;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,6 +20,8 @@ use UnitEnum;
 
 class FormResponseResource extends Resource
 {
+    use AccessResourceTrait;
+
     protected static ?string $model = FormResponse::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentChartBar;

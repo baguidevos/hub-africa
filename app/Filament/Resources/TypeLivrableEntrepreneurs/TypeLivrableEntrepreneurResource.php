@@ -9,6 +9,7 @@ use App\Filament\Resources\TypeLivrableEntrepreneurs\Pages\ViewTypeLivrableEntre
 use App\Filament\Resources\TypeLivrableEntrepreneurs\Schemas\TypeLivrableEntrepreneurForm;
 use App\Filament\Resources\TypeLivrableEntrepreneurs\Schemas\TypeLivrableEntrepreneurInfolist;
 use App\Filament\Resources\TypeLivrableEntrepreneurs\Tables\TypeLivrableEntrepreneursTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -20,6 +21,9 @@ use TypeLivrableEntrepreneur;
 
 class TypeLivrableEntrepreneurResource extends Resource
 {
+
+    use AccessResourceTrait;
+
     protected static ?string $model = \App\Models\TypeLivrableEntrepreneur::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCheck;

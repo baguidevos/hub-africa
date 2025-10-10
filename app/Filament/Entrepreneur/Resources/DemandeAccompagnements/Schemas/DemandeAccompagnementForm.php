@@ -122,8 +122,9 @@ class DemandeAccompagnementForm
                             return [];
                         }
 
-                        return Sae::find($saeId)?->programmeAccompagnementActifs
-                            ->pluck('nom_du_programme', 'id') ?? [];
+                        return \App\Models\ProgrammeAccompagnement::where('sae_id', $saeId)
+                            ->where('etat_de_fermeture', false)
+                            ->pluck('nom_du_programme', 'id');
                     })
                     ->required()
                     ->disabled(fn (Get $get): bool => ! $get('sae_id'))  // CHANGÉ : sae_id au lieu de sae

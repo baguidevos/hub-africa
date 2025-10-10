@@ -2,6 +2,7 @@
 
 namespace App\Filament\Entrepreneur\Resources\LivrableProjets\Tables;
 
+use App\Filament\Entrepreneur\Resources\LivrableProjets\LivrableProjetResource;
 use App\Models\LivrableProjet;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -63,6 +64,11 @@ class LivrableProjetsTable
             ])
             ->filters([
                 TrashedFilter::make(),
+            ])
+             ->emptyStateHeading('Aucun livrable à ce jour')
+            ->emptyStateDescription('Veuillez uploader vos livrables !')
+            ->emptyStateActions([
+                LivrableProjetResource::joinFileAction(),
             ])
             ->recordActions([
                 Action::make('telecharger_livrable')

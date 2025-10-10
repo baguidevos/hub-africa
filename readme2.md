@@ -21,10 +21,18 @@
 - [x] revoir les forms et les formsresponses
 
 # 08/10/2025
-- [ ] Panel admin
 - [x] Vue de notation,
-- [ ] Tables des llivrables côté Sae et coach, juste les icones de documents et la page de lecture des documents,
-- [ ] Ajouté un select pour les types de saes pour le choix du type de sae lors de la création des saes en question,
-- [ ] Améliorer les perfs côte requête et retirer les duplications de requête
 
+- # 09/10/2025
+- [x] Tables des livrables côté Sae et coach, juste les icones de documents et 
+- [x] Ajouté un select pour les types de saes pour le choix du type de sae lors de la création des saes en question,
+- [x] Améliorer les perfs côte requête et retirer les duplications de requête
+- [x] Ajouter la logique pour la modifiaction des profils
+- [x] faire la maj de filament vers la version 4.1
 
+# Faire
+- [ ] la page de lecture des documents,
+- [ ] Panel admin
+- [ ] Revoir les kpis tableau sae
+- [x] Ajout page de modification des infos du saes
+- [ ] Revoir les affichages des données séparément côté de tous les panels (Fors, formsresponse, Accompagements Actifs)

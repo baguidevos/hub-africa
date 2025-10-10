@@ -17,9 +17,11 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class SaeResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = Sae::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

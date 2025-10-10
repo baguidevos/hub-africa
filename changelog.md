@@ -21,6 +21,41 @@ Améliorations diverses :
 
 # Journal des modifications
 
+## [Non publié] - 2025-10-10
+
+### Modifié
+
+-   **Refactorisation Majeure des Panels Filament :**
+    -   **Panel Admin :** Mise à jour de nombreuses ressources pour standardiser l'interface (Business Plans, Demandes, Documents, Entrepreneurs, etc.).
+    -   **Clusters :**
+        -   **Blog & Evenement :** Réorganisation et standardisation des ressources au sein des clusters.
+        -   **Profile :** Harmonisation des pages de profil (Autres Infos, Compte, Mot de passe) pour les différents types d'utilisateurs (Coach, Entrepreneur).
+    -   **Panel Coach :**
+        -   Refonte du tableau de bord (`CoachDashboard`) et des pages de données (`DataGroup`).
+        -   Amélioration de la gestion des projets et de l'affichage des détails (`DataGroupDetailProjet`).
+        -   Mise à jour de la ressource `ProjetResource` et de la table des projets.
+    -   **Panel Entrepreneur :**
+        -   Amélioration du tableau de bord (`EntrepreneurDashboard`) et de la page de gestion de projet.
+        -   Mise à jour des ressources pour les cours, les demandes d'accompagnement et les livrables.
+        -   Standardisation des formulaires et des tables.
+    -   **Panel SAE :**
+        -   Mise à jour des pages principales du panel SAE (`DashBoardSae`, `Coachs`, `Entrepreneurs`, `LivrablesEntrepreneur`).
+
+**Message de commit associé :**
+**Titre :** `feat: Refactorisation des ressources et unifications des panels`
+
+**Description :**
+```
+Cette mise à jour se concentre sur une refactorisation majeure des ressources Filament à travers les différents panels (Admin, Coach, Entrepreneur, SAE).
+
+Changements principaux:
+- Unification et standardisation des vues et des composants pour les SAEs et les Coachs.
+- Amélioration de la navigation et de la structure des clusters dans les panels.
+- Refactorisation des ressources pour une meilleure maintenabilité et réutilisabilité.
+- Correction de divers bugs et améliorations de l'expérience utilisateur dans les panels.
+```
+
+
 ## [Non publié] - 2025-10-08
 
 ### Ajouté

@@ -4,6 +4,7 @@ namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet as ModelsProjet;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -17,6 +18,9 @@ use UnitEnum;
 
 class Projet extends Page
 {
+
+    use AccessResourceTrait;
+
     protected string $view = 'filament.entrepreneur.pages.pojet';
 
     //    protected static ?string $navigationLabel = 'Projet';
@@ -31,10 +35,7 @@ class Projet extends Page
      */
     public ?array $data = [];
 
-    public static function canAccess(): bool
-    {
-        return ! Auth::guest();
-    }
+
 
     protected function getHeaderActions(): array
     {

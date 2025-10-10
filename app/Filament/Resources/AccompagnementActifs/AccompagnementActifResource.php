@@ -16,9 +16,11 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class AccompagnementActifResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = AccompagnementActif::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleGroup;

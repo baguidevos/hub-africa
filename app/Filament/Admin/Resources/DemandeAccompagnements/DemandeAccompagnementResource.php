@@ -19,9 +19,11 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class DemandeAccompagnementResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = DemandeAccompagnement::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
@@ -57,6 +59,11 @@ protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Sa
             'view' => ViewDemandeAccompagnement::route('/{record}'),
             'edit' => EditDemandeAccompagnement::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with(['entrepreneur', 'programmeAccompagnement']);
     }
 
     public static function getRecordRouteBindingEloquentQuery(): Builder

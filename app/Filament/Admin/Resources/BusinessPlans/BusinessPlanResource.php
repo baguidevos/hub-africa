@@ -19,9 +19,11 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class BusinessPlanResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = BusinessPlan::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentCurrencyDollar;

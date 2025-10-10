@@ -19,10 +19,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
 use LaraDumps\LaraDumps\Livewire\Attributes\Ds;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 #[Ds()]
 class DemandeAccompagnementResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = DemandeAccompagnement::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::HandRaised;
@@ -66,6 +68,12 @@ class DemandeAccompagnementResource extends Resource
             'view' => ViewDemandeAccompagnement::route('/{record}'),
             'edit' => EditDemandeAccompagnement::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $sae = Auth::user()->sae;
+        return parent::getEloquentQuery()->whereBelongsTo($sae)->with(['entrepreneur.projet', 'programmeAccompagnement']);
     }
 
     public static function getRecordRouteBindingEloquentQuery(): Builder

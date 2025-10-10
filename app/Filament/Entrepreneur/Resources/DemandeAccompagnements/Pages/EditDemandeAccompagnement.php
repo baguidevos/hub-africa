@@ -22,4 +22,9 @@ class EditDemandeAccompagnement extends EditRecord
             RestoreAction::make(),
         ];
     }
+
+    protected function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        return parent::getEloquentQuery()->with(['entrepreneur', 'programmeAccompagnement', 'notation']);
+    }
 }

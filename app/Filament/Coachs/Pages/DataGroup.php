@@ -27,9 +27,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Pojet;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 {
+    use AccessResourceTrait;
     use InteractsWithActions;
     use InteractsWithTable;
     use InteractsWithSchemas;
@@ -60,6 +62,8 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 //                    ])
                 ])
             ])
+             ->emptyStateHeading('Aucun document de projet')
+            ->emptyStateDescription("Veuillez attendre une affectation d\'entrepreneur a suivre !")
             ->contentGrid(['xs' => 2, 'md' => 4, 'lg' => 6])
             ->filters([
                 //

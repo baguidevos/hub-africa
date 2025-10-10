@@ -3,8 +3,11 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
+use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
@@ -31,6 +34,7 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
     use InteractsWithActions;
     use InteractsWithTable;
     use InteractsWithSchemas;
+    use AccessResourceTrait;
 
     protected ?string $heading = "Entrepreneurs";
 
@@ -64,6 +68,13 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
                TextColumn::make('entrepreneur.sae.nom_sae')
                 ->searchable(isIndividual: true)
                 ->label('Sae de provenance'),
+            ])
+             ->emptyStateHeading('Aucun programme d\'accompagnement à ce jour')
+            ->emptyStateDescription("Veuillez lancer un programme !")
+             ->emptyStateActions([
+                Action::make('acceptation')
+                ->label('Voir les demandes')
+                ->url(fn()=> DemandeAccompagnementResource::getUrl())
             ])
             ->contentGrid(['xs' => 2, 'md' => 4, 'lg' => 6])
             ->filters([

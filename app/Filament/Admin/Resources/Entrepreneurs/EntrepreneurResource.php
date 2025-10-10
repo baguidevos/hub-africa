@@ -17,9 +17,11 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class EntrepreneurResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = Entrepreneur::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

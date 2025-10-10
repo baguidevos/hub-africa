@@ -15,9 +15,11 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class EvenementResource extends Resource
 {
+    use AccessResourceTrait;
     protected static ?string $model = ModelsEvenement::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BugAnt;

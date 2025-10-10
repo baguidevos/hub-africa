@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\RessourceCourResource\Tables;
 
+use App\Filament\Resources\RessourceCourResource\RessourceCourResource;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -28,6 +30,13 @@ class RessourceCoursTable
                     ->label('Type de ressource')
                     ->placeholder('N/D')
 
+            ])
+             ->emptyStateHeading('Aucune resource disponible à ce jour')
+            ->emptyStateDescription("Veuillez créer une ressource pour commencer !")
+            ->emptyStateActions([
+                Action::make('creer_cours')
+                ->label('Créer une ressource')
+                ->url(RessourceCourResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
             ])
             ->filters([
                 //
