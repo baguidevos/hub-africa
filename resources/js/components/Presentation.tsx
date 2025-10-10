@@ -197,7 +197,7 @@ export default function Presentation() {
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                onClick={() => document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' })}
+                                onClick={() => document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' })}
                                 className="bg-gray-100 text-gray-700 px-8 py-3  font-semibold border hover:text-black transition-colors"
                             >
                                 Découvrir nos outils

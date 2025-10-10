@@ -49,7 +49,7 @@ export default function ToolsSection() {
     ];
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-white">
+        <section className="py-24 px-6 lg:px-16 relative" style={{ backgroundColor: '#F8B81D' }}>
             {/* Decorative elements */}
             <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
@@ -63,9 +63,9 @@ export default function ToolsSection() {
                         Ressources exclusives
                     </span>
                     <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
-                        Accédez à nos <span className="text-lime-600">outils innovants</span>
+                        Accédez à nos <span className="text-white">outils innovants</span>
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                    <p className="text-xl text-white max-w-3xl mx-auto">
                         Explorez notre collection d'outils spécialement conçus pour vous aider à développer, 
                         valider et faire croître votre projet entrepreneurial.
                     </p>
