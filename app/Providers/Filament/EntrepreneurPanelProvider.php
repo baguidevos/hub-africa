@@ -40,10 +40,6 @@ class EntrepreneurPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
 
-        // FilamentView::registerRenderHook(
-        //     PanelsRenderHook::TOPBAR_LOGO_AFTER,
-        //     fn(): View => view('logo_views.logo_view_admin'),
-        // );
 
         return $panel
             ->id('entrepreneur')

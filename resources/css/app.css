@@ -1,4 +1,4 @@
-@import '@fontsource/poppins/100.css';
+/* @import '@fontsource/poppins/100.css';
 @import '@fontsource/poppins/200.css';
 @import '@fontsource/poppins/300.css';
 @import '@fontsource/poppins/400.css';
@@ -16,7 +16,7 @@
 @import '@fontsource/dm-sans/600.css';
 @import '@fontsource/dm-sans/700.css';
 @import '@fontsource/dm-sans/800.css';
-@import '@fontsource/dm-sans/900.css';
+@import '@fontsource/dm-sans/900.css'; */
 
 @import 'tailwindcss';
 
@@ -184,57 +184,57 @@
     .font-poppins {
         font-family: var(--font-poppins);
     }
-    
+
     .font-dm-sans {
         font-family: var(--font-dm-sans);
     }
-    
+
     /* Classes pour les poids de police Poppins */
     .font-poppins-thin {
         font-family: var(--font-poppins);
         font-weight: 100;
     }
-    
+
     .font-poppins-extralight {
         font-family: var(--font-poppins);
         font-weight: 200;
     }
-    
+
     .font-poppins-light {
         font-family: var(--font-poppins);
         font-weight: 300;
     }
-    
+
     .font-poppins-normal {
         font-family: var(--font-poppins);
         font-weight: 400;
     }
-    
+
     .font-poppins-medium {
         font-family: var(--font-poppins);
         font-weight: 500;
     }
-    
+
     .font-poppins-semibold {
         font-family: var(--font-poppins);
         font-weight: 600;
     }
-    
+
     .font-poppins-bold {
         font-family: var(--font-poppins);
         font-weight: 700;
     }
-    
+
     .font-poppins-extrabold {
         font-family: var(--font-poppins);
         font-weight: 800;
     }
-    
+
     .font-poppins-black {
         font-family: var(--font-poppins);
         font-weight: 900;
     }
-    
+
     /* Classes de couleurs personnalisées */
     .text-cal-poly-red { color: var(--cal-poly-red); }
     .text-office-red { color: var(--office-red); }
@@ -245,7 +245,7 @@
     .text-spring-red { color: var(--spring-red); }
     .text-lime-red { color: var(--lime-red); }
     .text-secondary-color { color: var(--secondary-color); }
-    
+
     .bg-cal-poly-red { background-color: var(--cal-poly-red); }
     .bg-office-red { background-color: var(--office-red); }
     .bg-office-red-2 { background-color: var(--office-red-2); }
@@ -255,7 +255,7 @@
     .bg-spring-red { background-color: var(--spring-red); }
     .bg-lime-red { background-color: var(--lime-red); }
     .bg-secondary-color { background-color: var(--secondary-color); }
-    
+
     .border-cal-poly-red { border-color: var(--cal-poly-red); }
     .border-office-red { border-color: var(--office-red); }
     .border-office-red-2 { border-color: var(--office-red-2); }
@@ -265,7 +265,7 @@
     .border-spring-red { border-color: var(--spring-red); }
     .border-lime-red { border-color: var(--lime-red); }
     .border-secondary-color { border-color: var(--secondary-color); }
-    
+
     /* Classes Tailwind personnalisées pour la couleur secondaire */
     .text-secondary-custom { color: var(--color-secondary-custom); }
     .bg-secondary-custom { background-color: var(--color-secondary-custom); }
@@ -273,12 +273,12 @@
     .hover\:text-secondary-custom:hover { color: var(--color-secondary-custom); }
     .hover\:bg-secondary-custom:hover { background-color: var(--color-secondary-custom); }
     .hover\:border-secondary-custom:hover { border-color: var(--color-secondary-custom); }
-    
+
     /* Animations simples pour les performances */
     .animate-fade-in-simple {
         animation: fadeInSimple 0.6s ease-out forwards;
     }
-    
+
     @keyframes fadeInSimple {
         from {
             opacity: 0;

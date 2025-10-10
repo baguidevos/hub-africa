@@ -25,6 +25,10 @@
     @apply text-blue-600 border-blue-600 border-b-2;
 }
 
+fi-sidebar-header {
+    @apply bg-white dark:bg-gray-800;
+}
+
 /* Cartes avec gradient subtil */
 .gradient-card {
     background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);

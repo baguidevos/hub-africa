@@ -2,12 +2,12 @@
     @auth
         <div class="flex gap-2 items-center justify-center">
             <div class="w-[40px] h-[40px] flex items-center justify-center">
-                <img class="rounded-full " src="{{asset('')}}/storage/{{auth()->user()->sae->logo}}"
+                <img class="rounded-full " src="{{asset('')}}/storage/{{auth()->user()?->sae?->logo}}"
                     alt="Logo">
             </div>
             <div>
-                <span>SAE {{auth()->user()->sae->nom_sae}}</span> <br>
-                <span class="text-neutral-500 text-xs">{{auth()->user()->sae->nom_universite}}</span>
+                <span>SAE {{auth()->user()?->sae?->nom_sae}}</span> <br>
+                <span class="text-neutral-500 text-xs">{{auth()->user()?->sae?->nom_universite}}</span>
             </div>
 
 

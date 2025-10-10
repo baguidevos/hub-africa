@@ -2,26 +2,19 @@
 
 namespace App\Filament\Entrepreneur\Auth;
 
-
-use App\Enums\TypeUserEnum;
 use App\Filament\Admin\Resources\Entrepreneurs\Schemas\EntrepreneurForm;
-use App\Filament\Admin\Resources\Personas\Schemas\PersonaForm;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Forms\Components\ImageRadioGroup;
+use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Models\Entrepreneur;
 use App\Models\Projet;
 use App\Models\Sae;
 use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
-use Filament\Auth\Events\Registered;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Schemas\Components\Fieldset;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -32,35 +25,38 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
-use Illuminate\Validation\Rules\Password;
 
 class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 {
+    use AccessEntrepreneurResourceTrait;
     use InteractsWithActions;
     use InteractsWithSchemas;
 
-//    use HasWizard;
+    //    use HasWizard;
 
-//    use HasMaxContentWidth;
+    //    use HasMaxContentWidth;
 
-    protected Width|string|null $maxContentWidth = "";
-//    protected static ?string $slug = "coachs/coach-register";
+    protected Width|string|null $maxContentWidth = '';
+    //    protected static ?string $slug = "coachs/coach-register";
 
     protected string $view = 'filament.entrepreneur.auth.entrepreneur-register';
 
     protected static ?string $title = 'Inscription Entrepreneur';
+
     protected static bool $shouldRegisterNavigation = false;
 
-
     public ?array $data = [];
+
+    public static function canAccess(): bool
+    {
+        return Auth::guard('entrepreneur')->guest();
+    }
 
     public function mount(): void
     {
         $this->form->fill();
     }
-
 
     public function form(Schema $schema): Schema
     {
@@ -77,39 +73,26 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
                     Wizard\Step::make('Informations sur votre projet')
                         ->description('Prière de remplir les bonnes informations concernant votre projet')
                         ->components([
-                            ...ProjetForm::getProjectForm()
+                            ...ProjetForm::getProjectForm(),
                         ]),
-                    // Wizard\Step::make('List des Sae à choisir')
-                    //     ->skipRenderAfterStateUpdated()
-                    //     ->description('Selectionner votre SAE')
-                    //     ->components([
+                ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
 
-                    //         ImageRadioGroup::make('sae')
-                    //             ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
-                    //             ->label('Listes des Saes')
-                    //             ->disabled(false)
-                    //             ->required(),
+<x-filament::button
+type='submit'
+color='success'
+size='lg'
+>
+<div wire:loading>
+    <x-filament::loading-indicator class="h-5 w-5" />
+</div>
+Submit
+</x-filament::button>
 
-                    //     ])
-                ])->submitAction(new HtmlString(Blade::render(<<<BLADE
-
-                                               <x-filament::button
-                                                    type='submit'
-                                                    color='success'
-                                                    size='lg'
-                                                >
-                                                  <div wire:loading>
-                                                    <x-filament::loading-indicator class="h-5 w-5" />
-                                                 </div>
-                                                    Submit
-                                                </x-filament::button>
-
-                BLADE
-                )))
+BLADE
+                ))),
 
             ])->statePath('data');
     }
-
 
     /**
      * @throws \Throwable
@@ -120,17 +103,15 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
         $user = DB::transaction(function (): Model {
 
             $data = $this->form->getState();
-//            dd($data, $this->findSae($data['sae']));
+            //            dd($data, $this->findSae($data['sae']));
 
             // Recherche du sae choisi
             // $sae = $this->findSae($data['sae']);
-
 
             /** @var Entrepreneur $entrepreneur
              * Création de l'entrepreneur
              */
             $entrepreneur = $this->createEntrepreneur($data);
-
 
             // Association aux Sae choisi
             // $sae->entrepreneurs()->attach($entrepreneur);
@@ -138,7 +119,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
             // Création du projet
             $this->createProject($data, $entrepreneur);
 
-//            session()->regenerate();
+            //            session()->regenerate();
 
             Filament::auth()->login($entrepreneur);
 
@@ -155,16 +136,15 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
                 ->success()
                 ->send();
 
-
-//            $this->form->model($user)->saveRelationships();
+            //            $this->form->model($user)->saveRelationships();
             return $entrepreneur;
         });
 
         // ds()->model($user);
         // ds(\filament()->getPanel('entrepreneur')?->getUrl());
 
-        //rediriger vers une page de message invitant a attendre a être approuvé
-//        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
+        // rediriger vers une page de message invitant a attendre a être approuvé
+        //        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
         return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
 
     }
@@ -175,7 +155,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
         if ($id) {
 
             // ds(Sae::firstWhere('id',$id), $id);
-            return Sae::firstWhere('id',$id);
+            return Sae::firstWhere('id', $id);
         } else {
             Notification::make('Notif')
                 ->success()
@@ -184,7 +164,7 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 
         }
 
-        return  null;
+        return null;
     }
 
     private function createUser(array $data)
@@ -194,24 +174,25 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
             'name' => $data['name'],
             'first_name' => $data['first_name'],
             'email' => $data['email'],
-            'password' => $data['password'], //Il reste les conditions d'utilisation
+            'password' => $data['password'], // Il reste les conditions d'utilisation
 
         ]);
     }
 
     /**
      * Création de l'entrepreneur
-     * @param array $data le tableu des données du formulaire validés
+     *
+     * @param  array  $data  le tableu des données du formulaire validés
      */
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
-//dd($this->findSae($data['sae_provenance']));
+        // dd($this->findSae($data['sae_provenance']));
         return Entrepreneur::create([
-            'sae_id' => $this->findSae($data['sae_provenance'])->id, //Sae provenance
+            'sae_id' => $this->findSae($data['sae_provenance'])->id, // Sae provenance
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],
-            'password' => $data['password'], //Il reste les conditions d'utilisation
+            'password' => $data['password'], // Il reste les conditions d'utilisation
             'telephone' => $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
@@ -229,20 +210,16 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
         ]);
     }
 
-
     /**
      * Création du projet
-     * @param array $data
-     * @param mixed $entrepreneur
-     * @return void
      */
     private function createProject(array $data, mixed $entrepreneur): void
     {
-       $entrepreneur->projet()->create([
+        $entrepreneur->projet()->create([
             'nom_du_projet' => $data['nom_du_projet'],
             'logo' => $data['logo'],
             'affiche' => $data['affiche'],
-//            'entrepreneur_id' => $entrepreneur->id,
+            //            'entrepreneur_id' => $entrepreneur->id,
             'domaine_projet' => $data['domaine_projet'],
             'odd' => $data['odd'],
             'etape_actuelle' => $data['etape_actuelle'],
@@ -262,12 +239,9 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 
     }
 
-
-
-
-//
-//    public function render(): View{
-//        return view('livewire.registration-form');
-//    }
+    //
+    //    public function render(): View{
+    //        return view('livewire.registration-form');
+    //    }
 
 }

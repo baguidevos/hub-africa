@@ -1,14 +1,15 @@
 <?php
 
 use App\Livewire\FormRenderer;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+// Route::get('/', function () {
+//     return Inertia::render('welcome');
+// })->name('home');
 
-Route::get('/landing', function () {
+Route::get('/', function () {
     return Inertia::render('landing-page');
 })->name('landing');
 
@@ -100,7 +101,7 @@ Route::get('/projet/{id}', function ($id) {
     ];
 
     // Log pour debug
-    \Log::info('Projet data prepared:', $projetData);
+    Log::info('Projet data prepared:', $projetData);
 
     return Inertia::render('projet-detail', ['projet' => $projetData]);
 })->name('projet.detail');

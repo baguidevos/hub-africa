@@ -33,15 +33,13 @@ class SaesPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        //        FilamentView::registerRenderHook(
-        //            PanelsRenderHook::USER_MENU_BEFORE,
-        //            fn (): string => view('components.type_user'),
-        //        );
 
-            FilamentView::registerRenderHook(
+        //    if(!Auth::guest()){
+               FilamentView::registerRenderHook(
                 PanelsRenderHook::SIDEBAR_NAV_START,
                 fn (): string => Blade::render('<livewire:type-sae-component />'),
             );
+        //    }
 
         return $panel
             ->default()
@@ -66,6 +64,7 @@ class SaesPanelProvider extends PanelProvider
 //            ->databaseNotificationsPolling(10)
             ->brandLogo(fn () => view('filament.sae.logo_view_sae'))
             ->sidebarCollapsibleOnDesktop()
+            ->sidebarFullyCollapsibleOnDesktop()
             ->viteTheme('resources/css/filament/saes/theme.css')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

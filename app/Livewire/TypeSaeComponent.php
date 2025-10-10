@@ -12,7 +12,7 @@ class TypeSaeComponent extends Component
     {
         $user = Auth::user();
 
-        return $user->sae->typeSaes ?? collect(['Non défini']);
+        return $user->sae->typeSaes ?? collect([]);
     }
 
     public function getPanelId()
