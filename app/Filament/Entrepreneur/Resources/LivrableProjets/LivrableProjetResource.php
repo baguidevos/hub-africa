@@ -9,6 +9,7 @@ use App\Filament\Entrepreneur\Resources\LivrableProjets\Pages\ViewLivrableProjet
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetForm;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas\LivrableProjetInfolist;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Tables\LivrableProjetsTable;
+use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Helper\NotificationHelper;
 use App\Models\Projet;
@@ -29,7 +30,7 @@ use UnitEnum;
 
 class LivrableProjetResource extends Resource
 {
-    use AccessResourceTrait;
+    use AccessEntrepreneurResourceTrait;
 
     protected static ?string $model = \App\Models\LivrableProjet::class;
 

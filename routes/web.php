@@ -1,13 +1,49 @@
 <?php
 
-use App\Livewire\FormRenderer;
+use App\Enums\TypeUserEnum;
+use App\Models\Sae;
+use App\Models\TypeUser;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 // Route::get('/', function () {
 //     return Inertia::render('welcome');
 // })->name('home');
+Route::get('seed_admin', function () {
+
+    if (TypeUser::count() == 0 || Sae::count() == 0) {
+
+        collect(array_column(TypeUserEnum::cases(), 'value'))
+            ->each(fn ($type_user) => TypeUser::firstOrCreate(['libelle' => $type_user]));
+
+        $sae = \App\Models\Sae::factory()->create();
+    }
+
+    \App\Models\User::factory()->create([
+        'type_user_id' => TypeUser::count() > 0 ? TypeUser::whereLibelle(TypeUserEnum::Admin->value)->first()->id : \App\Models\TypeUser::factory(),
+        'sae_id' => Sae::count() > 0 ? Sae::inRandomOrder()->first()?->id : \App\Models\Sae::factory(),
+        'name' => "HIDA",
+        'prenom' => "David",
+        'email' => 'admin_user@gmail.com',
+        'telephone' => "+228 92407089",
+        'genre' => "Masculin",
+        'is_active' => true,
+        'statut_approbation' => true,
+        'profession' => fake()->jobTitle(),
+        'nationalite' => fake()->country(),
+        'adresse' => fake()->address(),
+        'pays_residence' => fake()->country(),
+        'conditions_utilisation' => true,
+        'email_verified_at' => now(),
+        'password' => Hash::make('password'),
+        'remember_token' => Str::random(10),
+    ]);
+
+    return 'Admin user created';
+});
 
 Route::get('/', function () {
     return Inertia::render('landing-page');
@@ -24,10 +60,10 @@ Route::get('/projets', function () {
             // Calculer le pourcentage de progression basé sur les champs remplis
             $fields = [
                 'problematique', 'presentation_produit_service', 'segments_clients',
-                'proposition_valeur', 'resume_projet', 'pitch_projet'
+                'proposition_valeur', 'resume_projet', 'pitch_projet',
             ];
-            $filledFields = array_filter($fields, function($field) use ($projet) {
-                return !empty($projet->$field) && trim($projet->$field) !== '';
+            $filledFields = array_filter($fields, function ($field) use ($projet) {
+                return ! empty($projet->$field) && trim($projet->$field) !== '';
             });
             $progress = round((count($filledFields) / count($fields)) * 100);
 
@@ -39,16 +75,16 @@ Route::get('/projets', function () {
                 'tag' => $projet->domaine_projet ?: 'Innovation',
                 'progress' => $progress,
                 'creator' => [
-                    'name' => $projet->entrepreneur ? ($projet->entrepreneur->prenom . ' ' . $projet->entrepreneur->nom) : 'Créateur inconnu',
+                    'name' => $projet->entrepreneur ? ($projet->entrepreneur->prenom.' '.$projet->entrepreneur->nom) : 'Créateur inconnu',
                     'role' => $projet->entrepreneur ? $projet->entrepreneur->profession : 'Entrepreneur',
-                    'avatar' => null
+                    'avatar' => null,
                 ],
                 'sae' => $projet->entrepreneur && $projet->entrepreneur->sae ? [
                     'id' => $projet->entrepreneur->sae->id,
                     'nom' => $projet->entrepreneur->sae->nom_sae,
-                    'universite' => $projet->entrepreneur->sae->nom_universite
+                    'universite' => $projet->entrepreneur->sae->nom_universite,
                 ] : null,
-                'created_at' => $projet->created_at ? $projet->created_at->format('d/m/Y') : null
+                'created_at' => $projet->created_at ? $projet->created_at->format('d/m/Y') : null,
             ];
         });
 
@@ -66,10 +102,10 @@ Route::get('/projet/{id}', function ($id) {
     // Calculer le pourcentage de progression basé sur les champs remplis
     $fields = [
         'problematique', 'presentation_produit_service', 'segments_clients',
-        'proposition_valeur', 'resume_projet', 'pitch_projet'
+        'proposition_valeur', 'resume_projet', 'pitch_projet',
     ];
-    $filledFields = array_filter($fields, function($field) use ($projet) {
-        return !empty($projet->$field) && trim($projet->$field) !== '';
+    $filledFields = array_filter($fields, function ($field) use ($projet) {
+        return ! empty($projet->$field) && trim($projet->$field) !== '';
     });
     $progress = round((count($filledFields) / count($fields)) * 100);
 
@@ -87,17 +123,17 @@ Route::get('/projet/{id}', function ($id) {
         'image' => $projet->affiche ?: 'https://via.placeholder.com/800x600?text=Projet',
         'entrepreneur' => [
             'id' => $projet->entrepreneur ? $projet->entrepreneur->id : null,
-            'nom' => $projet->entrepreneur ? ($projet->entrepreneur->prenom . ' ' . $projet->entrepreneur->nom) : 'Créateur inconnu',
+            'nom' => $projet->entrepreneur ? ($projet->entrepreneur->prenom.' '.$projet->entrepreneur->nom) : 'Créateur inconnu',
             'email' => $projet->entrepreneur ? $projet->entrepreneur->email : null,
             'profession' => $projet->entrepreneur ? $projet->entrepreneur->profession : 'Entrepreneur',
             'sae' => $projet->entrepreneur && $projet->entrepreneur->sae ? [
                 'id' => $projet->entrepreneur->sae->id,
                 'nom' => $projet->entrepreneur->sae->nom_sae,
-                'universite' => $projet->entrepreneur->sae->nom_universite
-            ] : null
+                'universite' => $projet->entrepreneur->sae->nom_universite,
+            ] : null,
         ],
         'created_at' => $projet->created_at ? $projet->created_at->format('d/m/Y') : null,
-        'updated_at' => $projet->updated_at ? $projet->updated_at->format('d/m/Y') : null
+        'updated_at' => $projet->updated_at ? $projet->updated_at->format('d/m/Y') : null,
     ];
 
     // Log pour debug
@@ -116,12 +152,12 @@ Route::get('/api/saes', function () {
                 'id' => $sae->id,
                 'title' => $sae->nom_sae,
                 'university' => $sae->nom_universite,
-                'logo' => $sae->logo ?: 'https://via.placeholder.com/150x150?text=' . substr($sae->nom_sae, 0, 2),
+                'logo' => $sae->logo ?: 'https://via.placeholder.com/150x150?text='.substr($sae->nom_sae, 0, 2),
                 'description' => $sae->description ?: 'Structure d\'accompagnement à l\'entrepreneuriat dédiée à l\'innovation et au développement de projets.',
                 'vision' => $sae->vision,
                 'mission' => $sae->mission,
                 'services' => $sae->services,
-                'tags' => $sae->typeSaes->pluck('libelle')->toArray() ?: ['Accompagnement', 'Innovation']
+                'tags' => $sae->typeSaes->pluck('libelle')->toArray() ?: ['Accompagnement', 'Innovation'],
             ];
         });
 
@@ -133,7 +169,7 @@ Route::get('/api/saes/{id}', function ($id) {
         ->findOrFail($id);
 
     // Récupérer les projets des entrepreneurs de ce SAE
-    $projets = \App\Models\Projet::whereHas('entrepreneur', function($query) use ($id) {
+    $projets = \App\Models\Projet::whereHas('entrepreneur', function ($query) use ($id) {
         $query->where('sae_id', $id);
     })->with('entrepreneur')->get();
 
@@ -142,7 +178,7 @@ Route::get('/api/saes/{id}', function ($id) {
         'nom_sae' => $sae->nom_sae,
         'nom_universite' => $sae->nom_universite,
         'email_sae' => $sae->email_sae,
-        'logo' => $sae->logo ?: 'https://via.placeholder.com/300x200?text=' . substr($sae->nom_sae, 0, 2),
+        'logo' => $sae->logo ?: 'https://via.placeholder.com/300x200?text='.substr($sae->nom_sae, 0, 2),
         'vision' => $sae->vision,
         'mission' => $sae->mission,
         'objectifs' => $sae->objectifs,
@@ -151,16 +187,16 @@ Route::get('/api/saes/{id}', function ($id) {
         'type_saes' => $sae->typeSaes->pluck('libelle')->toArray(),
         'entrepreneurs_count' => $sae->entrepreneurs->count(),
         'programmes_count' => $sae->programmeAccompagnements->count(),
-        'projets' => $projets->map(function($projet) {
+        'projets' => $projets->map(function ($projet) {
             return [
                 'id' => $projet->id,
                 'titre' => $projet->resume_projet ?: 'Projet sans titre',
                 'description' => $projet->presentation_produit_service ?: 'Description du projet',
                 'domaine' => $projet->domaine_projet ?: 'Innovation',
                 'etape' => $projet->etape_actuelle ?: 'En cours',
-                'entrepreneur' => $projet->entrepreneur ? $projet->entrepreneur->prenom . ' ' . $projet->entrepreneur->nom : 'Inconnu'
+                'entrepreneur' => $projet->entrepreneur ? $projet->entrepreneur->prenom.' '.$projet->entrepreneur->nom : 'Inconnu',
             ];
-        })
+        }),
     ]);
 })->name('api.saes.detail');
 
@@ -171,25 +207,25 @@ Route::get('/api/projets', function () {
             // Calculer le pourcentage de progression basé sur les champs remplis
             $fields = [
                 'problematique', 'presentation_produit_service', 'segments_clients',
-                'proposition_valeur', 'resume_projet', 'pitch_projet'
+                'proposition_valeur', 'resume_projet', 'pitch_projet',
             ];
-            $filledFields = array_filter($fields, function($field) use ($projet) {
-                return !empty($projet->$field) && trim($projet->$field) !== '';
+            $filledFields = array_filter($fields, function ($field) use ($projet) {
+                return ! empty($projet->$field) && trim($projet->$field) !== '';
             });
             $progress = round((count($filledFields) / count($fields)) * 100);
 
             return [
                 'id' => $projet->id,
-                'title' => $projet->resume_projet ? substr($projet->resume_projet, 0, 50) . '...' : 'Projet sans titre',
+                'title' => $projet->resume_projet ? substr($projet->resume_projet, 0, 50).'...' : 'Projet sans titre',
                 'description' => $projet->presentation_produit_service ?: 'Description du projet',
                 'image' => $projet->affiche ?: 'https://via.placeholder.com/400x300?text=Projet',
                 'tag' => $projet->domaine_projet ?: 'Innovation',
                 'progress' => $progress,
                 'creator' => [
-                    'name' => $projet->entrepreneur ? ($projet->entrepreneur->prenom . ' ' . $projet->entrepreneur->nom) : 'Créateur inconnu',
+                    'name' => $projet->entrepreneur ? ($projet->entrepreneur->prenom.' '.$projet->entrepreneur->nom) : 'Créateur inconnu',
                     'role' => $projet->entrepreneur ? $projet->entrepreneur->profession : 'Entrepreneur',
-                    'avatar' => null
-                ]
+                    'avatar' => null,
+                ],
             ];
         });
 
@@ -203,10 +239,10 @@ Route::get('/api/projets/{id}', function ($id) {
     // Calculer le pourcentage de progression basé sur les champs remplis
     $fields = [
         'problematique', 'presentation_produit_service', 'segments_clients',
-        'proposition_valeur', 'resume_projet', 'pitch_projet'
+        'proposition_valeur', 'resume_projet', 'pitch_projet',
     ];
-    $filledFields = array_filter($fields, function($field) use ($projet) {
-        return !empty($projet->$field) && trim($projet->$field) !== '';
+    $filledFields = array_filter($fields, function ($field) use ($projet) {
+        return ! empty($projet->$field) && trim($projet->$field) !== '';
     });
     $progress = round((count($filledFields) / count($fields)) * 100);
 
@@ -224,17 +260,17 @@ Route::get('/api/projets/{id}', function ($id) {
         'image' => $projet->affiche ?: 'https://via.placeholder.com/800x600?text=Projet',
         'entrepreneur' => [
             'id' => $projet->entrepreneur ? $projet->entrepreneur->id : null,
-            'nom' => $projet->entrepreneur ? ($projet->entrepreneur->prenom . ' ' . $projet->entrepreneur->nom) : 'Créateur inconnu',
+            'nom' => $projet->entrepreneur ? ($projet->entrepreneur->prenom.' '.$projet->entrepreneur->nom) : 'Créateur inconnu',
             'email' => $projet->entrepreneur ? $projet->entrepreneur->email : null,
             'profession' => $projet->entrepreneur ? $projet->entrepreneur->profession : 'Entrepreneur',
             'sae' => $projet->entrepreneur && $projet->entrepreneur->sae ? [
                 'id' => $projet->entrepreneur->sae->id,
                 'nom' => $projet->entrepreneur->sae->nom_sae,
-                'universite' => $projet->entrepreneur->sae->nom_universite
-            ] : null
+                'universite' => $projet->entrepreneur->sae->nom_universite,
+            ] : null,
         ],
         'created_at' => $projet->created_at ? $projet->created_at->format('d/m/Y') : null,
-        'updated_at' => $projet->updated_at ? $projet->updated_at->format('d/m/Y') : null
+        'updated_at' => $projet->updated_at ? $projet->updated_at->format('d/m/Y') : null,
     ]);
 })->name('api.projets.detail');
 
@@ -289,7 +325,7 @@ Route::get('/article/{slug}', function ($slug) {
         ->with(['category', 'user'])
         ->first();
 
-    if (!$post) {
+    if (! $post) {
         abort(404);
     }
 
@@ -303,7 +339,7 @@ Route::get('/article/{slug}', function ($slug) {
         'author' => $post->user ? $post->user->name : 'Auteur',
         'created_at' => $post->created_at ? $post->created_at->format('d F Y') : null,
         'updated_at' => $post->updated_at ? $post->updated_at->format('d F Y') : null,
-        'slug' => $post->slug
+        'slug' => $post->slug,
     ];
 
     return Inertia::render('article-detail', ['article' => $article]);
@@ -318,12 +354,12 @@ Route::get('/articles', function () {
             return [
                 'id' => $post->id,
                 'title' => $post->title,
-                'description' => $post->excerpt ?: substr(strip_tags($post->content), 0, 150) . '...',
+                'description' => $post->excerpt ?: substr(strip_tags($post->content), 0, 150).'...',
                 'image' => $post->thumbnail ?: 'https://via.placeholder.com/400x300?text=Article',
                 'category' => $post->category ? $post->category->name : 'Article',
                 'author' => $post->user ? $post->user->name : 'Auteur',
                 'created_at' => $post->created_at ? $post->created_at->format('d F Y') : null,
-                'slug' => $post->slug
+                'slug' => $post->slug,
             ];
         });
 
@@ -331,7 +367,6 @@ Route::get('/articles', function () {
 })->name('all.articles');
 
 Route::get('/entrepreneur/projet/{record}/view', \App\Livewire\Filament\Entrepreneur\ProjectView::class)->name('entrepreneur.projet-record.view');
-
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {

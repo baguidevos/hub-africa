@@ -4,6 +4,7 @@ namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
+use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet as ModelsProjet;
 use BackedEnum;
@@ -19,7 +20,7 @@ use UnitEnum;
 class Projet extends Page
 {
 
-    use AccessResourceTrait;
+    use AccessEntrepreneurResourceTrait;
 
     protected string $view = 'filament.entrepreneur.pages.pojet';
 

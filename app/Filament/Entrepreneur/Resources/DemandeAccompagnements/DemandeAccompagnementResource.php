@@ -9,6 +9,7 @@ use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Pages\ViewDemande
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementForm;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementInfolist;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Tables\DemandeAccompagnementsTable;
+use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\DemandeAccompagnement;
 use BackedEnum;
@@ -23,7 +24,7 @@ use UnitEnum;
 
 class DemandeAccompagnementResource extends Resource
 {
-    use AccessResourceTrait;
+    use AccessEntrepreneurResourceTrait;
 
     protected static ?string $model = DemandeAccompagnement::class;
 

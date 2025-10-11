@@ -34,7 +34,7 @@ class SaesPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
 
-        //    if(!Auth::guest()){
+        //    if(Auth::check() && (Auth::user()?->isResponsable() || Auth::user()?->isCoach())) {
                FilamentView::registerRenderHook(
                 PanelsRenderHook::SIDEBAR_NAV_START,
                 fn (): string => Blade::render('<livewire:type-sae-component />'),

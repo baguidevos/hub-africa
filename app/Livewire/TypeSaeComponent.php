@@ -23,26 +23,31 @@ class TypeSaeComponent extends Component
     public function render()
     {
         return <<<'HTML'
-        <div>
-            {{-- To attain knowledge, add things every day; To attain wisdom, subtract things every day. --}}
-            @if($this->getPanelId() == 'saes' ||$this->getPanelId() == 'coachs')
-            <div class="mb-4 font-bold">
-                Type Sae
-            </div>
 
-            @else
+
             <div>
-                <!-- f -->
+                @if($this->getPanelId() === 'entrepreneur' || $this->getPanelId() === 'saes' || $this->getPanelId() ==='coachs' && auth()->guest())
+                    <div>
+
+                    </div>
+                @endif
+
+                @if(auth()->check() )
+
+                        <div class="mb-4 font-bold">
+                            Type Sae
+                        </div>
+
+                        @foreach($this->getTypeSae() as $typeSae)
+
+                            <x-filament::badge color="danger" size="lg">
+                                {{ $typeSae->libelle }}
+                            </x-filament::badge>
+                        @endforeach
+
+                @endif
             </div>
-            @endif
-            @foreach($this->getTypeSae() as $typeSae)
 
-                 <x-filament::badge color="danger" size="lg">
-                    {{ $typeSae->libelle }}
-                </x-filament::badge>
-            @endforeach
-
-        </div>
         HTML;
     }
 }

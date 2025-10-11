@@ -33,6 +33,9 @@
 # Faire
 - [ ] la page de lecture des documents,
 - [ ] Panel admin
+- [x] Créer une route qui va me créer l'afdmin en prod
+- [ ] Déployer le formulaire quand une demande est envoyé
 - [ ] Revoir les kpis tableau sae
 - [x] Ajout page de modification des infos du saes
+- [x] Créer des pages d'erreu, 403, 404, 500 
 - [ ] Revoir les affichages des données séparément côté de tous les panels (Fors, formsresponse, Accompagements Actifs)

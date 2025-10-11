@@ -3,18 +3,17 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Enums\TypeUserEnum;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Auth;
+
 use function PHPUnit\Framework\matches;
 
 class User extends Authenticatable implements FilamentUser
@@ -27,44 +26,43 @@ class User extends Authenticatable implements FilamentUser
      *
      * @var list<string>
      */
-//    protected $fillable = [
-//        'name',
-//        'email',
-//        'password',
-//    ];
+    //    protected $fillable = [
+    //        'name',
+    //        'email',
+    //        'password',
+    //    ];
 
     protected $guarded = [];
 
     public function canAccessPanel(Panel $panel): bool
     {
-        if ($panel->getId() === 'saes') {
+        if ($panel->getId() === 'saes' && $this->isResponsable()) {
             return true;
         }
 
-        if ($panel->getId() === 'admin') {
+        if ($panel->getId() === 'admin' && $this->isAdmin()) {
             return true;
         }
 
-        if ($panel->getId() === 'coachs') {
+        if ($panel->getId() === 'coachs' && $this->isCoach()) {
             return true;
         }
         if ($panel->getId() === 'entrepreneur') {
-            return true;
+            return false;
         }
 
         return false;
     }
 
-//    public function getPanel()
-//    {
-//        return matches()
-//    }
+    //    public function getPanel()
+    //    {
+    //        return matches()
+    //    }
 
     public function typeUser(): BelongsTo
     {
         return $this->belongsTo(TypeUser::class);
     }
-
 
     public function sae(): BelongsTo
     {
@@ -105,5 +103,55 @@ class User extends Authenticatable implements FilamentUser
             'is_active' => 'boolean',
             'statut_approbation' => 'boolean',
         ];
+    }
+
+    /**
+     * les methodes pour de la logique metier
+     */
+    public function isAdmin(): bool
+    {
+        return $this->typeUser->libelle === TypeUserEnum::Admin->value;
+    }
+
+    public function isResponsable(): bool
+    {
+        return $this->typeUser->libelle === TypeUserEnum::Responsable->value;
+    }
+
+    public function isCoach(): bool
+    {
+        return $this->typeUser->libelle === TypeUserEnum::Coach->value;
+    }
+
+    public function isEntrepreneur(): bool
+    {
+        return $this->typeUser->libelle === TypeUserEnum::Entrepreneur->value;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->is_active;
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->statut_approbation;
+    }
+
+
+    public function isInSae(Sae $sae): bool
+    {
+        return $this->sae_id === $sae->id;
+    }
+
+
+    public function isInAnySae(): bool
+    {
+        return $this->sae_id !== null;
+    }
+
+    public function getFilamentName(): string
+    {
+        return $this->prenom . ' ' . $this->name;
     }
 }

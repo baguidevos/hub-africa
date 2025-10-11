@@ -9,6 +9,7 @@ use App\Filament\Entrepreneur\Resources\Cours\Pages\ViewCour;
 use App\Filament\Entrepreneur\Resources\Cours\Schemas\CourForm;
 use App\Filament\Entrepreneur\Resources\Cours\Schemas\CourInfolist;
 use App\Filament\Entrepreneur\Resources\Cours\Tables\CoursTable;
+use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Entrepreneur;
 use BackedEnum;
@@ -23,7 +24,7 @@ use UnitEnum;
 class CourResource extends Resource
 {
 
-    use AccessResourceTrait;
+    use AccessEntrepreneurResourceTrait;
 
     protected static ?string $model = \App\Models\Cour::class;
 
