@@ -83,7 +83,9 @@ class EntrepreneurForm
                     ->searchable()
 
 
-                ])->columns(2)->skipRenderAfterStateUpdated(),
+                ])->columns(2)
+                ->columnSpan(2)
+                ->skipRenderAfterStateUpdated(),
 
             Section::make('Informations personnelles supplémentaires')
                 ->columns($column)

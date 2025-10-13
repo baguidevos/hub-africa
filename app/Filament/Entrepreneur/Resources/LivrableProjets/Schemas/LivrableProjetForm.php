@@ -10,7 +10,9 @@ use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
+use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class LivrableProjetForm
 {
@@ -47,12 +49,27 @@ class LivrableProjetForm
                         function () {
                             //                            if (Filament::getCurrentPanel()->getId() == 'entrepreneur') {
                             $entrepreneur = Auth::guard('entrepreneur')->user();
-                            $nom_sae = $entrepreneur->user()->sae?->nom_sae;
+                            $nom_sae = $entrepreneur->sae?->nom_sae;
 
-                            return str($nom_sae)->slug().'/'.'Livrable_projet/'.$entrepreneur->user()->nom.'_'.$entrepreneur->user()->prenom;
+                            return str($nom_sae)->slug().'/'.'Livrable_projet/'.$entrepreneur->nom_complet;
                             //                            }
                         }
                     )
+                    ->deleteUploadedFileUsing(function ($file, $operation, $record) {
+
+                        if($operation === 'edit')
+                        {
+                            $record->delete();
+
+                            Notification::make()
+                                ->title('Le livarable a été supprimé avec succès.')
+                                ->success()
+                                ->send();
+
+                                redirect()->route('filament.entrepreneur.resources.livrable-projets.index');
+                        }
+                        Storage::disk('public')->delete($file);
+                    })
                     ->columnSpanFull(),
                 //                TextInput::make('text_du_lien')
                 //                ->nullable(),

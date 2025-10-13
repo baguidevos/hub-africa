@@ -10,13 +10,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
 class Projet extends Model
 {
     use HasFactory, SoftDeletes;
 
     protected $guarded = [];
-
 
     protected $casts = [
         'a_leve_des_fonds' => 'boolean',
@@ -43,7 +43,7 @@ class Projet extends Model
 
     public function saes()
     {
-        return $this->belongsToMany(Sae::class, 'projet_sae',);
+        return $this->belongsToMany(Sae::class, 'projet_sae');
     }
 
     public function programmeAccompagnements(): BelongsToMany
@@ -63,14 +63,12 @@ class Projet extends Model
         ];
     }
 
-
-
     /**
      * Accesseur pour formater le montant levé
      */
     public function getMontantLeveFormateAttribute(): string
     {
-        return number_format($this->montant_levee_fonds, 0, ',', ' ') . ' €';
+        return number_format($this->montant_levee_fonds, 0, ',', ' ').' €';
     }
 
     /**
@@ -78,7 +76,7 @@ class Projet extends Model
      */
     public function getMontantInvestiFormateAttribute(): string
     {
-        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ') . ' €' : 'N/A';
+        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ').' €' : 'N/A';
     }
 
     /**
@@ -95,5 +93,48 @@ class Projet extends Model
     public function scopeAvecFonds($query)
     {
         return $query->where('a_leve_des_fonds', true);
+    }
+
+    public function getLogoUrlAttribute(): ?string
+    {
+        return $this->attributes['logo'] ? asset('storage/'.$this->attributes['logo']) : null;
+    }
+
+    public function getAfficheUrlAttribute(): ?string
+    {
+        return $this->attributes['affiche'] ? asset('storage/'.$this->attributes['affiche']) : null;
+    }
+
+    // Observer
+    protected static function booted()
+    {
+        static::updating(function ($projet) {
+            if ($projet->isDirty('logo')) {
+                $oldLogo = $projet->getOriginal('logo');
+
+                if ($oldLogo && Storage::disk('public')->exists($oldLogo)) {
+                    Storage::disk('public')->delete($oldLogo);
+                }
+
+            }
+
+            if ($projet->isDirty('affiche')) {
+                $oldAffiche = $projet->getOriginal('affiche');
+
+                if ($oldAffiche && Storage::disk('public')->exists($oldAffiche)) {
+                    Storage::disk('public')->delete($oldAffiche);
+                }
+            }
+        });
+
+        static::deleting(function ($projet) {
+            if ($projet->logo && Storage::disk('public')->exists($projet->logo)) {
+                Storage::disk('public')->delete($projet->logo);
+            }
+
+            if ($projet->affiche && Storage::disk('public')->exists($projet->affiche)) {
+                Storage::disk('public')->delete($projet->affiche);
+            }
+        });
     }
 }

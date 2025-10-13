@@ -97,7 +97,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
      */
     public function getNomCompletAttribute(): string
     {
-        return $this->prenom.' '.$this->nom;
+        return $this->nom.'_'.$this->prenom;
     }
 
     /**

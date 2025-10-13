@@ -32,11 +32,14 @@ class TypeSaeComponent extends Component
                     </div>
                 @endif
 
-                @if(auth()->check() )
+                @if($this->getPanelId() === 'admin' && auth()->check())
+                    <div class="mb-4 font-bold">
+                        <!-- Admin -->
+                    </div>
+                @endif
 
-                        <div class="mb-4 font-bold">
-                            Type Sae
-                        </div>
+                @if(auth()->check() && ($this->getPanelId() === 'saes' || $this->getPanelId() === 'coachs' || $this->getPanelId() === 'entrepreneur'))
+
 
                         @foreach($this->getTypeSae() as $typeSae)
 

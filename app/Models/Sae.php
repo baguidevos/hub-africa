@@ -46,7 +46,7 @@ class Sae extends Model
      */
     public function entrepreneurs2(): HasMany
     {
-        return $this->hasMany(Entrepreneur::class, 'sae_id', 'id');
+        return $this->hasMany(Entrepreneur::class,);
     }
 
     public function formulaires(): HasMany

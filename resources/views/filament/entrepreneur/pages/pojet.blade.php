@@ -4,10 +4,10 @@
     <form wire:submit="save">
         {{ $this->form }}
 
-        <div>
+        {{-- <div>
             <x-filament::button type="submit" :loading-indicator="true">
                 Enrégister
             </x-filament::button>
-        </div>
+        </div> --}}
     </form>
 </x-filament-panels::page>

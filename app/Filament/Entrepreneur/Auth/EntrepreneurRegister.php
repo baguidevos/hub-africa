@@ -4,7 +4,6 @@ namespace App\Filament\Entrepreneur\Auth;
 
 use App\Filament\Admin\Resources\Entrepreneurs\Schemas\EntrepreneurForm;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
-use App\Filament\Forms\Components\ImageRadioGroup;
 use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Models\Entrepreneur;
 use App\Models\Projet;
@@ -13,8 +12,10 @@ use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -26,6 +27,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 class EntrepreneurRegister extends Page implements HasActions, HasSchemas
 {
@@ -73,7 +75,9 @@ class EntrepreneurRegister extends Page implements HasActions, HasSchemas
                     Wizard\Step::make('Informations sur votre projet')
                         ->description('Prière de remplir les bonnes informations concernant votre projet')
                         ->components([
-                            ...ProjetForm::getProjectForm(),
+                            ProjetForm::getTitleAndFilesSection($this->getAfficheAndLogoFieldForRegisterForm()),
+                            ProjetForm::getProjectDetailSection(),
+                            ProjetForm::getFinanceSection(),
                         ]),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
 
@@ -243,5 +247,30 @@ BLADE
     //    public function render(): View{
     //        return view('livewire.registration-form');
     //    }
+
+
+
+    public function getAfficheAndLogoFieldForRegisterForm()
+    {
+        return [
+            FileUpload::make('logo')
+                ->preserveFilenames()
+                ->disk('public')
+
+                ->directory(function (Get $get, $operation) {
+
+                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae).'/'.'Livrable_projet/'.$get('nom').'_'.$get('prenom');
+                })
+                ->visibility('public')
+                ->columns(1),
+            FileUpload::make('affiche')
+                ->preserveFilenames()
+                ->disk('public')
+                ->directory(fn (Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae).'/'.'Livrable_projet/'.$get('nom').'_'.$get('prenom'))
+                ->visibility('public')
+                ->columns(1),
+        ];
+    }
+
 
 }

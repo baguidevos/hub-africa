@@ -21,7 +21,7 @@ class SaesTable
                     ->searchable(),
                 TextColumn::make('nom_universite')
                     ->searchable(),
-                TextColumn::make('email')
+                TextColumn::make('email_sae')
                     ->label('Email address')
                     ->searchable(),
                 ImageColumn::make('logo')

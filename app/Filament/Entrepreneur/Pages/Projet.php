@@ -5,10 +5,11 @@ namespace App\Filament\Entrepreneur\Pages;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
+use App\Models\Entrepreneur;
 use App\Models\Projet as ModelsProjet;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -16,10 +17,11 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Auth;
 use UnitEnum;
+use Illuminate\Support\Str;
+
 
 class Projet extends Page
 {
-
     use AccessEntrepreneurResourceTrait;
 
     protected string $view = 'filament.entrepreneur.pages.pojet';
@@ -31,12 +33,12 @@ class Projet extends Page
 
     public ModelsProjet $projet;
 
+    public Entrepreneur $entrepreneur;
+
     /**
      * @var array<string, mixed> | null
      */
     public ?array $data = [];
-
-
 
     protected function getHeaderActions(): array
     {
@@ -65,7 +67,13 @@ class Projet extends Page
 
     public function form(Schema $schema): Schema
     {
-        return ProjetForm::configure($schema)
+        return $schema
+            ->components([
+                ProjetForm::getTitleAndFilesSection($this->getAfficheAndLogoFieldForEntrepreneurPanel()),
+                ProjetForm::getProjectDetailSection(),
+                ProjetForm::getFinanceSection(),
+                $this->getFormActions()
+            ])
             ->record($this->projet)
             ->statePath('data');
     }
@@ -95,10 +103,22 @@ class Projet extends Page
             ->send();
     }
 
+
+     protected function getFormActions()
+    {
+        return
+            Action::make('save')
+                ->label('Enrégistrer')
+                ->icon(Heroicon::OutlinedDocumentCheck)
+                ->submit('save');
+    }
+
     public function getRecord(): ?ModelsProjet
     {
+        $this->entrepreneur = Auth::guard('entrepreneur')->user();
+
         return ModelsProjet::query()
-            ->where('entrepreneur_id', Auth::guard('entrepreneur')->user()->id)
+            ->where('entrepreneur_id', $this->entrepreneur->id)
             ->first();
     }
 
@@ -110,5 +130,25 @@ class Projet extends Page
             // ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state))
             ->columnSpanFull()
             ->markdown();
+    }
+
+    public function getAfficheAndLogoFieldForEntrepreneurPanel()
+    {
+        $sae_name = Auth::user()->sae?->nom_sae;
+
+        return [
+            FileUpload::make('logo')
+                ->preserveFilenames()
+                ->disk('public')
+                ->directory(Str::slug($sae_name).'/'.'Livrable_projet/'.$this->entrepreneur->nom_complet)
+                ->visibility('public')
+                ->columns(1),
+            FileUpload::make('affiche')
+                ->preserveFilenames()
+                ->disk('public')
+                ->directory(Str::slug($sae_name).'/'.'Livrable_projet/'.$this->entrepreneur->nom_complet)
+                ->visibility('public')
+                ->columns(1),
+        ];
     }
 }

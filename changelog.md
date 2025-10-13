@@ -1,3 +1,89 @@
+## [Non publié] - 2025-10-13
+
+### Refactorisation Majeure & Améliorations
+
+Cette mise à jour apporte une refactorisation significative de plusieurs ressources clés de l'application, ainsi que des améliorations majeures de l'interface utilisateur et des fonctionnalités.
+
+### Supprimé
+
+-   **Ressource `BusinessPlan` :** L'ensemble de la fonctionnalité de gestion des business plans a été supprimé, y compris les ressources, pages, schémas et tables associés.
+
+### Modifié
+
+-   **Gestion des Utilisateurs (`UserResource`) :**
+    -   **Vue détaillée (`UserInfolist`) :** Refonte complète pour offrir une vue à 360 degrés du profil utilisateur, incluant les informations personnelles, le statut du compte, le rôle, et les statistiques d'activité.
+    -   **Tableau des utilisateurs (`UsersTable`) :**
+        -   Amélioration de l'affichage avec des colonnes plus claires, des badges et des icônes.
+        -   Ajout de filtres avancés par type d'utilisateur, SAE, statut, profession, etc.
+        -   Introduction d'actions rapides pour **activer/désactiver**, **approuver/désapprouver** et **suspendre** les comptes utilisateurs directement depuis la table.
+    -   Nettoyage du code en supprimant `AccessResourceTrait` et la gestion de la suppression douce (`SoftDeletingScope`).
+
+-   **Gestion des Projets (`ProjetResource`) :**
+    -   **Vue détaillée (`ProjetInfolist`) :** Refonte majeure pour une présentation structurée du projet, incluant les informations générales, les visuels (logo et affiche), les détails de l'entrepreneur, et l'état d'avancement.
+    -   **Tableau des projets (`ProjetsTable`) :**
+        -   Amélioration de l'affichage avec des colonnes mieux organisées, des badges de couleur pour les statuts, et une meilleure mise en forme des données.
+        -   Ajout de **groupements** par domaine, étape, niveau d'accompagnement, et statut de financement.
+        -   Ajout de filtres avancés, notamment sur les montants levés.
+    -   **Formulaires (`ProjetForm`) :**
+        -   La logique de création et d'édition de projet a été rendue modulaire et réutilisable.
+        -   La gestion des téléversements de fichiers (logo, affiche) est maintenant consciente du contexte (création, édition) et du rôle de l'utilisateur (admin, coach, entrepreneur) pour un stockage plus organisé.
+    -   **Liste des projets (`ListProjets`) :** Ajout d'onglets de filtrage rapide par étape de projet (Idéation, Validation, etc.) avec des requêtes optimisées pour de meilleures performances.
+
+-   **Gestion des Entrepreneurs (`EntrepreneurResource`) :**
+    -   **Vue détaillée (`EntrepreneurInfolist`) :** Refonte de l'affichage pour une présentation plus riche et structurée des informations de l'entrepreneur.
+    -   **Tableau des entrepreneurs (`EntrepreneursTable`) :**
+        -   Ajout de groupes de colonnes pour une meilleure lisibilité.
+        -   Affichage des logos du SAE et du projet.
+        -   Groupement par défaut par SAE.
+
+-   **Gestion des SAEs (`SaeResource`) :**
+    -   **Vue détaillée (`SaeInfolist`) :** Amélioration significative de la page de détails pour inclure des statistiques clés (nombre d'entrepreneurs, projets actifs, montants levés).
+
+-   **Modèles Eloquent :**
+    -   **`Projet` :**
+        -   Ajout des accesseurs `logo_url` and `affiche_url` pour un accès simplifié aux URLs des fichiers.
+        -   Mise en place d'un observateur pour **supprimer automatiquement les anciens fichiers** du stockage lors de la mise à jour ou de la suppression d'un projet, garantissant ainsi la propreté du système de fichiers.
+    -   **`Entrepreneur` :** L'attribut `nom_complet` utilise maintenant un `_` comme séparateur pour une meilleure cohérence dans le nommage des fichiers.
+
+-   **Vues et Composants :**
+    -   **`projet_table_vue.blade.php` :** Utilise maintenant les nouveaux accesseurs `logo_url` et `affiche_url`.
+    -   **`LivrableProjets` :** Amélioration de la logique de téléchargement et de suppression des livrables.
+
+# Journal des modifications
+
+## [Non publié] - 2025-10-11
+
+### Ajouté
+- **Route pour créer un admin:** Ajout d'une route `seed_admin` pour faciliter la création d'un utilisateur administrateur.
+- **Pages d'erreur personnalisées:** Ajout de vues pour les erreurs 403, 404 et 500.
+
+### Modifié
+- **Contrôle d'accès:** Remplacement de `AccessResourceTrait` par `AccessEntrepreneurResourceTrait` pour un contrôle plus fin des accès au panel Entrepreneur.
+- **Modèle User:** Ajout de plusieurs méthodes utilitaires (`isAdmin`, `isCoach`, `isApproved`, etc.) pour simplifier la logique liée aux rôles et statuts des utilisateurs.
+- **Panels Filament:**
+    - **Coachs:** Affichage du type d'utilisateur dans le menu.
+    - **SAEs:** Affichage conditionnel du composant "Type Sae" dans la barre de navigation.
+- **Composants d'interface:**
+    - Mise à jour de `TypeSaeComponent` pour un affichage conditionnel.
+    - Activation du composant `type_user.blade.php` pour afficher le type d'utilisateur.
+- **Documentation:** Mise à jour du fichier `readme2.md`.
+
+**Message de commit associé :**
+**Titre :** `feat: Enhanced access control, user roles, and UI improvements`
+
+**Description :**
+```
+This commit introduces several improvements to the application:
+
+- **Refactored Access Control:** Implemented a more specific `AccessEntrepreneurResourceTrait` for better access control in the Entrepreneur panel.
+- **Enhanced User Model:** Added helper methods to the `User` model to easily check user roles and status (e-g, `isAdmin()`, `isCoach()`, `isApproved()`).
+- **Improved UI:**
+    - Display user type in the coach panel.
+    - Conditionally render the "Type Sae" component based on the user's panel.
+    - Added custom error pages for a better user experience.
+- **Admin Seeder:** Added a new route to easily seed an admin user in new environments.
+```
+
 **Titre :** `feat: Refonte des formulaires et ajout des accompagnements actifs`
 
 **Description :**

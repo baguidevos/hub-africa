@@ -80,7 +80,7 @@ class LivrableProjetsTable
                     ->tooltip('Télécharger')
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->url(fn($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
+                    ->action(fn($record) => Storage::disk('public')->download($record->chemin_livrable)),
                 DeleteAction::make()
                     ->hiddenLabel()
                     ->button()
