@@ -1,5 +1,28 @@
 ## [Non publié] - 2025-10-14
 
+### feat: Refactorisation du téléversement de fichiers et amélioration de l'UX
+
+#### ✨ Améliorations et Nouvelles Fonctionnalités
+
+- **Refactorisation de l'Upload de Fichiers :**
+  - Introduction d'une nouvelle classe `GlobalFunctions` (`app/Helper/GlobalFunctions.php`) pour centraliser la logique de génération des chemins de sauvegarde pour les livrables des entrepreneurs.
+  - Ajout d'une méthode `getFileUploadComponent` dans le helper `CompoenentHelper` pour standardiser et réutiliser le composant `FileUpload` de Filament à travers l'application.
+  - Mise à jour des formulaires de soumission de livrables (`ProjetsTable.php` et `LivrableProjetForm.php`) pour utiliser ces nouveaux helpers, réduisant ainsi la duplication de code et améliorant la maintenabilité.
+
+- **Amélioration du Téléchargement des Fichiers :**
+  - L'action de téléchargement des livrables utilise désormais `Storage::download()` pour plus de simplicité et de cohérence, remplaçant les anciennes méthodes (`temporaryUrl` ou `disk()->download()`).
+
+- **Expérience Utilisateur (UX) :**
+  - Lors de la soumission d'un livrable, si aucun fichier n'est attaché, une notification d'erreur claire est maintenant affichée à l'utilisateur et le formulaire reste ouvert pour permettre une nouvelle tentative.
+
+#### 🧹 Nettoyage et Qualité du Code
+
+- **Nettoyage du Code :**
+  - Suppression de nombreuses déclarations `use` inutilisées à travers plusieurs fichiers (`DataGroup.php`, `Entrepreneurs.php`, `DataGroupDetailProjet.php`).
+  - Harmonisation du style de code, incluant la correction de l'indentation et l'utilisation de guillemets simples pour les chaînes de caractères.
+  - Suppression de code commenté qui n'était plus pertinent.
+
+
 ### Modification du registerform pour les SAEs
 
 L'ancienne fonctionnement ne prennait pas en compte les responsables qui s'inscrivent en choisisant une sae dejà disponible. Correction en ajoutant cette partie.
