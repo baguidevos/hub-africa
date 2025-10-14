@@ -174,55 +174,97 @@ Js
      */
     public function create()
     {
+        // TODO: créer une fonction séparée pour créer le compte si sae choisi
         $data = $this->form->getState();
 
-        if (! isset($data['logo'])) {
+        if (isset($data['sae'])) {
 
-            // Notif pour erreur
-            Notification::make('erreur_fichier_manquant')
-                ->title('Fichier manquant')
-                ->body('Votre fichier manque, rechoisir le fichier')
-                ->icon(Heroicon::ExclamationTriangle)
-                ->iconColor('danger')
-                ->iconSize(IconSize::ExtraLarge)
-                ->color('danger')
-                ->send();
+            // dd($data);
 
-            return;
+            $user = DB::transaction(function () use ($data): ?Model {
+
+                $sae = Sae::find($data['sae']);
+
+                if (! $sae) {
+                    // Notif pour erreur
+                    Notification::make('erreur_sae_inexistant')
+                        ->title('Sae inexistant')
+                        ->body('Le sae choisi n\'existe pas, veuillez choisir un sae dans la liste ou créer votre sae')
+                        ->icon(Heroicon::ExclamationTriangle)
+                        ->iconColor('danger')
+                        ->iconSize(IconSize::ExtraLarge)
+                        ->color('danger')
+                        ->send();
+
+                    return null;
+                }
+
+                $user = $this->createUser($data, $sae);
+
+                event(new Registered($user));
+
+                Filament::auth()->login($user);
+
+                Notification::make('enregistrement')
+                    ->title('Enrégistrement effectué')
+                    ->body('Votre compte a été créer avec succès')
+                    ->success()
+                    ->sendToDatabase(Auth::user());
+
+                return $user;
+            });
+
+        } else {
+
+            if (! isset($data['logo'])) {
+
+                // Notif pour erreur
+                Notification::make('erreur_fichier_manquant')
+                    ->title('Fichier manquant')
+                    ->body('Votre fichier manque, rechoisir le fichier')
+                    ->icon(Heroicon::ExclamationTriangle)
+                    ->iconColor('danger')
+                    ->iconSize(IconSize::ExtraLarge)
+                    ->color('danger')
+                    ->send();
+
+                return;
+            }
+
+            $user = DB::transaction(function () use ($data): ?Model {
+
+                // dd($this->data);
+
+                $sae = $this->createSae($data);
+
+                $sae->typeSaes()->attach($data['type_sae_id']);
+
+                $user = $this->createUser($data, $sae);
+
+                //            $this->createPersona($data, $user, $sae);
+
+                event(new Registered($user));
+
+                Filament::auth()->login($user);
+
+                // Notification::make()
+                //     ->title('Responsa')
+                //     ->body('cool')
+                //     ->success()
+                //     ->sendToDatabase(Auth::user());
+
+                Notification::make('enregistrement')
+                    ->title('Enrégistrement effectué')
+                    ->body('Votre compte a été créer avec succès')
+                    ->success()
+                    ->sendToDatabase(Auth::user());
+
+                //            $this->form->model($user)->saveRelationships();
+
+                return $user;
+            });
+
         }
-
-        $user = DB::transaction(function () use ($data): ?Model {
-
-            // dd($this->data);
-
-            $sae = $this->createSae($data);
-
-            $sae->typeSaes()->attach($data['type_sae']);
-
-            $user = $this->createUser($data, $sae);
-
-            //            $this->createPersona($data, $user, $sae);
-
-            event(new Registered($user));
-
-            Filament::auth()->login($user);
-
-            // Notification::make()
-            //     ->title('Responsa')
-            //     ->body('cool')
-            //     ->success()
-            //     ->sendToDatabase(Auth::user());
-
-            Notification::make('enregistrement')
-                ->title('Enrégistrement effectué')
-                ->body('Votre compte a été créer avec succès')
-                ->success()
-                ->sendToDatabase(Auth::user());
-
-            //            $this->form->model($user)->saveRelationships();
-
-            return $user;
-        });
 
         if (! $user) {
             // Stoppe le processus (par exemple en empêchant la redirection)
@@ -371,8 +413,8 @@ Js
                     ->placeholder('Nom du SAE')
                     ->required()
                     ->columns(1),
-                Select::make('type_sae')
-                ->relationship('typeSaes','libelle')
+                Select::make('type_sae_id')
+                // ->relationship('typeSaes','libelle')
                     ->placeholder('Selection type de SAE')
                     ->label('Choisir le type de sae')
                     ->multiple()

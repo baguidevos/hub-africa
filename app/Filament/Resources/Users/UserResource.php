@@ -9,6 +9,7 @@ use App\Filament\Resources\Users\Pages\ViewUser;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Schemas\UserInfolist;
 use App\Filament\Resources\Users\Tables\UsersTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\User;
 use App\Services\AuthServices;
 use BackedEnum;
@@ -21,6 +22,8 @@ use UnitEnum;
 
 class UserResource extends Resource
 {
+
+    use AccessResourceTrait;
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;

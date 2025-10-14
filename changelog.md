@@ -1,5 +1,12 @@
 ## [Non publié] - 2025-10-14
 
+### Modification du registerform pour les SAEs
+
+L'ancienne fonctionnement ne prennait pas en compte les responsables qui s'inscrivent en choisisant une sae dejà disponible. Correction en ajoutant cette partie.
+
+
+## [Non publié] - 2025-10-14
+
 ### Ajout de nouvelles fonctionnalités majeures
 
 Cette mise à jour introduit plusieurs nouvelles fonctionnalités majeures visant à enrichir la plateforme, notamment un système de blog complet, la gestion d'événements et un profil utilisateur amélioré.

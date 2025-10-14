@@ -42,3 +42,4 @@
 - [x] afficher les users côté saes et permettre la désactivation et implémenter la logique pour retourner le responsable actuelle d'une structure et une page pour afficher les sats d'un sae
 - [ ] Doit faire des enums pour etape de projet
 - [ ] Infolist pour page de vue accompagnement actif
+- [ ] Désactiver bouton joindre livrable s'il n'as pas accompagnement ou n'est accepté null part
