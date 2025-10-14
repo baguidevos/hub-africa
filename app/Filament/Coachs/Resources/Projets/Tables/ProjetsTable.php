@@ -2,6 +2,8 @@
 
 namespace App\Filament\Coachs\Resources\Projets\Tables;
 
+use App\Helper\CompoenentHelper;
+use App\Helper\GlobalFunctions;
 use App\Helper\NotificationHelper;
 use App\Models\LivrableProjet;
 use App\Models\Projet;
@@ -67,41 +69,41 @@ class ProjetsTable
                                     TextInput::make('lien_drive')
                                         ->nullable(),
                                 ]),
-                            FileUpload::make('chemin_livrable')
-                                ->label('Livrable')
-                                ->required()
-                                ->live()
-                                ->disk('public')
-                                ->visibility('public')
-                                ->preserveFilenames()
-                                ->moveFiles()
-                                // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
-                                ->directory(
-                                    function (?Model $record) {
-                                        // dd($record->entrepreneur);
-                                        if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
-                                            $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                            return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
-                                        }
-                                    }
-                                )
+                            CompoenentHelper::getFileUploadComponent(
+                                fieldName: 'chemin_livrable',
+                                directory: fn ($record) => GlobalFunctions::getEntrepreneurLivrablePathSaeAndCoachSide()($record->entrepreneur), disk: 'public')
+                                ->live()
+                                ->required()
+                                ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
                                 ->columnSpanFull(),
-                            //                TextInput::make('text_du_lien')
-                            //                ->nullable(),
+                            // FileUpload::make('chemin_livrable')
+                            //     ->label('Livrable')
+                            //     ->required()
+                            //     ->live()
+                            //     ->disk('public')
+                            //     ->visibility('public')
+                            //     ->preserveFilenames()
+                            //     ->moveFiles()
+                            //     // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
+                            //     ->directory(
+                            //         function (?Model $record) {
+                            //             // dd($record->entrepreneur);
+                            //             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
+                            //                 $nom_sae = Auth::user()->sae?->nom_sae;
+
+                            //                 return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
+                            //             }
+                            //         }
+                            //     )
+                            //     ->columnSpanFull(),
+                            // //                TextInput::make('text_du_lien')
+                            // //                ->nullable(),
                         ]
                     )->action(function (array $data, Action $action, ?Model $record) {
 
                         if (isset($data['chemin_livrable'])) {
                             $dernier_element = explode('/', $data['chemin_livrable']);
-
-                            // $livrable = LivrableProjet::create([
-                            //     'chemin_livrable' => $data['chemin_livrable'],
-                            //     'lien_drive' => $data['chemin_livrable'],
-                            //     'type_livrable_entrepreneur_id' => $data['chemin_livrable'],
-                            //     'titre_livrable' => end($dernier_element)
-                            // ]);
-
                             /**
                              * @var Projet
                              */
@@ -110,36 +112,34 @@ class ProjetsTable
                                 'chemin_livrable' => $data['chemin_livrable'],
                                 'lien_drive' => $data['lien_drive'],
                                 'type_livrable_entrepreneur_id' => $data['type_livrable_entrepreneur_id'],
-                                'text_du_lien' => end($dernier_element)
+                                'text_du_lien' => end($dernier_element),
                             ]);
-                            // dd($data, $record, );
 
                             NotificationHelper::displayNotification(
                                 'Soumission livrable',
-                                "Le livrable a été soumis avec succès",
+                                'Le livrable a été soumis avec succès',
                                 Heroicon::CheckCircle,
                                 'success'
                             )->iconSize(IconSize::TwoExtraLarge);
                         }
 
-                        if(!isset($data['chemin_livrable']))
-                        {
+                        if (! isset($data['chemin_livrable'])) {
 
                             // le content du modal lors de l'erreur (bug)
-                            $action->modalContent(Html::make("Erreur"));
+                            $action->modalContent(Html::make('Erreur'));
 
                             // Notif pour erreur
                             Notification::make('erreur_fichier_manquant')
-                            ->title('Fichier manquant')
-                            ->body("Votre fichier manque, rechoisir le fichier")
-                            ->icon(Heroicon::ExclamationTriangle)
-                            ->iconColor("danger")
-                            ->iconSize(IconSize::ExtraLarge)
-                            ->color('danger')
-                            ->send();
+                                ->title('Fichier manquant')
+                                ->body('Votre fichier manque, rechoisir le fichier')
+                                ->icon(Heroicon::ExclamationTriangle)
+                                ->iconColor('danger')
+                                ->iconSize(IconSize::ExtraLarge)
+                                ->color('danger')
+                                ->send();
 
-                            //Arrêt sans fermer le modal
-                            throw new Halt();
+                            // Arrêt sans fermer le modal
+                            throw new Halt;
                         }
 
                     }),
