@@ -49,8 +49,8 @@ class PostCategoryResource extends Resource
     {
         return [
             'index' => ListPostCategories::route('/'),
-            'create' => CreatePostCategory::route('/create'),
-            'edit' => EditPostCategory::route('/{record}/edit'),
+//            'create' => CreatePostCategory::route('/create'),
+//            'edit' => EditPostCategory::route('/{record}/edit'),
         ];
     }
 }

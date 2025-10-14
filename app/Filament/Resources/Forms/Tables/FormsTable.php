@@ -40,12 +40,11 @@ class FormsTable
 
                 TextColumn::make('fields_count')
                     ->label('Nb champs')
-                    ->getStateUsing(fn (Form $record) => count($record->fields_definition ?? []))
                     ->alignCenter(),
 
                 TextColumn::make('responses_count')
+                    ->counts('responses')
                     ->label('Réponses')
-                    ->getStateUsing(fn (Form $record) => $record->responses()->count())
                     ->alignCenter()
                     ->sortable(),
 

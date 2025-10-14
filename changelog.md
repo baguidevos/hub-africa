@@ -1,3 +1,39 @@
+## [Non publié] - 2025-10-14
+
+### Ajout de nouvelles fonctionnalités majeures
+
+Cette mise à jour introduit plusieurs nouvelles fonctionnalités majeures visant à enrichir la plateforme, notamment un système de blog complet, la gestion d'événements et un profil utilisateur amélioré.
+
+### Ajouté
+
+-   **Fonctionnalité de Blog :**
+    -   Mise en place d'un nouveau cluster "Blog" dans le panneau d'administration.
+    -   Ajout des ressources pour la gestion des **Articles** (`Posts`), des **Catégories d'articles** (`PostCategories`), et des **Tags**.
+    -   Création des actions, formulaires, tables et pages nécessaires pour une gestion complète du contenu du blog.
+    -   Ajout des migrations de base de données pour les `tags` et la table de liaison `post_tag`.
+
+-   **Gestion d'Événements :**
+    -   Introduction d'un nouveau cluster "Événement" pour la gestion des événements.
+    -   Ajout des ressources pour les **Événements**, **Activités** et **Participants**.
+
+-   **Profil Utilisateur :**
+    -   Création d'un nouveau cluster "Profil" dans le panneau d'administration, offrant des pages pour la gestion du compte, du mot de passe et d'autres informations.
+
+-   **Actions et Services :**
+    -   Ajout de `Create/Update` Actions pour les `Activites`, `PostCategories` et `Tags` pour encapsuler la logique métier.
+    -   Création d'un `AuthServices` pour gérer la logique d'authentification.
+
+### Modifié
+
+-   **Intégration et Raffinement :**
+    -   De nombreuses ressources et pages existantes ont été modifiées pour intégrer ces nouvelles fonctionnalités de manière transparente.
+    -   Les fournisseurs de panels (`AdminPanelProvider`, `CoachsPanelProvider`, `SaesPanelProvider`) ont été mis à jour pour inclure les nouvelles ressources et clusters.
+-   **Routes :** Le fichier `routes/web.php` a été modifié pour accommoder les nouvelles fonctionnalités.
+
+### Supprimé
+
+-   Le fichier `resources/images/logo.png` a été supprimé du projet.
+
 ## [Non publié] - 2025-10-13
 
 ### Refactorisation Majeure & Améliorations

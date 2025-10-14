@@ -24,7 +24,7 @@ class EditForm extends EditRecord
            Action::make('preview')
                 ->label('Aperçu du formulaire')
                 ->icon('heroicon-m-eye')
-                ->url(fn() => route('forms.show', $this->getRecord()->uuid))
+                ->url(fn() => FormResource::getUrl('view',  ['record' => $this->getRecord()->uuid]))
                 ->openUrlInNewTab(),
 
            DeleteAction::make(),

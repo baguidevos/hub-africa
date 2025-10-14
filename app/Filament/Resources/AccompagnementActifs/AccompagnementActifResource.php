@@ -10,11 +10,13 @@ use App\Filament\Resources\AccompagnementActifs\Schemas\AccompagnementActifForm;
 use App\Filament\Resources\AccompagnementActifs\Schemas\AccompagnementActifInfolist;
 use App\Filament\Resources\AccompagnementActifs\Tables\AccompagnementActifsTable;
 use App\Models\AccompagnementActif;
+use App\Services\AuthServices;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
@@ -53,9 +55,14 @@ class AccompagnementActifResource extends Resource
     {
         return [
             'index' => ListAccompagnementActifs::route('/'),
-            'create' => CreateAccompagnementActif::route('/create'),
+//            'create' => CreateAccompagnementActif::route('/create'),
             'view' => ViewAccompagnementActif::route('/{record}'),
             'edit' => EditAccompagnementActif::route('/{record}/edit'),
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->whereBelongsTo(AuthServices::AuthUserSae(), 'sae');
     }
 }

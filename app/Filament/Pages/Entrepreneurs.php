@@ -36,12 +36,14 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
     use InteractsWithSchemas;
     use AccessResourceTrait;
 
-    protected ?string $heading = "Entrepreneurs";
+    protected ?string $heading = "Entrepreneurs Accompagnés";
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::User;
     protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Users;
 
+    protected static ?string $navigationLabel = 'Entrepreneurs Accompagnés';
     protected static string | \UnitEnum | null $navigationGroup = 'Gestion de projets';
+    protected static ?string $slug = "entrepreneurs-accompagnes";
 
 
 

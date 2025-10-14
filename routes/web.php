@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
-// Route::get('/', function () {
-//     return Inertia::render('welcome');
-// })->name('home');
+Route::get('/', function () {
+    return Inertia::render('welcome');
+})->name('home');
 Route::get('seed_admin', function () {
 
     if (TypeUser::count() == 0 || Sae::count() == 0) {
@@ -45,7 +45,7 @@ Route::get('seed_admin', function () {
     return 'Admin user created';
 });
 
-Route::get('/', function () {
+Route::get('/landing', function () {
     return Inertia::render('landing-page');
 })->name('landing');
 

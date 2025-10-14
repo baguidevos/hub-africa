@@ -19,6 +19,7 @@ class EntrepreneursTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 ColumnGroup::make('S.A.E.', [
                     TextColumn::make('sae.nom_sae')

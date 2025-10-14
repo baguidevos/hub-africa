@@ -5,6 +5,10 @@
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../resources/views/**/*';
 
+.fi-main{
+    --container-7xl : 90rem;
+}
+
 /* Styles complémentaires pour l'affichage des projets */
 
 /* Animation pour les transitions de tabs */

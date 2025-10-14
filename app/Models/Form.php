@@ -108,10 +108,10 @@ class Form extends Model
     /**
      * Récupérer le nombre de réponses
      */
-    public function getResponsesCountAttribute(): int
-    {
-        return $this->responses()->count();
-    }
+//    public function getResponsesCountAttribute(): int
+//    {
+//        return $this->responses()->count();
+//    }
 
     // =====================
     // MÉTHODES UTILITAIRES

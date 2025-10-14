@@ -3,6 +3,7 @@
 namespace App\Filament\Clusters\Blog\Resources\Posts\Pages;
 
 use App\Filament\Clusters\Blog\Resources\Posts\PostResource;
+use App\Services\AuthServices;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -15,5 +16,13 @@ class EditPost extends EditRecord
         return [
             DeleteAction::make(),
         ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $user = AuthServices::AuthUser();
+        $data['user_id'] = $user->id;
+        $data['sae_id'] = $user->sae->id;
+        return $data;
     }
 }

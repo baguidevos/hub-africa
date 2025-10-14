@@ -26,10 +26,22 @@ class AccompagnementActif extends Model
         'statut' => 'string'
     ];
 
-    // Relations
+    /**
+     * ==============
+     * Realtioions
+     * ==============
+     */
+    /**
+     * @return BelongsTo
+     */
     public function entrepreneur(): BelongsTo
     {
         return $this->belongsTo(Entrepreneur::class);
+    }
+
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
     }
 
     public function programmeAccompagnement(): BelongsTo
@@ -37,7 +49,9 @@ class AccompagnementActif extends Model
         return $this->belongsTo(ProgrammeAccompagnement::class);
     }
 
-    // Scopes
+    //====================
+    //       Scopes     //
+    //====================
     public function scopeEnCours($query)
     {
         return $query->where('statut', StatutAccompagnementActifEnum::En_Cours->value)
@@ -55,7 +69,11 @@ class AccompagnementActif extends Model
         return $query->where('entrepreneur_id', $entrepreneurId);
     }
 
-    // Méthodes de logique métier
+    /**
+     * **************************
+     * Méthodes de logique métier
+     * **************************
+     */
     public function estEnCours(): bool
     {
         return $this->statut === StatutAccompagnementActifEnum::En_Cours->value && is_null($this->date_fin_reelle);

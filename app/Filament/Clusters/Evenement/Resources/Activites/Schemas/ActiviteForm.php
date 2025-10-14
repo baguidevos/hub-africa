@@ -26,8 +26,10 @@ class ActiviteForm
                         RichEditor::make('description')
                             ->columnSpanFull(),
                         DateTimePicker::make('date_debut')
+                            ->native(false)
                             ->required(),
-                        DateTimePicker::make('date_fin'),
+                        DateTimePicker::make('date_fin')
+                        ->native(false),
                         TextInput::make('lieu')
                             ->maxLength(255),
                     ])

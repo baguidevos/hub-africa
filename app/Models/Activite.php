@@ -17,6 +17,7 @@ class Activite extends Model
         'date_debut',
         'date_fin',
         'lieu',
+        'sae_id'
     ];
 
     protected $casts = [
@@ -27,5 +28,9 @@ class Activite extends Model
     public function evenement(): BelongsTo
     {
         return $this->belongsTo(Evenement::class);
+    }
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
     }
 }

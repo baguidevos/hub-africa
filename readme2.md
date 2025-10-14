@@ -7,9 +7,9 @@
 - revoir les disks de mes fileUpload
 
 
-[ ] Urgent, n'associer aucun formulaire a un programme
-[ ] C'est l'entrepreneur qui est accompagné et non le projet
-[ ] Lorsqu'il choisit un programme, il doit remplir le formulaire du programme (ou soit charger le formulaire existant)
+-[ ] Urgent, n'associer aucun formulaire a un programme
+-[ ] C'est l'entrepreneur qui est accompagné et non le projet
+-[ ] Lorsqu'il choisit un programme, il doit remplir le formulaire du programme (ou soit charger le formulaire existant)
 
 - Les documents blogs, entrepreneur et documents sae, meilleur structure a respecter
 
@@ -39,5 +39,6 @@
 - [x] Ajout page de modification des infos du saes
 - [x] Créer des pages d'erreu, 403, 404, 500 
 - [ ] Revoir les affichages des données séparément côté de tous les panels (Fors, formsresponse, Accompagements Actifs)
-- [ ] afficher les users côté saes et permettre la désactivation et implémenter la logique pour retourner le responsable actuelle d'une structure et une page pour afficher les sats d'un sae
+- [x] afficher les users côté saes et permettre la désactivation et implémenter la logique pour retourner le responsable actuelle d'une structure et une page pour afficher les sats d'un sae
 - [ ] Doit faire des enums pour etape de projet
+- [ ] Infolist pour page de vue accompagnement actif

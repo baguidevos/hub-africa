@@ -2,6 +2,7 @@
 
 namespace App\Filament\Clusters\Evenement\Resources\Activites\Pages;
 
+use App\Actions\ActiviteActions\CreateActiviteAction;
 use App\Filament\Clusters\Evenement\Resources\Activites\ActiviteResource;
 use App\Filament\Clusters\Evenement\Resources\Activites\Schemas\ActiviteForm;
 use App\Models\Activite;
@@ -20,7 +21,7 @@ class ListActivites extends ListRecords
                 ->label('Ajouter une activité')
                 ->schema(fn(Schema $schema) => ActiviteForm::configure($schema))
                 ->action(function (array $data) {
-                    Activite::create($data);
+                    CreateActiviteAction::create($data);
                 }),
         ];
     }

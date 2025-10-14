@@ -33,6 +33,11 @@ class CoachsPanelProvider extends PanelProvider
             PanelsRenderHook::USER_MENU_BEFORE,
             fn () => view('components.type_user'),
         );
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+            fn (): string => Blade::render('<livewire:type-sae-component />'),
+        );
         return $panel
             ->id('coachs')
             ->path('coachs')
