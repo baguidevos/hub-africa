@@ -35,7 +35,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Facades\DB;
 
 class DemandeAccompagnementsTable
@@ -175,16 +175,16 @@ class DemandeAccompagnementsTable
                             ->label('Donnez une note au projet'),
                         // ]),
                         Textarea::make('observations')
-                            ->belowContent(TextEntry::make('observations')->state('**Vos Observations sur le projet**')->color(Color::Red)->hiddenLabel()->markdown())
+                            ->belowContent(TextEntry::make('observations')->state('**Vos Observations sur le projet**')->color(Color::Red)->hiddenLabel()->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state)))
                             ->columnSpanFull(),
 
                         RichEditor::make('actions_correctives')
-                            ->belowContent(TextEntry::make('actions_correctives')->state("**Ce qu'il faut revoir**")->color(Color::Red)->hiddenLabel()->markdown())
+                            ->belowContent(TextEntry::make('actions_correctives')->state("**Ce qu'il faut revoir**")->color(Color::Red)->hiddenLabel()->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state)))
                             ->label('Ce qu\'il faut améliorer')
                             ->required(),
 
                         RichEditor::make('feedback')
-                            ->belowContent(TextEntry::make('feedback')->state("**Ce feedback sera envoyé à l'entrepreneur!**")->color(Color::Red)->hiddenLabel()->markdown())
+                            ->belowContent(TextEntry::make('feedback')->state("**Ce feedback sera envoyé à l'entrepreneur!**")->color(Color::Red)->hiddenLabel()->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state)))
                             ->label('Donnez votre feedback')
                             ->required(),
                     ]),

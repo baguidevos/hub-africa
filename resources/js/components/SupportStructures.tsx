@@ -174,9 +174,10 @@ export default function SupportStructures() {
                                 </div>
                                 
                                 {/* Description */}
-                                <p className="text-sm text-gray-600 leading-relaxed mb-6 line-clamp-3">
-                                    {structure.description}
-                                </p>
+                                <div 
+                                    className="text-sm text-gray-600 leading-relaxed mb-6 line-clamp-3"
+                                    dangerouslySetInnerHTML={{ __html: structure.description }}
+                                />
                                 
                                 {/* Tags modernes */}
                                 <div className="flex flex-wrap gap-2 mb-6">

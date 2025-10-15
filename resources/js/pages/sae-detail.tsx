@@ -49,7 +49,10 @@ const InfoCard = ({ title, content, icon }: { title: string, content: string, ic
             </div>
             <h3 className="text-xl font-poppins-bold text-gray-900">{title}</h3>
         </div>
-        <p className="text-gray-700 leading-relaxed">{content}</p>
+        <div 
+            className="text-gray-700 leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: content }}
+        />
     </div>
 );
 
@@ -69,9 +72,10 @@ const ProjectCard = ({ projet }: { projet: SaeDetailData['projets'][0] }) => (
                 </div>
             </div>
             
-            <p className="text-gray-600 mb-4 line-clamp-3 leading-relaxed text-sm">
-                {projet.description}
-            </p>
+            <div 
+                className="text-gray-600 mb-4 line-clamp-3 leading-relaxed text-sm"
+                dangerouslySetInnerHTML={{ __html: projet.description }}
+            />
             
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center">
@@ -303,7 +307,10 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </div>
                                         <h3 className="text-lg font-poppins-bold text-gray-900">Services</h3>
                                     </div>
-                                    <p className="text-gray-700 leading-relaxed text-sm">{sae.services}</p>
+                                    <div 
+                                        className="text-gray-700 leading-relaxed text-sm"
+                                        dangerouslySetInnerHTML={{ __html: sae.services }}
+                                    />
                                 </div>
 
                                 <div className="bg-white border border-gray-200 p-6">

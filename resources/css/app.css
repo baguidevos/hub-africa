@@ -290,3 +290,106 @@
         }
     }
 }
+
+/* Styles personnalisés pour les animations linéaires */
+.linear-animation {
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.smooth-transition {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Animation de compteur fluide */
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.counter-animation {
+    animation: countUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Animations linéaires pour les éléments flottants */
+@keyframes linearFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.linear-float {
+    animation: linearFloat 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Animation de pulsation linéaire */
+@keyframes linearPulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.02); opacity: 1; }
+}
+
+.linear-pulse {
+    animation: linearPulse 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Animation de dérive linéaire */
+@keyframes linearDrift {
+    0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+    25% { transform: translateX(6px) translateY(-6px) rotate(0.5deg); }
+    50% { transform: translateX(-3px) translateY(3px) rotate(-0.5deg); }
+    75% { transform: translateX(-6px) translateY(-3px) rotate(0.5deg); }
+}
+
+.linear-drift {
+    animation: linearDrift 12s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Animation de shimmer linéaire */
+@keyframes linearShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.linear-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background-size: 200% 100%;
+    animation: linearShimmer 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Optimisation des performances pour les animations */
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+/* Animation d'apparition progressive */
+@keyframes progressiveFadeIn {
+    0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+    50% { opacity: 0.7; transform: translateY(15px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.progressive-fade-in {
+    animation: progressiveFadeIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Animation de glissement horizontal */
+@keyframes slideInHorizontal {
+    0% { opacity: 0; transform: translateX(-40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-horizontal {
+    animation: slideInHorizontal 1.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Animation de glissement vertical */
+@keyframes slideInVertical {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-vertical {
+    animation: slideInVertical 1.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}

@@ -7,6 +7,7 @@ use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ViewEntry;
 use Filament\Schemas\Schema;
+use Illuminate\Support\HtmlString;
 
 class DemandeAccompagnementInfolist
 {
@@ -23,7 +24,7 @@ class DemandeAccompagnementInfolist
 
                     TextEntry::make('commentaire')
                     ->label('La demande')
-                    ->markdown()
+                    ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state))
                     ->extraAttributes(['class' => 'bg-white dark:bg-gray-800 rounded-lg shadow p-6 [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8'])
                     ->columnSpanFull(),
 

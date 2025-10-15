@@ -187,7 +187,10 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
                                     </div>
                                     <h2 className="text-2xl font-jakarta-bold text-gray-900">Description</h2>
                                 </div>
-                                <p className="text-gray-600 leading-relaxed text-lg">{projet.description}</p>
+                                <div 
+                                    className="text-gray-600 leading-relaxed text-lg"
+                                    dangerouslySetInnerHTML={{ __html: projet.description }}
+                                />
                             </div>
 
                             {/* Problématique */}
@@ -200,7 +203,10 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
                                     </div>
                                     <h2 className="text-2xl font-jakarta-bold text-gray-900">Problématique</h2>
                                 </div>
-                                <p className="text-gray-600 leading-relaxed text-lg">{projet.problematique}</p>
+                                <div 
+                                    className="text-gray-600 leading-relaxed text-lg"
+                                    dangerouslySetInnerHTML={{ __html: projet.problematique }}
+                                />
                             </div>
 
                             {/* Segments Clients */}
@@ -213,7 +219,10 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
                                     </div>
                                     <h2 className="text-2xl font-jakarta-bold text-gray-900">Segments Clients</h2>
                                 </div>
-                                <p className="text-gray-600 leading-relaxed text-lg">{projet.segments_clients}</p>
+                                <div 
+                                    className="text-gray-600 leading-relaxed text-lg"
+                                    dangerouslySetInnerHTML={{ __html: projet.segments_clients }}
+                                />
                             </div>
 
                             {/* Proposition de Valeur */}
@@ -226,7 +235,10 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
                                     </div>
                                     <h2 className="text-2xl font-jakarta-bold text-gray-900">Proposition de Valeur</h2>
                                 </div>
-                                <p className="text-gray-600 leading-relaxed text-lg">{projet.proposition_valeur}</p>
+                                <div 
+                                    className="text-gray-600 leading-relaxed text-lg"
+                                    dangerouslySetInnerHTML={{ __html: projet.proposition_valeur }}
+                                />
                             </div>
 
                             {/* Pitch Projet */}
@@ -239,7 +251,10 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
                                     </div>
                                     <h2 className="text-2xl font-jakarta-bold text-gray-900">Pitch Projet</h2>
                                 </div>
-                                <p className="text-gray-600 leading-relaxed text-lg">{projet.pitch_projet}</p>
+                                <div 
+                                    className="text-gray-600 leading-relaxed text-lg"
+                                    dangerouslySetInnerHTML={{ __html: projet.pitch_projet }}
+                                />
                             </div>
                         </div>
                     </div>

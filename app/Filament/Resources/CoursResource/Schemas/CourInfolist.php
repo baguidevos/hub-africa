@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
+use Illuminate\Support\HtmlString;
 
 class CourInfolist
 {
@@ -68,7 +69,7 @@ class CourInfolist
 
                         TextEntry::make('resume_du_cours')
                             ->columnSpanFull()
-                            ->markdown(),
+                            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state)),
                     ])->columns(2)
             ])
 
