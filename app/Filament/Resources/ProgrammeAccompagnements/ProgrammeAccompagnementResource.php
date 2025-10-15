@@ -167,6 +167,10 @@ class ProgrammeAccompagnementResource extends Resource
                 TextColumn::make('form.title')
                 ->label('Nom du formulaire'),
                 TextColumn::make('nom_du_programme'),
+                TextColumn::make('projets_count')
+                ->counts('projets')
+                ->badge()
+                ->label('Nombre de projets'),
 
                 TextColumn::make('fin_inscription')
                     ->date(),
