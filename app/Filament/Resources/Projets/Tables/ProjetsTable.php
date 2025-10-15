@@ -7,6 +7,7 @@ use App\Filament\Coachs\Resources\Projets\ProjetResource;
 use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
 use App\Helper\NotificationHelper;
+use App\Models\Projet;
 use App\Models\Sae;
 use App\Models\TypeLivrableEntrepreneur;
 use App\Models\TypeUser;
@@ -79,6 +80,7 @@ class ProjetsTable
                             //                        ->options(User::whereTypeUserId(TypeUser::whereLibelle(TypeUserEnum::Coach)->first()->id)->pluck('name', 'id'))
                             //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
                         ])
+                        ->disabled(fn (Projet $record) => $record->users()->exists())
                         ->attachAnother(false)
                         // ->disabled(fn($record)=> )
                         ->modalHeading("Attribution d'un coach au projet")

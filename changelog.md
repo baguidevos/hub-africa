@@ -2,6 +2,22 @@
 
 ### Ajouté
 
+- **Gestion Multi-SAE pour les Articles de Blog :**
+    - Dans le formulaire de création d'article, il est désormais possible de sélectionner une SAE.
+    - Les catégories et les tags sont filtrés dynamiquement en fonction de la SAE choisie.
+    - Le chemin de téléversement des images est maintenant basé sur la SAE sélectionnée.
+
+### Modifié
+
+- **Génération du Slug d'Article :** La génération du slug à partir du titre se fait maintenant directement côté client pour une meilleure réactivité.
+
+### Correctif
+
+- **Attribution des Coachs aux Projets :** Le bouton pour attribuer un coach à un projet est maintenant désactivé si un coach est déjà assigné, afin d'éviter les attributions multiples.
+## [Non publié] - 2025-10-15
+
+### Ajouté
+
 - **Système d'authentification pour les administrateurs :**
     - Ajout du crud de type sae et corrextion des page de cration d'admin et de type sae
 - **Documentation :**
