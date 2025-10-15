@@ -57,10 +57,12 @@ class CourForm
                         RichEditor::make('resume_du_cours')
                             ->required()
                             ->toolbarButtons([
-                                ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'link', 'textColor', 'clearFormatting', 'small', 'lead', 'highlight', 'horizontalRule'],
+                                ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'link', 'clearFormatting', 'small', 'lead', 'highlight', 'horizontalRule'],
+                                // ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript', 'link', 'textColor', 'clearFormatting', 'small', 'lead', 'highlight', 'horizontalRule'],
                                 ['h2', 'h3', 'alignStart', 'alignCenter', 'alignEnd'],
                                 ['blockquote', 'codeBlock', 'bulletList', 'orderedList'],
-                                ['table', 'grid', 'gridDelete', 'attachFiles'],
+                                ['table', 'attachFiles'],
+                                // ['table', 'grid', 'gridDelete', 'attachFiles'],
                                 ['undo', 'redo'],
                             ])
                     ])->columnSpanFull(),

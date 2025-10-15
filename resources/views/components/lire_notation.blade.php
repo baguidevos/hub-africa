@@ -9,7 +9,7 @@
                     </h2>
                     <span class="text-xs text-gray-500">
                         <x-filament::badge color="info" size="lg">
-                            ID Demande: {{ optional($notation->demandeAccompagnement)->id ?? '—' }}
+                            ID Demande: {{ optional($notation?->demandeAccompagnement)->id ?? '—' }}
                         </x-filament::badge>
                     </span>
                 </div>
@@ -20,7 +20,7 @@
                         <div class="mt-1">
                             <span
                                 class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-sm font-medium text-gray-800">
-                                {{ $notation->score }}
+                                {{ $notation?->score }}
                             </span>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                                 Feedback du responsable sur le projet
                             </x-slot>
 
-                            @if (filled($notation->feedback))
+                            @if (filled($notation?->feedback))
                                 {!! $notation->feedback !!}
                             @else
                                 <p class="text-gray-500 italic">—</p>
@@ -67,7 +67,7 @@
                             Observation de responsable de la structure
                         </x-slot>
 
-                        {{ filled($notation->observations) ? $notation->observations : '—' }}
+                        {{ filled($notation?->observations) ? $notation?->observations : '—' }}
 
                     </x-filament::section>
                 </div>

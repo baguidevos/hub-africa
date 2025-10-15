@@ -354,7 +354,7 @@
                 </h3>
                 <p class="text-gray-600 dark:text-gray-300">
                     {{--                    Cette section sera développée pour afficher les informations de la demande. --}}
-                    {!! $demande->commentaire !!}
+                    {!! $demande?->commentaire !!}
                 </p>
             </div>
         </div>
@@ -371,7 +371,7 @@
                     </h2>
                     <span class="text-xs text-gray-500">
                         <x-filament::badge color="info" size="lg">
-                            ID Demande: {{ optional($notation->demandeAccompagnement)->id ?? '—' }}
+                            ID Demande: {{ optional($notation?->demandeAccompagnement)->id ?? '—' }}
                         </x-filament::badge>
                     </span>
                 </div>
@@ -406,7 +406,7 @@
                             </x-slot>
 
                             @if (filled($notation->feedback))
-                                {!! $notation->feedback !!}
+                                {!! $notation?->feedback !!}
                             @else
                                 <p class="text-gray-500 italic">—</p>
                             @endif
