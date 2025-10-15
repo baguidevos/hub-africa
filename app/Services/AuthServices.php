@@ -11,6 +11,11 @@ class AuthServices
         return Auth::user()->load('sae');
     }
 
+    public static function AuthAdmin()
+    {
+        return Auth::guard('admin')->user();
+    }
+
     public static function AuthUserSae()
     {
         return Auth::user()->sae;

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TypeDocumentSaes\Pages;
 
 use App\Filament\Resources\TypeDocumentSaes\TypeDocumentSaeResource;
+use App\Services\AuthServices;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
@@ -21,5 +22,11 @@ class EditTypeDocumentSae extends EditRecord
             ForceDeleteAction::make(),
             RestoreAction::make(),
         ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $data['sae_id'] = AuthServices::AuthUserSae()->id;
+        return $data;
     }
 }

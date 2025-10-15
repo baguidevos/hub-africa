@@ -13,31 +13,14 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 Route::get('seed_admin', function () {
-
-    if (TypeUser::count() == 0 || Sae::count() == 0) {
-
-        collect(array_column(TypeUserEnum::cases(), 'value'))
-            ->each(fn ($type_user) => TypeUser::firstOrCreate(['libelle' => $type_user]));
-
-        $sae = \App\Models\Sae::factory()->create();
-    }
-
-    \App\Models\User::factory()->create([
-        'type_user_id' => TypeUser::count() > 0 ? TypeUser::whereLibelle(TypeUserEnum::Admin->value)->first()->id : \App\Models\TypeUser::factory(),
-        'sae_id' => Sae::count() > 0 ? Sae::inRandomOrder()->first()?->id : \App\Models\Sae::factory(),
-        'name' => "HIDA",
+    \App\Models\Admin::firstOrCreate([
+        'nom' => "HIDA",
         'prenom' => "David",
         'email' => 'admin_user@gmail.com',
-        'telephone' => "+228 92407089",
-        'genre' => "Masculin",
+        'indicatif' => '+228',
+        'telephone' => "92407089",
         'is_active' => true,
         'statut_approbation' => true,
-        'profession' => fake()->jobTitle(),
-        'nationalite' => fake()->country(),
-        'adresse' => fake()->address(),
-        'pays_residence' => fake()->country(),
-        'conditions_utilisation' => true,
-        'email_verified_at' => now(),
         'password' => Hash::make('password'),
         'remember_token' => Str::random(10),
     ]);

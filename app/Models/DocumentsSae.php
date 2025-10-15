@@ -13,7 +13,7 @@ class DocumentsSae extends Model
 
     protected $guarded = [];
 
-    public function type_de_document(): BelongsTo
+    public function typeDocumentSae(): BelongsTo
     {
         return $this->belongsTo(TypeDocumentSae::class, 'type_document_sae_id');
     }
@@ -21,5 +21,10 @@ class DocumentsSae extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
     }
 }

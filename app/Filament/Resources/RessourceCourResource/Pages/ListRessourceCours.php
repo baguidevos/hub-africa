@@ -15,8 +15,8 @@ class ListRessourceCours extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()
-            ->label('Ajouter une ressource'),
+//            CreateAction::make()
+//            ->label('Ajouter une ressource'),
         ];
     }
 }

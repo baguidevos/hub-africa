@@ -44,6 +44,9 @@ class CoursTable
 
                 TextColumn::make('etape_accompagnement')
                     ->label('Niveau'),
+                TextColumn::make('ressources_count')
+                    ->label('Nombre de ressource')
+                ->counts('ressources')
             ])
             ->filters([
                 //

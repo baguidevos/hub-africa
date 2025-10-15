@@ -17,6 +17,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Html;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
+use phpDocumentor\Reflection\Types\Self_;
 
 class CourForm
 {
@@ -58,41 +59,50 @@ class CourForm
                 Toggle::make('est_public')
                     ->label('Le cours est-il public ?'),
 
-                Group::make([
-                    Repeater::make('ressources')
-                        ->addActionLabel('Ajouter une ressource')
-                        ->relationship('ressources')
-                        ->columnSpanFull()
-                        ->table([
-                            Repeater\TableColumn::make('choisir la ressource (Ficher)'),
-                            Repeater\TableColumn::make('Lien drive de la ressource'),
-                            Repeater\TableColumn::make('type de la ressource'),
-                        ])
-                        ->compact()
-                        ->schema([
-                            FileUpload::make('chemin_de_la_ressource')
-                                ->preserveFilenames()
-                                ->directory(fn (?RessourceCour $record) => 'cours/'.Auth::user()->sae->nom_sae.$record?->cour?->nom_du_cours)
-                                ->visibility('public')
-                                ->disk('public')
-                                ->acceptedFileTypes(['application/pdf', 'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
-                                ->label('Votre ressource'),
-                            //                            Grid::make([
-                            TextInput::make('lien_drive_de_la_ressource')
-                                ->label('Lien drive de la ressource')
-                                ->aboveContent(Html::make(str('**Si le ressource existe sur google drive, renseigner**')
-                                    ->markdown())
-                                ),
-                            Select::make('type_de_la_ressource')
-                                ->label('Types de la ressource')
-                                ->native(false)
-                                ->options(TypeRessourceEnum::class),
-                            //                                ])
-                        ])->defaultItems(0)
-                        ->reorderable()
-                        ->cloneable(),
-                ])->columnSpanFull(),
+                self::getCourRessourceRepeter()
 
             ]);
+    }
+
+    public static function getCourRessourceRepeter()
+    {
+        return Group::make([
+            Repeater::make('ressources')
+                ->hiddenLabel()
+                ->addActionLabel('Ajouter une ressource')
+                ->relationship('ressources')
+                ->columnSpanFull()
+                ->table([
+                    Repeater\TableColumn::make('choisir la ressource (Ficher)'),
+                    Repeater\TableColumn::make('Lien drive de la ressource'),
+                    Repeater\TableColumn::make('type de la ressource'),
+                ])
+                ->schema([
+                    FileUpload::make('chemin_de_la_ressource')
+                        ->preserveFilenames()
+                        ->directory(fn (?RessourceCour $record) =>
+                            str(Auth::user()->sae->nom_sae)
+                                ->slug()
+                            ->append('/Cours'.$record?->cour?->nom_du_cours)
+                        )
+                        ->visibility('public')
+                        ->disk('public')
+                        ->acceptedFileTypes(['application/pdf', 'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+                        ->label('Votre ressource'),
+                    //                            Grid::make([
+                    TextInput::make('lien_drive_de_la_ressource')
+                        ->label('Lien drive de la ressource')
+                        ->aboveContent(Html::make(str('**Si le ressource existe sur google drive, renseigner**')
+                            ->markdown())
+                        ),
+                    Select::make('type_de_la_ressource')
+                        ->label('Types de la ressource')
+                        ->native(false)
+                        ->options(TypeRessourceEnum::class),
+                    //                                ])
+                ])->defaultItems(0)
+                ->reorderable()
+                ->cloneable(),
+        ])->columnSpanFull();
     }
 }

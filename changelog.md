@@ -1,3 +1,41 @@
+## [Non publié] - 2025-10-15
+
+### Ajouté
+
+- **Authentification Administrateur :**
+    - Mise en place d'un système d'authentification complet pour les administrateurs, incluant un modèle `Admin`, une migration, une factory, et un guard `admin`.
+    - Ajout d'un formulaire d'inscription pour les administrateurs (`AdminRegistrationForm`).
+    - Ajout d'une route pour créer un administrateur par défaut (`seed_admin`).
+- **Nouvelles Ressources Filament :**
+    - Ajout de la ressource `TypeLivrableEntrepreneurResource` pour la gestion des types de livrables des entrepreneurs.
+- **Améliorations des Ressources Existantes :**
+    - Ajout d'une page de détail des livrables pour un projet (`DetailLivrablesProjet`).
+
+### Modifié
+
+- **Performances :**
+    - Ajout de `deferLoading()` à de nombreuses tables Filament pour améliorer les temps de chargement.
+- **Refactorisation des Ressources Filament :**
+    - **`DemandeAccompagnements`, `DocumentsSaes`, `ProgrammeAccompagnements`, `TypeDocumentSaes` :** Refactorisation majeure avec des formulaires et des infolistes plus détaillés et mieux structurés.
+    - **`LivrableProjets` :** La vue tabulaire a été transformée en une grille de dossiers pour une meilleure visualisation.
+    - **`Cours` & `RessourceCours` :** Amélioration de l'interface utilisateur pour la gestion des ressources de cours.
+- **Modèles Eloquent :**
+    - **`DocumentsSae` :** La relation `type_de_document` a été renommée en `typeDocumentSae` pour plus de clarté.
+    - **`RessourceCour` :** Ajout d'un accesseur pour le chemin de la ressource.
+    - **`Sae` :** Ajout de la relation `typeDocuments`.
+    - **`TypeDocumentSae` :** Ajout de la relation `sae`.
+- **Interface Utilisateur :**
+    - **`AppServiceProvider` :** Enregistre maintenant un chargeur global et un composant pour afficher le type d'utilisateur dans le menu utilisateur.
+    - **`CompteFormTrait` :** Mis à jour pour prendre en charge le modèle `Admin`.
+    - **`RegistrationForm` :** Nettoyage et refactorisation du code.
+    - **`type_user.blade.php` :** Amélioration pour afficher le type d'utilisateur pour tous les guards d'authentification.
+
+### Supprimé
+
+- **Ressources Filament :**
+    - Suppression des ressources `PostCategoryResource` et `PostResource` qui ne sont plus utilisées.
+
+
 ## [Non publié] - 2025-10-14
 
 ### feat: Refactorisation du téléversement de fichiers et amélioration de l'UX

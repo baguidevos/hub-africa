@@ -23,21 +23,12 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Illuminate\View\View;
 
 class CoachsPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-
-        FilamentView::registerRenderHook(
-            PanelsRenderHook::USER_MENU_BEFORE,
-            fn () => view('components.type_user'),
-        );
-
-        FilamentView::registerRenderHook(
-            PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-            fn (): string => Blade::render('<livewire:type-sae-component />'),
-        );
         return $panel
             ->id('coachs')
             ->path('coachs')
@@ -49,16 +40,18 @@ class CoachsPanelProvider extends PanelProvider
             ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
             ->databaseNotifications()
-            ->brandLogo(fn()=>view('filament.coach.logo_view_coach'))
+            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn(): string => Blade::render('<livewire:type-sae-component />'))
+            ->brandLogo(fn() => view('filament.coach.logo_view_coach'))
             ->viteTheme('resources/css/filament/coachs/theme.css')
             ->discoverResources(in: app_path('Filament/Coachs/Resources'), for: 'App\Filament\Coachs\Resources')
             ->discoverPages(in: app_path('Filament/Coachs/Pages'), for: 'App\Filament\Coachs\Pages')
             ->discoverClusters(app_path('Filament/Coachs/Clusters'), 'App\Filament\Coachs\Clusters')
             ->pages([
 //                Dashboard::class,
-            CoachDashboard::class
+                CoachDashboard::class
             ])
-            ->sidebarWidth( auth()->guest() ?? '0rem')
+            ->sidebarWidth(auth()->guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Coachs/Widgets'), for: 'App\Filament\Coachs\Widgets')
             ->widgets([
                 AccountWidget::class,

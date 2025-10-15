@@ -53,6 +53,7 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
     public function table(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->query(fn(): Builder => Projet::query()
                 ->whereAttachedTo(Auth::user()->sae, 'saes'))
             ->columns([

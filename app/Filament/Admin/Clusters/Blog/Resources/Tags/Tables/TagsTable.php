@@ -15,6 +15,7 @@ class TagsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('libelle'),
                 TextColumn::make('posts_count')

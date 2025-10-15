@@ -30,6 +30,10 @@ class Sae extends Model
     {
         return $this->belongsToMany(TypeSae::class, 'sae_type_sae', 'sae_id', 'type_sae_id');
     }
+    public function typeDocuments(): BelongsToMany
+    {
+        return $this->belongsToMany(TypeDocumentSae::class);
+    }
 
     public function users(): HasMany
     {

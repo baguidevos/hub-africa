@@ -2,6 +2,7 @@
 namespace App\Filament\Admin\Resources\Entrepreneurs;
 
 
+use App\Enums\NavigationGroup;
 use App\Filament\Admin\Resources\Entrepreneurs\Pages\CreateEntrepreneur;
 use App\Filament\Admin\Resources\Entrepreneurs\Pages\EditEntrepreneur;
 use App\Filament\Admin\Resources\Entrepreneurs\Pages\ListEntrepreneurs;
@@ -24,7 +25,9 @@ class EntrepreneurResource extends Resource
     use AccessResourceTrait;
     protected static ?string $model = Entrepreneur::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string | \UnitEnum | null $navigationGroup = NavigationGroup::Entrepreneur;
+
 
     protected static ?string $recordTitleAttribute = 'nom';
 

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Traits;
 
+use App\Models\Admin;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -88,7 +89,7 @@ trait CompteFormTrait
     protected static function getNameFielBaseOnAuthGuard()
     {
         $user = Auth::user();
-        $isEntrepreneur = $user instanceof \App\Models\Entrepreneur;
+        $isEntrepreneur = $user instanceof \App\Models\Entrepreneur || $user instanceof \App\Models\Admin ;
         $emailTextInput = TextInput::make($isEntrepreneur ? 'nom' : 'name')
             ->label('Nom')
             ->required()

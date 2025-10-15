@@ -105,7 +105,7 @@ class RegistrationForm extends Page implements HasActions, HasSchemas
                                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                         ->rule(Password::default())
                                         ->showAllValidationMessages()
-                                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
+                                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
                                         ->same('passwordConfirmation')
                                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                                     TextInput::make('passwordConfirmation')
@@ -142,7 +142,7 @@ Js
                             ImageRadioGroup::make('sae')
                                 ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
                                 ->label('Listes des Saes')
-                                ->disabled(fn (Get $get) => ! $get('belongsToSae')),
+                                ->disabled(fn(Get $get) => !$get('belongsToSae')),
 
                         ]),
                     Wizard\Step::make('Informations Sae')
@@ -151,7 +151,7 @@ Js
                             Grid::make(3)
                                 ->components(self::getSaeSchema()),
                         ])->icon(Heroicon::OutlinedBuildingOffice2)
-                        ->hidden(fn (Get $get) => $get('belongsToSae')),
+                        ->hidden(fn(Get $get) => $get('belongsToSae')),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
                                                 <x-filament::button
                                                     type='submit'
@@ -185,7 +185,7 @@ Js
 
                 $sae = Sae::find($data['sae']);
 
-                if (! $sae) {
+                if (!$sae) {
                     // Notif pour erreur
                     Notification::make('erreur_sae_inexistant')
                         ->title('Sae inexistant')
@@ -216,7 +216,7 @@ Js
 
         } else {
 
-            if (! isset($data['logo'])) {
+            if (!isset($data['logo'])) {
 
                 // Notif pour erreur
                 Notification::make('erreur_fichier_manquant')
@@ -233,25 +233,16 @@ Js
 
             $user = DB::transaction(function () use ($data): ?Model {
 
-                // dd($this->data);
-
                 $sae = $this->createSae($data);
 
                 $sae->typeSaes()->attach($data['type_sae_id']);
 
                 $user = $this->createUser($data, $sae);
 
-                //            $this->createPersona($data, $user, $sae);
-
                 event(new Registered($user));
 
                 Filament::auth()->login($user);
 
-                // Notification::make()
-                //     ->title('Responsa')
-                //     ->body('cool')
-                //     ->success()
-                //     ->sendToDatabase(Auth::user());
 
                 Notification::make('enregistrement')
                     ->title('Enrégistrement effectué')
@@ -259,14 +250,12 @@ Js
                     ->success()
                     ->sendToDatabase(Auth::user());
 
-                //            $this->form->model($user)->saveRelationships();
-
                 return $user;
             });
 
         }
 
-        if (! $user) {
+        if (!$user) {
             // Stoppe le processus (par exemple en empêchant la redirection)
             return;
         }
@@ -301,14 +290,13 @@ Js
     private function createUser(array $data, Sae $sae)
     {
 
-        //        ds(TypeUser::where('libelle', TypeUserEnum::Responsable->value)->get());
 
         return User::create([
             'name' => $data['name'],
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], // Il reste les conditions d'utilisation
-            'telephone' => '('.$data['indicatif'].')'.$data['telephone'],
+            'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
             'nationalite' => $data['nationalite'],
@@ -340,8 +328,6 @@ Js
                     ]),
                 TextInput::make('telephone')
                     ->placeholder('(+228) 92407089')
-//                    ->prefix('+228')
-//                    ->validationMessages(['required' => 'Ce champ est obligatoire'])
                     ->columnSpan(2),
             ])->columns(3)->label('telephone'),
 
@@ -368,41 +354,8 @@ Js
                 ->validationMessages(['accepted' => 'Vous devez accepter les conditions d\'utilisation']),
 
         ];
-        //                TextInput::make('user_id')
-        //                    ->required()
-        //                    ->numeric(),
-        //                TextInput::make('type_persona_id')
-        //                    ->required()
-        //                    ->numeric(),
-        //                TextInput::make('nom')
-        //                    ->required(),
-        //                TextInput::make('prenom')
-        //                    ->required(),
-        //                TextInput::make('telephone')
-        //                    ->tel(),
-        //                Select::make('genre')
-        //                    ->searchable()
-        //                    ->options(GenreEnum::class)
-        //                    ->required(),
-        //                TextInput::make('profession')
-        //                    ->required(),
-        //                TextInput::make('nationalite')
-        //                    ->required(),
-        //                TextInput::make('adresse')
-        //                    ->required(),
-        //                TextInput::make('pays_residence')
-        //                    ->required(),
-        //                Toggle::make('statut_approbation')
-        //                    ->required(),
-        //                Toggle::make('conditions_utilisation')
-        //                    ->required(),
-        //            ];
     }
 
-    //
-    //    public function render(): View{
-    //        return view('livewire.registration-form');
-    //    }
 
     public static function getSaeSchema(): array
     {
@@ -414,7 +367,7 @@ Js
                     ->required()
                     ->columns(1),
                 Select::make('type_sae_id')
-                // ->relationship('typeSaes','libelle')
+                    // ->relationship('typeSaes','libelle')
                     ->placeholder('Selection type de SAE')
                     ->label('Choisir le type de sae')
                     ->multiple()

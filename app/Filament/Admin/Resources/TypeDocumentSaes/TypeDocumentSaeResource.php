@@ -23,10 +23,12 @@ use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 class TypeDocumentSaeResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = TypeDocumentSae::class;
 
 //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-    protected static string | \UnitEnum | null $navigationGroup  = NavigationGroup::Saes;
+
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Paramètres;
 
 
     public static function form(Schema $schema): Schema

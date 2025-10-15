@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\TypeDocumentSaes\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
@@ -17,21 +18,19 @@ class TypeDocumentSaesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('libelle')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('deleted_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->label('Libellé')
+                    ->searchable()
+                    ->sortable(),
+
+                TextColumn::make('documents_count')
+                    ->label('Nombre de documents')
+                    ->counts('documents')
+                    ->badge()
+                    ->sortable(),
+
             ])
             ->filters([
                 TrashedFilter::make(),
@@ -39,6 +38,7 @@ class TypeDocumentSaesTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make()
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

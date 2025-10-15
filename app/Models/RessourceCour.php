@@ -21,4 +21,9 @@ class RessourceCour extends Model
     {
         return $this->belongsTo(Cour::class, );
     }
+
+    public function getCheminDeLaRessourceAttribute(): ?string
+    {
+        return $this->attributes['chemin_de_la_ressource'] ? asset('storage/'.$this->attributes['chemin_de_la_ressource']) : null;
+    }
 }

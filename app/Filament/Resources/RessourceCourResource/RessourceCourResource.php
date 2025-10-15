@@ -44,7 +44,7 @@ class RessourceCourResource extends Resource
         return [
             'index' => Pages\ListRessourceCours::route('/'),
             'create' => Pages\CreateRessourceCour::route('/create'),
-            'edit' => Pages\EditRessourceCour::route('/{record}/edit'),
+//            'edit' => Pages\EditRessourceCour::route('/{record}/edit'),
         ];
     }
 

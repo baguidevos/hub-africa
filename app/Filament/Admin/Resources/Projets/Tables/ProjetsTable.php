@@ -2,7 +2,9 @@
 
 namespace App\Filament\Admin\Resources\Projets\Tables;
 
+use App\Filament\Admin\Resources\Projets\ProjetResource;
 use App\Models\Projet;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -267,6 +269,12 @@ class ProjetsTable
                     ->preload(),
             ])
             ->recordActions([
+                Action::make('voir_livrable')
+                    ->label('Voir livrables')
+                    ->url(fn($record) =>
+                    ProjetResource::getUrl('livrables',
+                        ['record' => $record],
+                        panel: filament()->getPanel('admin')->getId())),
                 ViewAction::make()
                     ->color('info'),
                 EditAction::make()

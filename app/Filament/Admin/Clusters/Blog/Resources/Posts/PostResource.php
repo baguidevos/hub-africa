@@ -23,7 +23,7 @@ class PostResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Newspaper;
 
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Hashtag;
+    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Newspaper;
 
     protected static ?string $recordTitleAttribute = 'title';
 

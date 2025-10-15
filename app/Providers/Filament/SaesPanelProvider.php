@@ -41,10 +41,8 @@ class SaesPanelProvider extends PanelProvider
             ->login()
             ->registration(RegistrationForm::class)
 //            ->profile(isSimple: false)
-            ->renderHook(
-                PanelsRenderHook::FOOTER,
-                fn (): View => \view('components.global_loader')
-            )
+            ->renderHook( PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn (): string => Blade::render('<livewire:type-sae-component />'))
             ->spa(hasPrefetching: true)
 //            ->simplePageMaxContentWidth('2rem')
             ->colors([

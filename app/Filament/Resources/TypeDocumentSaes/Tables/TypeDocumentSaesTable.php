@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TypeDocumentSaes\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
@@ -20,6 +21,11 @@ class TypeDocumentSaesTable
             ->columns([
                 TextColumn::make('libelle')
                     ->searchable(),
+                TextColumn::make('documents_count')
+                    ->label('Nombre de documents')
+                    ->counts('documents')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -39,6 +45,7 @@ class TypeDocumentSaesTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make()
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Projets;
 
 use App\Enums\NavigationGroup;
 use App\Filament\Admin\Resources\Projets\Pages\CreateProjet;
+use App\Filament\Admin\Resources\Projets\Pages\DetailLivrablesProjet;
 use App\Filament\Admin\Resources\Projets\Pages\EditProjet;
 use App\Filament\Admin\Resources\Projets\Pages\ListProjets;
 use App\Filament\Admin\Resources\Projets\Pages\ViewProjet;
@@ -62,6 +63,7 @@ class ProjetResource extends Resource
             'create' => CreateProjet::route('/create'),
             'view' => ViewProjet::route('/{record}'),
             'edit' => EditProjet::route('/{record}/edit'),
+            'livrables' => DetailLivrablesProjet::route('/{record}/livrables'),
         ];
     }
 

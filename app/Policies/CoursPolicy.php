@@ -10,38 +10,38 @@ class CoursPolicy
 {
     use HandlesAuthorization;
 
-    public function viewAny(User $user): bool
+    public function viewAny(): bool
     {
         return true;
 
     }
 
-    public function view(User $user, Cour $cours): bool
+    public function view(): bool
     {
         return true;
     }
 
-    public function create(User $user): bool
+    public function create(): bool
     {
         return true;
     }
 
-    public function update(User $user, Cour $cours): bool
+    public function update(): bool
     {
         return true;
     }
 
-    public function delete(User $user, Cour $cours): bool
+    public function delete(): bool
     {
         return true;
     }
 
-    public function restore(User $user, Cour $cours): bool
+    public function restore(): bool
     {
         return true;
     }
 
-    public function forceDelete(User $user, Cour $cours): bool
+    public function forceDelete(): bool
     {
         return true;
     }

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 class ListDocumentsSaes extends ListRecords
 {
     protected static string $resource = DocumentsSaeResource::class;
+    protected ?string $heading = 'Vos documents';
 
     protected function getHeaderActions(): array
     {

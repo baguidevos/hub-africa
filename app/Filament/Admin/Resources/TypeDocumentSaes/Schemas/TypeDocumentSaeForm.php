@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\TypeDocumentSaes\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -12,7 +13,16 @@ class TypeDocumentSaeForm
         return $schema
             ->components([
                 TextInput::make('libelle')
-                    ->required(),
+                    ->label('Libellé')
+                    ->required()
+                    ->maxLength(255),
+                Select::make('sae_id')
+                ->label('SAE')
+                ->required()
+                ->relationship('sae', 'nom_sae')
+//                ->searchable()
+                ->native(false)
+//                ->preload()
             ]);
     }
 }

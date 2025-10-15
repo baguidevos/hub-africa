@@ -25,6 +25,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class EntrepreneurPanelProvider extends PanelProvider
@@ -55,7 +56,9 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->login()
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
-            ->brandLogo(fn () => view('filament.entrepreneur.logo_view_entrepreneur'))
+            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn(): string => Blade::render('<livewire:type-sae-component />'))
+            ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
             ->viteTheme('resources/css/filament/entrepreneur/theme.css')
             ->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverResources(in: app_path('Filament/Entrepreneur/Resources'), for: 'App\Filament\Entrepreneur\Resources')

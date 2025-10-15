@@ -30,7 +30,7 @@ class DemandeAccompagnementsTable
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('statut_demande'),
-                TextColumn::make('commentaire')->formatStateUsing(fn($state) => Html::make(str($state)->limit(50))),
+                TextColumn::make('commentaire')->limit(50, '...plus')->markdown(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

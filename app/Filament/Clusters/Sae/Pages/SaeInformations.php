@@ -53,18 +53,21 @@ class SaeInformations extends Page
 
     public function save(): void
     {
+        $sae = $this->getAuthenticatedUser()->sae;
         $data = $this->form->getState();
-        if(!isset($data['logo'])){
-             Notification::make()
-            ->title('Fichier manquant ')
-            ->danger()
-            ->send();
+        if (!isset($data['logo'])) {
+            Notification::make()
+                ->title('Fichier manquant ')
+                ->danger()
+                ->send();
             return;
         }
-        $this->getAuthenticatedUser()->sae->update($data);
+        $sae->update($data);
+        $sae->typeSaes()->sync($data['type_sae_id']);
+
 
         Notification::make()
-            ->title('Informations mises à jour vfbg ')
+            ->title('Informations mises à jour')
             ->success()
             ->send();
     }

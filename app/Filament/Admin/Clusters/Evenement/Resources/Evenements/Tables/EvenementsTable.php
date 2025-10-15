@@ -18,6 +18,7 @@ class EvenementsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('sae.nom_sae')
                     ->searchable()

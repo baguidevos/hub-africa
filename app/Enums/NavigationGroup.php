@@ -30,7 +30,7 @@ enum NavigationGroup: string implements HasColor, HasIcon, HasLabel
         return match ($this) {
             self::Entrepreneur => Heroicon::OutlinedUser,
             self::Saes => Heroicon::BuildingOffice,
-            self::Paramètres => Heroicon::Scissors,
+            self::Paramètres => Heroicon::Cog8Tooth,
 //            self::Business => 'lucide-briefcase-business',
         };
     }

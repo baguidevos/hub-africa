@@ -24,21 +24,29 @@ class DocumentsSaesTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
-                    ->label('Auteur'),
-                TextColumn::make('type_de_document.libelle')
-                    ->label('Type de document')
-                    ->formatStateUsing(fn($record) => $record->type_de_document->libelle),
                 TextColumn::make('titre_document')
-                    ->label('Titre du document'),
-                IconColumn::make('est_public')
-                    ->boolean(),
-                TextColumn::make('chemin_document')
-                    ->label('Le chemin de l\'image'),
-                TextColumn::make('lien_drive')
-                    ->label('Lien drive')
-                    ->formatStateUsing(fn($record) => $record->lien_drive ?? 'N/A'),
+                    ->label('Titre')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('typeDocumentSae.libelle')
+                    ->label('Type de document')
+                    ->searchable()
+                    ->sortable(),
 
+                TextColumn::make('user.name')
+                    ->label('Utilisateur')
+                    ->searchable()
+                    ->sortable(),
+
+                IconColumn::make('est_public')
+                    ->label('Public')
+                    ->boolean(),
+
+                TextColumn::make('created_at')
+                    ->label('Créé le')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 TrashedFilter::make(),
@@ -46,7 +54,7 @@ class DocumentsSaesTable
             ->recordActions([
                 Action::make('switch')
                     ->label(fn($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
-                    ->color(fn($record) => $record->est_public ? 'success' : 'info')
+                    ->color(fn($record) => $record->est_public ? 'danger' : 'success')
                     ->button()
                     ->action(fn($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
                 ActionGroup::make([

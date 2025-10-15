@@ -43,3 +43,4 @@
 - [ ] Doit faire des enums pour etape de projet
 - [ ] Infolist pour page de vue accompagnement actif
 - [ ] Désactiver bouton joindre livrable s'il n'as pas accompagnement ou n'est accepté null part
+- [ ] Revoir qui a accès aux panels quand toutes les migrations côté serveur seront faites

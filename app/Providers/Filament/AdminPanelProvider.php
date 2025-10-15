@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Admin\Auth\AdminRegistrationForm;
 use App\Http\Middleware\RedirectToPanelMiddleware;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -33,6 +34,8 @@ class AdminPanelProvider extends PanelProvider
                 'info' => Color::generatePalette('#024A43'),
             ])
             ->login()
+            ->registration(AdminRegistrationForm::class)
+            ->authGuard('admin')
             //            ->registration()
             ->brandLogo(fn() => view('logo_views.logo_view_admin'))
             ->viteTheme('resources/css/filament/admin/theme.css')
