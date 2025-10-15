@@ -47,7 +47,7 @@ class PostForm
                             ->disk('public')
                             ->visibility('public')
                             ->required()
-                            ->directory(fn (Get $get) => str(Sae::firsWhere('id', $get('sae_id'))->nom_sae)->slug().'/blog'),
+                            ->directory(fn (Get $get) => str(Sae::firstWhere('id', $get('sae_id'))->nom_sae)->slug().'/blog'),
                         RichEditor::make('content')
                             ->required()
                             ->columnSpanFull(),
@@ -71,13 +71,13 @@ class PostForm
                         //                            ->preload()
                         //                            ->required(),
                         Select::make('post_category_id')
-                            ->relationship('category', 'name', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firsWhere('id', $get('sae_id'))))
+                            ->relationship('category', 'name', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id'))))
                             ->native(false)
                             ->searchable()
                             ->preload()
                             ->required(),
                         Select::make('tags')
-                            ->relationship('tags', 'libelle', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firsWhere('id', $get('sae_id'))))
+                            ->relationship('tags', 'libelle', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id'))))
                             ->native(false)
                             ->searchable()
                             ->multiple()
