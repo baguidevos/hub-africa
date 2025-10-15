@@ -3,8 +3,7 @@
 ### Ajouté
 
 - **Système d'authentification pour les administrateurs :**
-    - Ajout d'un `guard` d'authentification `admin` pour séparer la logique d'authentification des administrateurs.
-    - Création d'un `AdminMiddleware` pour protéger les routes réservées aux administrateurs.
+    - Ajout du crud de type sae et corrextion des page de cration d'admin et de type sae
 - **Documentation :**
     - Mise à jour du fichier `changelog.md` pour inclure un résumé détaillé des modifications récentes.
 
