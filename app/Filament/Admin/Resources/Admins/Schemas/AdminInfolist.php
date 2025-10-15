@@ -62,15 +62,6 @@ class AdminInfolist
                         TextEntry::make('role')
                             ->label('Rôle')
                             ->badge()
-                            ->color(fn (string $state): string => match ($state) {
-                                'admin' => 'danger',
-                                'manager' => 'warning',
-                                'entrepreneur' => 'success',
-                                'formateur' => 'info',
-                                'consultant' => 'primary',
-                                'user' => 'gray',
-                                default => 'secondary',
-                            })
                             ->placeholder('Aucun rôle'),
 
                         IconEntry::make('is_active')

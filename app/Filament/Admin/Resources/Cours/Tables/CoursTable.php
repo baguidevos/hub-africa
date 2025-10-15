@@ -18,6 +18,7 @@ class CoursTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('nom_du_cours'),
 

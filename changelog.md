@@ -2,6 +2,16 @@
 
 ### Ajouté
 
+- **Système d'authentification pour les administrateurs :**
+    - Ajout d'un `guard` d'authentification `admin` pour séparer la logique d'authentification des administrateurs.
+    - Création d'un `AdminMiddleware` pour protéger les routes réservées aux administrateurs.
+- **Documentation :**
+    - Mise à jour du fichier `changelog.md` pour inclure un résumé détaillé des modifications récentes.
+
+## [Non publié] - 2025-10-15
+
+### Ajouté
+
 - **Authentification Administrateur :**
     - Mise en place d'un système d'authentification complet pour les administrateurs, incluant un modèle `Admin`, une migration, une factory, et un guard `admin`.
     - Ajout d'un formulaire d'inscription pour les administrateurs (`AdminRegistrationForm`).

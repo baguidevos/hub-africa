@@ -18,6 +18,7 @@ class AccompagnementActifsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('entrepreneur.nom')
                     ->label('Entrepreneur')

@@ -2,11 +2,13 @@
 
 namespace App\Filament\Admin\Resources\Admins\Tables;
 
+use App\Enums\AdminEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -17,6 +19,7 @@ class AdminsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->deferLoading()
             ->columns([
                 TextColumn::make('nom')
                     ->label('Nom')
@@ -36,14 +39,15 @@ class AdminsTable
 
                 TextColumn::make('telephone')
                     ->label('Téléphone')
-                    ->formatStateUsing(fn ($record) => $record->indicatif . ' ' . $record->telephone)
+                    ->formatStateUsing(fn($record) => $record->indicatif . ' ' . $record->telephone)
                     ->searchable(['telephone'])
                     ->sortable(),
 
-                TextColumn::make('role')
+                SelectColumn::make('role')
                     ->label('Rôle')
-                    ->badge()
-                    ->sortable(),
+//                    ->selectablePlaceholder(false)
+                        ->placeholder('Changer le rôle')
+                    ->options(AdminEnum::class),
 
                 IconColumn::make('is_active')
                     ->label('Actif')
@@ -97,8 +101,8 @@ class AdminsTable
                     ->trueLabel('Vérifiés uniquement')
                     ->falseLabel('Non vérifiés')
                     ->queries(
-                        true: fn ($query) => $query->whereNotNull('email_verified_at'),
-                        false: fn ($query) => $query->whereNull('email_verified_at'),
+                        true: fn($query) => $query->whereNotNull('email_verified_at'),
+                        false: fn($query) => $query->whereNull('email_verified_at'),
                     ),
 
                 SelectFilter::make('indicatif')
