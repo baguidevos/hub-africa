@@ -8,6 +8,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -47,7 +48,21 @@ class PostForm
                             ->disk('public')
                             ->visibility('public')
                             ->required()
-                            ->directory(fn (Get $get) => str(Sae::firstWhere('id', $get('sae_id'))->nom_sae)->slug().'/blog'),
+                            ->directory(function (Get $get) {
+                                $sae = Sae::firstWhere('id', $get('sae_id'));
+                                if (! $sae) {
+
+                                    // str(Sae::firstWhere('id', $get('sae_id'))->nom_sae)->slug().'/blog')
+                                    Notification::make()
+                                        ->title("Veuillez d'abord sélectionner une SAE")
+                                        ->warning()
+                                        ->send();
+
+                                    return;
+                                }
+
+                                return $sae ?? str($sae->nom_sae)->slug().'/Blog';
+                            }),
                         RichEditor::make('content')
                             ->required()
                             ->columnSpanFull(),
@@ -71,13 +86,31 @@ class PostForm
                         //                            ->preload()
                         //                            ->required(),
                         Select::make('post_category_id')
-                            ->relationship('category', 'name', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id'))))
+                            ->relationship('category', 'name', modifyQueryUsing: function (Builder $query, Get $get) {
+                                $saeId = $get('sae_id');
+                                if ($saeId) {
+                                    $sae = Sae::find($saeId);
+                                    if ($sae) {
+                                        $query->whereBelongsTo($sae);
+                                    }
+                                }
+                                // $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id')));
+                            })
                             ->native(false)
                             ->searchable()
                             ->preload()
                             ->required(),
                         Select::make('tags')
-                            ->relationship('tags', 'libelle', modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id'))))
+                            ->relationship('tags', 'libelle', modifyQueryUsing: function (Builder $query, Get $get) {
+                                $saeId = $get('sae_id');
+                                if ($saeId) {
+                                    $sae = Sae::find($saeId);
+                                    if ($sae) {
+                                        $query->whereBelongsTo($sae);
+                                    }
+                                }
+                                // $query->whereBelongsTo(Sae::firstWhere('id', $get('sae_id')));
+                            })
                             ->native(false)
                             ->searchable()
                             ->multiple()

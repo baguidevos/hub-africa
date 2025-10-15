@@ -30,6 +30,12 @@ class ActiviteForm
                         DateTimePicker::make('date_fin'),
                         TextInput::make('lieu')
                             ->maxLength(255),
+                             Select::make('sae_id')
+                            ->relationship('sae', 'nom_sae')
+                            ->native(false)
+                            // ->searchable()
+                            // ->preload()
+                            ->required(),
                     ])
             ]);
     }

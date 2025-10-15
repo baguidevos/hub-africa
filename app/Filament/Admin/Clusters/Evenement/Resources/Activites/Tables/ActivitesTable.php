@@ -19,6 +19,9 @@ class ActivitesTable
         return $table
             ->deferLoading()
             ->columns([
+                TextColumn::make('sae.nom_sae')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('evenement.titre')
                     ->searchable()
                     ->sortable(),

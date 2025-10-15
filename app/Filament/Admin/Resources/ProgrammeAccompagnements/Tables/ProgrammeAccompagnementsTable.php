@@ -35,6 +35,11 @@ class ProgrammeAccompagnementsTable
                 TextColumn::make('form.title')
                     ->numeric()
                     ->sortable(),
+
+                TextColumn::make('projets_count')
+                ->counts('projets')
+                ->badge()
+                ->label('Nombre de projets'),
                 TextColumn::make('date_debut')
                     ->label('Date début')
                     ->date()

@@ -2,6 +2,23 @@
 
 ### Ajouté
 
+- **Compteur de Projets :** Un compteur affichant le nombre de projets associés est désormais visible dans les listes des programmes d'accompagnement.
+- **Association des Activités aux SAEs :**
+    - Il est maintenant possible de lier une activité à une SAE lors de sa création.
+    - Le nom de la SAE est affiché dans la liste des activités.
+
+### Modifié
+
+- **Formulaire de Création d'Article :** Une notification d'avertissement apparaît si l'on tente de téléverser une image avant d'avoir sélectionné une SAE, améliorant l'expérience utilisateur.
+
+### Correctif
+
+- **Demandes d'Accompagnement :** Correction d'un bug qui empêchait un projet d'être correctement ajouté à un programme d'accompagnement lors de l'acceptation d'une demande.
+
+## [Non publié] - 2025-10-15
+
+### Ajouté
+
 - **Relation entre Articles et SAEs :**
     - Définition de la relation Eloquent entre les modèles `Post` et `Sae`. Un article appartient désormais à une SAE, et une SAE peut avoir plusieurs articles.
 

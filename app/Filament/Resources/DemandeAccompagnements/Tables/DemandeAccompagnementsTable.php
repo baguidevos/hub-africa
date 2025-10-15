@@ -121,7 +121,7 @@ class DemandeAccompagnementsTable
                                 if ($record->statut_demande == StatutDemandeEnum::Accepte) {
 
                                     // Ajoût dans le programme
-                                    $record->programmeAccompagnement()->associate($entrepreneur->projet);
+                                    $programme->projets()->attach($entrepreneur->projet);
 
                                     // Ajoût de l'entrepreneur aux entrepreneur accompagné par la SAE
                                     $sae->entrepreneurs()->attach($record->entrepreneur_id);
