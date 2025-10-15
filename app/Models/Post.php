@@ -31,6 +31,10 @@ class Post extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function sae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class);
+    }
 
     public function category(): BelongsTo
     {

@@ -85,6 +85,10 @@ class Sae extends Model
         return $this->hasMany(Activite::class);
     }
 
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
     public function cours()
     {
         return $this->hasMany(Cour::class);

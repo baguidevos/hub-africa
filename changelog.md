@@ -2,6 +2,13 @@
 
 ### Ajouté
 
+- **Relation entre Articles et SAEs :**
+    - Définition de la relation Eloquent entre les modèles `Post` et `Sae`. Un article appartient désormais à une SAE, et une SAE peut avoir plusieurs articles.
+
+## [Non publié] - 2025-10-15
+
+### Ajouté
+
 - **Gestion Multi-SAE pour les Articles de Blog :**
     - Dans le formulaire de création d'article, il est désormais possible de sélectionner une SAE.
     - Les catégories et les tags sont filtrés dynamiquement en fonction de la SAE choisie.
