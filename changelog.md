@@ -1,3 +1,36 @@
+## [En cours] - 2025-10-17
+
+### Modifications non validées (Uncommitted Changes)
+
+Ces modifications sont présentes dans votre répertoire de travail mais n'ont pas encore été enregistrées dans l'historique du projet.
+
+- **Refactorisation massive de l'interface (Panels Filament) :**
+  - D'importantes modifications ont été apportées à de nombreux composants des panels **Admin**, **Coach** et **Entrepreneur**.
+  - Les tables, formulaires et pages de ressources telles que `Projets`, `DemandeAccompagnements`, `AccompagnementActifs` et `DocumentsSaes` ont été mises à jour.
+  - Le profil du coach et les pages de gestion des entrepreneurs ont également été modifiés.
+
+- **Mise à jour des dépendances :**
+  - Les fichiers `composer.json` et `composer.lock` ont été modifiés, indiquant un changement dans les dépendances du projet.
+  - Ajout des packages d'export et des themes
+
+- **Reconstruction des assets Front-End :**
+  - Les fichiers CSS et JavaScript dans `public/build/assets/` ont été supprimés et régénérés. C'est une opération normale après une mise à jour des dépendances front-end ou une modification des fichiers sources (CSS/JS).
+  - Les thèmes CSS des panels `admin`, `entrepreneur` et `saes` ont été directement modifiés.
+
+### Dernières modifications validées (Commits du 14-15 Octobre 2025)
+
+- **Fonctionnalités et Améliorations :**
+  - **Gestion Multi-SAE :** Amélioration de la gestion des articles de blog et des activités pour les environnements multi-SAE. Il est maintenant possible de lier un article à une SAE spécifique. Coté Admin
+  - **Authentification Administrateur :** Mise en place d'un système d'authentification complet pour le panel d'administration, côté admin.
+  - **Refactorisation Majeure :** D'importantes ressources ont été refactorisées pour améliorer la maintenabilité et les performances (notamment via `deferLoading()`).
+  - **Téléversement de Fichiers :** La logique de téléversement des fichiers a été centralisée et améliorée, avec une meilleure gestion des erreurs pour l'utilisateur.
+
+- **Correctifs :**
+  - Correction d'un bug qui empêchait un projet d'être correctement attaché à un programme lors de l'acceptation d'une demande.
+  - Correction d'un bug d'attribution multiple de coach à un même projet.
+  - Correction d'une faute de frappe mineure.
+  - Le code a été temporairement ajusté pour s'aligner avec la version en production.
+
 ## [Non publié] - 2025-10-15
 
 ### Ajouté

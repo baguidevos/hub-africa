@@ -30,7 +30,7 @@ class DemandeAccompagnementsTable
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('statut_demande'),
-                TextColumn::make('commentaire')->limit(50, '...plus')->markdown(),
+                TextColumn::make('commentaire')->limit(5, '  ...plus'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

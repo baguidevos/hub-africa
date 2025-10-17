@@ -76,29 +76,6 @@ class ProjetsTable
                                 ->live()
                                 ->required()
                                 ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
-                                ->columnSpanFull(),
-                            // FileUpload::make('chemin_livrable')
-                            //     ->label('Livrable')
-                            //     ->required()
-                            //     ->live()
-                            //     ->disk('public')
-                            //     ->visibility('public')
-                            //     ->preserveFilenames()
-                            //     ->moveFiles()
-                            //     // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
-                            //     ->directory(
-                            //         function (?Model $record) {
-                            //             // dd($record->entrepreneur);
-                            //             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
-                            //                 $nom_sae = Auth::user()->sae?->nom_sae;
-
-                            //                 return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
-                            //             }
-                            //         }
-                            //     )
-                            //     ->columnSpanFull(),
-                            // //                TextInput::make('text_du_lien')
-                            // //                ->nullable(),
                         ]
                     )->action(function (array $data, Action $action, ?Model $record) {
 

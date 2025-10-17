@@ -23,6 +23,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 {
@@ -36,6 +37,8 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
 
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::OutlinedFolderOpen;
+
+    protected static string | UnitEnum | null $navigationGroup = 'Gestion Projets';
 
     protected string $view = 'livewire.projet.data-group';
 
