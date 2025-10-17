@@ -26,6 +26,8 @@ class Coachs extends Page implements HasTable
 
     protected static string | UnitEnum | null $navigationGroup = 'Gestion de projets';
 
+    protected static ?string $breadcrumb = "Liste des coachs de votre SAE";
+
     protected function getHeaderActions(): array
     {
         return [

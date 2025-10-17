@@ -1,4 +1,6 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../../../vendor/resma/filament-awin-theme/resources/css/theme.css';
+
 
 @source '../../../../app/Filament/Admin/**/*';
 @source '../../../../resources/views/filament/admin/**/*';
@@ -10,7 +12,60 @@
 body.fi-body:has(.fi-layout) {
     @apply bg-slate-100 dark:bg-gray-900;
 }
+:root{
+  --sb-size: 8px;
+  --sb-radius: 999px;
+  --sb-track: transparent;
+  /* Optional pure-CSS fallbacks to your panel palette if the plugin doesn't inject values */
+  --sb-thumb: var(--secondary-500, var(--primary-500, #3b82f6));
+     --sb-thumb-hover: var(--secondary-600, var(--primary-600, #2563eb));
+}
 
+/* Firefox */
+html{
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent !important;
+  scrollbar-gutter: stable both-edges;
+}
+
+/* WebKit (page + inner scrollers) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  width: var(--sb-size) !important;
+  height: var(--sb-size) !important;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track{
+  background: var(--sb-track) !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb{
+  background-color: var(--sb-thumb) !important;
+  border-radius: var(--sb-radius) !important;
+  border: 2px solid transparent !important;  /* pill effect */
+  background-clip: content-box !important;
+  min-height: 24px !important;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover{
+  background-color: var(--sb-thumb-hover) !important;
+}
+
+/* Keep inner areas thin in Firefox */
+.fi-sidebar .overflow-y-auto,
+.fi-main,
+.fi-modal-window .fi-modal-content,
+.fi-table .fi-table-container,
+.fi-section-content{
+  scrollbar-width: thin !important;
+}
 /* .fi-sidebar-nav-tenant-menu-ctn {
     @apply hidden;
 } */
@@ -27,25 +82,29 @@ body.fi-body:has(.fi-layout) {
     --container-7xl : 90rem;
 }
 
-.fi-ta-header-group-cell {
+/* .fi-ta-header-group-cell {
     @apply text-xl font-bold;
-}
+} */
 
-.fi-sidebar-nav {
+/* .fi-sidebar-nav {
+    @apply rounded ring ring-slate-300 dark:ring-slate-950;
+} */
+/* .fi-sidebar-nav {
     @apply bg-white dark:bg-slate-800 rounded-xl ring ring-slate-300 dark:ring-slate-950 ps-4 pe-4 overflow-scroll;
-}
+} */
 
-.fi-main-ctn {
+/* .fi-main-ctn {
     @apply mx-3 my-2 pb-4 bg-white dark:bg-gray-800 rounded-xl ring ring-slate-300 dark:ring-slate-950 overflow-y-scroll;
-}
+} */
 
 .fi-breadcrumbs {
     @apply bg-slate-100 dark:bg-gray-900 px-4 py-1 rounded-full ring ring-slate-300 dark:ring-slate-700;
 }
-
+/*
 .fi-btm-menu-ctn .fi-avatar {
     --spacing: .35rem;
-}
+
+    } */
 
 /* .fi-global-search-results-ctn {
     @apply left-0;

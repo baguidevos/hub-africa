@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Resources\Projets\Tables;
 
+use AlperenErsoy\FilamentExport\Actions\FilamentExportBulkAction;
+use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
 use App\Filament\Admin\Resources\Projets\ProjetResource;
 use App\Models\Projet;
 use Filament\Actions\Action;
@@ -15,6 +17,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -280,11 +283,24 @@ class ProjetsTable
                 EditAction::make()
                     ->color('warning'),
             ])
+            ->headerActions([
+                 FilamentExportHeaderAction::make('exporter')
+                    ->outlined()
+                    ->disabled()
+                    ->directDownload()
+                    ->label('Exporter les projets')
+                    ->icon(Heroicon::ArrowDownTray)
+                    ->size('lg'),
+            ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),
+
+                    FilamentExportBulkAction::make('exporter_selection')
+                        ->label('Exporter la sélection')
+                        ->icon(Heroicon::ArrowDownTray),
                 ]),
             ])
             ->defaultSort('created_at', 'desc')

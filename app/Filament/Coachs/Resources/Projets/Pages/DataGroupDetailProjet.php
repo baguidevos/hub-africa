@@ -84,6 +84,8 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
             ->headerActions([
                 //
             ])
+            ->emptyStateHeading('Aucun document de projet à ce jour')
+            ->emptyStateDescription("Veuillez soumettre un document ou demander à l'entrepreneur d'en soumettre !")
             ->recordActionsAlignment('center')
             ->recordActions([
                 //

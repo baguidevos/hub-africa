@@ -37,6 +37,7 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
     use AccessResourceTrait;
 
     protected ?string $heading = "Entrepreneurs Accompagnés";
+    protected static ?string $breadcrumb = "Liste des entrepreneurs de votre SAE";
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::User;
     protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Users;

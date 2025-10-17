@@ -1,0 +1,1 @@
+import{j as t}from"./app-DxoPWQGW.js";const s=({children:a,className:i="",delay:e=0})=>t.jsx("div",{className:`animate-fade-in-simple ${i}`,style:{animationDelay:`${e}ms`,animationFillMode:"both"},children:a});export{s as S};

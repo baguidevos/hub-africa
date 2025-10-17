@@ -18,6 +18,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
 {
@@ -31,6 +32,8 @@ class Entrepreneurs extends Page implements HasActions, HasSchemas, HasTable
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
 
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::OutlinedUser;
+
+    protected static string | UnitEnum | null $navigationGroup = 'Gestion Projets';
 
     protected string $view = 'livewire.projet.data-group';
 
