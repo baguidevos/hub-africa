@@ -1,4 +1,11 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+/* @import '../../../../vendor/filafly/lucent/resources/css/theme.css'; */
+/* @import '../../../../vendor/filafly/brisk/resources/css/theme.css'; */
+
+/* Your custom styles here */
+.fi-header {
+    /* Custom header styles */
+}
 
 @source '../../../../app/Filament/Entrepreneur/**/*';
 @source '../../../../resources/views/filament/entrepreneur/**/*';
@@ -6,3 +13,45 @@
 @source '../../../../app/Livewire/**/*';
 @source '../../../../resources/views/**/*';
 
+@theme inline {
+    --color-gray-50: var(--color-slate-50);
+    --color-gray-100: var(--color-slate-100);
+    --color-gray-200: var(--color-slate-200);
+    --color-gray-300: var(--color-slate-300);
+    --color-gray-400: var(--color-slate-400);
+    --color-gray-500: var(--color-slate-500);
+    --color-gray-600: var(--color-slate-600);
+    --color-gray-700: var(--color-slate-700);
+    --color-gray-800: var(--color-slate-800);
+    --color-gray-900: var(--color-slate-900);
+    --color-gray-950: var(--color-slate-950);
+}
+
+
+.fi-ta{
+    @apply bg-gray-50 dark:bg-gray-800 p-1 border border-gray-300 dark:border-gray-700 rounded-2xl;
+}
+.fi-ta-ctn {
+    @apply bg-white dark:bg-gray-800 rounded-[calc(var(--radius-2xl)-var(--spacing))]  border border-gray-300 dark:border-gray-700 ring-0 shadow-none
+}
+
+.fi-ta-ctn .fi-ta-header-toolbar {
+    @apply border-0;
+}
+
+.fi-dropdown .fi-icon-btn-badge-ctn {
+    @apply dark:bg-gray-800;
+}
+
+
+
+  .fi-input-wrp {
+    @apply shadow-none
+  }
+.fi-sidebar-nav {
+    border-right: 1px solid #e4e4e5;
+}
+
+.dark .fi-sidebar-nav {
+    border-right: 1px solid  #18181B;
+}

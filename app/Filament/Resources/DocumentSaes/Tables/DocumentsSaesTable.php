@@ -53,22 +53,23 @@ class DocumentsSaesTable
             ])
             ->recordActions([
                 Action::make('switch')
-                    ->label(fn($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
-                    ->color(fn($record) => $record->est_public ? 'danger' : 'success')
+                    ->outlined()
+                    ->label(fn ($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
+                    ->color(fn ($record) => $record->est_public ? 'danger' : 'success')
                     ->button()
-                    ->action(fn($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
+                    ->action(fn ($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
                 ActionGroup::make([
                     ViewAction::make(),
                     EditAction::make(),
                     DeleteAction::make()
                         ->action(function ($record) {
                             Storage::disk('public')->delete($record->chemin_document);
+
                             return $record->delete();
                         }),
                 ])->label('Autres')
                     ->button()
-                    ->icon(Heroicon::OutlinedAdjustmentsVertical)
-
+                    ->icon(Heroicon::OutlinedAdjustmentsVertical),
 
             ])
             ->toolbarActions([

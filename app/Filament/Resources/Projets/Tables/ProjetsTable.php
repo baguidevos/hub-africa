@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Projets\Tables;
 
+use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
 use App\Enums\TypeUserEnum;
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
 use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
@@ -36,7 +37,6 @@ use Filament\Support\Enums\IconSize;
 use Filament\Support\Exceptions\Halt;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\View;
-use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -51,20 +51,20 @@ class ProjetsTable
             ->columns([
 
                 View::make('filament.resources.projet_table_vue'),
-//                ProjetsRelationManager::getTextColumnTableComponent('blocages'),
+                //                ProjetsRelationManager::getTextColumnTableComponent('blocages'),
 
             ])->contentGrid(['xs' => 1, 'md' => 2, 'lg' => 3])->extraAttributes(['class' => 'p-0'])
             ->filters([
                 TrashedFilter::make(),
             ])
             ->emptyStateHeading('Aucun projet accepté')
-            ->emptyStateDescription("Veuillez accepter un projet !")
+            ->emptyStateDescription('Veuillez accepter un projet !')
             ->emptyStateActions([
                 Action::make('acceptation')
-                ->label('Voir les demandes')
-                ->url(fn()=> DemandeAccompagnementResource::getUrl())
+                    ->label('Voir les demandes')
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
             ])
-            ->emptyStateDescription("Veuillez accepter un projet pour le voir apparaître ici !")
+            ->emptyStateDescription('Veuillez accepter un projet pour le voir apparaître ici !')
             ->recordActionsAlignment('center')
             ->recordActions([
                 ActionGroup::make([
@@ -86,8 +86,6 @@ class ProjetsTable
                         ->modalHeading("Attribution d'un coach au projet")
                         ->action(function ($data, $record) {
                             $coach = User::find($data['coach_id']);
-
-
 
                             Notification::make('evnoi_coach_attibution')
                                 ->title('Attibution de projet')
@@ -121,7 +119,7 @@ class ProjetsTable
                                             ->label('Type Livrable')
                                             ->searchable()
                                             ->hiddenLabel()
-                                            ->aboveContent("Veuillez choisir le type")
+                                            ->aboveContent('Veuillez choisir le type')
                                             ->reactive()
                                             ->options(TypeLivrableEntrepreneur::pluck('libelle', 'id'))
                                             ->belowContent(
@@ -136,14 +134,14 @@ class ProjetsTable
                                     ->required()
                                     ->live()
                                     ->disk('public')
-                                ->visibility('public')
+                                    ->visibility('public')
                                     ->preserveFilenames()
                                     ->moveFiles()
                                     // ->belowContent(fn($state) => $state ?? "Rechoisir votre fichier")
                                     ->directory(
                                         function (?Model $record) {
                                             // dd($record->entrepreneur);
-                                            if (Filament::getCurrentPanel()->getId() == 'coachs' ||Filament::getCurrentPanel()->getId() == 'saes') {
+                                            if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
                                                 $nom_sae = Auth::user()->sae?->nom_sae;
 
                                                 return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
@@ -174,36 +172,35 @@ class ProjetsTable
                                     'chemin_livrable' => $data['chemin_livrable'],
                                     'lien_drive' => $data['lien_drive'],
                                     'type_livrable_entrepreneur_id' => $data['type_livrable_entrepreneur_id'],
-                                    'text_du_lien' => end($dernier_element)
+                                    'text_du_lien' => end($dernier_element),
                                 ]);
                                 // dd($data, $record, );
 
                                 NotificationHelper::displayNotification(
                                     'Soumission livrable',
-                                    "Le livrable a été soumis avec succès",
+                                    'Le livrable a été soumis avec succès',
                                     Heroicon::CheckCircle,
                                     'success'
                                 )->iconSize(IconSize::TwoExtraLarge);
                             }
 
-                            if(!isset($data['chemin_livrable']))
-                            {
+                            if (! isset($data['chemin_livrable'])) {
 
                                 // le content du modal lors de l'erreur (bug)
-                                $action->modalContent(Html::make("Erreur"));
+                                $action->modalContent(Html::make('Erreur'));
 
                                 // Notif pour erreur
                                 Notification::make('erreur_fichier_manquant')
                                     ->title('Fichier manquant')
-                                    ->body("Votre fichier manque, rechoisir le fichier")
+                                    ->body('Votre fichier manque, rechoisir le fichier')
                                     ->icon(Heroicon::ExclamationTriangle)
-                                    ->iconColor("danger")
+                                    ->iconColor('danger')
                                     ->iconSize(IconSize::ExtraLarge)
                                     ->color('danger')
                                     ->send();
 
-                                //Arrêt sans fermer le modal
-                                throw new Halt();
+                                // Arrêt sans fermer le modal
+                                throw new Halt;
                             }
 
                         }),
@@ -224,6 +221,15 @@ class ProjetsTable
                     ->badge()
                     ->label('Actions')
                     ->button(),
+            ])
+            ->headerActions([
+                FilamentExportHeaderAction::make('exporter')
+                    ->outlined()
+                    ->disabled()
+                    ->label('Exporter les projets')
+                    ->icon(Heroicon::ArrowDownTray)
+                    ->color('success')
+                    ->size('lg'),
             ])
             ->toolbarActions([
                 //                BulkActionGroup::make([

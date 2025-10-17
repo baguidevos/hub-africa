@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
 use App\Filament\Traits\AuthTrait\AccessResourceTrait;
-
+use UnitEnum;
 
 class ProjetResource extends Resource
 {
@@ -29,6 +29,8 @@ class ProjetResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'nom_du_projet';
+
+    protected static string | UnitEnum | null $navigationGroup = 'Gestion Projets';
 
     public static function getEloquentQuery(): Builder
     {
