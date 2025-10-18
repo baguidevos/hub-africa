@@ -1,5 +1,5 @@
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
-@import '../../../../vendor/resma/filament-awin-theme/resources/css/theme.css';
+@import './css/theme.css';
 
 
 @source '../../../../app/Filament/Admin/**/*';
