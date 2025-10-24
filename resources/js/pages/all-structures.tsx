@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import SimpleAnimate from '../components/SimpleAnimate';
+import EmptyState from '../components/ui/EmptyState';
 
 interface SaeData {
     id: number;
@@ -38,74 +39,8 @@ export default function AllStructures() {
                 setStructures(data);
             } catch (err) {
                 console.error('Error fetching SAEs:', err);
-                setError(err instanceof Error ? err.message : 'Une erreur est survenue');
-                // Fallback data en cas d'erreur
-                setStructures([
-                    {
-                        id: 1,
-                        title: "CAVRIS",
-                        university: "Université de Lomé",
-                        logo: "https://via.placeholder.com/150x150?text=CA",
-                        description: "Un espace d'innovation dédié à la recherche, à l'accompagnement des projets et au développement entrepreneurial.",
-                        tags: ["Couveuse", "Fablab", "Espace coworking"],
-                    },
-                    {
-                        id: 2,
-                        title: "ISLA",
-                        university: "Institut Supérieur de Lomé",
-                        logo: "https://via.placeholder.com/150x150?text=IS",
-                        description: "Une école de référence qui forme les leaders de demain et accompagne les étudiants dans leurs projets entrepreneuriaux.",
-                        tags: ["Couveuse", "Fablab", "Espace coworking"],
-                    },
-                    {
-                        id: 3,
-                        title: "ISMB",
-                        university: "Institut Supérieur de Management",
-                        logo: "https://via.placeholder.com/150x150?text=IM",
-                        description: "Un institut spécialisé dans la formation en management et l'accompagnement entrepreneurial.",
-                        tags: ["Incubateur", "Formation", "Mentorat"],
-                    },
-                    {
-                        id: 4,
-                        title: "CRET",
-                        university: "Centre de Recherche",
-                        logo: "https://via.placeholder.com/150x150?text=CR",
-                        description: "Centre de recherche et d'innovation technologique pour l'entrepreneuriat.",
-                        tags: ["Recherche", "Innovation", "Technologie"],
-                    },
-                    {
-                        id: 5,
-                        title: "FABLAB Togo",
-                        university: "Réseau National",
-                        logo: "https://via.placeholder.com/150x150?text=FL",
-                        description: "Réseau de fablabs pour la fabrication numérique et l'innovation ouverte.",
-                        tags: ["Fablab", "Prototypage", "Innovation"],
-                    },
-                    {
-                        id: 6,
-                        title: "COWORKING+",
-                        university: "Espace Collaboratif",
-                        logo: "https://via.placeholder.com/150x150?text=CW",
-                        description: "Espace de coworking moderne pour entrepreneurs et startups.",
-                        tags: ["Coworking", "Networking", "Accompagnement"],
-                    },
-                    {
-                        id: 7,
-                        title: "STARTUP HUB",
-                        university: "Hub Entrepreneurial",
-                        logo: "https://via.placeholder.com/150x150?text=SH",
-                        description: "Hub dédié aux startups et à l'écosystème entrepreneurial.",
-                        tags: ["Startup", "Accélération", "Financement"],
-                    },
-                    {
-                        id: 8,
-                        title: "INNOVATION LAB",
-                        university: "Laboratoire d'Innovation",
-                        logo: "https://via.placeholder.com/150x150?text=IL",
-                        description: "Laboratoire d'innovation et de recherche appliquée.",
-                        tags: ["Innovation", "R&D", "Prototypage"],
-                    }
-                ]);
+                // En cas d'erreur, garder la liste vide pour afficher l'état vide
+                setStructures([]);
             } finally {
                 setLoading(false);
             }
@@ -199,8 +134,9 @@ export default function AllStructures() {
                     </div>
 
                     {/* Structures grid */}
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredStructures.map((structure, index) => (
+                    {filteredStructures.length > 0 ? (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {filteredStructures.map((structure, index) => (
                             <SimpleAnimate key={structure.id}>
                                 <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                                     <div className="p-6">
@@ -262,8 +198,19 @@ export default function AllStructures() {
                                     
                                 </div>
                             </SimpleAnimate>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <EmptyState
+                            icon={
+                                <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            }
+                            title="Aucune SAE pour le moment"
+                            description={`Il n'y a pas encore de structures d'accompagnement à l'entrepreneuriat ${activeFilter !== 'Toutes' ? `dans la catégorie "${activeFilter}"` : 'disponibles'}. Revenez bientôt pour découvrir nos partenaires et structures d'accompagnement.`}
+                        />
+                    )}
 
                     {/* Results count */}
                     <div className="mt-16 text-center">

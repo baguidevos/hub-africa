@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import SimpleAnimate from '../components/SimpleAnimate';
+import EmptyState from '../components/ui/EmptyState';
 
 interface Projet {
     id: number;
@@ -95,8 +96,9 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                     </div>
 
                     {/* Projects grid */}
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredProjets.map((projet, index) => (
+                    {filteredProjets.length > 0 ? (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {filteredProjets.map((projet, index) => (
                             <SimpleAnimate key={projet.id}>
                                 <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                                     {/* Image avec overlay minimal */}
@@ -139,9 +141,10 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                         </h3>
                                         
                                         {/* Description */}
-                                        <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-                                            {projet.description}
-                                        </p>
+                                        <div 
+                                            className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed"
+                                            dangerouslySetInnerHTML={{ __html: projet.description }}
+                                        />
                                         
                                         {/* Informations créateur */}
                                         <div className="flex items-center justify-between mb-4">
@@ -187,8 +190,19 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                     </div>
                                 </div>
                             </SimpleAnimate>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <EmptyState
+                            icon={
+                                <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            }
+                            title="Aucun projet pour le moment"
+                            description={`Il n'y a pas encore de projets ${activeFilter !== 'Tous' ? `dans le domaine "${activeFilter}"` : 'développés par notre communauté'}. Revenez bientôt pour découvrir les initiatives entrepreneuriales innovantes.`}
+                        />
+                    )}
 
                     {/* Results count */}
                     <div className="mt-16 text-center">

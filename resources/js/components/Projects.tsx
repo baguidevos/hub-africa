@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
+import EmptyState from './ui/EmptyState';
 
 interface ProjectData {
     id: number;
@@ -134,8 +135,9 @@ export default function Projects() {
                 </div>
 
                 {/* Projects grid */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.slice(0, 6).map((project) => (
+                {projects.length > 0 ? (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {projects.slice(0, 6).map((project) => (
                         <div key={project.id} className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                             {/* Image avec overlay minimal */}
                             <div className="relative h-48 overflow-hidden">
@@ -177,9 +179,10 @@ export default function Projects() {
                                 </h3>
                                 
                                 {/* Description */}
-                                <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-                                    {project.description}
-                                </p>
+                                <div 
+                                    className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed"
+                                    dangerouslySetInnerHTML={{ __html: project.description }}
+                                />
                                 
                                 {/* Informations créateur */}
                                 <div className="flex items-center justify-between mb-4">
@@ -212,21 +215,34 @@ export default function Projects() {
                                 </a>
                             </div>
                         </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                ) : (
+                    <EmptyState
+                        icon={
+                            <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        }
+                        title="Aucun projet pour le moment"
+                        description="Il n'y a pas encore de projets développés par notre communauté. Revenez bientôt pour découvrir les initiatives entrepreneuriales innovantes."
+                    />
+                )}
                 
                 {/* Bottom CTA */}
-                <div className="mt-20 text-center">
-                    <Link 
-                        href="/projets"
-                        className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
-                    >
-                        <span>Explorer tous les projets</span>
-                        <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </Link>
-                </div>
+                {projects.length > 0 && (
+                    <div className="mt-20 text-center">
+                        <Link 
+                            href="/projets"
+                            className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
+                        >
+                            <span>Explorer tous les projets</span>
+                            <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </Link>
+                    </div>
+                )}
             </div>
         </section>
     );
