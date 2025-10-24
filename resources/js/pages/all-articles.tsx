@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import SimpleAnimate from '../components/SimpleAnimate';
+import EmptyState from '../components/ui/EmptyState';
 
 interface Article {
     id: number;
@@ -148,8 +149,9 @@ export default function AllArticles({ articles: initialArticles }: AllArticlesPr
                     </div>
 
                     {/* Articles grid */}
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredArticles.map((article) => (
+                    {filteredArticles.length > 0 ? (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {filteredArticles.map((article) => (
                             <SimpleAnimate key={article.id}>
                                 <div className="bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                                     {/* Article Image */}
@@ -191,8 +193,19 @@ export default function AllArticles({ articles: initialArticles }: AllArticlesPr
                                     </div>
                                 </div>
                             </SimpleAnimate>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <EmptyState
+                            icon={
+                                <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            }
+                            title="Aucun article publié"
+                            description={`Il n'y a pas encore d'articles ${activeFilter !== 'Tous' ? `dans la catégorie "${activeFilter}"` : 'publiés'}. Revenez bientôt pour découvrir nos dernières actualités et conseils en entrepreneuriat.`}
+                        />
+                    )}
 
                     {/* Results count */}
                     <div className="mt-16 text-center">

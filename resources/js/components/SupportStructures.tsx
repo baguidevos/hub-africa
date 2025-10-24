@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import EmptyState from './ui/EmptyState';
 
 interface SaeData {
     id: number;
@@ -33,26 +34,8 @@ export default function SupportStructures() {
                 setStructures(data);
             } catch (err) {
                 console.error('Error fetching SAEs:', err);
-                setError(err instanceof Error ? err.message : 'Une erreur est survenue');
-                // Fallback data en cas d'erreur
-                setStructures([
-                    {
-                        id: 1,
-                        title: "CAVRIS",
-                        university: "Université de Lomé",
-                        logo: "https://via.placeholder.com/150x150?text=CA",
-                        description: "Un espace d'innovation dédié à la recherche, à l'accompagnement des projets et au développement entrepreneurial.",
-                        tags: ["Couveuse", "Fablab", "Espace coworking"],
-                    },
-                    {
-                        id: 2,
-                        title: "ISLA",
-                        university: "Institut Supérieur de Lomé",
-                        logo: "https://via.placeholder.com/150x150?text=IS",
-                        description: "Une école de référence qui forme les leaders de demain et accompagne les étudiants dans leurs projets entrepreneuriaux.",
-                        tags: ["Couveuse", "Fablab", "Espace coworking"],
-                    }
-                ]);
+                // En cas d'erreur, garder la liste vide pour afficher l'état vide
+                setStructures([]);
             } finally {
                 setLoading(false);
             }
@@ -141,8 +124,10 @@ export default function SupportStructures() {
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {structures.slice(0, 6).map((structure, index) => (
+                {/* Structures grid */}
+                {structures.length > 0 ? (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {structures.slice(0, 6).map((structure, index) => (
                         <div key={structure.id} className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                             <div className="p-6">
                                 {/* Logo et informations principales */}
@@ -201,21 +186,34 @@ export default function SupportStructures() {
                                 </a>
                             </div>
                         </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                ) : (
+                    <EmptyState
+                        icon={
+                            <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        }
+                        title="Aucune SAE pour le moment"
+                        description="Il n'y a pas encore de structures d'accompagnement à l'entrepreneuriat disponibles. Revenez bientôt pour découvrir nos partenaires et structures d'accompagnement."
+                    />
+                )}
                 
                 {/* Bottom CTA */}
-                <div className="mt-20 text-center">
-                    <a 
-                        href="/structures"
-                        className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
-                    >
-                        <span>Voir tous les SAEs</span>
-                        <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </a>
-                </div>
+                {structures.length > 0 && (
+                    <div className="mt-20 text-center">
+                        <a 
+                            href="/structures"
+                            className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
+                        >
+                            <span>Voir tous les SAEs</span>
+                            <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                )}
             </div>
         </section>
     );

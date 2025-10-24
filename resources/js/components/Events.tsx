@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import EmptyState from './ui/EmptyState';
 
 interface Event {
     id: number;
@@ -23,39 +24,8 @@ export default function Events() {
                 setEvents(data);
             } catch (error) {
                 console.error('Erreur lors du chargement des événements:', error);
-                // Fallback vers des événements par défaut si l'API échoue
-                setEvents([
-                    {
-                        id: 1,
-                        title: "Workshops",
-                        description: "Ateliers pratiques pour développer vos compétences en entrepreneuriat, innovation et gestion de projet. Apprenez auprès d'experts du secteur.",
-                        image: "https://www.cci-creuse.com/wp-content/uploads/2020/05/workshop-1140x760.jpeg",
-                        category: "Formation",
-                        author: "Équipe Koworkers",
-                        created_at: new Date().toLocaleDateString('fr-FR'),
-                        slug: "workshops"
-                    },
-                    {
-                        id: 2,
-                        title: "Hackathons",
-                        description: "Concours intensifs où étudiants et entrepreneurs collaborent pour transformer des idées en solutions innovantes en 48h chrono.",
-                        image: "https://miro.medium.com/1*bdBpWWIEPhPGEDQNySTiAw.jpeg",
-                        category: "Compétition",
-                        author: "Équipe Koworkers",
-                        created_at: new Date().toLocaleDateString('fr-FR'),
-                        slug: "hackathons"
-                    },
-                    {
-                        id: 3,
-                        title: "Demo Days",
-                        description: "Journées de présentation où les porteurs de projets exposent leurs innovations devant investisseurs, mentors et partenaires potentiels.",
-                        image: "https://demodays2024.be/images/Visuals/2024/Demo_Days_2024-screen-083.jpg",
-                        category: "Présentation",
-                        author: "Équipe Koworkers",
-                        created_at: new Date().toLocaleDateString('fr-FR'),
-                        slug: "demo-days"
-                    }
-                ]);
+                // En cas d'erreur, garder la liste vide pour afficher l'état vide
+                setEvents([]);
             } finally {
                 setLoading(false);
             }
@@ -127,8 +97,9 @@ export default function Events() {
                 </div>
 
                 {/* Events grid */}
-                <div className="grid md:grid-cols-3 gap-8">
-                    {events.map((event, index) => (
+                {events.length > 0 ? (
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {events.map((event, index) => (
                         <div key={event.id} className="group bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                             {/* Image avec overlay minimal */}
                             <div className="relative h-48 overflow-hidden">
@@ -164,9 +135,10 @@ export default function Events() {
                                 </h3>
                                 
                                 {/* Description */}
-                                <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
-                                    {event.description}
-                                </p>
+                                <div 
+                                    className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed"
+                                    dangerouslySetInnerHTML={{ __html: event.description }}
+                                />
                                 
                                 {/* Informations créateur */}
                                 <div className="flex items-center justify-between mb-4">
@@ -201,21 +173,34 @@ export default function Events() {
                                 </button>
                             </div>
                         </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                ) : (
+                    <EmptyState
+                        icon={
+                            <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 2v2H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1V5a1 1 0 00-1-1h-3V2H8zm2 0h4v2h-4V2zm8 4v12H6V6h12zM8 8h8v2H8V8zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/>
+                            </svg>
+                        }
+                        title="Aucun événement pour le moment"
+                        description="Il n'y a pas encore d'événements programmés. Revenez bientôt pour découvrir nos prochains workshops, hackathons et démonstrations."
+                    />
+                )}
                 
                 {/* Bottom CTA - Design propre */}
-                <div className="mt-20 text-center">
-                    <button 
-                        onClick={() => window.location.href = '/all-events'}
-                        className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
-                    >
-                        <span>Voir tous les événements</span>
-                        <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </button>
-                </div>
+                {events.length > 0 && (
+                    <div className="mt-20 text-center">
+                        <button 
+                            onClick={() => window.location.href = '/all-events'}
+                            className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
+                        >
+                            <span>Voir tous les événements</span>
+                            <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-black group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </button>
+                    </div>
+                )}
             </div>
         </section>
     );
