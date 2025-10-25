@@ -269,7 +269,9 @@ Route::get('/all-events', function () {
     return Inertia::render('all-events');
 })->name('all.events');
 
-Route::get('/api/articles', [\App\Http\Controllers\Api\ArticleController::class, 'index'])->name('api.articles');
+Route::get('/performances', function () {
+    return Inertia::render('performances');
+})->name('performances');
 
 Route::get('/account-type-selection', function () {
     return Inertia::render('account-type-selection');

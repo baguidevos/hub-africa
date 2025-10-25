@@ -94,6 +94,12 @@ export default function AppBar({
                                 >
                                     Contact
                                 </button>
+                                <Link 
+                                    href="/performances"
+                                    className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                >
+                                    Performances
+                                </Link>
                             </>
                         ) : (
                             <>
@@ -102,6 +108,7 @@ export default function AppBar({
                                 <Link href="/#projects" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Projets</Link>
                                 <Link href="/#structures" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">SAEs</Link>
                                 <Link href="/#contact" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Contact</Link>
+                                <Link href="/performances" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Performances</Link>
                             </>
                         )}
                     </nav>
@@ -170,6 +177,13 @@ export default function AppBar({
                                         >
                                             Contact
                                         </button>
+                                        <Link 
+                                            href="/performances"
+                                            className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                        >
+                                            Performances
+                                        </Link>
                                     </>
                                 ) : (
                                     <>
@@ -178,6 +192,7 @@ export default function AppBar({
                                         <Link href="/#projects" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Projets</Link>
                                         <Link href="/#structures" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">SAEs</Link>
                                         <Link href="/#contact" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Contact</Link>
+                                        <Link href="/performances" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Performances</Link>
                                     </>
                                 )}
                             </nav>
