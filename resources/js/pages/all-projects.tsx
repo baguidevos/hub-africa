@@ -136,9 +136,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                     {/* Contenu principal */}
                                     <div className="p-6">
                                         {/* Titre */}
-                                        <h3 className="text-lg font-jakarta-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2">
-                                            {projet.title}
-                                        </h3>
+                                        <h3 className="text-lg font-jakarta-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2" dangerouslySetInnerHTML={{ __html: projet.title }} />
                                         
                                         {/* Description */}
                                         <div 

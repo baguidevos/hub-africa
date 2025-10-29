@@ -174,10 +174,11 @@ export default function Projects() {
                             {/* Contenu principal */}
                             <div className="p-6">
                                 {/* Titre */}
-                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-lime-600 transition-colors line-clamp-2">
-                                    {project.title}
-                                </h3>
-                                
+                              
+                                <div 
+                                    className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-lime-600 transition-colors line-clamp-2"
+                                    dangerouslySetInnerHTML={{ __html: project.title }}
+                                />
                                 {/* Description */}
                                 <div 
                                     className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed"

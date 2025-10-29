@@ -171,14 +171,10 @@ export default function AllArticles({ articles: initialArticles }: AllArticlesPr
                                         </div>
 
                                         {/* Article Title */}
-                                        <h3 className="text-lg font-jakarta-bold text-gray-900 mb-3 leading-tight hover:text-lime-600 transition-colors">
-                                            {article.title}
-                                        </h3>
+                                        <h3 className="text-lg font-jakarta-bold text-gray-900 mb-3 leading-tight hover:text-lime-600 transition-colors" dangerouslySetInnerHTML={{ __html: article.title }} />
                                         
                                         {/* Article Description */}
-                                        <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                                            {article.description}
-                                        </p>
+                                        <div className="text-sm text-gray-600 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: article.description }} />
                                         
                                         {/* Read More Button */}
                                         <Link 

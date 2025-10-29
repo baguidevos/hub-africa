@@ -149,9 +149,7 @@ export default function AllEvents() {
                                 {/* Content */}
                                 <div className="p-6">
                                     {/* Title */}
-                                    <h3 className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-lime-600 transition-colors line-clamp-2">
-                                        {event.title}
-                                    </h3>
+                                    <h3 className="text-lg font-poppins-bold text-gray-900 mb-2 group-hover:text-lime-600 transition-colors line-clamp-2" dangerouslySetInnerHTML={{ __html: event.title }} />
                                     
                                     {/* Description */}
                                     <div 

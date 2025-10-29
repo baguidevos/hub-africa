@@ -65,9 +65,7 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                         </div>
                         
                         {/* Title */}
-                        <h1 className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6 leading-tight">
-                            {article.title}
-                        </h1>
+                        <div className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6 leading-tight" dangerouslySetInnerHTML={{ __html: article.title }} />
                         
                         {/* Meta Information */}
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-600 mb-8">
