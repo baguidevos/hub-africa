@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import SimpleAnimate from '../components/SimpleAnimate';
@@ -63,7 +62,7 @@ export default function AccountTypeSelection() {
     ];
 
     return (
-        <div className="min-h-screen bg-white font-jakarta-sans">
+        <div className="min-h-screen bg-white font-poppins">
             <AppBar />
             
             {/* Hero Section */}
@@ -80,7 +79,7 @@ export default function AccountTypeSelection() {
                         <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
                             Rejoignez notre communauté
                         </span>
-                        <h1 className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6">
+                        <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
                             <span className="font-bold">Choisissez votre</span> <span className="text-lime-600">profil</span>
                         </h1>
                         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -101,7 +100,7 @@ export default function AccountTypeSelection() {
                                     </div>
 
                                     {/* Title */}
-                                    <h3 className="text-2xl font-jakarta-bold text-gray-900 mb-4">
+                                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
                                         {type.title}
                                     </h3>
 
@@ -152,7 +151,7 @@ export default function AccountTypeSelection() {
                     {/* Bottom Info */}
                     <div className="text-center">
                         <div className="bg-white shadow-sm p-8 max-w-2xl mx-auto">
-                            <h3 className="text-xl font-jakarta-bold text-gray-900 mb-4">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">
                                 Besoin d'aide pour choisir ?
                             </h3>
                             <p className="text-gray-600 mb-6">
