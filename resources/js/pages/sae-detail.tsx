@@ -49,7 +49,7 @@ const InfoCard = ({ title, content, icon }: { title: string, content: string, ic
             </div>
             <h3 className="text-xl font-poppins-bold text-gray-900">{title}</h3>
         </div>
-        <div 
+        <div
             className="text-gray-700 leading-relaxed"
             dangerouslySetInnerHTML={{ __html: content }}
         />
@@ -71,12 +71,12 @@ const ProjectCard = ({ projet }: { projet: SaeDetailData['projets'][0] }) => (
                     <span className="text-xs text-gray-600">{projet.etape}</span>
                 </div>
             </div>
-            
-            <div 
+
+            <div
                 className="text-gray-600 mb-4 line-clamp-3 leading-relaxed text-sm"
                 dangerouslySetInnerHTML={{ __html: projet.description }}
             />
-            
+
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center">
                     <div className="w-8 h-8 bg-gray-100 flex items-center justify-center mr-3">
@@ -90,8 +90,8 @@ const ProjectCard = ({ projet }: { projet: SaeDetailData['projets'][0] }) => (
                     </div>
                 </div>
             </div>
-            
-            <Link 
+
+            <Link
                 href={`/projet/${projet.id}`}
                 className="w-full block text-center py-2 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-black font-poppins-medium text-sm transition-all duration-200"
             >
@@ -110,11 +110,11 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
         const fetchSaeDetail = async () => {
             try {
                 const response = await fetch(`/api/saes/${id}`);
-                
+
                 if (!response.ok) {
                     throw new Error('Erreur lors du chargement des détails du SAE');
                 }
-                
+
                 const data = await response.json();
                 setSae(data);
             } catch (err) {
@@ -174,7 +174,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                         </div>
                         <h2 className="text-xl font-poppins-bold text-gray-900 mb-4">Erreur de chargement</h2>
                         <p className="text-red-600 mb-6">{error || "Les détails de la SAE n'ont pas pu être chargés."}</p>
-                        <Link 
+                        <Link
                             href="/account-type-selection"
                             className="inline-block px-6 py-3 bg-lime-400 text-black font-poppins-medium hover:bg-lime-600 transition-all duration-200"
                         >
@@ -190,13 +190,13 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                             <div className="text-center mb-12">
                                 {/* Logo */}
                                 <div className="w-20 h-20 bg-white border border-gray-200 mx-auto mb-4 p-3">
-                                    <img 
-                                        src={sae.logo} 
+                                    <img
+                                        src={sae.logo}
                                         alt={sae.nom_sae}
-                                        className="w-full h-full object-contain"
+                                        className="w-full h-full object-cover"
                                     />
                                 </div>
-                                
+
                                 {/* Badge */}
                                 <div className="inline-block bg-lime-400 text-black px-3 py-1 font-poppins-medium text-sm mb-4">
                                     <svg className="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -204,7 +204,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     </svg>
                                     SAE Certifiée
                                 </div>
-                                
+
                                 {/* Titre et informations */}
                                 <h1 className="text-3xl lg:text-4xl font-poppins-bold text-gray-900 mb-3">
                                     {sae.nom_sae}
@@ -212,10 +212,10 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                 <p className="text-lg text-gray-600 mb-1 font-poppins-medium">{sae.nom_universite}</p>
                                 <p className="text-gray-500 mb-6">{sae.email_sae}</p>
                             </div>
-                            
+
                             {/* Stats cards */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                                <StatCard 
+                                <StatCard
                                     icon={
                                         <svg className="w-5 h-5 text-lime-600" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5c0-1.1.9-2 2-2s2 .9 2 2V18h2v-4h3v4h2V9.5c0-1.1.9-2 2-2s2 .9 2 2V18h2V9c0-2.21-1.79-4-4-4s-4 1.79-4 4v1h-2V9c0-2.21-1.79-4-4-4S6 6.79 6 9v9z"/>
@@ -224,7 +224,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     value={sae.entrepreneurs_count}
                                     label="Entrepreneurs"
                                 />
-                                <StatCard 
+                                <StatCard
                                     icon={
                                         <svg className="w-5 h-5 text-lime-600" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -233,7 +233,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     value={sae.programmes_count}
                                     label="Programmes"
                                 />
-                                <StatCard 
+                                <StatCard
                                     icon={
                                         <svg className="w-5 h-5 text-lime-600" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M9 11H7v9h2v-9zm4 0h-2v9h2v-9zm4 0h-2v9h2v-9zm2-7H5v2h14V4zM6 19h12v2H6v-2z"/>
@@ -253,9 +253,9 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                 <h2 className="text-2xl font-poppins-bold text-gray-900 mb-3">À propos de {sae.nom_sae}</h2>
                                 <div className="w-12 h-1 bg-lime-400 mx-auto"></div>
                             </div>
-                            
+
                             <div className="grid lg:grid-cols-2 gap-6 mb-12">
-                                <InfoCard 
+                                <InfoCard
                                     title="Description"
                                     content={sae.description}
                                     icon={
@@ -264,8 +264,8 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </svg>
                                     }
                                 />
-                                
-                                <InfoCard 
+
+                                <InfoCard
                                     title="Vision"
                                     content={sae.vision}
                                     icon={
@@ -274,8 +274,8 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </svg>
                                     }
                                 />
-                                
-                                <InfoCard 
+
+                                <InfoCard
                                     title="Mission"
                                     content={sae.mission}
                                     icon={
@@ -284,8 +284,8 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </svg>
                                     }
                                 />
-                                
-                                <InfoCard 
+
+                                <InfoCard
                                     title="Objectifs"
                                     content={sae.objectifs}
                                     icon={
@@ -307,7 +307,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </div>
                                         <h3 className="text-lg font-poppins-bold text-gray-900">Services</h3>
                                     </div>
-                                    <div 
+                                    <div
                                         className="text-gray-700 leading-relaxed text-sm"
                                         dangerouslySetInnerHTML={{ __html: sae.services }}
                                     />
@@ -324,7 +324,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     </div>
                                     <div className="flex flex-wrap gap-2">
                                         {sae.type_saes.map((type, index) => (
-                                            <span 
+                                            <span
                                                 key={index}
                                                 className="px-2 py-1 bg-lime-400/10 text-lime-600 font-poppins-medium text-xs border border-lime-400"
                                             >
@@ -342,7 +342,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     Contactez directement cette structure d'accompagnement pour découvrir leurs services et programmes.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                    <a 
+                                    <a
                                         href={`mailto:${sae.email_sae}`}
                                         className="inline-flex items-center justify-center px-6 py-3 bg-lime-400 text-black font-poppins-medium hover:bg-lime-600 transition-all duration-200"
                                     >
@@ -351,7 +351,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                         </svg>
                                         Contacter par email
                                     </a>
-                                    <Link 
+                                    <Link
                                         href="/account-type-selection"
                                         className="inline-flex items-center justify-center px-6 py-3 bg-gray-100 text-gray-700 font-poppins-medium hover:bg-gray-200 transition-all duration-200"
                                     >
@@ -380,7 +380,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                                     Découvrez les projets innovants accompagnés par notre structure
                                 </p>
                             </div>
-                            
+
                             {sae.projets.length > 0 ? (
                                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                                     {sae.projets.map((projet) => (

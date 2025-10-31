@@ -56,15 +56,15 @@ export default function AccountTypeSelection() {
                 'Suivi des entrepreneurs',
                 'Certification professionnelle'
             ],
-            loginPath: '/coach/login',
-            registerPath: '/coach/register'
+            loginPath: '/coachs/login',
+            registerPath: '/coachs/register'
         }
     ];
 
     return (
         <div className="min-h-screen bg-white font-poppins">
             <AppBar />
-            
+
             {/* Hero Section */}
             <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
                 {/* Decorative elements */}
@@ -72,7 +72,7 @@ export default function AccountTypeSelection() {
                     <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                     <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
-                
+
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Section Header */}
                     <div className="text-center mb-16">
@@ -123,7 +123,7 @@ export default function AccountTypeSelection() {
 
                                     {/* Action Buttons */}
                                     <div className="space-y-3">
-                                        <a 
+                                        <a
                                             href={type.registerPath}
                                             className="w-full inline-flex items-center justify-center px-6 py-3 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
@@ -132,8 +132,8 @@ export default function AccountTypeSelection() {
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                             </svg>
                                         </a>
-                                        
-                                        <a 
+
+                                        <a
                                             href={type.loginPath}
                                             className="w-full inline-flex items-center justify-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
@@ -155,10 +155,10 @@ export default function AccountTypeSelection() {
                                 Besoin d'aide pour choisir ?
                             </h3>
                             <p className="text-gray-600 mb-6">
-                                Chaque profil offre des fonctionnalités adaptées à votre rôle dans l'écosystème entrepreneurial. 
+                                Chaque profil offre des fonctionnalités adaptées à votre rôle dans l'écosystème entrepreneurial.
                                 N'hésitez pas à nous contacter si vous avez des questions.
                             </p>
-                            <a 
+                            <a
                                 href="/contact"
                                 className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                             >
@@ -171,7 +171,7 @@ export default function AccountTypeSelection() {
                     </div>
                 </div>
             </section>
-            
+
             <Footer />
         </div>
     );

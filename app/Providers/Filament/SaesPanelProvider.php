@@ -52,7 +52,7 @@ class SaesPanelProvider extends PanelProvider
             ])
 //            ->registrationRouteSlug()
             ->databaseNotifications()
-//            ->databaseNotificationsPolling(10)
+           ->databaseNotificationsPolling(null)
             ->brandLogo(fn () => view('filament.sae.logo_view_sae'))
             ->sidebarCollapsibleOnDesktop()
             ->sidebarFullyCollapsibleOnDesktop()

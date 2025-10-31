@@ -31,20 +31,20 @@ interface AllProjectsProps {
 
 export default function AllProjects({ projets }: AllProjectsProps) {
     const [activeFilter, setActiveFilter] = useState('Tous');
-    
+
     // Extraire tous les domaines uniques pour les filtres
     const domains = ['Tous', ...Array.from(new Set(projets.map(p => p.tag)))];
-    
+
     // Filtrer les projets selon le filtre actif
-    const filteredProjets = activeFilter === 'Tous' 
-        ? projets 
+    const filteredProjets = activeFilter === 'Tous'
+        ? projets
         : projets.filter(projet => projet.tag === activeFilter);
 
     // SVG component for user avatar
     const UserAvatar = () => (
-        <svg 
-            className="w-full h-full text-gray-400" 
-            fill="currentColor" 
+        <svg
+            className="w-full h-full text-gray-400"
+            fill="currentColor"
             viewBox="0 0 24 24"
         >
             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -55,7 +55,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
         <div className="min-h-screen bg-white font-jakarta-sans">
             {/* AppBar */}
             <AppBar showBackButton={false} />
-            
+
             {/* Main Content */}
             <main className="py-24 px-6 lg:px-16 relative bg-gray-50">
                 {/* Decorative elements */}
@@ -63,7 +63,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                     <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                     <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
-                
+
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Section header */}
                     <div className="text-center mb-16">
@@ -81,7 +81,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                     {/* Filter tabs */}
                     <div className="flex flex-wrap justify-center gap-2 mb-16">
                         {domains.map((domain) => (
-                            <button 
+                            <button
                                 key={domain}
                                 onClick={() => setActiveFilter(domain)}
                                 className={`px-6 py-2.5 text-sm font-medium border-2 transition-all ${
@@ -103,13 +103,13 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                 <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                                     {/* Image avec overlay minimal */}
                                     <div className="relative h-48 overflow-hidden">
-                                        <img 
-                                            src={projet.image} 
-                                            alt={projet.title} 
+                                        <img
+                                            src={projet.image}
+                                            alt={projet.title}
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
-                                        <div className="absolute inset-0 bg-gray-100"></div>
-                                        
+                                        <div className="absolute inset-0"></div>
+
                                         {/* Tag minimaliste */}
                                         <div className="absolute top-4 left-4">
                                             <span className="inline-flex items-center px-3 py-1 text-xs font-medium bg-lime-400/20 text-lime-600 backdrop-blur-sm">
@@ -117,7 +117,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                                 {projet.tag}
                                             </span>
                                         </div>
-                                        
+
                                         {/* Progress minimal */}
                                         <div className="absolute bottom-4 left-4 right-4">
                                             <div className="flex items-center justify-between text-white text-xs font-medium mb-1">
@@ -125,25 +125,25 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                                 <span>{projet.progress}%</span>
                                             </div>
                                             <div className="w-full bg-white/20 h-1">
-                                                <div 
+                                                <div
                                                     className="h-1 bg-white transition-all duration-500"
                                                     style={{ width: `${projet.progress}%` }}
                                                 ></div>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     {/* Contenu principal */}
                                     <div className="p-6">
                                         {/* Titre */}
                                         <h3 className="text-lg font-jakarta-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2" dangerouslySetInnerHTML={{ __html: projet.title }} />
-                                        
+
                                         {/* Description */}
-                                        <div 
+                                        <div
                                             className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed"
                                             dangerouslySetInnerHTML={{ __html: projet.description }}
                                         />
-                                        
+
                                         {/* Informations créateur */}
                                         <div className="flex items-center justify-between mb-4">
                                             <div className="flex items-center">
@@ -155,14 +155,14 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                                     <p className="text-xs text-gray-500">{projet.creator.role}</p>
                                                 </div>
                                             </div>
-                                            
+
                                             {/* Statut */}
                                             <div className="flex items-center text-xs text-gray-500">
                                                 <div className="w-2 h-2 bg-lime-600 mr-2"></div>
                                                 <span>{projet.tag}</span>
                                             </div>
                                         </div>
-                                        
+
                                         {/* SAE info si disponible */}
                                         {projet.sae && (
                                             <div className="mb-4 p-3 bg-gray-50 border border-gray-200">
@@ -174,9 +174,9 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                                 </div>
                                             </div>
                                         )}
-                                        
+
                                         {/* Bouton d'action minimaliste */}
-                                        <a 
+                                        <a
                                             href={`/projet/${projet.id}`}
                                             className="w-full group/btn flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
@@ -205,13 +205,13 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                     {/* Results count */}
                     <div className="mt-16 text-center">
                         <p className="text-gray-600">
-                            {filteredProjets.length} projet{filteredProjets.length > 1 ? 's' : ''} 
+                            {filteredProjets.length} projet{filteredProjets.length > 1 ? 's' : ''}
                             {activeFilter !== 'Tous' && ` dans la catégorie "${activeFilter}"`}
                         </p>
                     </div>
                 </div>
             </main>
-            
+
             {/* Footer */}
             <Footer />
         </div>

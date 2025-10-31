@@ -105,6 +105,14 @@ class Projet extends Model
         return $this->attributes['affiche'] ? asset('storage/'.$this->attributes['affiche']) : null;
     }
 
+        /**
+     * Récupérer le coach principal du projet
+     */
+    public function coach()
+    {
+        return $this->users()->first();
+    }
+
     // Observer
     protected static function booted()
     {

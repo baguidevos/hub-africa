@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Sae extends Model
 {
@@ -102,5 +103,26 @@ class Sae extends Model
     public function programmeAccompagnementActifs()
     {
         return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
+    }
+
+
+    // Observer
+    protected static function booted()
+    {
+        static::updating(function ($sae) {
+            if ($sae->isDirty('logo')) {
+                $oldLogo = $sae->getOriginal('logo');
+
+                if ($oldLogo && Storage::disk('public')->exists($oldLogo)) {
+                    Storage::disk('public')->delete($oldLogo);
+                }
+            }
+        });
+
+        static::deleting(function ($sae) {
+            if ($sae->logo && Storage::disk('public')->exists($sae->logo)) {
+                Storage::disk('public')->delete($sae->logo);
+            }
+        });
     }
 }

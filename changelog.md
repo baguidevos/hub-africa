@@ -1,3 +1,27 @@
+## [En cours] - 2025-10-31
+
+### Ajouté
+
+- **Tableaux de Bord Améliorés :**
+  - **Tableau de Bord Coach :** Ajout d'un sous-titre et de plusieurs widgets pour une vue d'ensemble complète (`CoachGreetingWidget`, `CoachStatsWidget`, `CoachProjectsBySectorChart`, `CoachEntrepreneursTableWidget`).
+  - **Tableau de Bord Entrepreneur :** Ajout d'un sous-titre et de widgets d'information (`EntrepreneurGreetingWidget`, `EntrepreneurStatsWidget`, `EntrepreneurCoachInfoWidget`, `EntrepreneurSaeInfoWidget`).
+- **Relations et Logique Métier :**
+  - **Modèle `Projet` :** Ajout d'une relation `coach()` pour récupérer facilement le coach principal d'un projet.
+  - **Modèle `Sae` :** Mise en place d'observateurs pour supprimer automatiquement le logo du stockage lors de la mise à jour ou de la suppression d'une SAE, garantissant la propreté du système de fichiers.
+
+### Modifié
+
+- **Configuration des Panels Filament :**
+  - **Performances :** Désactivation du "polling" pour les notifications de la base de données sur les panels `Coach`, `Entrepreneur` et `SAE` afin d'améliorer les performances.
+- **Interface Utilisateur (Frontend) :**
+  - **Page `all-projects` :** Ajustement de l'overlay sur les images de projet pour un design plus épuré.
+  - **Page `sae-detail` :** Amélioration de l'affichage du logo de la SAE en utilisant `object-cover` pour un meilleur ajustement.
+  - **Page de sélection du type de compte :** Correction des chemins de connexion et d'inscription pour le profil "Coach", qui pointent désormais vers `/coachs/...`.
+- **Routes Web :**
+  - Correction des chemins d'accès aux images et logos pour les projets et les SAEs afin d'inclure le préfixe `/storage/`.
+- **Configuration du Projet :**
+  - **`package-lock.json` :** Le nom du projet a été mis à jour de `IYBA-SEED` à `iybaseedproject` pour une meilleure cohérence.
+
 ## [En cours] - 2025-10-17
 
 ### Modifications non validées (Uncommitted Changes)

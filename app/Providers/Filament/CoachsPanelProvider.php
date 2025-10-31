@@ -21,6 +21,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Illuminate\View\View;
@@ -40,6 +41,7 @@ class CoachsPanelProvider extends PanelProvider
             ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
             ->databaseNotifications()
+            ->databaseNotificationsPolling(null)
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />'))
             ->brandLogo(fn() => view('filament.coach.logo_view_coach'))
@@ -51,10 +53,10 @@ class CoachsPanelProvider extends PanelProvider
 //                Dashboard::class,
                 CoachDashboard::class
             ])
-            ->sidebarWidth(auth()->guest() ?? '0rem')
+            ->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Coachs/Widgets'), for: 'App\Filament\Coachs\Widgets')
             ->widgets([
-                AccountWidget::class,
+                // AccountWidget::class,
 //                FilamentInfoWidget::class,
             ])
             ->middleware([

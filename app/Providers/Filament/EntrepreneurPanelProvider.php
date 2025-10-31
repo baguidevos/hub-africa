@@ -56,6 +56,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->login()
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
+            ->databaseNotificationsPolling(null)
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />'))
             ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
@@ -72,9 +73,9 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Entrepreneur/Widgets'), for: 'App\Filament\Entrepreneur\Widgets')
             ->discoverClusters(app_path('Filament/Entrepreneur/Clusters'), 'App\Filament\Entrepreneur\Clusters')
             ->widgets([
-                AccountWidget::class,
+                // AccountWidget::class,
                 // FilamentInfoWidget::class,
-                StatsTest::class,
+                // StatsTest::class,
             ])
             ->middleware([
                 EncryptCookies::class,
