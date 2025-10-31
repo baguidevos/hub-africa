@@ -22,6 +22,10 @@
 - **Configuration du Projet :**
   - **`package-lock.json` :** Le nom du projet a été mis à jour de `IYBA-SEED` à `iybaseedproject` pour une meilleure cohérence.
 
+### Correctif
+
+- **Vue du logo du coach :** Utilisation de l'opérateur nullsafe (`?->`) pour éviter les erreurs lorsqu'un coach n'est pas associé à une SAE.
+
 ## [En cours] - 2025-10-17
 
 ### Modifications non validées (Uncommitted Changes)
