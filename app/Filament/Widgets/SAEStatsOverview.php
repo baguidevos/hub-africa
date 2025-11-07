@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 
 class SAEStatsOverview extends StatsOverviewWidget
 {
-     protected static ?int $sort = 1;
+     protected static ?int $sort = -78;
 
     protected function getStats(): array
     {

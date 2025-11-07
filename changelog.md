@@ -2,6 +2,28 @@
 
 ### Ajouté
 
+- **Nouveau Tableau de Bord Administrateur :**
+  - Mise en place d'un nouveau tableau de bord centralisé pour le panneau d'administration.
+  - **Widget de Statistiques Générales (`OverviewStatsWidget`) :** Affiche des métriques clés sur l'ensemble de la plateforme, telles que le nombre total d'entrepreneurs, de coachs, de projets et de SAEs.
+  - **Widget d'Actions Rapides (`QuickActionsWidget`) :** Fournit des raccourcis pour les actions courantes comme la création d'un nouvel entrepreneur, d'une SAE ou d'un événement.
+  - **Widget d'Activité Récente (`RecentActivityWidget`) :** Affiche un tableau des derniers entrepreneurs inscrits pour un suivi en temps réel.
+- **Nouveaux Clusters pour l'organisation des ressources**
+  - Ajout des clusters `Accompagnement` et `Projets` dans le panneau d'administration pour une meilleure organisation des ressources.
+
+### Supprimé
+
+- **Nettoyage des Widgets :**
+  - Suppression du fichier de test `app/Filament/Admin/Widgets/StatsTest.php`.
+
+### Modifié
+
+- **Widget de Statistiques SAE :**
+  - Léger ajustement du widget `SAEStatsOverview.php` avec la mise en commentaire de certaines statistiques.
+
+## [En cours] - 2025-11-07
+
+### Ajouté
+
 - **Gestion des utilisateurs :**
   - Ajout d'un bouton de suppression pour les utilisateurs dans le panneau d'administration.
   - Lors de la suppression d'un utilisateur qui est un coach, toutes ses données liées (projets et opportunités) sont également supprimées.
