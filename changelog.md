@@ -1,3 +1,11 @@
+## [En cours] - 2025-11-07
+
+### Ajouté
+
+- **Gestion des utilisateurs :**
+  - Ajout d'un bouton de suppression pour les utilisateurs dans le panneau d'administration.
+  - Lors de la suppression d'un utilisateur qui est un coach, toutes ses données liées (projets et opportunités) sont également supprimées.
+
 ## [En cours] - 2025-10-31
 
 ### Ajouté

@@ -46,3 +46,4 @@
 - [ ] Revoir qui a accès aux panels quand toutes les migrations côté serveur seront faites
 
 - [ ] Faire une table setting pour les paramètres des dashboard avece le polymorphysme. Surtout pour le polling du database
+- [ ] Faire du scoping pour des trucs comme : ->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);

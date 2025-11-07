@@ -11,6 +11,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -272,6 +273,12 @@ class UsersTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    DeleteAction::make()
+                        ->before(function (User $record) {
+                            if ($record->isCoach()) {
+                                $record->projets()->detach();
+                            }
+                        }),
                 //     ViewAction::make()
                 //         ->color('info'),
                 //     EditAction::make()

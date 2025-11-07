@@ -41,7 +41,7 @@ class User extends Authenticatable implements FilamentUser
         }
 
         if ($panel->getId() === 'admin' && $this->isAdmin()) {
-            return true;
+            return false;
         }
 
         if ($panel->getId() === 'coachs' && $this->isCoach()) {
@@ -70,10 +70,10 @@ class User extends Authenticatable implements FilamentUser
 
     }
 
-    public function opportunites(): HasMany
-    {
-        return $this->hasMany(Opportunite::class);
-    }
+    // public function opportunites(): HasMany
+    // {
+    //     return $this->hasMany(Opportunite::class);
+    // }
 
     /**
      * The attributes that should be hidden for serialization.
