@@ -1,3 +1,11 @@
+## [En cours] - 2025-11-15
+
+### Modifié
+
+- **Refactorisation du `CompteFormTrait` :**
+  - Les méthodes `getEmailFielBaseOnAuthGuard` et `getNameFielBaseOnAuthGuard` ont été converties de `static` à des méthodes d'instance pour une approche plus orientée objet.
+  - La logique de validation de l'unicité de l'email a été améliorée pour être plus robuste et générique, en utilisant `$user->getTable()` au lieu d'une vérification de type d'instance.
+
 ## [En cours] - 2025-11-07
 
 ### Ajouté

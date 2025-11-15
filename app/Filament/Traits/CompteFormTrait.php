@@ -35,12 +35,12 @@ trait CompteFormTrait
         return $schema->components([
             \Filament\Schemas\Components\Section::make('Informations de compte')
                 ->schema([
-                    self::getNameFielBaseOnAuthGuard(),
+                    $this->getNameFielBaseOnAuthGuard(),
                     TextInput::make('prenom')
                         ->label(__('Prénom'))
                         ->required()
                         ->validationMessages(['required' => 'Ce champ est obligatoire']),
-                    self::getEmailFielBaseOnAuthGuard(),
+                    $this->getEmailFielBaseOnAuthGuard(),
                     ])
                     ->icon(\Filament\Support\Icons\Heroicon::OutlinedUser)
                     ->iconSize(\Filament\Support\Enums\IconSize::TwoExtraLarge)
@@ -54,8 +54,9 @@ trait CompteFormTrait
 
     public function save(): void
     {
+        $user = $this->getAuthenticatedUser();
         $data = $this->form->getState();
-        $this->getAuthenticatedUser()->update($data);
+        $user->update($data);
 
         Notification::make()
             ->title('Informations mises à jour')
@@ -71,24 +72,29 @@ trait CompteFormTrait
                 ->submit('save');
     }
 
-    protected static function getEmailFielBaseOnAuthGuard()
+    protected function getEmailFielBaseOnAuthGuard()
     {
-        $user = Auth::user();
-        $isEntrepreneur = $user instanceof \App\Models\Entrepreneur;
+        /**
+         * @var User
+         */
+         $user = $this->getAuthenticatedUser();
+         $table = $user->getTable();
+
         $emailTextInput = TextInput::make('email')
             ->label(__('filament-panels::auth/pages/register.form.email.label'))
             ->email()
             ->required()
             ->validationMessages(['required' => 'Ce champ est obligatoire'])
             ->maxLength(255)
-            ->unique(table: $isEntrepreneur ? 'entrepreneurs' : 'users', column: 'email', ignorable: $user);
+            ->unique(table: $table, column: 'email', ignorable: $user)
+            ;
 
         return $emailTextInput;
     }
 
-    protected static function getNameFielBaseOnAuthGuard()
+    protected function getNameFielBaseOnAuthGuard()
     {
-        $user = Auth::user();
+        $user = $this->getAuthenticatedUser();
         $isEntrepreneur = $user instanceof \App\Models\Entrepreneur || $user instanceof \App\Models\Admin ;
         $emailTextInput = TextInput::make($isEntrepreneur ? 'nom' : 'name')
             ->label('Nom')
