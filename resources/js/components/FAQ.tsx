@@ -7,7 +7,7 @@ export default function FAQ() {
             position: relative;
             overflow: hidden;
         }
-        
+
         .image-container::before {
             content: '';
             position: absolute;
@@ -19,7 +19,7 @@ export default function FAQ() {
             transition: left 0.5s;
             z-index: 1;
         }
-        
+
         .image-container:hover::before {
             left: 100%;
         }
@@ -71,7 +71,7 @@ export default function FAQ() {
                 <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
                 <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
             </div>
-            
+
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Section header */}
                 <div className="text-center mb-16">
@@ -92,18 +92,18 @@ export default function FAQ() {
                         <div className="relative group">
                             {/* Image Container */}
                             <div className="image-container">
-                                <img 
-                                    src="/images/FAQ.png" 
-                                    alt="FAQ" 
-                                    className="mx-auto lg:mx-0 w-full max-w-md transition-transform duration-500 group-hover:scale-105" 
+                                <img
+                                    src="/public/images/FAQ.png"
+                                    alt="FAQ"
+                                    className="mx-auto lg:mx-0 w-full max-w-md transition-transform duration-500 group-hover:scale-105"
                                 />
                             </div>
-                            
+
                             {/* Floating Elements */}
                             <div className="absolute -top-4 -right-4 w-8 h-8 rounded-full opacity-60 group-hover:opacity-80 transition-opacity duration-300" style={{ backgroundColor: '#F8B81D' }}></div>
                             <div className="absolute -bottom-4 -left-4 w-6 h-6 rounded-full opacity-40 group-hover:opacity-60 transition-opacity duration-300" style={{ backgroundColor: '#F8B81D' }}></div>
                             <div className="absolute top-1/2 -right-2 w-4 h-4 rounded-full opacity-30 group-hover:opacity-50 transition-opacity duration-300" style={{ backgroundColor: '#F8B81D' }}></div>
-                            
+
                             {/* Additional Decorative Elements */}
                             <div className="absolute -top-2 -left-2 w-12 h-12 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-300" style={{ backgroundColor: '#F8B81D' }}></div>
                             <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full opacity-15 group-hover:opacity-25 transition-opacity duration-300" style={{ backgroundColor: '#F8B81D' }}></div>
@@ -139,7 +139,7 @@ export default function FAQ() {
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                                     </svg>
                                 </button>
-                                
+
                                 {openQuestion === faq.id && (
                                     <div className="px-6 pb-6">
                                         <div className="ml-12">
@@ -166,7 +166,7 @@ export default function FAQ() {
                         </div>
                         <h3 className="text-xl font-bold text-gray-900 mb-3">Vous avez d'autres questions ?</h3>
                         <p className="text-gray-600 mb-6">Notre équipe est là pour vous aider. N'hésitez pas à nous contacter.</p>
-                        <a 
+                        <a
                             href="#contact"
                             className="group inline-flex items-center px-6 py-3 text-white font-semibold transition-all duration-200 hover:shadow-lg"
                             style={{ backgroundColor: '#F8B81D' }}

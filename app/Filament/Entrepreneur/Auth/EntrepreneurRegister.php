@@ -123,30 +123,28 @@ BLADE
             // Création du projet
             $this->createProject($data, $entrepreneur);
 
-            //            session()->regenerate();
-
-            Filament::auth()->login($entrepreneur);
 
             Notification::make()
-                ->title('Saved successfully')
-                ->success()
+            ->title('Saved successfully')
+            ->success()
                 ->body('message')
                 ->sendToDatabase(Auth::guard('entrepreneur')->user())
                 ->send();
 
-            Notification::make('creation_compte')
+                Notification::make('creation_compte')
                 ->title('Inscription réussie. Attandre la validation de votre compte par votre responsable !')
                 ->icon(Heroicon::CheckCircle)
                 ->success()
                 ->send();
 
-            //            $this->form->model($user)->saveRelationships();
-            return $entrepreneur;
-        });
+                //            $this->form->model($user)->saveRelationships();
+                return $entrepreneur;
+            });
 
-        // ds()->model($user);
-        // ds(\filament()->getPanel('entrepreneur')?->getUrl());
+            // ds()->model($user);
+            // ds(\filament()->getPanel('entrepreneur')?->getUrl());
 
+            Filament::auth()->login($user);
         // rediriger vers une page de message invitant a attendre a être approuvé
         //        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
         return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);

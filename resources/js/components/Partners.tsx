@@ -3,10 +3,10 @@ export default function Partners() {
         {
             id: 1,
             name: "IYBA SEED",
-            logo: "/images/iyba-seed.png", // Placeholder, replace with actual path
+            logo: "/public/images/iyba-seed.png", // Placeholder, replace with actual path
             description: "Initiative for Youth Business and Agriculture SEED"
         },
-     
+
     ];
 
     return (
@@ -16,12 +16,12 @@ export default function Partners() {
                     {partners.map((partner) => (
                         <div key={partner.id} className="flex flex-col items-center text-center">
                             {/* Logo */}
-                            <img 
-                                src={partner.logo} 
-                                alt={`${partner.name} logo`} 
+                            <img
+                                src={partner.logo}
+                                alt={`${partner.name} logo`}
                                 className="w-48 object-contain"
                             />
-                            
+
                             {/* Partner Name */}
                         </div>
                     ))}
