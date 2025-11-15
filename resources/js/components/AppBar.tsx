@@ -8,10 +8,10 @@ interface AppBarProps {
     backText?: string;
 }
 
-export default function AppBar({ 
-    showBackButton = false, 
-    backHref = "/", 
-    backText = "Retour" 
+export default function AppBar({
+    showBackButton = false,
+    backHref = "/",
+    backText = "Retour"
 }: AppBarProps) {
     const { url } = usePage();
     const isHomePage = url === '/';
@@ -20,7 +20,7 @@ export default function AppBar({
     const handleScrollToSection = (sectionId: string) => {
         const element = document.getElementById(sectionId);
         if (element) {
-            element.scrollIntoView({ 
+            element.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
             });
@@ -38,8 +38,8 @@ export default function AppBar({
                     {/* Logo et bouton retour */}
                     <div className="flex items-center">
                         {showBackButton && (
-                            <Link 
-                                href={backHref} 
+                            <Link
+                                href={backHref}
                                 className="inline-flex items-center text-gray-600 hover:text-office-red-2 transition-colors mr-6"
                             >
                                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,12 +48,12 @@ export default function AppBar({
                                 {backText}
                             </Link>
                         )}
-                        
+
                         <div className="flex items-center space-x-2">
                             <Link href="/" className="w-32 h-32 rounded-lg overflow-hidden flex items-center justify-center hover:opacity-80 transition-opacity">
-                                <img 
-                                    src="/images/koworkers.png" 
-                                    alt="Koworkers Logo" 
+                                <img
+                                    src="/public/images/koworkers.png"
+                                    alt="Koworkers Logo"
                                     className="w-full h-full object-contain"
                                 />
                             </Link>
@@ -64,37 +64,37 @@ export default function AppBar({
                     <nav className="hidden md:flex items-center space-x-8">
                         {isHomePage ? (
                             <>
-                                <button 
+                                <button
                                     onClick={() => handleScrollToSection('events')}
                                             className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
                                     Événements
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => handleScrollToSection('tools')}
                                             className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
                                     Outils
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => handleScrollToSection('projects')}
                                             className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
                                     Projets
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => handleScrollToSection('structures')}
                                             className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
                                     SAEs
                                 </button>
-                                <button 
+                                <button
                                     onClick={() => handleScrollToSection('contact')}
                                             className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
                                     Contact
                                 </button>
-                                <Link 
+                                <Link
                                     href="/performances"
                                     className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
                                 >
@@ -116,7 +116,7 @@ export default function AppBar({
                     {/* CTA Buttons et Menu Mobile */}
                     <div className="flex items-center space-x-4">
                         {/* CTA Button - Desktop */}
-                        <Link 
+                        <Link
                             href="/account-type-selection"
                             className="hidden md:block px-4 py-2 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200 font-medium"
                         >
@@ -147,37 +147,37 @@ export default function AppBar({
                             <nav className="space-y-3">
                                 {isHomePage ? (
                                     <>
-                                        <button 
+                                        <button
                                             onClick={() => handleScrollToSection('events')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                         >
                                             Événements
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={() => handleScrollToSection('tools')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                         >
                                             Outils
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={() => handleScrollToSection('projects')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                         >
                                             Projets
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={() => handleScrollToSection('structures')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                         >
                                             SAEs
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={() => handleScrollToSection('contact')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                         >
                                             Contact
                                         </button>
-                                        <Link 
+                                        <Link
                                             href="/performances"
                                             className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                             onClick={() => setIsMobileMenuOpen(false)}
@@ -199,7 +199,7 @@ export default function AppBar({
 
                             {/* CTA Button Mobile */}
                             <div className="pt-4 border-t border-gray-200">
-                                <Link 
+                                <Link
                                     href="/account-type-selection"
                                     className="block w-full text-center px-4 py-3 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200 font-medium hover:scale-105"
                                     onClick={() => setIsMobileMenuOpen(false)}
