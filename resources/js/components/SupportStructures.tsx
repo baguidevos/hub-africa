@@ -24,11 +24,11 @@ export default function SupportStructures() {
                 console.log('Fetching SAEs...');
                 const response = await fetch('/api/saes');
                 console.log('Response status:', response.status);
-                
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                
+
                 const data = await response.json();
                 console.log('SAEs data received:', data);
                 setStructures(data);
@@ -54,7 +54,7 @@ export default function SupportStructures() {
                     <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
                     <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
                 </div>
-                
+
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="text-center mb-16">
                         <div className="h-8 bg-gray-300 mb-4 mx-auto w-96 animate-pulse"></div>
@@ -109,7 +109,7 @@ export default function SupportStructures() {
                 <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
                 <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
             </div>
-            
+
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Section header */}
                 <div className="text-center mb-16">
@@ -133,9 +133,9 @@ export default function SupportStructures() {
                                 {/* Logo et informations principales */}
                                 <div className="flex items-start space-x-4 mb-6">
                                     <div className="relative">
-                                        <img 
-                                            src={structure.logo} 
-                                            alt={`${structure.title} logo`} 
+                                        <img
+                                            src={structure.logo}
+                                            alt={`${structure.title} logo`}
                                             className="w-16 h-16 object-cover border-2 border-gray-200 group-hover:shadow-lg transition-colors"
                                         />
                                         <div className="absolute -top-1 -right-1 w-6 h-6 bg-lime-600 flex items-center justify-center">
@@ -144,7 +144,7 @@ export default function SupportStructures() {
                                             </svg>
                                         </div>
                                     </div>
-                                    
+
                                     <div className="flex-1 min-w-0">
                                         <h3 className="text-lg font-poppins-bold text-gray-900 mb-1 group-hover:text-lime-600 transition-colors">
                                             {structure.title}
@@ -157,13 +157,13 @@ export default function SupportStructures() {
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 {/* Description */}
-                                <div 
+                                <div
                                     className="text-sm text-gray-600 leading-relaxed mb-6 line-clamp-3"
                                     dangerouslySetInnerHTML={{ __html: structure.description }}
                                 />
-                                
+
                                 {/* Tags modernes */}
                                 <div className="flex flex-wrap gap-2 mb-6">
                                     {structure.tags.map((tag, tagIndex) => (
@@ -173,9 +173,9 @@ export default function SupportStructures() {
                                         </span>
                                     ))}
                                 </div>
-                                
+
                                 {/* Bouton moderne */}
-                                <a 
+                                <a
                                     href={`/sae/${structure.id}`}
                                     className="group/btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg text-gray-700 hover:text-black text-sm font-medium transition-all duration-200"
                                 >
@@ -199,11 +199,11 @@ export default function SupportStructures() {
                         description="Il n'y a pas encore de structures d'accompagnement à l'entrepreneuriat disponibles. Revenez bientôt pour découvrir nos partenaires et structures d'accompagnement."
                     />
                 )}
-                
+
                 {/* Bottom CTA */}
                 {structures.length > 0 && (
                     <div className="mt-20 text-center">
-                        <a 
+                        <a
                             href="/structures"
                             className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
                         >

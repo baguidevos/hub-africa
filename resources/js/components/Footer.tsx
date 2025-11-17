@@ -7,9 +7,9 @@ export default function Footer() {
                     {/* Brand Section */}
                     <div className="lg:col-span-1">
                         <div className="mb-6">
-                            <img 
-                                src="/images/logo.png" 
-                                alt="IYBA SEED Logo" 
+                            <img
+                                src="/public/images/logo.png"
+                                alt="IYBA SEED Logo"
                                 className="h-16 w-auto"
                             />
                         </div>
