@@ -14,10 +14,10 @@ class TypeSaeSeeder extends Seeder
     public function run(): void
     {
          $type_saes = ['Pépinière', 'Couveuse', 'Incubateur', 'Accélérateur', 'Espace Coworking'];
-        foreach ($type_saes as $type_sae) {
+        foreach ($type_saes as $key=> $type_sae) {
             TypeSae::create([
                 'libelle' => $type_sae,
-                'description' => fake()->paragraphs(),
+                'description' => '',
             ]);
         }
     }
