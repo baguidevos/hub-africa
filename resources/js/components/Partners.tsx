@@ -3,7 +3,7 @@ export default function Partners() {
         {
             id: 1,
             name: "IYBA SEED",
-            logo: "/public/images/iyba-seed.png", // Placeholder, replace with actual path
+            logo: "/images/iyba-seed.png", // Placeholder, replace with actual path
             description: "Initiative for Youth Business and Agriculture SEED"
         },
 

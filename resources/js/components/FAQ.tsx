@@ -93,7 +93,7 @@ export default function FAQ() {
                             {/* Image Container */}
                             <div className="image-container">
                                 <img
-                                    src="/public/images/FAQ.png"
+                                    src="/images/FAQ.png"
                                     alt="FAQ"
                                     className="mx-auto lg:mx-0 w-full max-w-md transition-transform duration-500 group-hover:scale-105"
                                 />

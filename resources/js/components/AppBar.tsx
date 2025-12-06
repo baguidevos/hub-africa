@@ -52,7 +52,7 @@ export default function AppBar({
                         <div className="flex items-center space-x-2">
                             <Link href="/" className="w-32 h-32 rounded-lg overflow-hidden flex items-center justify-center hover:opacity-80 transition-opacity">
                                 <img
-                                    src="/public/images/koworkers.png"
+                                    src="/images/koworkers.png"
                                     alt="Koworkers Logo"
                                     className="w-full h-full object-contain"
                                 />
