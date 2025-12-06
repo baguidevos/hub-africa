@@ -16,7 +16,7 @@ jobs:
 
       - name: Installation des dépendances (si nécessaire)
         run: |
-          # composer install --no-interaction --prefer-dist --optimize-autoloader
+          composer install --no-interaction --prefer-dist --optimize-autoloader
           npm install
           npm run build
 
@@ -27,7 +27,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.PASSWORD }}
           local-dir: ./ # Répertoire local à déployer
-          server-dir: "/"
+          server-dir: ./
           port: ${{ secrets.PORT || 21 }}
           protocol: ftp
           dry-run: false
