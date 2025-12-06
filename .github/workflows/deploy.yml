@@ -27,7 +27,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.PASSWORD }}
           local-dir: ./ # Répertoire local à déployer
-          server-dir: / # Répertoire distant où déployer
+          server-dir: "public_html/koworkers"
           port: ${{ secrets.PORT || 21 }}
           protocol: ftp
           dry-run: false
@@ -37,3 +37,12 @@ jobs:
             vendor/
             .git/
             tests/
+            **/.git*
+            **/.github*
+            **/vendor/**
+            **/node_modules/**
+            **/storage/framework/cache/data/**
+            **/storage/logs/**
+            **/storage/app/public/**
+            .env.production
+            .DS_Store
