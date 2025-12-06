@@ -27,7 +27,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           password: ${{ secrets.PASSWORD }}
           local-dir: ./ # Répertoire local à déployer
-          server-dir: /
+          server-dir: "/"
           port: ${{ secrets.PORT || 21 }}
           protocol: ftp
           dry-run: false
