@@ -74,12 +74,12 @@ jobs:
       - name: Deploy modified files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          server: ${{ secrets.SERVER }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
           local-dir: ./
           server-dir: ./
-          port: ${{ secrets.FTP_PORT || 21 }}
+          port: ${{ secrets.PORT || 21 }}
           protocol: ftp
           exclude: |
             **/.git/**
