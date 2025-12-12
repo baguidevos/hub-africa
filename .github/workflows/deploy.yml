@@ -1,48 +1,121 @@
-name: CI/CD Pipeline
+name: CI/CD Pipeline - Fichiers Modifiés
 
 on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   FTP-Deploy:
-    name: Déployer via FTP
+    name: Déployer fichiers modifiés via FTP
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout du code source
-        uses: actions/checkout@v3
+      # 1. Récupérer le code avec historique
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Installation des dépendances (si nécessaire)
+      # 2. Identifier les fichiers modifiés ET nouveaux
+      - name: Détecter fichiers modifiés
+        id: changed-files
+        uses: tj-actions/changed-files@v41
+        with:
+          files: |
+            app/**
+            config/**
+            database/migrations/**
+            public/**
+            resources/**
+            routes/**
+            .env.production
+          files_ignore: |
+            **/.git/**
+            **/node_modules/**
+            **/.DS_Store
+            **/tests/**
+            **/.github/**
+
+      # 3. Installer PHP si composer.json modifié
+      - name: Setup PHP
+        if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, pdo, pdo_mysql, bcmath
+
+      # 4. Installer Node.js si package.json modifié
+      - name: Setup Node.js
+        if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      # 5. Installer dépendances Composer
+      - name: Install Composer dependencies
+        if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
+        run: composer install --no-dev --optimize-autoloader
+
+      # 6. Installer NPM et compiler les assets
+      - name: Build assets (Inertia.js)
+        if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
         run: |
-          composer install --no-interaction --prefer-dist --optimize-autoloader
           npm install
           npm run build
 
-      - name: Déployer via FTP
-        uses: SamKirkland/FTP-Deploy-Action@4.3.0
+      # 7. Lister les fichiers qui seront déployés
+      - name: Afficher fichiers modifiés
+        run: |
+          echo "=== FICHIERS À DÉPLOYER ==="
+          echo "${{ steps.changed-files.outputs.all_changed_files }}"
+
+      # 8. Déployer UNIQUEMENT les fichiers modifiés
+      - name: Deploy modified files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.SERVER }}
-          username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
-          local-dir: ./ # Répertoire local à déployer
-          server-dir: ./
-          port: ${{ secrets.PORT || 21 }}
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: /public_html/
+          port: ${{ secrets.FTP_PORT || 21 }}
           protocol: ftp
-          dry-run: false
           exclude: |
-            .env
-            node_modules/
-            vendor/
-            .git/
-            tests/
-            **/.git*
-            **/.github*
-            **/vendor/**
+            **/.git/**
             **/node_modules/**
-            **/storage/framework/cache/data/**
-            **/storage/logs/**
-            **/storage/app/public/**
-            .env.production
-            .DS_Store
+            **/vendor/**
+            **/tests/**
+            **/.env
+            **/.deploy.yml
+            **/.SEEDERS_FACTORIES_SUMMARY.md
+            **/run-seeder.bat
+            **/run-seeder.ps1
+            **/.env.local
+            **/.gitignore
+            **/package-lock.json
+            **/composer.lock
+            **/.DS_Store
+            **/README.md
+            **/.github/**
+            **/.vscode/**
+            **/storage/**
+            **/bootstrap/cache/**
+
+      # 9. Vider le cache Laravel (optionnel)
+      - name: Clear Laravel cache
+        if: contains(steps.changed-files.outputs.all_changed_files, 'app/') || contains(steps.changed-files.outputs.all_changed_files, 'config/')
+        run: |
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+
+      # 10. Notification de succès
+      - name: ✅ Success Notification
+        if: success()
+        run: echo "Déploiement réussi !"
+
+      # 11. Notification d'erreur
+      - name: ❌ Failure Notification
+        if: failure()
+        run: echo "Erreur lors du déploiement !"

@@ -11,6 +11,7 @@
 .env
 .env.backup
 .env.production
+.env.local
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
@@ -18,19 +19,49 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 /auth.json
+
+# IDEs
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
-"laradumps.yaml"
-"laradumps.yaml"
-"laradumps.yaml"
-GEMINI.md
+
+# Laravel IDE Helper
 _ide_helper.php
 .phpstorm.meta.php
+_ide_helper_models.php
+
+# Logs
+/storage/logs/*.log
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Database backups
+*.sql
+*.sqlite
 /database/provi/*
 
+# Cache
+/bootstrap/cache/*.php
+!bootstrap/cache/.gitkeep
 
+# Laravel Mix
+mix-manifest.json
+
+# Others
+laradumps.yaml
+GEMINI.md
 .gemini/
 gha-creds-*.json
+node_modules/
+package-lock.json
+composer.lock
+
+
