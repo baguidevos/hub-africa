@@ -1,28 +1,27 @@
 <?php
+
 namespace App\Filament\Resources\Forms\Pages;
 
 use App\Filament\Resources\Forms\FormResource;
 use App\Models\Form as ModelsForm;
 use BackedEnum;
 use Filament\Forms;
-use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\Page as PagesPage;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Auth;
 
 class FormulaireTest extends PagesPage
 {
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
+
     protected string $view = 'filament.pages.formulaire-test';
+
     protected static ?string $title = 'Remplir un formulaire';
 
     protected static string $resource = FormResource::class;
 
-
     public ModelsForm $formulaire;
-
 
     public ?array $data = [];
 
@@ -97,14 +96,14 @@ class FormulaireTest extends PagesPage
                             ->maxItems($data['validation']['max_choices'] ?? null),
 
                         'date' => Forms\Components\DatePicker::make($data['id'])
-                        ->native(false)
+                            ->native(false)
                             ->label($data['label'])
                             ->required($data['is_required'] ?? false)
                             ->minDate($data['validation']['min_date'] ?? null)
                             ->maxDate($data['validation']['max_date'] ?? null),
 
                         'time' => Forms\Components\TimePicker::make($data['id'])
-                        ->native(false)
+                            ->native(false)
                             ->label($data['label'])
                             ->required($data['is_required'] ?? false),
 
@@ -114,7 +113,7 @@ class FormulaireTest extends PagesPage
                             ->maxSize($data['validation']['max_size'] ?? null)
                             ->acceptedFileTypes(
                                 collect($data['validation']['allowed_types'] ?? [])
-                                    ->map(fn ($type) => '.' . $type)
+                                    ->map(fn ($type) => '.'.$type)
                                     ->toArray()
                             )
                             ->required($data['is_required'] ?? false),
@@ -130,7 +129,7 @@ class FormulaireTest extends PagesPage
                 }
 
                 $schema[] = Section::make($section['data']['nom_section'])
-                ->collapsible()
+                    ->collapsible()
                     ->schema($fields)
                     ->columnSpanFull();
             }

@@ -182,4 +182,23 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
         return $this->demandesAccompagnement()
             ->where('statut', 'en_attente');
     }
+
+    /**
+     * Récupère la première demande acceptée sans formulaire rempli
+     */
+    public function aPendingFormulaire(): ?DemandeAccompagnement
+    {
+        return $this->demandesAccompagnement()
+            ->acceptees()
+            ->whereDoesntHave('formResponse')
+            ->first();
+    }
+
+    /**
+     * Vérifie si l'entrepreneur doit remplir un formulaire
+     */
+    public function doitRemplirUnFormulaire(): bool
+    {
+        return $this->aPendingFormulaire() !== null;
+    }
 }

@@ -52,6 +52,11 @@ class DemandeAccompagnement extends Model
         return $this->hasOne(Notation::class);
     }
 
+    public function formResponse()
+    {
+        return $this->hasOne(FormResponse::class);
+    }
+
     // Scopes
     public function scopeNonRefusees($query)
     {
@@ -82,5 +87,13 @@ class DemandeAccompagnement extends Model
     public function estEnAttente(): bool
     {
         return $this->statut === StatutDemandeEnum::En_Attente;
+    }
+
+    /**
+     * Vérifie si le formulaire lié à cette demande a été rempli
+     */
+    public function aRempliLeFormulaire(): bool
+    {
+        return $this->formResponse()->exists();
     }
 }

@@ -28,6 +28,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+use App\Http\Middleware\EnsureFormCompleted;
+
 class EntrepreneurPanelProvider extends PanelProvider
 {
     public function boot()
@@ -90,6 +92,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                EnsureFormCompleted::class,
             ]);
     }
 }

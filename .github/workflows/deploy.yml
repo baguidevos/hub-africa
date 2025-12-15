@@ -59,7 +59,7 @@ jobs:
 
       # 6. Installer NPM et compiler les assets
       - name: Build assets (Inertia.js)
-        if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
+        # if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
         run: |
           npm install
           npm run build

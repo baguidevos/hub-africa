@@ -13,6 +13,8 @@ class FormResponse extends Model
     protected $fillable = [
         'uuid',
         'form_id',
+        'entrepreneur_id',
+        'demande_accompagnement_id',
         'responses_data',      // ✅ JSON
         'metadata',           // ✅ JSON
         'respondent_email',
@@ -53,6 +55,16 @@ class FormResponse extends Model
     public function form(): BelongsTo
     {
         return $this->belongsTo(Form::class);
+    }
+
+    public function entrepreneur(): BelongsTo
+    {
+        return $this->belongsTo(Entrepreneur::class);
+    }
+
+    public function demandeAccompagnement(): BelongsTo
+    {
+        return $this->belongsTo(DemandeAccompagnement::class);
     }
 
     // =====================
