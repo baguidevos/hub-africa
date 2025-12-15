@@ -41,7 +41,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
         return $this->hasMany(DemandeAccompagnement::class);
     }
 
-     /**
+    /**
      * Relation indirecte : Un entrepreneur a plusieurs évaluations via ses demandes
      */
     public function evaluations(): HasManyThrough
@@ -184,12 +184,12 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
     }
 
     /**
-     * Récupère la première demande acceptée sans formulaire rempli
+     * Récupère la première demande en attente sans formulaire rempli
      */
     public function aPendingFormulaire(): ?DemandeAccompagnement
     {
         return $this->demandesAccompagnement()
-            ->acceptees()
+            ->enAttente()
             ->whereDoesntHave('formResponse')
             ->first();
     }

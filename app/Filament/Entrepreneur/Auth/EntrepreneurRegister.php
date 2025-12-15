@@ -99,102 +99,84 @@ BLADE
     }
 
     /**
-     * @throws \Throwable
+     * Crée un nouveau compte entrepreneur avec son projet
      */
     public function create()
     {
+        try {
+            $user = DB::transaction(function (): Model {
+                $data = $this->form->getState();
 
-        $user = DB::transaction(function (): Model {
+                // Création de l'entrepreneur
+                $entrepreneur = $this->createEntrepreneur($data);
 
-            $data = $this->form->getState();
-            //            dd($data, $this->findSae($data['sae']));
+                // Création du projet
+                $this->createProject($data, $entrepreneur);
 
-            // Recherche du sae choisi
-            // $sae = $this->findSae($data['sae']);
+                return $entrepreneur;
+            });
 
-            /** @var Entrepreneur $entrepreneur
-             * Création de l'entrepreneur
-             */
-            $entrepreneur = $this->createEntrepreneur($data);
-
-            // Association aux Sae choisi
-            // $sae->entrepreneurs()->attach($entrepreneur);
-
-            // Création du projet
-            $this->createProject($data, $entrepreneur);
-
-
-            Notification::make()
-            ->title('Saved successfully')
-            ->success()
-                ->body('message')
-                ->sendToDatabase(Auth::guard('entrepreneur')->user())
-                ->send();
-
-                Notification::make('creation_compte')
-                ->title('Inscription réussie. Attandre la validation de votre compte par votre responsable !')
+            Notification::make('creation_compte')
+                ->title('Inscription réussie. Attendre la validation de votre compte par votre responsable !')
                 ->icon(Heroicon::CheckCircle)
                 ->success()
                 ->send();
 
-                //            $this->form->model($user)->saveRelationships();
-                return $entrepreneur;
-            });
-
-            // ds()->model($user);
-            // ds(\filament()->getPanel('entrepreneur')?->getUrl());
-
             Filament::auth()->login($user);
-        // rediriger vers une page de message invitant a attendre a être approuvé
-        //        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
-        return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
 
-    }
+            return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
 
-    private function findSae(int $id): ?Sae
-    {
-
-        if ($id) {
-
-            // ds(Sae::firstWhere('id',$id), $id);
-            return Sae::firstWhere('id', $id);
-        } else {
-            Notification::make('Notif')
-                ->success()
-                ->title('Veuillez selctionner votre SAE')
+        } catch (\Exception $e) {
+            Notification::make('erreur_inscription')
+                ->title('Erreur lors de l\'inscription')
+                ->body($e->getMessage())
+                ->danger()
                 ->send();
 
+            // Log l'erreur pour le debug
+            \Log::error('Erreur inscription entrepreneur', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return null;
         }
-
-        return null;
     }
 
-    private function createUser(array $data)
+    /**
+     * Trouve un SAE par son ID
+     * 
+     * @throws \Exception Si le SAE n'est pas trouvé
+     */
+    private function findSae(int $id): Sae
     {
-
-        return User::create([
-            'name' => $data['name'],
-            'first_name' => $data['first_name'],
-            'email' => $data['email'],
-            'password' => $data['password'], // Il reste les conditions d'utilisation
-
-        ]);
+        $sae = Sae::find($id);
+        
+        if (!$sae) {
+            throw new \Exception("Le SAE sélectionné n'existe pas. Veuillez sélectionner un SAE valide.");
+        }
+        
+        return $sae;
     }
+
+
 
     /**
      * Création de l'entrepreneur
      *
-     * @param  array  $data  le tableu des données du formulaire validés
+     * @param  array  $data  Données du formulaire validées
+     * @return Entrepreneur
      */
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
-        // dd($this->findSae($data['sae_provenance']));
+        $sae = $this->findSae($data['sae_provenance']);
+        
         return Entrepreneur::create([
-            'sae_id' => $this->findSae($data['sae_provenance'])->id, // Sae provenance
+            'sae_id' => $sae->id,
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],
-            'password' => $data['password'], // Il reste les conditions d'utilisation
+            'password' => $data['password'],
             'telephone' => $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
@@ -208,20 +190,18 @@ BLADE
             'motivation_projet' => $data['motivation_projet'],
             'plus_grande_faiblesse' => $data['plus_grande_faiblesse'],
             'pays_residence' => $data['pays_residence'],
-
         ]);
     }
 
     /**
-     * Création du projet
+     * Création du projet associé à l'entrepreneur
      */
-    private function createProject(array $data, mixed $entrepreneur): void
+    private function createProject(array $data, Entrepreneur $entrepreneur): void
     {
         $entrepreneur->projet()->create([
             'nom_du_projet' => $data['nom_du_projet'],
             'logo' => $data['logo'],
             'affiche' => $data['affiche'],
-            //            'entrepreneur_id' => $entrepreneur->id,
             'domaine_projet' => $data['domaine_projet'],
             'odd' => $data['odd'],
             'etape_actuelle' => $data['etape_actuelle'],
@@ -238,7 +218,6 @@ BLADE
             'montant_levee_fonds' => $data['montant_levee_fonds'],
             'montant_investi' => $data['montant_investi'],
         ]);
-
     }
 
     //
