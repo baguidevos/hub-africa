@@ -38,23 +38,23 @@ jobs:
             **/.github/**
 
       # 3. Installer PHP si composer.json modifié
-      - name: Setup PHP
-        if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.2"
-          extensions: mbstring, pdo, pdo_mysql, bcmath
+      # - name: Setup PHP
+      #   if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
+      #   uses: shivammathur/setup-php@v2
+      #   with:
+      #     php-version: "8.2"
+      #     extensions: mbstring, pdo, pdo_mysql, bcmath
 
       # 4. Installer Node.js si package.json modifié
-      - name: Setup Node.js
-        if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
-        uses: actions/setup-node@v4
-        with:
-          node-version: "18"
+      # - name: Setup Node.js
+      #   if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: "18"
 
       # 5. Installer dépendances Composer
       - name: Install Composer dependencies
-        if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
+        # if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
         run: composer install --no-dev --optimize-autoloader
 
       # 6. Installer NPM et compiler les assets
