@@ -8,18 +8,20 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class RecentEntrepreneursTable extends TableWidget
 {
-      protected static ?string $heading = 'Entrepreneurs Récents';
+    protected static ?string $heading = 'Entrepreneurs Récents';
     protected static ?int $sort = -4;
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
         return $table
             ->query(
                 Entrepreneur::query()
+                    ->where('sae_id', Auth::user()->sae_id)
                     ->latest()
                     ->limit(10)
             )

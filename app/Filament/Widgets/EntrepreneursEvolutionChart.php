@@ -5,14 +5,15 @@ namespace App\Filament\Widgets;
 use App\Models\Entrepreneur;
 use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
+use Illuminate\Support\Facades\Auth;
 
 class EntrepreneursEvolutionChart extends ChartWidget
 {
     // protected ?string $heading = 'Entrepreneurs Evolution Chart';
 
-     protected ?string $heading = 'Évolution des Inscriptions Entrepreneurs';
+    protected ?string $heading = 'Évolution des Inscriptions Entrepreneurs';
     protected static ?int $sort = 2;
-    protected int | string | array $columnSpan = 2;
+    protected int|string|array $columnSpan = 2;
 
     //  protected int | string | array $columnSpan = [
     //     'md' => 2,
@@ -27,9 +28,10 @@ class EntrepreneursEvolutionChart extends ChartWidget
         // Récupérer les données des 12 derniers mois
         for ($i = 11; $i >= 0; $i--) {
             $date = Carbon::now()->subMonths($i);
-            $count = Entrepreneur::whereYear('created_at', $date->year)
-                                ->whereMonth('created_at', $date->month)
-                                ->count();
+            $count = Entrepreneur::where('sae_id', Auth::user()->sae_id)
+                ->whereYear('created_at', $date->year)
+                ->whereMonth('created_at', $date->month)
+                ->count();
 
             $data[] = $count;
             $labels[] = $date->format('M Y');
