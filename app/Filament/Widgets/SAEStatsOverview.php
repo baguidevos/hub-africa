@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\TypeUser;
 use App\Enums\TypeUserEnum;
 use App\Models\AccompagnementActif;
+use App\Enums\StatutAccompagnementActifEnum;
 use Carbon\Carbon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -104,8 +105,8 @@ class SAEStatsOverview extends StatsOverviewWidget
 
             Stat::make(
                 'Suivis en Cours',
-                AccompagnementActif::whereHas('demandeAccompagnement', fn($q) => $q->where('sae_id', $saeId))
-                    ->where('statut', 'en_cours')
+                AccompagnementActif::where('sae_id', $saeId)
+                    ->where('statut', StatutAccompagnementActifEnum::En_Cours->value)
                     ->count()
             )
                 ->description('Accompagnements')

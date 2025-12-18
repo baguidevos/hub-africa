@@ -56,6 +56,8 @@
   - Résolution des erreurs N+1 queries dans la vue de demande d'accompagnement
   - Correction des erreurs potentielles quand un entrepreneur n'a pas de projet ou qu'une demande n'a pas de notation
 
+- **Dashboard SAE :** Correction d'une erreur critique sur le widget `SAEStatsOverview.php` liée à une relation manquante dans le modèle `AccompagnementActif`.
+
 ## [En cours] - 2025-11-15
 
 ### Modifié
