@@ -1,3 +1,40 @@
+## [En cours] - 2025-12-18
+
+### Ajouté
+
+- **Vérifications de sécurité dans les vues :**
+  - Ajout de vérifications complètes pour les relations manquantes dans `lire_demande_vue.blade.php`
+  - Ajout d'un message de fallback pour les demandes sans notation
+  - Protection contre les erreurs null pour tous les champs de projet, entrepreneur et notation
+
+### Modifié
+
+- **Optimisation du seeder `CompleteDatabaseSeeder` :**
+  - Correction du `seedPostsAndCategories()` : les catégories de posts sont maintenant créées avec un `sae_id` pour chaque SAE
+  - Ajout du champ `sae_id` aux posts pour respecter la structure de la table
+  - Les tags sont maintenant créés avec `sae_id` et `user_id` pour une meilleure traçabilité
+  - Ajout de l'import `EvenementStatusEnum` pour corriger l'utilisation des statuts d'événements
+  
+- **Amélioration de la vue `lire_demande_vue.blade.php` :**
+  - Optimisation du chargement des relations avec eager loading (`load(['entrepreneur.projet', 'notation.demandeAccompagnement'])`)
+  - Ajout de l'opérateur null-safe (`??`) sur tous les champs de projet et entrepreneur
+  - Remplacement de `@if($var)` par `filled($var)` pour une meilleure détection des champs vides
+  - Protection de la section notation avec `@if($notation)` pour éviter les erreurs si aucune notation n'existe
+  - Uniformisation des messages pour les champs manquants ("Non renseigné" pour les champs riches, "—" pour les champs simples)
+
+- **Amélioration de la vue `lire_notation.blade.php` :**
+  - Ajout de l'opérateur null-safe pour `$notation->actions_correctives`
+
+- **Amélioration de `DemandeAccompagnementsTable.php` :**
+  - Le bouton "Voir notation" est maintenant désactivé si aucune notation n'existe pour la demande
+
+### Correctif
+
+- **Database Seeder :** 
+  - Correction du bug critique où les catégories de posts étaient créées sans `sae_id`, causant une erreur de contrainte de clé étrangère
+  - Résolution des erreurs N+1 queries dans la vue de demande d'accompagnement
+  - Correction des erreurs potentielles quand un entrepreneur n'a pas de projet ou qu'une demande n'a pas de notation
+
 ## [En cours] - 2025-11-15
 
 ### Modifié

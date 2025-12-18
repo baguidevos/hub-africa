@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\EvenementStatusEnum;
 use App\Enums\GenreEnum;
 use App\Enums\NiveauAccompagnementEnum;
 use App\Enums\PostStatusEnum;
@@ -94,7 +95,7 @@ class CompleteDatabaseSeeder extends Seeder
     protected function seedTypeUsers(): void
     {
         collect(array_column(TypeUserEnum::cases(), 'value'))
-            ->each(fn ($type_user) => TypeUser::firstOrCreate(['libelle' => $type_user]));
+            ->each(fn($type_user) => TypeUser::firstOrCreate(['libelle' => $type_user]));
 
         $this->command->info('✅ Types d\'utilisateurs créés');
     }
@@ -111,7 +112,7 @@ class CompleteDatabaseSeeder extends Seeder
 
         foreach ($types as $type) {
             TypeSae::firstOrCreate([
-                'nom_du_type' => $type,
+                'libelle' => $type,
                 'description' => "Type de SAE: {$type}",
             ]);
         }
@@ -125,8 +126,8 @@ class CompleteDatabaseSeeder extends Seeder
 
         for ($i = 0; $i < $count; $i++) {
             $sae = Sae::create([
-                'nom_sae' => fake()->company().' SAE',
-                'nom_universite' => fake()->company().' University',
+                'nom_sae' => fake()->company() . ' SAE',
+                'nom_universite' => fake()->company() . ' University',
                 'email_sae' => fake()->unique()->companyEmail(),
                 'logo' => 'https://via.placeholder.com/150x150',
                 'vision' => fake()->sentence(15),
@@ -331,21 +332,21 @@ class CompleteDatabaseSeeder extends Seeder
                     'description' => fake()->paragraph(2),
                     'corps_formulaire' => [
                         [
-                            'id' => 'field_'.uniqid(),
+                            'id' => 'field_' . uniqid(),
                             'type' => 'text',
                             'label' => 'Nom complet',
                             'required' => true,
                             'order' => 0,
                         ],
                         [
-                            'id' => 'field_'.uniqid(),
+                            'id' => 'field_' . uniqid(),
                             'type' => 'email',
                             'label' => 'Email',
                             'required' => true,
                             'order' => 1,
                         ],
                         [
-                            'id' => 'field_'.uniqid(),
+                            'id' => 'field_' . uniqid(),
                             'type' => 'textarea',
                             'label' => 'Motivation',
                             'required' => true,
@@ -389,7 +390,7 @@ class CompleteDatabaseSeeder extends Seeder
                 $programme = ProgrammeAccompagnement::create([
                     'sae_id' => $sae->id,
                     'form_id' => $forms->where('sae_id', $sae->id)->random()->id ?? null,
-                    'nom_du_programme' => fake()->catchPhrase().' Programme',
+                    'nom_du_programme' => fake()->catchPhrase() . ' Programme',
                     'description_du_programme' => fake()->paragraph(5),
                     'date_debut' => $dateDebut,
                     'date_fin' => $dateFin,
@@ -454,34 +455,43 @@ class CompleteDatabaseSeeder extends Seeder
 
     protected function seedPostsAndCategories($saes): void
     {
-        // Créer des catégories
+        // Définir les catégories et tags
         $categories = ['Actualités', 'Tutoriels', 'Success Stories', 'Événements', 'Ressources'];
-        $categoriesModels = collect();
-
-        foreach ($categories as $cat) {
-            $categoriesModels->push(PostCategory::create([
-                'name' => $cat,
-                'slug' => Str::slug($cat),
-                'description' => fake()->sentence(),
-            ]));
-        }
-
-        // Créer des tags
         $tagsNames = ['Innovation', 'Startups', 'Technologie', 'Finance', 'Marketing', 'Leadership'];
-        $tagsModels = collect();
-
-        foreach ($tagsNames as $tag) {
-            $tagsModels->push(Tag::create([
-                'name' => $tag,
-                'slug' => Str::slug($tag),
-            ]));
-        }
 
         // Créer des posts
         $postsCount = 0;
 
         foreach ($saes as $sae) {
+            // Créer des catégories pour cette SAE
+            $categoriesModels = collect();
+            foreach ($categories as $cat) {
+                $categoriesModels->push(PostCategory::create([
+                    'sae_id' => $sae->id,
+                    'name' => $cat,
+                    'slug' => Str::slug($cat) . '-' . $sae->id,
+                    'description' => fake()->sentence(),
+                ]));
+            }
+
+
+
             $users = User::where('sae_id', $sae->id)->get();
+
+            // Vérifier qu'il y a au moins un utilisateur pour cette SAE
+            if ($users->isEmpty()) {
+                continue;
+            }
+
+             // Créer des tags (globaux, pas liés à une SAE)
+            $tagsModels = collect();
+            foreach ($tagsNames as $tag) {
+                $tagsModels->push(Tag::create([
+                    'sae_id' => $sae->id,
+                    'libelle' => $tag,
+                    'user_id' => $users->random()->id,
+                ]));
+            }
 
             for ($i = 0; $i < rand(5, 10); $i++) {
                 $post = Post::create([
@@ -524,7 +534,7 @@ class CompleteDatabaseSeeder extends Seeder
                     'date_debut' => $dateDebut,
                     'date_fin' => $dateFin,
                     'lieu' => fake()->address(),
-                    'statut' => fake()->randomElement(['a_venir', 'en_cours', 'termine']),
+                    'statut' => fake()->randomElement(EvenementStatusEnum::cases()),
                     'max_participants' => rand(20, 200),
                 ]);
 
@@ -573,7 +583,7 @@ class CompleteDatabaseSeeder extends Seeder
                     'nom_du_cours' => fake()->sentence(5),
                     'resume_du_cours' => fake()->paragraph(3),
                     'est_public' => fake()->boolean(70),
-                    'lien_video' => fake()->boolean(60) ? 'https://youtube.com/watch?v='.Str::random(11) : null,
+                    'lien_video' => fake()->boolean(60) ? 'https://youtube.com/watch?v=' . Str::random(11) : null,
                     'etape_accompagnement' => fake()->randomElement(array_column(NiveauAccompagnementEnum::cases(), 'value')),
                 ]);
 
@@ -623,7 +633,7 @@ class CompleteDatabaseSeeder extends Seeder
                 LivrableProjet::create([
                     'projet_id' => $projet->id,
                     'type_livrable_entrepreneur_id' => TypeLivrableEntrepreneur::inRandomOrder()->first()->id,
-                    'fichier' => 'documents/livrable_'.Str::random(10).'.pdf',
+                    'fichier' => 'documents/livrable_' . Str::random(10) . '.pdf',
                     'statut' => fake()->randomElement(['en_attente', 'valide', 'rejete']),
                     'commentaire' => fake()->paragraph(2),
                 ]);
@@ -664,7 +674,7 @@ class CompleteDatabaseSeeder extends Seeder
                         'platform' => 'Windows',
                     ],
                     'respondent_email' => $entrepreneur->email,
-                    'respondent_name' => $entrepreneur->nom.' '.$entrepreneur->prenom,
+                    'respondent_name' => $entrepreneur->nom . ' ' . $entrepreneur->prenom,
                     'ip_address' => fake()->ipv4(),
                     'user_agent' => fake()->userAgent(),
                     'completion_time' => rand(60, 600),

@@ -53,6 +53,7 @@ class DemandeAccompagnementsTable
                 ->modalContent( fn($record) => view('components.lire_notation', ['notation'=>  $record->notation]))
                 ->modalSubmitAction(false)
                 ->button()
+                ->disabled(fn($record) => $record->notation ?? true)
                 ->color('roseperso')
                 ->icon(Heroicon::NumberedList)
                 ->modalCancelActionLabel('Fermer'),

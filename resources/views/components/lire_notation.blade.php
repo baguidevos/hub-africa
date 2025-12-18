@@ -86,7 +86,7 @@
                             Les actions a entreprendre pour améliorer son projet
                         </x-slot>
 
-                        @if (filled($notation->actions_correctives))
+                        @if (filled($notation?->actions_correctives))
                             {!! $notation->actions_correctives !!}
                         @else
                             <p class="text-gray-500 italic">—</p>
