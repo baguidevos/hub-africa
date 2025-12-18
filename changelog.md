@@ -28,6 +28,19 @@
 - **Amélioration de `DemandeAccompagnementsTable.php` :**
   - Le bouton "Voir notation" est maintenant désactivé si aucune notation n'existe pour la demande
 
+- **Implémentation de l'ajout de coach par le responsable SAE :**
+  - Création d'un formulaire complet dans `CoachHelper.php` avec 4 sections :
+    - Section "Informations Personnelles" (prénom, nom, genre, profession)
+    - Section "Coordonnées" (email unique, téléphone, adresse, nationalité, pays de résidence)
+    - Section "Sécurité" (mot de passe avec confirmation, min 8 caractères)
+    - Section "Paramètres du compte" (compte actif, compte approuvé)
+  - Ajout de la logique de création dans `Coachs.php` avec :
+    - Attribution automatique du type_user "Coach"
+    - Association automatique à la SAE du responsable connecté
+    - Email marqué comme vérifié automatiquement
+    - Validation complète de tous les champs
+  - Amélioration de l'interface utilisateur avec modal large et messages informatifs
+
 ### Correctif
 
 - **Database Seeder :** 
