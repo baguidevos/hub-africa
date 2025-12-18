@@ -41,6 +41,14 @@
     - Validation complète de tous les champs
   - Amélioration de l'interface utilisateur avec modal large et messages informatifs
 
+- **Audit et correction des widgets du panel SAE :**
+  - Scoping de toutes les statistiques au périmètre de la SAE de l'utilisateur connecté dans `SAEStatsOverview.php`.
+  - Scoping de la table des entrepreneurs récents dans `RecentEntrepreneursTable.php` pour n'afficher que ceux de la SAE.
+  - Scoping des graphiques d'évolution et par secteur dans `EntrepreneursEvolutionChart.php` et `ProjetsSecteurChart.php`.
+  - Redesign complet du widget d'actions rapides `AccompagnementQuickActionsWidget.php` (grille responsive, nouvelles icônes et actions).
+  - Ajout de nouvelles métriques clés : "Coachs de la SAE" et "Suivis en Cours" pour un meilleur pilotage.
+  - Vérification et correction des noms de routes et des colonnes de base de données pour assurer la concordance des données.
+
 ### Correctif
 
 - **Database Seeder :** 
