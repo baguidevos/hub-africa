@@ -83,18 +83,11 @@ class Form extends Model
     // =====================
 
     /**
-     * Récupérer les champs triés par ordre
+     * Récupérer les champs triés par ordre (à plat)
      */
     public function getFieldsAttribute(): Collection
     {
-        $fields = $this->corps_formulaire ?? [];
-
-        // Trier par ordre
-        usort($fields, function ($a, $b) {
-            return ($a['order'] ?? 0) <=> ($b['order'] ?? 0);
-        });
-
-        return collect($fields);
+        return $this->getAllFields();
     }
 
     /**
@@ -102,7 +95,7 @@ class Form extends Model
      */
     public function getFieldsCountAttribute(): int
     {
-        return count($this->corps_formulaire ?? []);
+        return $this->fields->count();
     }
 
     /**
@@ -134,6 +127,34 @@ class Form extends Model
         return $query
             ->where('is_active', true)
             ->whereNull('closes_at');
+    }
+
+    /**
+     * Récupérer tous les champs à plat (en ignorant les sections)
+     */
+    public function getAllFields(): Collection
+    {
+        $corps = $this->corps_formulaire ?? [];
+        $allFields = [];
+
+        foreach ($corps as $block) {
+            // Structure avec sections
+            if ($block['type'] === 'section' && isset($block['data']['fields_definition'])) {
+                foreach ($block['data']['fields_definition'] as $fieldBlock) {
+                    $field = $fieldBlock['data'] ?? [];
+                    $field['type'] = $fieldBlock['type'];
+                    $allFields[] = $field;
+                }
+            } 
+            // Structure plate
+            elseif (isset($block['data']['id'])) {
+                $field = $block['data'];
+                $field['type'] = $block['type'];
+                $allFields[] = $field;
+            }
+        }
+
+        return collect($allFields);
     }
 
     /**

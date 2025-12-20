@@ -41,7 +41,7 @@ class DemandeAccompagnement extends Model
 
     public function programmeAccompagnement(): BelongsTo
     {
-        return $this->belongsTo(ProgrammeAccompagnement::class, 'programme_accompagnement_id')
+        return $this->belongsTo(ProgrammeAccompagnement::class,)
 //            ->whereHas('sae')
 //            ->where('sae_id', Auth::guard('entrepreneur')->user()->saes->last()->id)
             ;

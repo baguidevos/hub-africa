@@ -6,8 +6,10 @@ use App\Enums\PanelEnum;
 use App\Enums\StatutAccompagnementActifEnum;
 use App\Enums\StatutDemandeEnum;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
+use App\Filament\Resources\Forms\FormResource;
 use App\Filament\Resources\Projets\ProjetResource;
 use App\Helper\CompoenentHelper;
+use App\Filament\Resources\FormResponses\FormResponseResource;
 use App\Models\DemandeAccompagnement;
 use App\Models\Entrepreneur;
 use App\Models\ProgrammeAccompagnement;
@@ -26,11 +28,11 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ViewEntry;
+use Filament\Support\Enums\Width;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Filament\Support\Colors\Color;
-use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -147,7 +149,7 @@ class DemandeAccompagnementsTable
                                         ->actions([
                                             Action::make('consulter_feedback')
                                                 ->label('Feddback')
-                                                ->url(fn () => DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId())),
+                                                ->url(fn ($record) => DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId())),
                                         ])
                                         ->sendToDatabase($entrepreneur);
 
@@ -189,6 +191,21 @@ class DemandeAccompagnementsTable
                             ->label('Donnez votre feedback')
                             ->required(),
                     ]),
+                Action::make('Voir Formulaire')
+                    ->label('Formulaire')
+                    ->icon('heroicon-o-document-text')
+                    ->color('success')
+                    ->modalHeading(fn (DemandeAccompagnement $record) => "Réponses au formulaire de {$record->entrepreneur->nom}")
+                    ->modalSubmitAction(false)
+                    ->modalCancelAction(false)
+                    ->slideOver()
+                    ->modalWidth(Width::Full)
+                    ->schema([
+                        ViewEntry::make('form_response_preview')
+                            ->view('components.voir_formulaire_rempli', fn ($record) => compact('record')),
+                    ])
+                    ->visible(fn (DemandeAccompagnement $record): bool => $record->formResponse()->exists())
+                    ->button(),
                 Action::make('Lire la demande')
                     ->label('Demande')
                     ->modalHeading(fn ($record) => "Demande d'accompagnement de {$record->entrepreneur->nom}")

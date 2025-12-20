@@ -1,3 +1,28 @@
+## [En cours] - 2025-12-20
+
+### Ajouté
+
+- **Aperçu des formulaires dans les demandes d'accompagnement :**
+  - Implémentation d'une modal slide-over pour visualiser les réponses aux formulaires directement depuis la table `DemandeAccompagnementsTable`.
+  - Création du composant Blade personnalisé `voir_formulaire_rempli.blade.php` pour un affichage dynamique et élégant des questions et réponses.
+  - Intégration de la modal avec une largeur complète (`Width::Full`) pour une meilleure lisibilité.
+
+- **Amélioration de la ressource `FormResponse` :**
+  - **Tableau des réponses (`FormResponsesTable`) :** Ajout de colonnes descriptives (Formulaire, Entrepreneur, Répondant, Date de soumission, Complet) et de filtres (Formulaire, Statut de complétion).
+  - **Vue détaillée (`FormResponseInfolist`) :** Refonte complète de l'Infolist avec des sections structurées pour les informations générales, les détails du répondant (IP, navigateur) et les réponses au formulaire.
+
+### Modifié
+
+- **Optimisation du modèle `Form` :**
+  - Ajout de la méthode `getAllFields()` pour extraire et aplatir les champs imbriqués dans les sections.
+  - Mise à jour de l'accesseur `$form->fields` et du compteur `fields_count` pour utiliser la liste aplatie des champs.
+
+### Correctif
+
+- **Gestion des structures de formulaires :**
+  - Résolution de l'erreur `Undefined array key "id"` lors du formatage des réponses pour les formulaires utilisant des sections.
+  - Correction des imports et de la compatibilité des composants `Schema` dans la ressource `FormResponse`.
+
 ## [En cours] - 2025-12-18
 
 ### Ajouté
