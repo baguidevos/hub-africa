@@ -1,3 +1,17 @@
+## [En cours] - 2025-12-21
+
+### Ajouté
+
+- **Amélioration de l'intégrité de la base de données :**
+  - Ajout de `cascadeOnDelete()` aux clés étrangères dans diverses migrations (`programme_accompagnements`, `sae_type_sae`, `type_livrable_entrepreneurs`, `post_tag`) pour assurer un nettoyage automatique des données liées lors de la suppression d'enregistrements parents.
+
+### Modifié
+
+- **Refonte complète du `CompleteDatabaseSeeder` :**
+  - Aligné le seeder avec les modèles et migrations actuels.
+  - Correction des erreurs de seeding pour `Participant`, `FormResponse`, `Notation`, `RessourceCour`, `TypeLivrableEntrepreneur` et `LivrableProjet`.
+  - Fixation du scoping des types de livrables par SAE pour assurer la cohérence des données générées.
+
 ## [En cours] - 2025-12-20
 
 ### Ajouté

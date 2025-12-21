@@ -1,7 +1,22 @@
 @php
+
+use App\Models\DemandeAccompagnement;
+use App\Models\FormResponse;
+
+if($record instanceof DemandeAccompagnement){
     $response = $record->formResponse;
     $form = $response?->form;
     $answers = $response?->formatted_answers ?? [];
+}
+
+if($record instanceof FormResponse){
+
+    $response = $record;
+    $form = $response?->form;
+    $answers = $response?->formatted_answers ?? [];
+}
+
+
 @endphp
 
 <div class="space-y-6">

@@ -11,7 +11,7 @@ return new class extends Migration {
     {
         Schema::create('sae_type_sae', function (Blueprint $table) {
             $table->foreignIdFor(Sae::class)->constrained('saes')->cascadeOnDelete();
-            $table->foreignIdFor(TypeSae::class)->constrained('type_saes');
+            $table->foreignIdFor(TypeSae::class)->constrained('type_saes')->cascadeOnDelete();
         });
     }
 

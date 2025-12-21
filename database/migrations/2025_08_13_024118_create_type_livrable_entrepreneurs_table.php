@@ -11,7 +11,7 @@ class CreateTypeLivrableEntrepreneursTable extends Migration
     {
         Schema::create('type_livrable_entrepreneurs', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Sae::class)->constrained('saes');
+            $table->foreignIdFor(Sae::class)->constrained('saes')->cascadeOnDelete();
             $table->string('libelle');
             $table->boolean('est_obligatoire');
             $table->timestamps();

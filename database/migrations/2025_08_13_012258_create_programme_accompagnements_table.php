@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->string('nom_du_programme')->nullable();
             $table->string('description_du_programme')->nullable();
             $table->foreignIdFor(Sae::class)->constrained('saes')->cascadeOnDelete();
-            $table->foreignIdFor(Form::class)->constrained();
+            $table->foreignIdFor(Form::class)->constrained()->cascadeOnDelete();
             $table->date('date_debut');
             $table->date('date_fin');
             $table->date('debut_inscription')->nullable();

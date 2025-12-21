@@ -83,7 +83,7 @@ class CompleteDatabaseSeeder extends Seeder
         $this->seedCoursAndRessources($saes);
 
         // 14. Créer les livrables
-        $this->seedLivrables($projets);
+        $this->seedLivrables($projets, $saes);
 
         // 15. Créer les réponses de formulaires
         $this->seedFormResponses($forms, $entrepreneurs);
@@ -483,7 +483,7 @@ class CompleteDatabaseSeeder extends Seeder
                 continue;
             }
 
-             // Créer des tags (globaux, pas liés à une SAE)
+            // Créer des tags (globaux, pas liés à une SAE)
             $tagsModels = collect();
             foreach ($tagsNames as $tag) {
                 $tagsModels->push(Tag::create([
@@ -559,8 +559,9 @@ class CompleteDatabaseSeeder extends Seeder
                 foreach ($participants as $participant) {
                     Participant::create([
                         'evenement_id' => $evenement->id,
-                        'entrepreneur_id' => $participant->id,
-                        'statut_participation' => fake()->randomElement(['confirme', 'en_attente', 'annule']),
+                        'nom' => $participant->nom,
+                        'prenom' => $participant->prenom,
+                        'email' => $participant->email,
                     ]);
                 }
 
@@ -591,9 +592,9 @@ class CompleteDatabaseSeeder extends Seeder
                 for ($j = 0; $j < rand(2, 5); $j++) {
                     RessourceCour::create([
                         'cour_id' => $cour->id,
-                        'nom_de_la_ressource' => fake()->sentence(3),
-                        'lien_ressource' => fake()->url(),
-                        'type_de_ressource' => fake()->randomElement(['PDF', 'Video', 'Document', 'Lien']),
+                        'chemin_de_la_ressource' => 'ressources/cours_' . Str::random(10) . '.pdf',
+                        'lien_drive_de_la_ressource' => fake()->url(),
+                        'type_de_la_ressource' => fake()->randomElement(['PDF', 'Video', 'Document', 'Lien']),
                     ]);
 
                     $ressourcesCount++;
@@ -606,7 +607,7 @@ class CompleteDatabaseSeeder extends Seeder
         $this->command->info("✅ {$coursCount} Cours et {$ressourcesCount} Ressources créés");
     }
 
-    protected function seedLivrables($projets): void
+    protected function seedLivrables($projets, $saes): void
     {
         // Créer des types de livrables
         $typesLivrables = [
@@ -619,11 +620,14 @@ class CompleteDatabaseSeeder extends Seeder
             'Rapport d\'activité',
         ];
 
-        foreach ($typesLivrables as $type) {
-            TypeLivrableEntrepreneur::firstOrCreate([
-                'nom_du_type' => $type,
-                'description' => "Type de livrable: {$type}",
-            ]);
+        foreach ($saes as $sae) {
+            foreach ($typesLivrables as $type) {
+                TypeLivrableEntrepreneur::firstOrCreate([
+                    'sae_id' => $sae->id,
+                    'libelle' => $type,
+                    'est_obligatoire' => fake()->boolean(20),
+                ]);
+            }
         }
 
         $livrablesCount = 0;
@@ -632,10 +636,10 @@ class CompleteDatabaseSeeder extends Seeder
             for ($i = 0; $i < rand(1, 4); $i++) {
                 LivrableProjet::create([
                     'projet_id' => $projet->id,
-                    'type_livrable_entrepreneur_id' => TypeLivrableEntrepreneur::inRandomOrder()->first()->id,
-                    'fichier' => 'documents/livrable_' . Str::random(10) . '.pdf',
-                    'statut' => fake()->randomElement(['en_attente', 'valide', 'rejete']),
-                    'commentaire' => fake()->paragraph(2),
+                    'type_livrable_entrepreneur_id' => TypeLivrableEntrepreneur::where('sae_id', $projet->entrepreneur->sae_id)->inRandomOrder()->first()->id,
+                    'titre_livrable' => fake()->sentence(3),
+                    'chemin_livrable' => 'documents/livrable_' . Str::random(10) . '.pdf',
+                    'lien_drive' => fake()->url(),
                 ]);
 
                 $livrablesCount++;
@@ -668,6 +672,7 @@ class CompleteDatabaseSeeder extends Seeder
                 FormResponse::create([
                     'uuid' => Str::uuid(),
                     'form_id' => $form->id,
+                    'entrepreneur_id' => $entrepreneur->id,
                     'responses_data' => $responsesData,
                     'metadata' => [
                         'browser' => 'Chrome',
@@ -699,8 +704,10 @@ class CompleteDatabaseSeeder extends Seeder
         foreach ($demandes->random(min($demandes->count(), 10)) as $demande) {
             Notation::create([
                 'demande_accompagnement_id' => $demande->id,
-                'note' => rand(1, 5),
-                'commentaire' => fake()->paragraph(2),
+                'score' => rand(1, 5),
+                'feedback' => fake()->paragraph(2),
+                'observations' => fake()->paragraph(2),
+                'actions_correctives' => fake()->paragraph(2),
             ]);
 
             $notationsCount++;

@@ -36,7 +36,7 @@ enum NiveauAccompagnementEnum: string implements  HasColor, HasLabel, HasIcon
         return match ($this) {
             self::Preincubation => "info",
             self::Incubation => "danger",
-            self::Incubation => "success",
+            self::Acceleration => "success",
         };
     }
 
