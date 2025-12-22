@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import EmptyState from './ui/EmptyState';
+import { Calendar, ArrowRight, FileText } from 'lucide-react';
 
 interface Article {
     id: number;
@@ -25,7 +26,6 @@ export default function Articles() {
                 setArticles(data);
             } catch (error) {
                 console.error('Erreur lors du chargement des articles:', error);
-                // En cas d'erreur, garder la liste vide pour afficher l'état vide
                 setArticles([]);
             } finally {
                 setLoading(false);
@@ -37,17 +37,20 @@ export default function Articles() {
 
     if (loading) {
         return (
-            <section className="py-24 px-6 lg:px-16 relative bg-white">
-                <div className="max-w-7xl mx-auto relative z-10">
-                    <h2 className="text-4xl font-poppins-bold text-gray-900 mb-16 text-center">ACTUALITÉS</h2>
+            <section className="py-24 px-6 lg:px-16 bg-white">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-16">
+                        <div className="h-4 bg-gray-200 rounded w-32 mx-auto mb-4 animate-pulse"></div>
+                        <div className="h-10 bg-gray-200 rounded w-2/3 mx-auto mb-6 animate-pulse"></div>
+                    </div>
                     <div className="grid md:grid-cols-3 gap-8">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="bg-white shadow-sm p-0 animate-pulse">
+                            <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm animate-pulse">
                                 <div className="h-48 bg-gray-200"></div>
-                                <div className="p-6">
-                                    <div className="h-4 bg-gray-200 mb-3"></div>
-                                    <div className="h-6 bg-gray-200 mb-4"></div>
-                                    <div className="h-4 bg-gray-200"></div>
+                                <div className="p-6 space-y-4">
+                                    <div className="h-4 bg-gray-200 w-1/3 rounded"></div>
+                                    <div className="h-6 bg-gray-200 w-full rounded"></div>
+                                    <div className="h-4 bg-gray-200 w-full rounded"></div>
                                 </div>
                             </div>
                         ))}
@@ -58,86 +61,90 @@ export default function Articles() {
     }
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-white">
-            {/* Decorative elements */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-                <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-            </div>
-            
-            <div className="max-w-7xl mx-auto relative z-10">
-                {/* Section Title */}
-                <h2 className="text-4xl font-poppins-bold text-gray-900 mb-16 text-center">ACTUALITÉS</h2>
+        <section className="py-24 px-6 lg:px-16 bg-white">
+            <div className="max-w-7xl mx-auto">
+                {/* Section Header */}
+                <div className="text-center mb-16 max-w-3xl mx-auto">
+                    <span className="inline-block px-4 py-1.5 bg-brand-secondary/5 text-brand-secondary text-sm font-semibold rounded-full mb-6">
+                        Actualités
+                    </span>
+                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                        Dernières <span className="text-brand-secondary">Actualités</span>
+                    </h2>
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                        Restez informé des dernières nouvelles, conseils et opportunités de l'écosystème entrepreneurial.
+                    </p>
+                </div>
 
                 {/* Articles Grid */}
                 {articles.length > 0 ? (
                     <div className="grid md:grid-cols-3 gap-8">
                         {articles.map((article) => (
-                        <div key={article.id} className="bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                            {/* Article Image */}
-                            <div className="w-full h-48 overflow-hidden">
-                                <img 
-                                    src={article.image} 
-                                    alt={article.title}
-                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                                />
-                            </div>
-                            
-                            {/* Article Content */}
-                            <div className="p-6">
-                                {/* Article Date */}
-                                <div className="text-sm text-gray-500 mb-2">
-                                    {article.created_at}
+                            <Link
+                                key={article.id}
+                                href={`/article/${article.slug}`}
+                                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full"
+                            >
+                                {/* Image Container */}
+                                <div className="relative h-56 overflow-hidden">
+                                    <img
+                                        src={article.image}
+                                        alt={article.title}
+                                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div className="absolute top-4 left-4">
+                                        <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-brand-secondary text-xs font-bold rounded-full shadow-sm">
+                                            {article.category || 'Actualité'}
+                                        </span>
+                                    </div>
                                 </div>
 
-                                {/* Article Title */}
-                                <h3 className="text-lg font-poppins-bold text-gray-900 mb-3 leading-tight hover:text-[] transition-colors">
-                                    {article.title}
-                                </h3>
-                                
-                                {/* Article Description */}
-                                <div 
-                                    className="text-sm text-gray-600 leading-relaxed mb-4"
-                                    dangerouslySetInnerHTML={{ __html: article.description }}
-                                />
-                                
-                                {/* Read More Button */}
-                                <Link 
-                                    href={`/article/${article.slug}`}
-                                    className="inline-flex items-center px-4 py-2 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-black shadow-sm hover:shadow-lg transition-all duration-200"
-                                >
-                                    <span className="text-sm font-medium">Lire l'article</span>
-                                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </Link>
-                            </div>
-                        </div>
+                                {/* Content */}
+                                <div className="p-6 flex flex-col flex-grow">
+                                    {/* Meta */}
+                                    <div className="flex items-center text-sm text-gray-500 mb-4 space-x-4">
+                                        <div className="flex items-center">
+                                            <Calendar className="w-4 h-4 mr-2 text-brand-secondary" />
+                                            {article.created_at || 'Récemment'}
+                                        </div>
+                                    </div>
+
+                                    {/* Title */}
+                                    <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-brand-secondary transition-colors line-clamp-2">
+                                        {article.title}
+                                    </h3>
+
+                                    {/* Description */}
+                                    <div
+                                        className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-grow"
+                                        dangerouslySetInnerHTML={{ __html: article.description }}
+                                    />
+
+                                    {/* Footer */}
+                                    <div className="pt-6 border-t border-gray-100 mt-auto flex items-center text-brand-secondary font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                        Lire l'article
+                                        <ArrowRight className="w-4 h-4 ml-2" />
+                                    </div>
+                                </div>
+                            </Link>
                         ))}
                     </div>
                 ) : (
                     <EmptyState
-                        icon={
-                            <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-                            </svg>
-                        }
+                        icon={<FileText className="w-12 h-12 text-gray-300" />}
                         title="Aucun article publié"
-                        description="Il n'y a pas encore d'articles publiés. Revenez bientôt pour découvrir nos dernières actualités et conseils en entrepreneuriat."
+                        description="Il n'y a pas encore d'articles publiés. Revenez bientôt pour découvrir nos dernières actualités."
                     />
                 )}
-                
-                {/* Bottom CTA */}
+
+                {/* View All Button */}
                 {articles.length > 0 && (
                     <div className="mt-16 text-center">
-                        <Link 
+                        <Link
                             href="/articles"
-                            className="inline-flex items-center px-8 py-4 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-black shadow-sm hover:shadow-lg transition-all duration-200"
+                            className="inline-flex items-center justify-center px-8 py-3 border border-gray-300 shadow-sm text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-secondary transition-all"
                         >
-                            <span>Voir tous les articles</span>
-                            <svg className="w-5 h-5 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
+                            Voir tous les articles
                         </Link>
                     </div>
                 )}

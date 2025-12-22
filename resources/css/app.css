@@ -1,4 +1,4 @@
-/* @import '@fontsource/poppins/100.css';
+@import '@fontsource/poppins/100.css';
 @import '@fontsource/poppins/200.css';
 @import '@fontsource/poppins/300.css';
 @import '@fontsource/poppins/400.css';
@@ -16,7 +16,7 @@
 @import '@fontsource/dm-sans/600.css';
 @import '@fontsource/dm-sans/700.css';
 @import '@fontsource/dm-sans/800.css';
-@import '@fontsource/dm-sans/900.css'; */
+@import '@fontsource/dm-sans/900.css';
 
 @import 'tailwindcss';
 
@@ -29,7 +29,7 @@
 
 @theme {
     --font-sans:
-        'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'DM Sans', 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --font-poppins: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --font-dm-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -96,6 +96,10 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Charte du site */
+    --color-brand-primary: #F8B81D;
+    --color-brand-secondary: #2F3284;
 }
 
 :root {
@@ -180,6 +184,7 @@
 }
 
 @layer utilities {
+
     /* Classes de polices personnalisées */
     .font-poppins {
         font-family: var(--font-poppins);
@@ -236,43 +241,138 @@
     }
 
     /* Classes de couleurs personnalisées */
-    .text-cal-poly-red { color: var(--cal-poly-red); }
-    .text-office-red { color: var(--office-red); }
-    .text-office-red-2 { color: var(--office-red-2); }
-    .text-office-red-3 { color: var(--office-red-3); }
-    .text-kelly-red { color: var(--kelly-red); }
-    .text-sgbus-red { color: var(--sgbus-red); }
-    .text-spring-red { color: var(--spring-red); }
-    .text-lime-red { color: var(--lime-red); }
-    .text-secondary-color { color: var(--secondary-color); }
+    .text-cal-poly-red {
+        color: var(--cal-poly-red);
+    }
 
-    .bg-cal-poly-red { background-color: var(--cal-poly-red); }
-    .bg-office-red { background-color: var(--office-red); }
-    .bg-office-red-2 { background-color: var(--office-red-2); }
-    .bg-office-red-3 { background-color: var(--office-red-3); }
-    .bg-kelly-red { background-color: var(--kelly-red); }
-    .bg-sgbus-red { background-color: var(--sgbus-red); }
-    .bg-spring-red { background-color: var(--spring-red); }
-    .bg-lime-red { background-color: var(--lime-red); }
-    .bg-secondary-color { background-color: var(--secondary-color); }
+    .text-office-red {
+        color: var(--office-red);
+    }
 
-    .border-cal-poly-red { border-color: var(--cal-poly-red); }
-    .border-office-red { border-color: var(--office-red); }
-    .border-office-red-2 { border-color: var(--office-red-2); }
-    .border-office-red-3 { border-color: var(--office-red-3); }
-    .border-kelly-red { border-color: var(--kelly-red); }
-    .border-sgbus-red { border-color: var(--sgbus-red); }
-    .border-spring-red { border-color: var(--spring-red); }
-    .border-lime-red { border-color: var(--lime-red); }
-    .border-secondary-color { border-color: var(--secondary-color); }
+    .text-office-red-2 {
+        color: var(--office-red-2);
+    }
+
+    .text-office-red-3 {
+        color: var(--office-red-3);
+    }
+
+    .text-kelly-red {
+        color: var(--kelly-red);
+    }
+
+    .text-sgbus-red {
+        color: var(--sgbus-red);
+    }
+
+    .text-spring-red {
+        color: var(--spring-red);
+    }
+
+    .text-lime-red {
+        color: var(--lime-red);
+    }
+
+    .text-secondary-color {
+        color: var(--secondary-color);
+    }
+
+    .bg-cal-poly-red {
+        background-color: var(--cal-poly-red);
+    }
+
+    .bg-office-red {
+        background-color: var(--office-red);
+    }
+
+    .bg-office-red-2 {
+        background-color: var(--office-red-2);
+    }
+
+    .bg-office-red-3 {
+        background-color: var(--office-red-3);
+    }
+
+    .bg-kelly-red {
+        background-color: var(--kelly-red);
+    }
+
+    .bg-sgbus-red {
+        background-color: var(--sgbus-red);
+    }
+
+    .bg-spring-red {
+        background-color: var(--spring-red);
+    }
+
+    .bg-lime-red {
+        background-color: var(--lime-red);
+    }
+
+    .bg-secondary-color {
+        background-color: var(--secondary-color);
+    }
+
+    .border-cal-poly-red {
+        border-color: var(--cal-poly-red);
+    }
+
+    .border-office-red {
+        border-color: var(--office-red);
+    }
+
+    .border-office-red-2 {
+        border-color: var(--office-red-2);
+    }
+
+    .border-office-red-3 {
+        border-color: var(--office-red-3);
+    }
+
+    .border-kelly-red {
+        border-color: var(--kelly-red);
+    }
+
+    .border-sgbus-red {
+        border-color: var(--sgbus-red);
+    }
+
+    .border-spring-red {
+        border-color: var(--spring-red);
+    }
+
+    .border-lime-red {
+        border-color: var(--lime-red);
+    }
+
+    .border-secondary-color {
+        border-color: var(--secondary-color);
+    }
 
     /* Classes Tailwind personnalisées pour la couleur secondaire */
-    .text-secondary-custom { color: var(--color-secondary-custom); }
-    .bg-secondary-custom { background-color: var(--color-secondary-custom); }
-    .border-secondary-custom { border-color: var(--color-secondary-custom); }
-    .hover\:text-secondary-custom:hover { color: var(--color-secondary-custom); }
-    .hover\:bg-secondary-custom:hover { background-color: var(--color-secondary-custom); }
-    .hover\:border-secondary-custom:hover { border-color: var(--color-secondary-custom); }
+    .text-secondary-custom {
+        color: var(--color-secondary-custom);
+    }
+
+    .bg-secondary-custom {
+        background-color: var(--color-secondary-custom);
+    }
+
+    .border-secondary-custom {
+        border-color: var(--color-secondary-custom);
+    }
+
+    .hover\:text-secondary-custom:hover {
+        color: var(--color-secondary-custom);
+    }
+
+    .hover\:bg-secondary-custom:hover {
+        background-color: var(--color-secondary-custom);
+    }
+
+    .hover\:border-secondary-custom:hover {
+        border-color: var(--color-secondary-custom);
+    }
 
     /* Animations simples pour les performances */
     .animate-fade-in-simple {
@@ -284,6 +384,7 @@
             opacity: 0;
             transform: translateY(20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -302,8 +403,15 @@
 
 /* Animation de compteur fluide */
 @keyframes countUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .counter-animation {
@@ -312,8 +420,15 @@
 
 /* Animations linéaires pour les éléments flottants */
 @keyframes linearFloat {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-8px) rotate(1deg); }
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(1deg);
+    }
 }
 
 .linear-float {
@@ -322,8 +437,17 @@
 
 /* Animation de pulsation linéaire */
 @keyframes linearPulse {
-    0%, 100% { transform: scale(1); opacity: 0.7; }
-    50% { transform: scale(1.02); opacity: 1; }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.02);
+        opacity: 1;
+    }
 }
 
 .linear-pulse {
@@ -332,10 +456,23 @@
 
 /* Animation de dérive linéaire */
 @keyframes linearDrift {
-    0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
-    25% { transform: translateX(6px) translateY(-6px) rotate(0.5deg); }
-    50% { transform: translateX(-3px) translateY(3px) rotate(-0.5deg); }
-    75% { transform: translateX(-6px) translateY(-3px) rotate(0.5deg); }
+
+    0%,
+    100% {
+        transform: translateX(0px) translateY(0px) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(6px) translateY(-6px) rotate(0.5deg);
+    }
+
+    50% {
+        transform: translateX(-3px) translateY(3px) rotate(-0.5deg);
+    }
+
+    75% {
+        transform: translateX(-6px) translateY(-3px) rotate(0.5deg);
+    }
 }
 
 .linear-drift {
@@ -344,12 +481,17 @@
 
 /* Animation de shimmer linéaire */
 @keyframes linearShimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
 }
 
 .linear-shimmer {
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     background-size: 200% 100%;
     animation: linearShimmer 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
 }
@@ -365,9 +507,20 @@
 
 /* Animation d'apparition progressive */
 @keyframes progressiveFadeIn {
-    0% { opacity: 0; transform: translateY(30px) scale(0.95); }
-    50% { opacity: 0.7; transform: translateY(15px) scale(0.98); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .progressive-fade-in {
@@ -376,8 +529,15 @@
 
 /* Animation de glissement horizontal */
 @keyframes slideInHorizontal {
-    0% { opacity: 0; transform: translateX(-40px); }
-    100% { opacity: 1; transform: translateX(0); }
+    0% {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .slide-in-horizontal {
@@ -386,8 +546,15 @@
 
 /* Animation de glissement vertical */
 @keyframes slideInVertical {
-    0% { opacity: 0; transform: translateY(40px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .slide-in-vertical {

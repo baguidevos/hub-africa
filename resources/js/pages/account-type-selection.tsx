@@ -1,7 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
-import SimpleAnimate from '../components/SimpleAnimate';
+import { Zap, Building2, Users, ArrowRight, LogIn, CheckCircle } from 'lucide-react';
 
 export default function AccountTypeSelection() {
     const accountTypes = [
@@ -9,11 +10,8 @@ export default function AccountTypeSelection() {
             id: 'entrepreneur',
             title: 'Entrepreneur',
             description: 'Vous avez une idée innovante et souhaitez la transformer en projet viable ? Rejoignez notre communauté d\'entrepreneurs.',
-            icon: (
-                <svg className="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-            ),
+            icon: Zap,
+            color: 'blue',
             features: [
                 'Accompagnement personnalisé',
                 'Accès aux ressources',
@@ -27,11 +25,8 @@ export default function AccountTypeSelection() {
             id: 'saes',
             title: 'SAE',
             description: 'Structure d\'Accompagnement à l\'Entrepreneuriat, participez à l\'écosystème entrepreneurial et accompagnez les projets.',
-            icon: (
-                <svg className="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
-            ),
+            icon: Building2,
+            color: 'yellow',
             features: [
                 'Gestion des projets',
                 'Outils d\'accompagnement',
@@ -45,11 +40,8 @@ export default function AccountTypeSelection() {
             id: 'coachs',
             title: 'Coach',
             description: 'Expert en entrepreneuriat, partagez votre expertise et accompagnez les entrepreneurs dans leur parcours de création.',
-            icon: (
-                <svg className="w-12 h-12 text-lime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                </svg>
-            ),
+            icon: Users,
+            color: 'blue',
             features: [
                 'Mentorat personnalisé',
                 'Outils de coaching',
@@ -61,62 +53,103 @@ export default function AccountTypeSelection() {
         }
     ];
 
+    const fadeInUp = {
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5 }
+    };
+
+    const stagger = {
+        animate: {
+            transition: {
+                staggerChildren: 0.1
+            }
+        }
+    };
+
     return (
-        <div className="min-h-screen bg-white font-poppins">
+        <div className="min-h-screen bg-gray-50 font-sans">
             <AppBar />
 
             {/* Hero Section */}
-            <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
+            <section className="pt-32 pb-20 px-6 lg:px-16 relative overflow-hidden">
                 {/* Decorative elements */}
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-                    <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                    <div className="absolute top-0 left-0 w-96 h-96 bg-brand-primary/10 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-brand-secondary/10 rounded-full translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Section Header */}
-                    <div className="text-center mb-16">
-                        <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
-                            Rejoignez notre communauté
-                        </span>
-                        <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                            <span className="font-bold">Choisissez votre</span> <span className="text-lime-600">profil</span>
-                        </h1>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                    <motion.div
+                        initial="initial"
+                        animate="animate"
+                        variants={stagger}
+                        className="text-center mb-20"
+                    >
+                        <motion.div variants={fadeInUp} className="inline-block">
+                            <span className="inline-flex items-center px-4 py-2 bg-brand-primary/10 text-brand-secondary text-sm font-bold rounded-full mb-6 border border-brand-primary/20">
+                                Rejoignez Hub-Africa
+                            </span>
+                        </motion.div>
+                        <motion.h1 variants={fadeInUp} className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                            Choisissez votre <span className="text-brand-primary">profil</span>
+                        </motion.h1>
+                        <motion.p variants={fadeInUp} className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                             Sélectionnez le type de compte qui correspond le mieux à votre rôle dans l'écosystème entrepreneurial.
-                        </p>
-                    </div>
+                        </motion.p>
+                    </motion.div>
 
                     {/* Account Types Grid */}
-                    <div className="grid md:grid-cols-3 gap-8 mb-16">
-                        {accountTypes.map((type, index) => (
-                            <SimpleAnimate key={type.id} delay={index * 100}>
-                                <div className="bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 p-8 text-center">
+                    <motion.div
+                        initial="initial"
+                        animate="animate"
+                        variants={stagger}
+                        className="grid md:grid-cols-3 gap-8 mb-20"
+                    >
+                        {accountTypes.map((type, index) => {
+                            const Icon = type.icon;
+                            const isHighlighted = type.color === 'yellow';
+
+                            return (
+                                <motion.div
+                                    key={type.id}
+                                    variants={fadeInUp}
+                                    whileHover={{ y: -8 }}
+                                    className={`group relative bg-white rounded-3xl p-8 shadow-sm border transition-all duration-300 ${isHighlighted
+                                            ? 'border-brand-primary/30 hover:border-brand-primary shadow-brand-primary/10'
+                                            : 'border-gray-100 hover:border-brand-secondary/30 hover:shadow-lg'
+                                        }`}
+                                >
+                                  
+
                                     {/* Icon */}
                                     <div className="flex justify-center mb-6">
-                                        <div className="w-20 h-20 bg-lime-400/10 flex items-center justify-center">
-                                            {type.icon}
+                                        <div className={`w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${isHighlighted
+                                                ? 'bg-brand-primary/10 text-brand-secondary group-hover:bg-brand-primary group-hover:text-white'
+                                                : 'bg-brand-secondary/5 text-brand-secondary group-hover:bg-brand-secondary group-hover:text-white'
+                                            }`}>
+                                            <Icon className="w-10 h-10" />
                                         </div>
                                     </div>
 
                                     {/* Title */}
-                                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                                    <h3 className="text-2xl font-bold text-gray-900 mb-4 text-center">
                                         {type.title}
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="text-gray-600 mb-6 leading-relaxed">
+                                    <p className="text-gray-600 mb-6 leading-relaxed text-center text-sm">
                                         {type.description}
                                     </p>
 
                                     {/* Features */}
-                                    <ul className="text-sm text-gray-500 mb-8 space-y-2">
+                                    <ul className="space-y-3 mb-8">
                                         {type.features.map((feature, featureIndex) => (
-                                            <li key={featureIndex} className="flex items-center justify-center">
-                                                <svg className="w-4 h-4 text-lime-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                </svg>
-                                                {feature}
+                                            <li key={featureIndex} className="flex items-start text-sm text-gray-700">
+                                                <CheckCircle className={`w-5 h-5 mr-3 flex-shrink-0 ${isHighlighted ? 'text-brand-primary' : 'text-brand-secondary'
+                                                    }`} />
+                                                <span>{feature}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -125,50 +158,55 @@ export default function AccountTypeSelection() {
                                     <div className="space-y-3">
                                         <a
                                             href={type.registerPath}
-                                            className="w-full inline-flex items-center justify-center px-6 py-3 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200"
+                                            className={`w-full flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 ${isHighlighted
+                                                    ? 'bg-brand-primary text-black hover:bg-brand-primary/90'
+                                                    : 'bg-brand-secondary text-white hover:bg-brand-secondary/90'
+                                                }`}
                                         >
-                                            <span className="font-medium">Rejoindre</span>
-                                            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                            </svg>
+                                            <span>Rejoindre</span>
+                                            <ArrowRight className="w-4 h-4" />
                                         </a>
 
                                         <a
                                             href={type.loginPath}
-                                            className="w-full inline-flex items-center justify-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
+                                            className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white border-2 border-gray-200 text-gray-700 font-medium rounded-xl hover:border-brand-secondary hover:text-brand-secondary transition-all duration-300"
                                         >
-                                            <span className="font-medium">Se connecter</span>
-                                            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-                                            </svg>
+                                            <LogIn className="w-4 h-4" />
+                                            <span>Se connecter</span>
                                         </a>
                                     </div>
-                                </div>
-                            </SimpleAnimate>
-                        ))}
-                    </div>
+                                </motion.div>
+                            );
+                        })}
+                    </motion.div>
 
-                    {/* Bottom Info */}
-                    <div className="text-center">
-                        <div className="bg-white shadow-sm p-8 max-w-2xl mx-auto">
-                            <h3 className="text-xl font-bold text-gray-900 mb-4">
-                                Besoin d'aide pour choisir ?
-                            </h3>
-                            <p className="text-gray-600 mb-6">
-                                Chaque profil offre des fonctionnalités adaptées à votre rôle dans l'écosystème entrepreneurial.
-                                N'hésitez pas à nous contacter si vous avez des questions.
-                            </p>
-                            <a
-                                href="/contact"
-                                className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
-                            >
-                                <span className="font-medium">Nous contacter</span>
-                                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                                </svg>
-                            </a>
+                    {/* Bottom Info Card */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6, duration: 0.5 }}
+                        className="max-w-3xl mx-auto"
+                    >
+                        <div className="bg-gradient-to-br from-brand-secondary to-brand-secondary/90 rounded-3xl p-10 shadow-xl relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full translate-x-1/3 -translate-y-1/3 blur-3xl"></div>
+
+                            <div className="relative z-10 text-center">
+                                <h3 className="text-2xl font-bold text-white mb-4">
+                                    Besoin d'aide pour choisir ?
+                                </h3>
+                                <p className="text-gray-100 mb-8 leading-relaxed">
+                                    Chaque profil offre des fonctionnalités adaptées à votre rôle dans l'écosystème entrepreneurial. N'hésitez pas à nous contacter si vous avez des questions.
+                                </p>
+                                <a
+                                    href="/#contact"
+                                    className="inline-flex items-center gap-2 px-8 py-4 bg-brand-primary text-black font-bold rounded-xl hover:bg-brand-primary/90 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                >
+                                    <span>Nous contacter</span>
+                                    <ArrowRight className="w-5 h-5" />
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -176,4 +214,3 @@ export default function AccountTypeSelection() {
         </div>
     );
 }
-

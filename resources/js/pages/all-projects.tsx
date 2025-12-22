@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
+import { motion } from 'framer-motion';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
-import SimpleAnimate from '../components/SimpleAnimate';
-import EmptyState from '../components/ui/EmptyState';
+import { User, Building2, ArrowRight, TrendingUp } from 'lucide-react';
 
 interface Projet {
     id: number;
@@ -40,103 +40,130 @@ export default function AllProjects({ projets }: AllProjectsProps) {
         ? projets
         : projets.filter(projet => projet.tag === activeFilter);
 
-    // SVG component for user avatar
-    const UserAvatar = () => (
-        <svg
-            className="w-full h-full text-gray-400"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-        >
-            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-        </svg>
-    );
+    const fadeInUp = {
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5 }
+    };
+
+    const stagger = {
+        animate: {
+            transition: {
+                staggerChildren: 0.1
+            }
+        }
+    };
 
     return (
-        <div className="min-h-screen bg-white font-jakarta-sans">
-            {/* AppBar */}
+        <div className="min-h-screen bg-gray-50 font-sans">
             <AppBar showBackButton={false} />
 
             {/* Main Content */}
-            <main className="py-24 px-6 lg:px-16 relative bg-gray-50">
+            <main className="pt-32 pb-20 px-6 lg:px-16 relative overflow-hidden">
                 {/* Decorative elements */}
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
-                    <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                    <div className="absolute top-0 left-0 w-96 h-96 bg-brand-primary/10 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-brand-secondary/10 rounded-full translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Section header */}
-                    <div className="text-center mb-16">
-                        <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
-                            Projets inspirants
-                        </span>
-                        <h1 className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6 animate-fade-in-up delay-200">
-                            Tous nos <span className="text-lime-600">projets innovants</span>
-                        </h1>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            Explorez l'ensemble des initiatives entrepreneuriales développées par notre communauté d'étudiants et d'entrepreneurs.
-                        </p>
-                    </div>
+                    <motion.div
+                        initial="initial"
+                        animate="animate"
+                        variants={stagger}
+                        className="text-center mb-16"
+                    >
+                        <motion.div variants={fadeInUp}>
+                            <span className="inline-flex items-center px-4 py-2 bg-brand-primary/10 text-brand-secondary text-sm font-bold rounded-full mb-6 border border-brand-primary/20">
+                                Projets innovants
+                            </span>
+                        </motion.div>
+                        <motion.h1 variants={fadeInUp} className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                            Découvrez nos <span className="text-brand-primary">projets</span>
+                        </motion.h1>
+                        <motion.p variants={fadeInUp} className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                            Explorez l'ensemble des initiatives entrepreneuriales développées par notre communauté d'entrepreneurs.
+                        </motion.p>
+                    </motion.div>
 
                     {/* Filter tabs */}
-                    <div className="flex flex-wrap justify-center gap-2 mb-16">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="flex flex-wrap justify-center gap-3 mb-16"
+                    >
                         {domains.map((domain) => (
                             <button
                                 key={domain}
                                 onClick={() => setActiveFilter(domain)}
-                                className={`px-6 py-2.5 text-sm font-medium border-2 transition-all ${
-                                    activeFilter === domain
-                                        ? 'bg-lime-400 text-white border-lime-400'
-                                        : 'bg-white text-gray-600 border-gray-300 hover:shadow-lg hover:text-white hover:bg-lime-400'
-                                }`}
+                                className={`px-6 py-2.5 text-sm font-bold rounded-xl transition-all duration-300 ${activeFilter === domain
+                                        ? 'bg-brand-primary text-black shadow-lg scale-105'
+                                        : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-brand-primary hover:text-brand-secondary'
+                                    }`}
                             >
                                 {domain}
                             </button>
                         ))}
-                    </div>
+                    </motion.div>
 
                     {/* Projects grid */}
                     {filteredProjets.length > 0 ? (
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {filteredProjets.map((projet, index) => (
-                            <SimpleAnimate key={projet.id}>
-                                <div className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                                    {/* Image avec overlay minimal */}
-                                    <div className="relative h-48 overflow-hidden">
+                        <motion.div
+                            initial="initial"
+                            animate="animate"
+                            variants={stagger}
+                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+                        >
+                            {filteredProjets.map((projet) => (
+                                <motion.div
+                                    key={projet.id}
+                                    variants={fadeInUp}
+                                    whileHover={{ y: -8 }}
+                                    className="group bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:border-brand-primary/30 transition-all duration-300"
+                                >
+                                    {/* Image avec overlay */}
+                                    <div className="relative h-56 overflow-hidden">
                                         <img
                                             src={projet.image}
                                             alt={projet.title}
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
-                                        <div className="absolute inset-0"></div>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
-                                        {/* Tag minimaliste */}
+                                        {/* Tag */}
                                         <div className="absolute top-4 left-4">
-                                            <span className="inline-flex items-center px-3 py-1 text-xs font-medium bg-lime-400/20 text-lime-600 backdrop-blur-sm">
-                                                <div className="w-1.5 h-1.5 bg-current mr-2"></div>
+                                            <span className="inline-flex items-center px-3 py-1.5 text-xs font-bold bg-brand-secondary/90 text-white rounded-full backdrop-blur-sm">
                                                 {projet.tag}
                                             </span>
                                         </div>
 
-                                        {/* Progress minimal */}
+                                        {/* Progress */}
                                         <div className="absolute bottom-4 left-4 right-4">
-                                            <div className="flex items-center justify-between text-white text-xs font-medium mb-1">
-                                                <span>Progression</span>
-                                                <span>{projet.progress}%</span>
+                                            <div className="flex items-center justify-between text-white text-xs font-medium mb-2">
+                                                <div className="flex items-center gap-1.5">
+                                                    <TrendingUp className="w-3.5 h-3.5" />
+                                                    <span>Progression</span>
+                                                </div>
+                                                <span className="font-bold">{projet.progress}%</span>
                                             </div>
-                                            <div className="w-full bg-white/20 h-1">
+                                            <div className="w-full bg-white/20 rounded-full h-1.5 overflow-hidden">
                                                 <div
-                                                    className="h-1 bg-white transition-all duration-500"
+                                                    className="h-full bg-brand-primary rounded-full transition-all duration-500"
                                                     style={{ width: `${projet.progress}%` }}
                                                 ></div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    {/* Contenu principal */}
+                                    {/* Contenu */}
                                     <div className="p-6">
                                         {/* Titre */}
-                                        <h3 className="text-lg font-jakarta-bold text-gray-900 mb-2 group-hover:text-white transition-colors line-clamp-2" dangerouslySetInnerHTML={{ __html: projet.title }} />
+                                        <h3
+                                            className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-brand-secondary transition-colors"
+                                            dangerouslySetInnerHTML={{ __html: projet.title }}
+                                        />
 
                                         {/* Description */}
                                         <div
@@ -144,75 +171,76 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                             dangerouslySetInnerHTML={{ __html: projet.description }}
                                         />
 
-                                        {/* Informations créateur */}
-                                        <div className="flex items-center justify-between mb-4">
-                                            <div className="flex items-center">
-                                                <div className="w-8 h-8 bg-gray-100 flex items-center justify-center mr-3">
-                                                    <UserAvatar />
-                                                </div>
-                                                <div>
-                                                    <p className="text-xs font-medium text-gray-900">{projet.creator.name}</p>
-                                                    <p className="text-xs text-gray-500">{projet.creator.role}</p>
-                                                </div>
+                                        {/* Créateur */}
+                                        <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+                                            <div className="w-10 h-10 bg-brand-secondary/10 rounded-full flex items-center justify-center text-brand-secondary">
+                                                <User className="w-5 h-5" />
                                             </div>
-
-                                            {/* Statut */}
-                                            <div className="flex items-center text-xs text-gray-500">
-                                                <div className="w-2 h-2 bg-lime-600 mr-2"></div>
-                                                <span>{projet.tag}</span>
+                                            <div className="flex-1 min-w-0">
+                                                <p className="text-sm font-bold text-gray-900 truncate">{projet.creator.name}</p>
+                                                <p className="text-xs text-gray-500 truncate">{projet.creator.role}</p>
                                             </div>
                                         </div>
 
-                                        {/* SAE info si disponible */}
+                                        {/* SAE info */}
                                         {projet.sae && (
-                                            <div className="mb-4 p-3 bg-gray-50 border border-gray-200">
-                                                <div className="flex items-center text-xs text-gray-600">
-                                                    <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                        <path fillRule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clipRule="evenodd" />
-                                                    </svg>
-                                                    <span>{projet.sae.nom} - {projet.sae.universite}</span>
+                                            <div className="mb-4 p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                                <div className="flex items-center gap-2 text-xs text-gray-700">
+                                                    <Building2 className="w-4 h-4 text-brand-secondary flex-shrink-0" />
+                                                    <span className="truncate font-medium">{projet.sae.nom}</span>
                                                 </div>
                                             </div>
                                         )}
 
-                                        {/* Bouton d'action minimaliste */}
-                                        <a
+                                        {/* Bouton */}
+                                        <Link
                                             href={`/projet/${projet.id}`}
-                                            className="w-full group/btn flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg transition-all duration-200"
+                                            className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gray-50 hover:bg-brand-primary text-gray-700 hover:text-black font-bold rounded-xl transition-all duration-300 group/btn"
                                         >
-                                            <span className="text-sm font-medium text-gray-700 group-hover/btn:text-white">Voir le projet</span>
-                                            <svg className="w-4 h-4 ml-2 text-gray-400 group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                            </svg>
-                                        </a>
+                                            <span>Voir le projet</span>
+                                            <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                                        </Link>
                                     </div>
-                                </div>
-                            </SimpleAnimate>
+                                </motion.div>
                             ))}
-                        </div>
+                        </motion.div>
                     ) : (
-                        <EmptyState
-                            icon={
-                                <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="max-w-md mx-auto text-center py-20"
+                        >
+                            <div className="w-20 h-20 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg className="w-10 h-10 text-brand-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                                 </svg>
-                            }
-                            title="Aucun projet pour le moment"
-                            description={`Il n'y a pas encore de projets ${activeFilter !== 'Tous' ? `dans le domaine "${activeFilter}"` : 'développés par notre communauté'}. Revenez bientôt pour découvrir les initiatives entrepreneuriales innovantes.`}
-                        />
+                            </div>
+                            <h3 className="text-2xl font-bold text-gray-900 mb-3">Aucun projet trouvé</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                {activeFilter !== 'Tous'
+                                    ? `Il n'y a pas encore de projets dans le domaine "${activeFilter}".`
+                                    : "Il n'y a pas encore de projets développés par notre communauté."}
+                            </p>
+                        </motion.div>
                     )}
 
                     {/* Results count */}
-                    <div className="mt-16 text-center">
-                        <p className="text-gray-600">
-                            {filteredProjets.length} projet{filteredProjets.length > 1 ? 's' : ''}
-                            {activeFilter !== 'Tous' && ` dans la catégorie "${activeFilter}"`}
-                        </p>
-                    </div>
+                    {filteredProjets.length > 0 && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.5 }}
+                            className="mt-16 text-center"
+                        >
+                            <p className="text-gray-600 font-medium">
+                                <span className="text-brand-secondary font-bold">{filteredProjets.length}</span> projet{filteredProjets.length > 1 ? 's' : ''}
+                                {activeFilter !== 'Tous' && ` dans la catégorie "${activeFilter}"`}
+                            </p>
+                        </motion.div>
+                    )}
                 </div>
             </main>
 
-            {/* Footer */}
             <Footer />
         </div>
     );

@@ -1,6 +1,5 @@
 import Events from './Events';
 import CTA from './CTA';
-import ToolsSection from './ToolsSection';
 import SupportStructures from './SupportStructures';
 import Projects from './Projects';
 import Testimonials from './Testimonials';
@@ -22,10 +21,7 @@ export default function Presentation() {
                 <Events />
             </div>
 
-            {/* Tools Section */}
-            <div id="tools">
-                <ToolsSection />
-            </div>
+ 
 
             {/* Projects Section */}
             <div id="projects">

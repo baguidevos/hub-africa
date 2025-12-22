@@ -28,26 +28,27 @@ export default function EventDetail() {
     useEffect(() => {
         // Récupérer l'ID de l'événement depuis l'URL
         const urlParams = new URLSearchParams(window.location.search);
-        const eventId = urlParams.get('id') || '1';
+        const eventId = urlParams.get('id');
+
+        if (!eventId) {
+            setLoading(false);
+            return;
+        }
 
         const fetchEvent = async () => {
             try {
-                // Récupérer les événements depuis l'API pour trouver celui correspondant
-                const eventsResponse = await fetch('/api/events');
-                const events = await eventsResponse.json();
-                console.log('Events récupérés:', events);
-                console.log('EventId recherché:', eventId);
-                
-                const foundEvent = events.find((e: Event) => e.id.toString() === eventId);
-                console.log('Event trouvé:', foundEvent);
-                
-                if (foundEvent) {
-                    setEvent(foundEvent);
-                } else {
-                    setEvent(null);
+                // Récupérer l'événement spécifique depuis l'API
+                const response = await fetch(`/api/events/${eventId}`);
+
+                if (!response.ok) {
+                    throw new Error('Événement non trouvé');
                 }
+
+                const foundEvent = await response.json();
+                console.log('Event trouvé:', foundEvent);
+                setEvent(foundEvent);
             } catch (error) {
-                console.error('Erreur lors du chargement des événements:', error);
+                console.error('Erreur lors du chargement de l\'événement:', error);
                 setEvent(null);
             } finally {
                 setLoading(false);
@@ -103,9 +104,9 @@ export default function EventDetail() {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <Head title={`${event.title} - Koworkers`} />
+            <Head title={`${event.title} - Hub-Africa`} />
             <AppBar showBackButton={false} />
-            
+
             <div className="pt-24 pb-16 px-6 lg:px-16">
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}
@@ -116,17 +117,17 @@ export default function EventDetail() {
                                 {event.category}
                             </span>
                         </div>
-                        
+
                         <h1 className="text-3xl lg:text-4xl font-poppins-bold text-gray-900 mb-4">
                             {event.title}
                         </h1>
-                        
+
                     </div>
 
                     {/* Image */}
                     <div className="mb-8">
-                        <img 
-                            src={event.image} 
+                        <img
+                            src={event.image}
                             alt={event.title}
                             className="w-full h-64 lg:h-80 object-cover shadow-lg"
                         />
@@ -158,7 +159,7 @@ export default function EventDetail() {
                                     {event.date_debut ? new Date(event.date_debut).toLocaleDateString('fr-FR') : 'Non définie'}
                                 </p>
                             </div>
-                            
+
                             {/* Date de fin */}
                             <div className="bg-white p-6 shadow-sm">
                                 <div className="flex items-center mb-3">
@@ -173,7 +174,7 @@ export default function EventDetail() {
                                     {event.date_fin ? new Date(event.date_fin).toLocaleDateString('fr-FR') : 'Non définie'}
                                 </p>
                             </div>
-                            
+
                             {/* Lieu */}
                             <div className="bg-white p-6 shadow-sm">
                                 <div className="flex items-center mb-3">
@@ -186,7 +187,7 @@ export default function EventDetail() {
                                 </div>
                                 <p className="text-gray-900 font-bold text-lg">{event.lieu || 'Non défini'}</p>
                             </div>
-                            
+
                             {/* Statut */}
                             <div className="bg-white p-6 shadow-sm">
                                 <div className="flex items-center mb-3">
@@ -201,13 +202,13 @@ export default function EventDetail() {
                                     {event.statut ? event.statut.toLowerCase().replace('_', ' ') : 'Non défini'}
                                 </p>
                             </div>
-                            
+
                             {/* Max participants */}
                             <div className="bg-white p-6 shadow-sm">
                                 <div className="flex items-center mb-3">
                                     <div className="w-10 h-10 bg-gray-100 flex items-center justify-center mr-3">
                                         <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
                                         </svg>
                                     </div>
                                     <span className="text-sm font-medium text-gray-600">Max participants</span>
@@ -229,8 +230,8 @@ export default function EventDetail() {
                                     </span>
                                 </div>
                                 <div className="w-full bg-gray-200 rounded-full h-2">
-                                    <div 
-                                        className="bg-lime-400 h-2 rounded-full" 
+                                    <div
+                                        className="bg-lime-400 h-2 rounded-full"
                                         style={{ width: `${((event.current_participants || 0) / event.max_participants) * 100}%` }}
                                     ></div>
                                 </div>
@@ -242,20 +243,19 @@ export default function EventDetail() {
                     <div className="text-center">
                         <button
                             onClick={handleParticipate}
-                            disabled={participating || (event.max_participants && (event.current_participants || 0) >= event.max_participants)}
-                            className={`px-8 py-4 font-semibold text-lg transition-colors ${
-                                participating 
-                                    ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-                                    : (event.max_participants && (event.current_participants || 0) >= event.max_participants)
+                            disabled={participating || (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)}
+                            className={`px-8 py-4 font-semibold text-lg transition-colors ${participating
+                                ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
+                                : (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)
                                     ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
                                     : 'bg-lime-400 text-black hover:bg-lime-500'
-                            }`}
+                                }`}
                         >
-                            {participating 
-                                ? 'Inscription en cours...' 
-                                : (event.max_participants && (event.current_participants || 0) >= event.max_participants)
-                                ? 'Complet'
-                                : 'S\'inscrire à l\'événement'
+                            {participating
+                                ? 'Inscription en cours...'
+                                : (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)
+                                    ? 'Complet'
+                                    : 'S\'inscrire à l\'événement'
                             }
                         </button>
                     </div>

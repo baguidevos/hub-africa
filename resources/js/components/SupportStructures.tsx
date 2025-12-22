@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from '@inertiajs/react';
 import EmptyState from './ui/EmptyState';
+import { ArrowRight, Building2, MapPin } from 'lucide-react';
 
 interface SaeData {
     id: number;
@@ -21,20 +23,14 @@ export default function SupportStructures() {
     useEffect(() => {
         const fetchSaes = async () => {
             try {
-                console.log('Fetching SAEs...');
                 const response = await fetch('/api/saes');
-                console.log('Response status:', response.status);
-
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-
                 const data = await response.json();
-                console.log('SAEs data received:', data);
                 setStructures(data);
             } catch (err) {
                 console.error('Error fetching SAEs:', err);
-                // En cas d'erreur, garder la liste vide pour afficher l'état vide
                 setStructures([]);
             } finally {
                 setLoading(false);
@@ -44,35 +40,30 @@ export default function SupportStructures() {
         fetchSaes();
     }, []);
 
-    console.log('SupportStructures render - loading:', loading, 'error:', error, 'structures count:', structures.length);
-
     if (loading) {
         return (
-            <section className="py-24 px-6 lg:px-16 relative bg-white">
-                {/* Decorative elements */}
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-                    <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-                </div>
-
-                <div className="max-w-7xl mx-auto relative z-10">
+            <section className="py-24 px-6 lg:px-16 bg-gray-50">
+                <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-16">
-                        <div className="h-8 bg-gray-300 mb-4 mx-auto w-96 animate-pulse"></div>
-                        <div className="h-4 bg-gray-300 mb-12 mx-auto w-64 animate-pulse"></div>
+                        <div className="h-4 bg-gray-200 rounded w-32 mx-auto mb-4 animate-pulse"></div>
+                        <div className="h-10 bg-gray-200 rounded w-2/3 mx-auto mb-6 animate-pulse"></div>
+                        <div className="h-4 bg-gray-200 rounded w-1/2 mx-auto animate-pulse"></div>
                     </div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {[...Array(6)].map((_, i) => (
-                            <div key={i} className="bg-white shadow-sm overflow-hidden">
-                                <div className="h-32 bg-gray-300 animate-pulse"></div>
-                                <div className="p-8">
-                                    <div className="h-6 bg-gray-300 mb-3 animate-pulse"></div>
-                                    <div className="h-4 bg-gray-300 mb-6 animate-pulse"></div>
-                                    <div className="flex gap-2 mb-6">
-                                        <div className="h-6 bg-gray-300 w-20 animate-pulse"></div>
-                                        <div className="h-6 bg-gray-300 w-16 animate-pulse"></div>
+                        {[...Array(3)].map((_, i) => (
+                            <div key={i} className="bg-white rounded-2xl p-6 shadow-sm animate-pulse">
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="w-16 h-16 bg-gray-200 rounded-xl"></div>
+                                    <div className="flex-1">
+                                        <div className="h-5 bg-gray-200 rounded w-3/4 mb-2"></div>
+                                        <div className="h-4 bg-gray-200 rounded w-1/2"></div>
                                     </div>
-                                    <div className="h-8 bg-gray-300 w-24 animate-pulse"></div>
                                 </div>
+                                <div className="space-y-2 mb-6">
+                                    <div className="h-4 bg-gray-200 rounded w-full"></div>
+                                    <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+                                </div>
+                                <div className="h-10 bg-gray-200 rounded w-full"></div>
                             </div>
                         ))}
                     </div>
@@ -82,136 +73,105 @@ export default function SupportStructures() {
     }
 
     if (error) {
-        return (
-            <section className="py-24 px-6 lg:px-16 relative bg-white">
-                <div className="max-w-7xl mx-auto relative z-10 text-center">
-                    <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
-                        Structures d'accompagnement
-                    </span>
-                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
-                        Découvrez nos <span className="text-lime-600">structures partenaires</span>
-                    </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-                        Découvrez les incubateurs, fablabs et couveuses qui soutiennent l'entrepreneuriat étudiant.
-                    </p>
-                    <div className="text-red-600">
-                        <p>Erreur lors du chargement des données: {error}</p>
-                    </div>
-                </div>
-            </section>
-        );
+        return null; // Or a minimal error state
     }
 
     return (
-        <section className="py-24 px-6 lg:px-16 relative bg-white">
-            {/* Decorative elements */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-0 left-0 w-64 h-64 rounded-full opacity-5 -translate-y-1/2 -translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-                <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full opacity-5 translate-y-1/2 translate-x-1/2 blur-3xl" style={{ backgroundColor: '#F8B81D' }}></div>
-            </div>
-
-            <div className="max-w-7xl mx-auto relative z-10">
-                {/* Section header */}
-                <div className="text-center mb-16">
-                    <span className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-4">
-                        Structures d'accompagnement
+        <section className="py-24 px-6 lg:px-16 bg-gray-50">
+            <div className="max-w-7xl mx-auto">
+                {/* Header */}
+                <div className="text-center mb-16 max-w-3xl mx-auto">
+                    <span className="inline-block px-4 py-1.5 bg-brand-secondary/10 text-brand-secondary text-sm font-semibold rounded-full mb-6">
+                        Écosystème
                     </span>
-                    <h2 className="text-4xl lg:text-5xl font-poppins-bold text-gray-900 mb-6">
-                        Découvrez nos <span className="text-lime-600">structures partenaires</span>
+                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                        Structures d'accompagnement
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                        Découvrez les incubateurs, fablabs et couveuses qui soutiennent l'entrepreneuriat étudiant.
+                    <p className="text-lg text-gray-600 leading-relaxed">
+                        Découvrez les incubateurs, fablabs et structures qui transforment les idées en entreprises à succès.
                     </p>
                 </div>
 
-                {/* Structures grid */}
+                {/* Grid */}
                 {structures.length > 0 ? (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {structures.slice(0, 6).map((structure, index) => (
-                        <div key={structure.id} className="group bg-white shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                            <div className="p-6">
-                                {/* Logo et informations principales */}
-                                <div className="flex items-start space-x-4 mb-6">
-                                    <div className="relative">
+                        {structures.slice(0, 6).map((structure) => (
+                            <Link
+                                key={structure.id}
+                                href={`/sae/${structure.id}`}
+                                className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full"
+                            >
+                                {/* Card Header */}
+                                <div className="flex items-start gap-5 mb-6">
+                                    <div className="relative flex-shrink-0">
                                         <img
                                             src={structure.logo}
-                                            alt={`${structure.title} logo`}
-                                            className="w-16 h-16 object-cover border-2 border-gray-200 group-hover:shadow-lg transition-colors"
+                                            alt={structure.title}
+                                            className="w-16 h-16 object-contain rounded-xl border border-gray-100 bg-white p-1"
                                         />
-                                        <div className="absolute -top-1 -right-1 w-6 h-6 bg-lime-600 flex items-center justify-center">
-                                            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                            </svg>
-                                        </div>
                                     </div>
-
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="text-lg font-poppins-bold text-gray-900 mb-1 group-hover:text-lime-600 transition-colors">
+                                    <div>
+                                        <h3 className="text-xl font-bold text-gray-900 group-hover:text-brand-secondary transition-colors line-clamp-2">
                                             {structure.title}
                                         </h3>
-                                        <div className="flex items-center text-xs text-gray-500 mb-2">
-                                            <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                                            </svg>
-                                            {structure.university}
+                                        <div className="flex items-center text-sm text-gray-500 mt-1">
+                                            <Building2 className="w-3.5 h-3.5 mr-1.5" />
+                                            <span className="line-clamp-1">{structure.university}</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Description */}
                                 <div
-                                    className="text-sm text-gray-600 leading-relaxed mb-6 line-clamp-3"
+                                    className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-grow"
                                     dangerouslySetInnerHTML={{ __html: structure.description }}
                                 />
 
-                                {/* Tags modernes */}
+                                {/* Tags */}
                                 <div className="flex flex-wrap gap-2 mb-6">
-                                    {structure.tags.map((tag, tagIndex) => (
-                                        <span key={tagIndex} className="inline-flex items-center px-3 py-1 text-xs font-medium text-lime-600 bg-lime-400/10 border border-lime-400 hover:bg-lime-400/20 transition-colors">
-                                            <div className="w-2 h-2 bg-lime-600 mr-2"></div>
+                                    {structure.tags.slice(0, 3).map((tag, idx) => (
+                                        <span
+                                            key={idx}
+                                            className="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-md group-hover:bg-brand-secondary/5 group-hover:text-brand-secondary transition-colors"
+                                        >
                                             {tag}
                                         </span>
                                     ))}
+                                    {structure.tags.length > 3 && (
+                                        <span className="px-2.5 py-1 bg-gray-100 text-gray-500 text-xs font-medium rounded-md">
+                                            +{structure.tags.length - 3}
+                                        </span>
+                                    )}
                                 </div>
 
-                                {/* Bouton moderne */}
-                                <a
-                                    href={`/sae/${structure.id}`}
-                                    className="group/btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg text-gray-700 hover:text-black text-sm font-medium transition-all duration-200"
-                                >
-                                    <span>Découvrir SAE</span>
-                                    <svg className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
+                                {/* Footer Action */}
+                                <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between text-sm font-semibold text-brand-secondary">
+                                    <span>Découvrir la structure</span>
+                                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                                </div>
+                            </Link>
                         ))}
                     </div>
                 ) : (
                     <EmptyState
-                        icon={
-                            <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        }
-                        title="Aucune SAE pour le moment"
-                        description="Il n'y a pas encore de structures d'accompagnement à l'entrepreneuriat disponibles. Revenez bientôt pour découvrir nos partenaires et structures d'accompagnement."
+                        icon={<Building2 className="w-12 h-12 text-gray-300" />}
+                        title="Aucune structure"
+                        description="Les structures d'accompagnement seront bientôt disponibles."
                     />
                 )}
 
-                {/* Bottom CTA */}
+                {/* View All Button */}
                 {structures.length > 0 && (
-                    <div className="mt-20 text-center">
-                        <a
+                    <div className="text-center mt-12">
+                        <Link
                             href="/structures"
-                            className="group inline-flex items-center px-8 py-4 bg-white shadow-sm text-gray-700 font-semibold hover:shadow-lg hover:text-black hover:bg-lime-400 transition-all duration-200 transform hover:-translate-y-0.5"
+                            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-primary text-black font-bold rounded-xl shadow-lg hover:shadow-xl hover:bg-brand-primary/90 transition-all duration-300 hover:scale-105"
                         >
-                            <span>Voir tous les SAEs</span>
-                            <svg className="w-5 h-5 ml-3 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            Voir toutes les structures
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                             </svg>
-                        </a>
+                        </Link>
                     </div>
                 )}
             </div>
