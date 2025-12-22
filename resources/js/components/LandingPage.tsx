@@ -134,7 +134,7 @@ export default function LandingPage() {
                         </motion.div>
 
                         {/* Right Visuals - Floating Bubbles */}
-                        <div className="flex-1 relative h-[400px] lg:h-[600px] w-full block mt-12 lg:mt-0">
+                        <div className="flex-1 relative h-[600px] w-full hidden lg:block">
                             {avatars.map((avatar, index) => (
                                 <motion.div
                                     key={index}
