@@ -75,12 +75,12 @@ export default function LandingPage() {
                             {/* Headline */}
                             <motion.h1
                                 variants={fadeInUp}
-                                className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight"
+                                className="text-4xl lg:text-6xl font-bold text-gray-900 tracking-tighter"
                             >
-                                Transformez votre{' '}
-                                <span className="text-brand-primary">idée</span>
-
-                                {' '}en <span className="text-brand-primary">projet rentable</span>
+                                Ecosystème africain{' '}
+                                <span className="text-brand-primary">entrepreneurial</span>
+                                {' '}
+                                <span className="text-brand-secondary">riche et dynamique</span>
                             </motion.h1>
 
                             {/* Subtitle */}
@@ -104,7 +104,7 @@ export default function LandingPage() {
                                     onClick={() => window.location.href = '/account-type-selection'}
                                     className="bg-brand-primary text-black px-8 py-4 font-bold hover:bg-brand-primary/90 transition-all duration-300 shadow-lg hover:shadow-2xl rounded-xl flex items-center justify-center gap-3 group"
                                 >
-                                    <span>Démarrer mon projet</span>
+                                    <span>Démarrer mon projet avec Hub-Africa</span>
                                     <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                     </svg>
@@ -134,7 +134,7 @@ export default function LandingPage() {
                         </motion.div>
 
                         {/* Right Visuals - Floating Bubbles */}
-                        <div className="flex-1 relative h-[600px] w-full hidden lg:block">
+                        <div className="flex-1 relative h-[400px] lg:h-[600px] w-full block mt-12 lg:mt-0">
                             {avatars.map((avatar, index) => (
                                 <motion.div
                                     key={index}

@@ -34,12 +34,12 @@ export default function Footer() {
     ];
 
     return (
-        <footer className="bg-gray-900 text-gray-300 font-sans">
+        <footer className="bg-white text-gray-600 font-sans border-t border-gray-200">
             {/* Main Footer Content */}
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 ">
                     {/* Brand Section */}
-                    <div className="lg:col-span-1">
+                    <div className="lg:col-span-1 align-center">
                         <div className="mb-6">
                             <Link href="/" className="inline-block">
                                 <img
@@ -49,7 +49,7 @@ export default function Footer() {
                                 />
                             </Link>
                         </div>
-                        <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                        <p className="text-gray-600 text-sm leading-relaxed mb-6">
                             <span className="text-brand-primary font-semibold">Hub-Africa</span> unifie l'écosystème entrepreneurial du Togo et crée des opportunités pour les entrepreneurs, les structures d'accompagnement et les partenaires.
                         </p>
                         <div className="flex space-x-3">
@@ -59,10 +59,10 @@ export default function Footer() {
                                     <a
                                         key={social.name}
                                         href={social.href}
-                                        className="w-10 h-10 bg-gray-800 hover:bg-brand-primary rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+                                        className="w-10 h-10 bg-gray-100 hover:bg-brand-primary rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
                                         aria-label={social.name}
                                     >
-                                        <Icon className="w-5 h-5 text-gray-400 group-hover:text-brand-secondary transition-colors" />
+                                        <Icon className="w-5 h-5 text-gray-500 group-hover:text-brand-secondary transition-colors" />
                                     </a>
                                 );
                             })}
@@ -71,7 +71,7 @@ export default function Footer() {
 
                     {/* Quick Links */}
                     <div>
-                        <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+                        <h3 className="text-gray-900 font-bold text-lg mb-6 relative inline-block">
                             Liens rapides
                             <span className="absolute bottom-0 left-0 w-12 h-0.5 bg-brand-primary"></span>
                         </h3>
@@ -80,7 +80,7 @@ export default function Footer() {
                                 <li key={link.name}>
                                     <a
                                         href={link.href}
-                                        className="text-gray-400 hover:text-brand-primary transition-colors duration-200 text-sm flex items-center group"
+                                        className="text-gray-600 hover:text-brand-primary transition-colors duration-200 text-sm flex items-center group"
                                     >
                                         <span className="w-0 group-hover:w-2 h-0.5 bg-brand-primary mr-0 group-hover:mr-2 transition-all duration-200"></span>
                                         {link.name}
@@ -92,7 +92,7 @@ export default function Footer() {
 
                     {/* Resources */}
                     <div>
-                        <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+                        <h3 className="text-gray-900 font-bold text-lg mb-6 relative inline-block">
                             Ressources
                             <span className="absolute bottom-0 left-0 w-12 h-0.5 bg-brand-primary"></span>
                         </h3>
@@ -101,7 +101,7 @@ export default function Footer() {
                                 <li key={link.name}>
                                     <Link
                                         href={link.href}
-                                        className="text-gray-400 hover:text-brand-primary transition-colors duration-200 text-sm flex items-center group"
+                                        className="text-gray-600 hover:text-brand-primary transition-colors duration-200 text-sm flex items-center group"
                                     >
                                         <span className="w-0 group-hover:w-2 h-0.5 bg-brand-primary mr-0 group-hover:mr-2 transition-all duration-200"></span>
                                         {link.name}
@@ -113,38 +113,38 @@ export default function Footer() {
 
                     {/* Contact Info */}
                     <div>
-                        <h3 className="text-white font-bold text-lg mb-6 relative inline-block">
+                        <h3 className="text-gray-900 font-bold text-lg mb-6 relative inline-block">
                             Contact
                             <span className="absolute bottom-0 left-0 w-12 h-0.5 bg-brand-primary"></span>
                         </h3>
                         <div className="space-y-4">
                             <div className="flex items-start space-x-3 group">
-                                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
+                                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
                                     <MapPin className="w-5 h-5 text-brand-primary" />
                                 </div>
                                 <div>
-                                    <p className="text-gray-400 text-sm leading-relaxed">
+                                    <p className="text-gray-600 text-sm leading-relaxed">
                                         Lomé, Togo<br />
                                         Université de Lomé
                                     </p>
                                 </div>
                             </div>
                             <div className="flex items-start space-x-3 group">
-                                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
+                                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
                                     <Mail className="w-5 h-5 text-brand-primary" />
                                 </div>
                                 <div>
-                                    <a href="mailto:contact@hub-africa.tg" className="text-gray-400 hover:text-brand-primary text-sm transition-colors">
+                                    <a href="mailto:contact@hub-africa.tg" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">
                                         contact@hub-africa.tg
                                     </a>
                                 </div>
                             </div>
                             <div className="flex items-start space-x-3 group">
-                                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
+                                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary/10 transition-colors">
                                     <Phone className="w-5 h-5 text-brand-primary" />
                                 </div>
                                 <div>
-                                    <a href="tel:+22890000000" className="text-gray-400 hover:text-brand-primary text-sm transition-colors">
+                                    <a href="tel:+22890000000" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">
                                         +228 XX XX XX XX
                                     </a>
                                 </div>
@@ -175,10 +175,10 @@ export default function Footer() {
             </div>
 
             {/* Bottom Bar */}
-            <div className="border-t border-gray-800">
+            <div className="border-t border-gray-200">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                        <div className="text-gray-400 text-sm text-center md:text-left">
+                        <div className="text-gray-600 text-sm text-center md:text-left">
                             © {currentYear} <span className="text-brand-primary font-semibold">Hub-Africa</span>. Tous droits réservés.
                         </div>
                         <div className="flex flex-wrap justify-center gap-6">
@@ -186,7 +186,7 @@ export default function Footer() {
                                 <a
                                     key={link.name}
                                     href={link.href}
-                                    className="text-gray-400 hover:text-brand-primary transition-colors duration-200 text-sm"
+                                    className="text-gray-600 hover:text-brand-primary transition-colors duration-200 text-sm"
                                 >
                                     {link.name}
                                 </a>
