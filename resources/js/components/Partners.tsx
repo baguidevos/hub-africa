@@ -2,7 +2,7 @@ export default function Partners() {
     const partners = [
         {
             id: 1,
-            name: "IYBA SEED",
+            name: "IYBA-SEED",
             logo: "/images/iyba-seed.png", // Placeholder, replace with actual path
             description: "Initiative for Youth Business and Agriculture SEED"
         },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import { usePage } from '@inertiajs/react';
 
@@ -16,6 +16,17 @@ export default function AppBar({
     const { url } = usePage();
     const isHomePage = url === '/';
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const scrollPosition = window.scrollY;
+            setIsScrolled(scrollPosition > 20);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const handleScrollToSection = (sectionId: string) => {
         const element = document.getElementById(sectionId);
@@ -32,8 +43,11 @@ export default function AppBar({
         setIsMobileMenuOpen(!isMobileMenuOpen);
     };
     return (
-        <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+            ? 'bg-white shadow-md'
+            : 'bg-white/95 backdrop-blur-sm border-b border-gray-200'
+            }`}>
+            <div className="max-w-7xl mx-auto px-6 lg:px-12">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo et bouton retour */}
                     <div className="flex items-center">
@@ -53,7 +67,7 @@ export default function AppBar({
                             <Link href="/" className="w-32 h-32 rounded-lg overflow-hidden flex items-center justify-center hover:opacity-80 transition-opacity">
                                 <img
                                     src="/images/koworkers.png"
-                                    alt="Koworkers Logo"
+                                    alt="Hub-Africa Logo"
                                     className="w-full h-full object-contain"
                                 />
                             </Link>
@@ -66,49 +80,67 @@ export default function AppBar({
                             <>
                                 <button
                                     onClick={() => handleScrollToSection('events')}
-                                            className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
                                 >
                                     Événements
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </button>
-                                <button
-                                    onClick={() => handleScrollToSection('tools')}
-                                            className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
-                                >
-                                    Outils
-                                </button>
+
                                 <button
                                     onClick={() => handleScrollToSection('projects')}
-                                            className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
                                 >
                                     Projets
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </button>
                                 <button
                                     onClick={() => handleScrollToSection('structures')}
-                                            className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
                                 >
                                     SAEs
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </button>
                                 <button
                                     onClick={() => handleScrollToSection('contact')}
-                                            className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
                                 >
                                     Contact
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </button>
-                                <Link
-                                    href="/performances"
-                                    className="text-gray-600 hover:text-office-red-2 transition-colors duration-200"
+                                <button
+                                    onClick={() => handleScrollToSection('faq')}
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
                                 >
-                                    Performances
-                                </Link>
+                                    FAQ
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </button>
+
+
                             </>
                         ) : (
                             <>
-                                <Link href="/#events" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Événements</Link>
-                                <Link href="/#tools" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Outils</Link>
-                                <Link href="/#projects" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Projets</Link>
-                                <Link href="/#structures" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">SAEs</Link>
-                                <Link href="/#contact" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Contact</Link>
-                                <Link href="/performances" className="text-gray-600 hover:text-office-red-2 transition-colors duration-200">Performances</Link>
+                                <Link href="/#events" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    Événements
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+
+                                <Link href="/#projects" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    Projets
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+                                <Link href="/#structures" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    SAEs
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+                                <Link href="/#contact" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    Contact
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+                                <Link href="/faq" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    FAQ
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+
                             </>
                         )}
                     </nav>
@@ -118,9 +150,12 @@ export default function AppBar({
                         {/* CTA Button - Desktop */}
                         <Link
                             href="/account-type-selection"
-                            className="hidden md:block px-4 py-2 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200 font-medium"
+                            className="hidden md:flex items-center gap-2 px-6 py-2.5 bg-brand-primary text-black font-bold rounded-xl hover:bg-brand-primary/90 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105"
                         >
-                            REJOINDRE
+                            Rejoindre
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
                         </Link>
 
                         {/* Menu Mobile Button */}
@@ -153,12 +188,7 @@ export default function AppBar({
                                         >
                                             Événements
                                         </button>
-                                        <button
-                                            onClick={() => handleScrollToSection('tools')}
-                                            className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
-                                        >
-                                            Outils
-                                        </button>
+
                                         <button
                                             onClick={() => handleScrollToSection('projects')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
@@ -178,21 +208,23 @@ export default function AppBar({
                                             Contact
                                         </button>
                                         <Link
-                                            href="/performances"
-                                            className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
+                                            href="/faq"
+                                            className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
                                             onClick={() => setIsMobileMenuOpen(false)}
                                         >
-                                            Performances
+                                            FAQ
                                         </Link>
+
                                     </>
                                 ) : (
                                     <>
                                         <Link href="/#events" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Événements</Link>
-                                        <Link href="/#tools" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Outils</Link>
+
                                         <Link href="/#projects" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Projets</Link>
                                         <Link href="/#structures" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">SAEs</Link>
                                         <Link href="/#contact" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Contact</Link>
-                                        <Link href="/performances" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Performances</Link>
+                                        <Link href="/faq" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">FAQ</Link>
+
                                     </>
                                 )}
                             </nav>
@@ -201,10 +233,13 @@ export default function AppBar({
                             <div className="pt-4 border-t border-gray-200">
                                 <Link
                                     href="/account-type-selection"
-                                    className="block w-full text-center px-4 py-3 bg-lime-400 hover:bg-lime-600 text-black shadow-sm hover:shadow-lg transition-all duration-200 font-medium hover:scale-105"
+                                    className="flex items-center justify-center gap-2 w-full px-6 py-3 bg-brand-primary text-black font-bold rounded-xl hover:bg-brand-primary/90 shadow-md hover:shadow-lg transition-all duration-300"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
-                                    REJOINDRE
+                                    Rejoindre
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
                                 </Link>
                             </div>
                         </div>

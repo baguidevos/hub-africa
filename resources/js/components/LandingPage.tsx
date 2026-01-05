@@ -1,6 +1,9 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Star } from 'lucide-react';
+import { useRef, useEffect, useState, useMemo } from 'react';
+import { useInView } from 'framer-motion';
 import AppBar from './AppBar';
+import Projects from './Projects';
 
 // Composant de compteur animé
 const AnimatedCounter = ({ end, duration = 2 }: { end: number, duration?: number }) => {
@@ -14,10 +17,10 @@ const AnimatedCounter = ({ end, duration = 2 }: { end: number, duration?: number
             const animate = (currentTime: number) => {
                 if (!startTime) startTime = currentTime;
                 const progress = Math.min((currentTime - startTime) / (duration * 1000), 1);
-                
+
                 const easeOutQuart = 1 - Math.pow(1 - progress, 4);
                 setCount(Math.floor(easeOutQuart * end));
-                
+
                 if (progress < 1) {
                     requestAnimationFrame(animate);
                 }
@@ -30,218 +33,136 @@ const AnimatedCounter = ({ end, duration = 2 }: { end: number, duration?: number
 };
 
 export default function LandingPage() {
-    // Variantes d'animation Framer Motion avec animations linéaires fluides
     const fadeInUp = {
-        initial: { opacity: 0, y: 40, scale: 0.95 },
-        animate: { opacity: 1, y: 0, scale: 1 },
-        transition: { duration: 1.2 }
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.6 }
     };
 
-    const fadeInLeft = {
-        initial: { opacity: 0, x: -40 },
-        animate: { opacity: 1, x: 0 },
-        transition: { duration: 1.0 }
-    };
-
-    const fadeInRight = {
-        initial: { opacity: 0, x: 40 },
-        animate: { opacity: 1, x: 0 },
-        transition: { duration: 1.0 }
-    };
-
-    const scaleIn = {
-        initial: { opacity: 0, scale: 0.8 },
-        animate: { opacity: 1, scale: 1 },
-        transition: { duration: 1.0 }
-    };
-
-    const staggerContainer = {
+    const stagger = {
         animate: {
             transition: {
-                staggerChildren: 0.15,
-                delayChildren: 0.1
+                staggerChildren: 0.1
             }
         }
     };
 
-    
+    // Images of black people
+    const avatars = useMemo(() => [
+        { src: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&q=80", size: "w-32 h-32", top: "10%", right: "20%" },
+        { src: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=150&q=80", size: "w-36 h-36", top: "30%", right: "5%" },
+        { src: "https://images.unsplash.com/photo-1572561300743-2dd367ed0c9a?auto=format&fit=crop&w=150&q=80", size: "w-28 h-28", top: "50%", right: "25%" },
+
+        { src: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=150&q=80", size: "w-28 h-28", top: "80%", right: "30%" },
+        { src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80", size: "w-32 h-32", top: "15%", right: "60%" },
+        { src: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=150&q=80", size: "w-36 h-36", top: "40%", right: "50%" },
+    ], []);
+
     return (
-        <div className="min-h-screen bg-white">
-            
-            {/* AppBar */}
+        <div className="min-h-screen bg-gray-50 font-sans overflow-x-hidden">
             <AppBar />
-            
-            {/* Hero Section */}
-            <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
-                {/* Background decorative elements */}
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-20 left-10 w-32 h-32 rounded-full" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                    <div className="absolute top-40 right-20 w-24 h-24 rounded-full" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                    <div className="absolute bottom-20 left-1/4 w-40 h-40 rounded-full" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                    <div className="absolute bottom-40 right-1/3 w-28 h-28 rounded-full" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 text-center">
-                    <motion.div 
-                        variants={staggerContainer}
-                        initial="initial"
-                        animate="animate"
-                        className="space-y-8"
-                    >
-                        {/* Badge */}
+            <main id="hero" className="flex items-center min-h-screen pt-16">
+                <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 w-full">
+                    <div className="flex flex-col lg:flex-row items-center gap-12 min-h-[500px]">
+                        {/* Left Content */}
                         <motion.div
-                            variants={scaleIn}
-                            className="inline-flex items-center bg-white text-gray-800 px-8 py-3 rounded-2xl text-sm font-medium shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-gray-200/50"
+                            initial="initial"
+                            animate="animate"
+                            variants={stagger}
+                            className="flex-1 text-left space-y-8 z-10"
                         >
-                            <svg className="w-4 h-4 text-gray-800 mr-3" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            {/* Headline */}
+                            <motion.h1
+                                variants={fadeInUp}
+                                className="text-4xl lg:text-6xl font-bold text-gray-900 tracking-tighter"
+                            >
+                                Ecosystème africain{' '}
+                                <span className="text-brand-primary">entrepreneurial</span>
+                                {' '}
+                                <span className="text-brand-secondary">riche et dynamique</span>
+                            </motion.h1>
+
+                            {/* Subtitle */}
+                            <motion.p
+                                variants={fadeInUp}
+                                className="text-lg text-gray-600 max-w-xl leading-relaxed"
+                            >
+                                Hub-Africa <span className="font-medium text-brand-secondary">unifie</span> l'écosystème <span className="font-medium text-brand-secondary">entrepreneurial</span> du Togo et met en relation
+                                <span className="font-medium text-brand-secondary"> structures d'accompagnement, entrepreneurs, coachs et partenaires</span> pour
+                                créer un réseau dynamique d'innovation.
+                            </motion.p>
+
+                            {/* CTA Buttons (Replacing Search Bar) */}
+                            <motion.div
+                                variants={fadeInUp}
+                                className="flex flex-col sm:flex-row gap-4 pt-4"
+                            >
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    onClick={() => window.location.href = '/account-type-selection'}
+                                    className="bg-brand-primary text-black px-8 py-4 font-bold hover:bg-brand-primary/90 transition-all duration-300 shadow-lg hover:shadow-2xl rounded-xl flex items-center justify-center gap-3 group"
+                                >
+                                    <span>Démarrer mon projet avec Hub-Africa</span>
+                                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </motion.button>
+
+                            </motion.div>
+
+                            {/* Stats (New Design Layout) */}
+                            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-8 pt-8">
+                                <div className="flex items-center gap-8 border-l-4 border-brand-primary pl-4">
+                                    <div>
+                                        <span className="block text-xl font-bold text-gray-900">
+                                            <AnimatedCounter end={50} duration={2.5} />+
+                                        </span>
+                                        <span className="text-sm text-gray-500">Projets accompagnés</span>
+                                    </div>
+
+                                    <div className="h-8 w-px bg-gray-300 mx-2 hidden sm:block"></div>
+                                    <div>
+                                        <span className="block text-xl font-bold text-gray-900">
+                                            <AnimatedCounter end={100} duration={2.0} />%
+                                        </span>
+                                        <span className="text-sm text-gray-500">Gratuit</span>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        </motion.div>
+
+                        {/* Right Visuals - Floating Bubbles */}
+                        <div className="flex-1 relative h-[600px] w-full hidden lg:block">
+                            {avatars.map((avatar, index) => (
+                                <motion.div
+                                    key={index}
+                                    className={`absolute rounded-full overflow-hidden border-4 border-white shadow-xl ${avatar.size}`}
+                                    style={{ top: avatar.top, right: avatar.right }}
+                                    initial={{ opacity: 0, scale: 0 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{
+                                        delay: 0.2 + index * 0.1,
+                                        duration: 0.5,
+                                        type: "spring"
+                                    }}
+                                    whileHover={{ scale: 1.1 }}
+                                >
+                                    <img src={avatar.src} alt="Entrepreneur" className="w-full h-full object-cover" />
+                                </motion.div>
+                            ))}
+
+                            {/* Decorative circles/lines */}
+                            <svg className="absolute inset-0 w-full h-full pointer-events-none -z-10 opacity-20">
+                                <circle cx="80%" cy="40%" r="150" stroke="#F8B81D" strokeWidth="1" fill="none" strokeDasharray="10 10" />
+                                <circle cx="70%" cy="60%" r="100" stroke="#F8B81D" strokeWidth="1" fill="none" strokeDasharray="5 5" />
                             </svg>
-                            <span className="font-bold">Plateforme d'Accompagnement</span>
-                            <motion.div 
-                                variants={fadeInRight}
-                                className="ml-3 bg-lime-400 text-black px-3 py-1 rounded-lg text-sm font-light italic shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-lime-300/30"
-                            >
-                                Entrepreneurial
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Main Headline */}
-                        <motion.h1 
-                            variants={fadeInUp}
-                            className="text-3xl lg:text-5xl font-poppins-bold text-gray-900 leading-tight"
-                        >
-                            Transformez votre{' '}
-                            <span className="text-lime-600">idée</span>
-                            <br />
-                            en <span className="text-lime-600">projet rentable</span>
-                        </motion.h1>
-
-                        {/* Subtitle */}
-                        <motion.p
-                            variants={fadeInUp}
-                            className="lg:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed"
-                        >
-                            Koworkers <span className="font-medium text-lime-600">unifie</span> l'écosystème <span className="font-medium text-lime-600">entrepreneurial</span> du Togo et met en relation 
-                            <span className="font-medium text-lime-600"> structures d'accompagnement, entrepreneurs, coachs et partenaires</span> pour 
-                            créer un réseau dynamique d'innovation.
-                        </motion.p>
-
-                        {/* Togo Badge */}
-                        <motion.div
-                            variants={fadeInUp}
-                            className="flex items-center justify-start bg-white text-gray-800 pl-2 pr-10 py-2 rounded-full text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-gray-200/50 w-fit mx-auto"
-                        >
-                            {/* Togo Flag */}
-                            <img 
-                                src="https://vectorflags.s3.amazonaws.com/flags/tg-circle-01.png" 
-                                alt="Drapeau du Togo" 
-                                className="w-6 h-6 mr-3 rounded-full object-cover flex-shrink-0"
-                            />
-                            <span className="font-bold text-gray-900">Togo</span>
-                        </motion.div>
-
-                        {/* CTA Buttons */}
-                        <motion.div
-                            variants={fadeInUp}
-                            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-                        >
-                            <motion.button
-                                variants={fadeInLeft}
-                                whileHover={{ 
-                                    scale: 1.05,
-                                    transition: { duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }
-                                }}
-                                whileTap={{ 
-                                    scale: 0.95,
-                                    transition: { duration: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }
-                                }}
-                                onClick={() => window.location.href = '/account-type-selection'}
-                                className="bg-lime-400 text-black px-8 py-3 font-semibold hover:bg-lime-500 transition-all duration-300 shadow-lg hover:shadow-xl"
-                            >
-                                Démarrer mon projet
-                            </motion.button>
-                            <motion.button
-                                variants={fadeInRight}
-                                whileHover={{ 
-                                    scale: 1.05,
-                                    transition: { duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }
-                                }}
-                                whileTap={{ 
-                                    scale: 0.95,
-                                    transition: { duration: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }
-                                }}
-                                onClick={() => document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="bg-gray-100 text-gray-700 px-8 py-3 font-semibold border hover:text-black hover:bg-gray-200 transition-all duration-300"
-                            >
-                                Découvrir nos outils
-                            </motion.button>
-                        </motion.div>
-
-                        {/* Stats */}
-                        <motion.div 
-                            variants={fadeInUp}
-                            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto"
-                        >
-                            <motion.div 
-                                variants={scaleIn}
-                                className="text-center"
-                            >
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-2xl font-bold text-lime-600 mb-2"
-                                >
-                                    <AnimatedCounter end={50} duration={2.5} />+
-                                </motion.div>
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-gray-600"
-                                >
-                                    Projets accompagnés
-                                </motion.div>
-                            </motion.div>
-                            <motion.div 
-                                variants={scaleIn}
-                                className="text-center"
-                            >
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-2xl font-bold text-lime-600 mb-2"
-                                >
-                                    <AnimatedCounter end={15} duration={2.0} />
-                                </motion.div>
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-gray-600"
-                                >
-                                    Outils disponibles
-                                </motion.div>
-                            </motion.div>
-                            <motion.div 
-                                variants={scaleIn}
-                                className="text-center"
-                            >
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-2xl font-bold text-lime-600 mb-2"
-                                >
-                                    <AnimatedCounter end={100} duration={2.0} />%
-                                </motion.div>
-                                <motion.div 
-                                    variants={fadeInUp}
-                                    className="text-gray-600"
-                                >
-                                    Gratuit
-                                </motion.div>
-                            </motion.div>
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
                 </div>
+            </main>
 
-                {/* Floating elements */}
-                <div className="absolute top-1/4 left-10 w-16 h-16 rounded-full floating-element" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                <div className="absolute top-1/3 right-16 w-12 h-12 rounded-full drift" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-                <div className="absolute bottom-1/4 left-20 w-20 h-20 rounded-full zoom-pulse" style={{ backgroundColor: '#F8B81D', opacity: 0.05 }}></div>
-            </section>
         </div>
     );
 }

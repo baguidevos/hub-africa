@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Post;
-use App\Enums\PostStatusEnum;
+use App\Models\Evenement;
 use Illuminate\Http\Request;
 
 class EventController extends Controller
@@ -12,26 +11,56 @@ class EventController extends Controller
     public function index()
     {
         try {
-            $events = Post::with(['category', 'user'])
-                ->where('status', PostStatusEnum::PUBLISHED)
-                ->limit(6)
+            $events = Evenement::with(['sae'])
                 ->get()
-                ->map(function ($post) {
+                ->map(function ($event) {
                     return [
-                        'id' => $post->id,
-                        'title' => $post->title,
-                        'description' => $post->content ? substr(strip_tags($post->content), 0, 150) . '...' : 'Description de l\'événement',
-                        'image' => $post->thumbnail ?: 'https://via.placeholder.com/400x300?text=Événement',
-                        'category' => $post->category ? $post->category->name : 'Événement',
-                        'author' => $post->user ? $post->user->name : 'Organisateur',
-                        'created_at' => $post->created_at ? $post->created_at->format('d/m/Y') : null,
-                        'slug' => $post->slug
+                        'id' => $event->id,
+                        'title' => $event->titre,
+                        'description' => $event->description,
+                        'image' => $event->sae && $event->sae->logo ? asset('storage/' . $event->sae->logo) : 'https://via.placeholder.com/400x300?text=Événement',
+                        'category' => 'Événement',
+                        'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
+                        'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
+                        'slug' => (string)$event->id,
+                        'date_debut' => $event->date_debut ? $event->date_debut->format('Y-m-d H:i:s') : null,
+                        'date_fin' => $event->date_fin ? $event->date_fin->format('Y-m-d H:i:s') : null,
+                        'lieu' => $event->lieu,
+                        'statut' => $event->statut ? $event->statut->value : null,
+                        'max_participants' => $event->max_participants,
+                        'current_participants' => $event->participants()->count(),
                     ];
                 });
             
             return response()->json($events);
         } catch (\Exception $e) {
             return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function show($id)
+    {
+        try {
+            $event = Evenement::with(['sae', 'participants'])->findOrFail($id);
+
+            return response()->json([
+                'id' => $event->id,
+                'title' => $event->titre,
+                'description' => $event->description,
+                'image' => $event->sae && $event->sae->logo ? asset('storage/' . $event->sae->logo) : 'https://via.placeholder.com/800x600?text=Événement',
+                'category' => 'Événement',
+                'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
+                'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
+                'slug' => (string)$event->id,
+                'date_debut' => $event->date_debut ? $event->date_debut->format('Y-m-d H:i:s') : null,
+                'date_fin' => $event->date_fin ? $event->date_fin->format('Y-m-d H:i:s') : null,
+                'lieu' => $event->lieu,
+                'statut' => $event->statut ? $event->statut->value : null,
+                'max_participants' => $event->max_participants,
+                'current_participants' => $event->participants()->count(),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Événement non trouvé'], 404);
         }
     }
 }
