@@ -11,6 +11,8 @@
   - Aligné le seeder avec les modèles et migrations actuels.
   - Correction des erreurs de seeding pour `Participant`, `FormResponse`, `Notation`, `RessourceCour`, `TypeLivrableEntrepreneur` et `LivrableProjet`.
   - Fixation du scoping des types de livrables par SAE pour assurer la cohérence des données générées.
+  - Modification de la vue qui affiche les formulaires rempli pour l'affcicher au niveau des demandes d'accompagnement et aussi au niveau des formresponse
+  - Ajout donc d'un bouton pour provoquer l'affichage au niveau des formresponse
 
 ## [En cours] - 2025-12-20
 
