@@ -49,7 +49,7 @@ jobs:
       # - name: Setup Node.js
       #   if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
       #   uses: actions/setup-node@v4
-      #   with:
+      #   with:z
       #     node-version: "18"
 
       # 5. Installer dépendances Composer
@@ -101,6 +101,12 @@ jobs:
             **/.vscode/**
             **/storage/**
             **/bootstrap/cache/**
+
+
+      # 10. migrations
+      - name: Run database migrations
+        if: contains(steps.changed-files.outputs.all_changed_files, 'database/migrations/')
+        run: php artisan migrate
 
       # 9. Vider le cache Laravel (optionnel)
       - name: Clear Laravel cache
