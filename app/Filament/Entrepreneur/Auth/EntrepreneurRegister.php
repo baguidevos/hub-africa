@@ -122,7 +122,7 @@ BLADE
                 ->success()
                 ->send();
 
-            Filament::auth()->login($user);
+            Filament::auth()->loginUsingId($user->id);
 
             return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
@@ -56,6 +56,7 @@ export default function AllProjects({ projets }: AllProjectsProps) {
 
     return (
         <div className="min-h-screen bg-gray-50 font-sans">
+            <Head title="Tous les Projets" />
             <AppBar showBackButton={false} />
 
             {/* Main Content */}
@@ -99,8 +100,8 @@ export default function AllProjects({ projets }: AllProjectsProps) {
                                 key={domain}
                                 onClick={() => setActiveFilter(domain)}
                                 className={`px-6 py-2.5 text-sm font-bold rounded-xl transition-all duration-300 ${activeFilter === domain
-                                        ? 'bg-brand-primary text-black shadow-lg scale-105'
-                                        : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-brand-primary hover:text-brand-secondary'
+                                    ? 'bg-brand-primary text-black shadow-lg scale-105'
+                                    : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-brand-primary hover:text-brand-secondary'
                                     }`}
                             >
                                 {domain}

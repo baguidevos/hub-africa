@@ -3,6 +3,7 @@
 namespace App\Filament\Entrepreneur\Pages;
 
 use App\Models\DemandeAccompagnement;
+use App\Models\Entrepreneur;
 use App\Models\Form as ModelsForm;
 use App\Models\FormResponse;
 use BackedEnum;
@@ -13,6 +14,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Computed;
 
 class CompleteForm extends Page
 {
@@ -24,20 +26,28 @@ class CompleteForm extends Page
 
     protected static ?string $title = 'Compléter votre formulaire';
 
+    #[Computed(persist:true, cache:true)]
     public DemandeAccompagnement $demande;
     public ModelsForm $formulaire;
 
     public ?array $data = [];
 
+    #[Computed(persist:true, cache:true)]
+    public function entrepreneur()
+    {
+        return Auth::guard('entrepreneur')->user();
+    }
+
+
     public function mount(): void
     {
+
         // Récupérer la demande en attente de formulaire
-        $entrepreneur = Auth::guard('entrepreneur')->user();
-        $pendingDemande = $entrepreneur->aPendingFormulaire();
+        $pendingDemande = $this->entrepreneur->aPendingFormulaire();
 
         if (!$pendingDemande) {
             // Rediriger vers le dashboard si aucune demande en attente
-            redirect()->route('filament.entrepreneur.pages.dashboard');
+            redirect()->route('filament.entrepreneur.pages.entrepreneur-dashboard');
             return;
         }
 
@@ -70,7 +80,7 @@ class CompleteForm extends Page
                             ->required($data['is_required'] ?? false)
                             ->minLength($data['validation']['min_length'] ?? null)
                             ->maxLength($data['validation']['max_length'] ?? null)
-                            ,
+                        ,
 
                         'textarea' => Forms\Components\Textarea::make($data['id'])
                             ->label($data['label'])
@@ -118,7 +128,7 @@ class CompleteForm extends Page
                             ->required($data['is_required'] ?? false)
                             ->minDate($data['validation']['min_date'] ?? null)
                             ->maxDate($data['validation']['max_date'] ?? null)
-                            ,
+                        ,
 
                         'time' => Forms\Components\TimePicker::make($data['id'])
                             ->native(false)

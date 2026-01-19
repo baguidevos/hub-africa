@@ -34,6 +34,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 
 class ProgrammeAccompagnementResource extends Resource
 {
@@ -46,6 +47,12 @@ class ProgrammeAccompagnementResource extends Resource
     protected static string|\UnitEnum|null $navigationGroup = 'Appels a candidature';
 
     protected static ?string $navigationLabel = "Programme d'accompagnements";
+
+    #[Computed(persist:true, cache:true)]
+    public function getResponsibles()
+    {
+        return Auth::user();
+    }
 
     public static function canAccess(): bool
     {

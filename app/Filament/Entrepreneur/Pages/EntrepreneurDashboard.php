@@ -28,6 +28,6 @@ class EntrepreneurDashboard extends Dashboard
      */
     public function getSubheading(): string | null
     {
-            return 'Gérez vos projets et suivez votre accompagnement';
+            return 'Gérez vos projets et suivez votre accompagnement !';
     }
 }

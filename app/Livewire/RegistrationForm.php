@@ -199,11 +199,11 @@ Js
                     return null;
                 }
 
-                $user = $this->createUser($data, $sae);
+                $user = $this->createUser($data, $sae->id);
 
                 event(new Registered($user));
 
-                Filament::auth()->login($user);
+                Filament::auth()->loginUsingId($user->id);
 
                 Notification::make('enregistrement')
                     ->title('Enrégistrement effectué')
@@ -237,11 +237,11 @@ Js
 
                 $sae->typeSaes()->attach($data['type_sae_id']);
 
-                $user = $this->createUser($data, $sae);
+                $user = $this->createUser($data, $sae->id);
 
                 event(new Registered($user));
 
-                Filament::auth()->login($user);
+                Filament::auth()->loginUsingId($user->id);
 
 
                 Notification::make('enregistrement')
@@ -287,7 +287,7 @@ Js
         return $sae;
     }
 
-    private function createUser(array $data, Sae $sae)
+    private function createUser(array $data, int $sae_id)
     {
 
 
@@ -304,7 +304,7 @@ Js
             'pays_residence' => $data['pays_residence'],
             'conditions_utilisation' => $data['conditions_utilisation'],
             'type_user_id' => TypeUser::firstWhere('libelle', TypeUserEnum::Responsable->value)['id'],
-            'sae_id' => intval($sae->id),
+            'sae_id' => $sae_id,
 
         ]);
     }

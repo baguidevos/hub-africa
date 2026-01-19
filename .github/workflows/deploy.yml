@@ -101,7 +101,16 @@ jobs:
             **/.vscode/**
             **/storage/**
             **/bootstrap/cache/**
-
+            **/bootstrap/cache/**
+            **/bootstrap/cache/**
+            **/bootstrap/cache/**
+            **/bootstrap/cache/**
+            **/bootstrap/cache/**
+            **/_bmad/**
+            **/.agent/**
+            **/_bmad-output/**
+            **.claude/**
+            **ARCHITETURE.md**
 
       # 10. migrations
       - name: Run database migrations

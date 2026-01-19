@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '@/components/AppBar';
 import Footer from '@/components/Footer';
 import {
@@ -178,6 +178,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
 
     return (
         <div className="min-h-screen bg-gray-50 font-dm-sans selection:bg-brand-primary selection:text-brand-secondary">
+            <Head title="Détail de la SAE" />
             <AppBar />
 
             <main className="pt-24 pb-16">
