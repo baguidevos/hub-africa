@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 
@@ -32,15 +32,16 @@ export default function EntrepreneurRegister() {
 
     return (
         <div className="min-h-screen bg-white font-jakarta-sans">
+            <Head title="Inscription Entrepreneur" />
             <AppBar />
-            
+
             <div className="py-24 px-6 lg:px-16 relative bg-gray-50">
                 {/* Decorative elements */}
                 <div className="absolute inset-0 overflow-hidden">
                     <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                     <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
-                
+
                 <div className="max-w-2xl mx-auto relative z-10">
                     {/* Header */}
                     <div className="text-center mb-8">
@@ -215,7 +216,7 @@ export default function EntrepreneurRegister() {
                                 <p className="text-sm text-gray-600 mb-4">
                                     Déjà un compte ?
                                 </p>
-                                <Link 
+                                <Link
                                     href="/entrepreneur/login"
                                     className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                 >
@@ -229,7 +230,7 @@ export default function EntrepreneurRegister() {
 
                         {/* Back to Selection */}
                         <div className="mt-6 text-center">
-                            <Link 
+                            <Link
                                 href="/account-type-selection"
                                 className="text-sm text-gray-500 hover:text-lime-600 transition-colors"
                             >
@@ -239,7 +240,7 @@ export default function EntrepreneurRegister() {
                     </div>
                 </div>
             </div>
-            
+
             <Footer />
         </div>
     );

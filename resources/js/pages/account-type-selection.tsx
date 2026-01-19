@@ -1,4 +1,5 @@
 import React from 'react';
+import { Head } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
@@ -69,6 +70,7 @@ export default function AccountTypeSelection() {
 
     return (
         <div className="min-h-screen bg-gray-50 font-sans">
+            <Head title="Choix du Type de Compte" />
             <AppBar />
 
             {/* Hero Section */}
@@ -117,17 +119,17 @@ export default function AccountTypeSelection() {
                                     variants={fadeInUp}
                                     whileHover={{ y: -8 }}
                                     className={`group relative bg-white rounded-3xl p-8 shadow-sm border transition-all duration-300 ${isHighlighted
-                                            ? 'border-brand-primary/30 hover:border-brand-primary shadow-brand-primary/10'
-                                            : 'border-gray-100 hover:border-brand-secondary/30 hover:shadow-lg'
+                                        ? 'border-brand-primary/30 hover:border-brand-primary shadow-brand-primary/10'
+                                        : 'border-gray-100 hover:border-brand-secondary/30 hover:shadow-lg'
                                         }`}
                                 >
-                                  
+
 
                                     {/* Icon */}
                                     <div className="flex justify-center mb-6">
                                         <div className={`w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-300 ${isHighlighted
-                                                ? 'bg-brand-primary/10 text-brand-secondary group-hover:bg-brand-primary group-hover:text-white'
-                                                : 'bg-brand-secondary/5 text-brand-secondary group-hover:bg-brand-secondary group-hover:text-white'
+                                            ? 'bg-brand-primary/10 text-brand-secondary group-hover:bg-brand-primary group-hover:text-white'
+                                            : 'bg-brand-secondary/5 text-brand-secondary group-hover:bg-brand-secondary group-hover:text-white'
                                             }`}>
                                             <Icon className="w-10 h-10" />
                                         </div>
@@ -159,8 +161,8 @@ export default function AccountTypeSelection() {
                                         <a
                                             href={type.registerPath}
                                             className={`w-full flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 ${isHighlighted
-                                                    ? 'bg-brand-primary text-black hover:bg-brand-primary/90'
-                                                    : 'bg-brand-secondary text-white hover:bg-brand-secondary/90'
+                                                ? 'bg-brand-primary text-black hover:bg-brand-primary/90'
+                                                : 'bg-brand-secondary text-white hover:bg-brand-secondary/90'
                                                 }`}
                                         >
                                             <span>Rejoindre</span>

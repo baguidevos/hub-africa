@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 
@@ -30,8 +30,8 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                         <div className="bg-white shadow-sm p-8">
                             <h2 className="text-2xl font-jakarta-bold text-gray-900 mb-4">Article non trouvé</h2>
                             <p className="text-gray-600 mb-6">L'article que vous recherchez n'existe pas ou a été supprimé.</p>
-                            <Link 
-                                href="/" 
+                            <Link
+                                href="/"
                                 className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                             >
                                 Retour à l'accueil
@@ -46,8 +46,9 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
 
     return (
         <div className="min-h-screen bg-white font-jakarta-sans">
+            <Head title="Détail de l'Article" />
             <AppBar />
-            
+
             {/* Hero Section */}
             <section className="py-24 px-6 lg:px-16 relative bg-gray-50">
                 {/* Decorative elements */}
@@ -55,7 +56,7 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                     <div className="absolute top-0 left-0 w-64 h-64 bg-lime-400/10 rounded-full opacity-30 -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                     <div className="absolute bottom-0 right-0 w-64 h-64 bg-gray-100 rounded-full opacity-30 translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                 </div>
-                
+
                 <div className="max-w-4xl mx-auto relative z-10">
                     {/* Article Header */}
                     <div className="text-center mb-12">
@@ -63,10 +64,10 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                         <div className="inline-block px-3 py-1 bg-lime-400/10 text-lime-600 text-sm font-medium mb-6">
                             {article.category}
                         </div>
-                        
+
                         {/* Title */}
                         <div className="text-4xl lg:text-5xl font-jakarta-bold text-gray-900 mb-6 leading-tight" dangerouslySetInnerHTML={{ __html: article.title }} />
-                        
+
                         {/* Meta Information */}
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-600 mb-8">
                             <div className="flex items-center">
@@ -87,8 +88,8 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                     {/* Featured Image */}
                     <div className="mb-12">
                         <div className="w-full h-96 lg:h-[500px] bg-white shadow-sm overflow-hidden">
-                            <img 
-                                src={article.image} 
+                            <img
+                                src={article.image}
                                 alt={article.title}
                                 className="w-full h-full object-cover"
                             />
@@ -103,12 +104,12 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                     <div className="bg-white shadow-sm p-8 lg:p-12">
                         {/* Article Content */}
                         <div className="prose prose-lg max-w-none">
-                            <div 
+                            <div
                                 className="text-gray-700 leading-relaxed"
                                 dangerouslySetInnerHTML={{ __html: article.content }}
                             />
                         </div>
-                        
+
                         {/* Article Footer */}
                         <div className="mt-12 pt-8 border-t border-gray-200">
                             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -118,9 +119,9 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                                     </svg>
                                     <span>Par <strong>{article.author}</strong></span>
                                 </div>
-                                
+
                                 <div className="flex items-center gap-4">
-                                    <Link 
+                                    <Link
                                         href="/"
                                         className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                     >
@@ -129,7 +130,7 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                                         </svg>
                                         Retour aux articles
                                     </Link>
-                                    
+
                                     <button className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200">
                                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
@@ -142,7 +143,7 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
                     </div>
                 </div>
             </section>
-            
+
             <Footer />
         </div>
     );

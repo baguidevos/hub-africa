@@ -64,4 +64,8 @@ node_modules/
 package-lock.json
 composer.lock
 
+/_bmad
+/.agent
+/.claude
+
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import EmptyState from './ui/EmptyState';
+import { Head } from '@inertiajs/react';
 
 interface Event {
     id: number;
@@ -54,6 +55,7 @@ export default function Events() {
 
     return (
         <section className="py-24 px-6 lg:px-16 relative bg-white">
+            <Head title='Événements' />
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Section header */}
                 <div className="text-center mb-20">

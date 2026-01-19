@@ -149,7 +149,7 @@ class DemandeAccompagnementsTable
                                         ->actions([
                                             Action::make('consulter_feedback')
                                                 ->label('Feddback')
-                                                ->url(fn ($record) => DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId())),
+                                                ->url(fn () => DemandeAccompagnementResource::getUrl('view', ['record' => $record], panel: Filament::getPanel('entrepreneur')->getId())),
                                         ])
                                         ->sendToDatabase($entrepreneur);
 

@@ -1,3 +1,43 @@
+## [En cours] - 2026-01-19
+
+### Ajouté
+
+- **Nouveau panel Partenaire :**
+  - Ajout de la valeur `PARTENAIRE = 'partenaire'` dans l'énumération `PanelEnum` pour la gestion du panel partenaire
+  - Configuration du workflow de déploiement pour le nouveau panel
+
+- **Amélioration des formulaires d'inscription :**
+  - Refonte du formulaire d'inscription entrepreneur avec amélioration de la validation
+  - Mise à jour du processus de remplissage de formulaire (`CompleteForm.php`) avec meilleure gestion des erreurs
+
+### Modifié
+
+- **Ressources Filament :**
+  - Amélioration de `DemandeAccompagnementsTable` avec meilleure gestion des notifications et des actions
+  - Refonte de `DemandeAccompagnementResource` pour une meilleure expérience utilisateur
+  - Optimisation de `ProgrammeAccompagnementResource` avec des formulaires plus clairs
+  
+- **Interface utilisateur Frontend (React/Inertia) :**
+  - Amélioration des pages d'authentification (login, register) pour les entrepreneurs, coachs et SAE
+  - Refonte de la page de sélection du type de compte (`account-type-selection.tsx`)
+  - Optimisation des pages de détails (projets, articles, SAE)
+  - Amélioration de la page d'accueil (`welcome.tsx`)
+  - Mise à jour du composant Events pour une meilleure affichage
+  
+- **Formulaire d'inscription général :**
+  - Optimisation du composant `RegistrationForm.php` avec meilleure logique de validation
+
+- **Assets et styles :**
+  - Mise à jour des fichiers CSS et JavaScript Filament pour une meilleure compatibilité
+  - Optimisation des composants Filament (date-time-picker, file-upload, rich-editor, select, textarea)
+  - Mise à jour global avec composer update
+  
+### Correctif
+
+- **Workflow de déploiement :**
+  - Correction de la configuration GitHub Actions (`deploy.yml`) pour supporter le nouveau panel partenaire
+  - Mise à jour du fichier `.gitignore` pour exclure les fichiers temporaires appropriés
+
 ## [En cours] - 2025-12-21
 
 ### Ajouté

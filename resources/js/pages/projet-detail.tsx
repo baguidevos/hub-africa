@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '@/components/AppBar';
 import Footer from '@/components/Footer';
 import { ArrowLeft, Calendar, Briefcase, Target, Lightbulb, Users, Rocket, Mail, CheckCircle2 } from 'lucide-react';
@@ -62,6 +62,7 @@ export default function ProjetDetailPage({ projet }: ProjetDetailPageProps) {
 
     return (
         <div className="min-h-screen bg-gray-50 font-sans selection:bg-brand-secondary selection:text-white">
+            <Head title="Détail du Projet" />
             <AppBar />
 
             <main className="pt-24 pb-16">
