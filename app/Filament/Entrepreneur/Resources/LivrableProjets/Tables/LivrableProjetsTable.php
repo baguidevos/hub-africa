@@ -80,7 +80,7 @@ class LivrableProjetsTable
                     ->tooltip('Télécharger')
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->action(fn($record) => Storage::download($record->chemin_livrable)),
+                    ->action(fn($record) => Storage::disk('public')->download($record->chemin_livrable)),
                 DeleteAction::make()
                     ->hiddenLabel()
                     ->button()

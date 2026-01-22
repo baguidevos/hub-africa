@@ -41,12 +41,12 @@ trait CompteFormTrait
                         ->required()
                         ->validationMessages(['required' => 'Ce champ est obligatoire']),
                     $this->getEmailFielBaseOnAuthGuard(),
-                    ])
-                    ->icon(\Filament\Support\Icons\Heroicon::OutlinedUser)
-                    ->iconSize(\Filament\Support\Enums\IconSize::TwoExtraLarge)
-                    ->iconColor('info')
-                    ->columnSpanFull(),
-                    $this->getFormActions()
+                ])
+                ->icon(\Filament\Support\Icons\Heroicon::OutlinedUser)
+                ->iconSize(\Filament\Support\Enums\IconSize::TwoExtraLarge)
+                ->iconColor('info')
+                ->columnSpanFull(),
+            $this->getFormActions()
         ])
             ->statePath('data')
             ->model($this->getAuthenticatedUser());
@@ -77,8 +77,8 @@ trait CompteFormTrait
         /**
          * @var User
          */
-         $user = $this->getAuthenticatedUser();
-         $table = $user->getTable();
+        $user = $this->getAuthenticatedUser();
+        $table = $user->getTable();
 
         $emailTextInput = TextInput::make('email')
             ->label(__('filament-panels::auth/pages/register.form.email.label'))
@@ -87,7 +87,7 @@ trait CompteFormTrait
             ->validationMessages(['required' => 'Ce champ est obligatoire'])
             ->maxLength(255)
             ->unique(table: $table, column: 'email', ignorable: $user)
-            ;
+        ;
 
         return $emailTextInput;
     }
@@ -95,7 +95,7 @@ trait CompteFormTrait
     protected function getNameFielBaseOnAuthGuard()
     {
         $user = $this->getAuthenticatedUser();
-        $isEntrepreneur = $user instanceof \App\Models\Entrepreneur || $user instanceof \App\Models\Admin ;
+        $isEntrepreneur = $user instanceof \App\Models\Entrepreneur || $user instanceof \App\Models\Admin || $user instanceof \App\Models\Partenaire;
         $emailTextInput = TextInput::make($isEntrepreneur ? 'nom' : 'name')
             ->label('Nom')
             ->required()

@@ -100,6 +100,8 @@ class LivrableProjetResource extends Resource
                 fn(Schema $schema) => LivrableProjetForm::configure($schema)
             )->action(function (array $data, Action $action) {
 
+                dd($data);  
+
                 if (isset($data['chemin_livrable'])) {
                     $dernier_element = explode('/', $data['chemin_livrable']);
 

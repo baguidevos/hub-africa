@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/css/filament/coachs/theme.css',
                 'resources/css/filament/entrepreneur/theme.css',
                 'resources/css/filament/admin/theme.css',
+                'resources/css/filament/partenaire/theme.css',
             ],
             ssr: 'resources/js/ssr.tsx',
             refresh: true,
