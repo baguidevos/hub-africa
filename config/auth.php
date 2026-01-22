@@ -48,6 +48,10 @@ return [
             'driver' => 'session',
             'provider' => 'entrepreneurs',
         ],
+        'partenaire' => [
+            'driver' => 'session',
+            'provider' => 'partenaires',
+        ],
     ],
 
     /*
@@ -79,6 +83,10 @@ return [
         'entrepreneurs' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\Entrepreneur::class),
+        ],
+        'partenaires' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', App\Models\Partenaire::class),
         ],
 
         // 'users' => [
@@ -121,6 +129,12 @@ return [
         ],
         'entrepreneurs' => [
             'provider' => 'entrepreneurs',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        'partenaires' => [
+            'provider' => 'partenaires',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
             'throttle' => 60,

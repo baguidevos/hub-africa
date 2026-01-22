@@ -1,3 +1,29 @@
+## [En cours] - 2026-01-22
+
+### Ajouté
+
+- **Panel Partenaire - Gestion des Projets :**
+  - Ajout d'un filtre par SAE dans la table des projets (`ProjetsTable`) pour faciliter la recherche par structure d'accompagnement.
+  - Création d'une page personnalisée `ProjetLivrables` (ManageRelatedRecords) pour une visualisation plein écran des documents d'un projet.
+  - Implémentation d'un bouton d'action "Voir les livrables" dans l'en-tête de la vue projet.
+
+- **Panel Partenaire - Gestion du Profil (Clusters) :**
+  - Création d'un cluster `Profile` pour regrouper les pages de gestion du compte.
+  - Mise en place de pages de profil segmentées pour une meilleure ergonomie :
+    - `Compte` : Mise à jour des informations de base (Nom, Prénom, Email).
+    - `Organisation` : Gestion des infos professionnelles (Entreprise, Poste, Type de partenaire, Secteur, Logo).
+    - `AutresInfos` : Gestion des coordonnées détaillées (Téléphone, Site Web, Adresse, Ville, Pays, Code Postal).
+    - `MotDePasse` : Changement sécurisé du mot de passe.
+  - Création de traits de formulaires dédiés au partenaire : `PartenaireOrganisationFormTrait` et `PartenaireAutresInfosFormTrait`.
+  - Ajout du trait d'autorisation `AccessPartenaireResourceTrait`.
+
+### Modifié
+
+- **Refactorisation et Optimisation :**
+  - Mise à jour du `CompteFormTrait` pour supporter dynamiquement le modèle `Partenaire` lors de la détection des champs de nom.
+  - Correction de l'action de téléchargement des livrables pour pointer vers le disque `public`.
+  - Désactivation des actions de création (`CreateAction`) et de suppression (`DeleteAction`) superflues pour le rôle partenaire dans les ressources de projets.
+
 ## [En cours] - 2026-01-19
 
 ### Ajouté
