@@ -29,8 +29,9 @@ class PartenairePanelProvider extends PanelProvider
             ->path('partenaire')
             ->authGuard('partenaire')
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Cyan,
             ])
+            ->spa()
             ->login()
             ->registration(PartenaireRegister::class)
             ->discoverResources(in: app_path('Filament/Partenaire/Resources'), for: 'App\Filament\Partenaire\Resources')
@@ -43,7 +44,7 @@ class PartenairePanelProvider extends PanelProvider
             ->discoverClusters(in: app_path('Filament/Partenaire/Clusters'), for: 'App\Filament\Partenaire\Clusters')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+                // FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

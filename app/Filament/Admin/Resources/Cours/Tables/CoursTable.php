@@ -2,7 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Cours\Tables;
 
-use App\Filament\Resources\CoursResource\CoursResource;
+use App\Filament\Sae\Resources\CoursResource\CoursResource;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;

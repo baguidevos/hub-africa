@@ -4,6 +4,7 @@ namespace App\Filament\Entrepreneur\Resources\LivrableProjets\Tables;
 
 use App\Filament\Entrepreneur\Resources\LivrableProjets\LivrableProjetResource;
 use App\Models\LivrableProjet;
+use Filament\Facades\Filament;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -32,25 +33,23 @@ class LivrableProjetsTable
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
-                    ->getStateUsing(function($record) : string {
-                        $fileExtension = pathinfo(storage_path('app/private/' . $record->chemin_livrable), PATHINFO_EXTENSION);
+                        ->getStateUsing(
+                            function ($record): string {
+                                $fileExtension = pathinfo(storage_path('app/private/' . $record->chemin_livrable), PATHINFO_EXTENSION);
 
-                        if( $fileExtension == "docx")
-                        {
-                            return asset('images/icon/doc.png');
-                        }
-                        if( $fileExtension == "pdf")
-                        {
-                            return asset('images/icon/pdf1.png');
-                        }
-                        if( $fileExtension == "xls")
-                        {
-                            return asset('images/icon/xls.png');
-                        }
+                                if ($fileExtension == "docx") {
+                                    return asset('images/icon/doc.png');
+                                }
+                                if ($fileExtension == "pdf") {
+                                    return asset('images/icon/pdf1.png');
+                                }
+                                if ($fileExtension == "xls") {
+                                    return asset('images/icon/xls.png');
+                                }
 
-                        return asset('images/icon/default.png');
-                        }
-                    )->alignCenter()->imageSize(100),
+                                return asset('images/icon/default.png');
+                            }
+                        )->alignCenter()->imageSize(100),
                     TextColumn::make('titre_livrable')
                         ->weight(FontWeight::ExtraBold)
                         ->alignCenter()
@@ -65,7 +64,7 @@ class LivrableProjetsTable
             ->filters([
                 TrashedFilter::make(),
             ])
-             ->emptyStateHeading('Aucun livrable à ce jour')
+            ->emptyStateHeading('Aucun livrable à ce jour')
             ->emptyStateDescription('Veuillez uploader vos livrables !')
             ->emptyStateActions([
                 LivrableProjetResource::joinFileAction(),
@@ -82,6 +81,7 @@ class LivrableProjetsTable
                     ->extraAttributes(['download' => true])
                     ->action(fn($record) => Storage::disk('public')->download($record->chemin_livrable)),
                 DeleteAction::make()
+                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
                     ->hiddenLabel()
                     ->button()
                     ->tooltip('Supprimer')
@@ -100,17 +100,19 @@ class LivrableProjetsTable
                             ->send();
                     }),
                 ViewAction::make()
-                ->hiddenLabel()
-                ->button()
-                ->tooltip('Voir'),
+                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
+                    ->hiddenLabel()
+                    ->button()
+                    ->tooltip('Voir'),
                 EditAction::make()
-                ->hiddenLabel()
-                ->button()
-                ->tooltip('Modifier'),
+                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
+                    ->hiddenLabel()
+                    ->button()
+                    ->tooltip('Modifier'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-//                    DeleteBulkAction::make(),
+                    //                    DeleteBulkAction::make(),
 //                    ForceDeleteBulkAction::make(),
 //                    RestoreBulkAction::make(),
                 ]),

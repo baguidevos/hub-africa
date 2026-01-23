@@ -9,13 +9,13 @@ use App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Pages\ViewEveneme
 use App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Schemas\EvenementForm;
 use App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Schemas\EvenementInfolist;
 use App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Tables\EvenementsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Evenement as ModelsEvenement;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class EvenementResource extends Resource
 {
@@ -49,8 +49,8 @@ class EvenementResource extends Resource
     public static function getRelations(): array
     {
         return [
-            \App\Filament\Clusters\Evenement\Resources\Evenements\RelationManagers\ActiviteRelationManager::class,
-            \App\Filament\Clusters\Evenement\Resources\Evenements\RelationManagers\ParticipantRelationManager::class,
+            \App\Filament\Sae\Clusters\Evenement\Resources\Evenements\RelationManagers\ActiviteRelationManager::class,
+            \App\Filament\Sae\Clusters\Evenement\Resources\Evenements\RelationManagers\ParticipantRelationManager::class,
         ];
     }
 

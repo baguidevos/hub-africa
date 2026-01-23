@@ -10,7 +10,7 @@ class ProjetInfolist
 {
     public static function configure(Schema $schema): Schema
     {
-        return \App\Filament\Resources\Projets\Schemas\ProjetInfolist::configure($schema);
+        return \App\Filament\Sae\Resources\Projets\Schemas\ProjetInfolist::configure($schema);
     }
 
     public static function getCustumTextEntry(string $field)

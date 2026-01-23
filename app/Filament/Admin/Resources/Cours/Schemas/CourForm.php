@@ -69,7 +69,7 @@ class CourForm
 
                 Section::make('Ressorces')
                 ->schema([
-                    \App\Filament\Resources\CoursResource\Schemas\CourForm::getCourRessourceRepeter()
+                    \App\Filament\Sae\Resources\CoursResource\Schemas\CourForm::getCourRessourceRepeter()
                 ])->columnSpanFull()
 
             ]);

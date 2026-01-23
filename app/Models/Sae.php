@@ -24,6 +24,11 @@ class Sae extends Model
         'services',
         'description',
     ];
+    public function getLogoUrlAttribute(): ?string
+    {
+        return $this->attributes['logo'] ? asset('storage/' . $this->attributes['logo']) : null;
+    }
+
 
     //Relations
 
@@ -34,6 +39,11 @@ class Sae extends Model
     public function typeDocuments(): BelongsToMany
     {
         return $this->belongsToMany(TypeDocumentSae::class);
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(DocumentsSae::class);
     }
 
     public function users(): HasMany
@@ -51,7 +61,7 @@ class Sae extends Model
      */
     public function entrepreneurs2(): HasMany
     {
-        return $this->hasMany(Entrepreneur::class,);
+        return $this->hasMany(Entrepreneur::class, );
     }
 
     public function formulaires(): HasMany
@@ -73,7 +83,7 @@ class Sae extends Model
 
     public function projets()
     {
-        return $this->belongsToMany(Projet::class)->withPivot(['rejoint_le', 'sorti_le']);
+        return $this->belongsToMany(Projet::class);
     }
 
     public function evenements(): HasMany

@@ -1,3 +1,29 @@
+## [En cours] - 2026-01-23
+
+### Ajouté
+
+- **Panel Partenaire - Gestion des SAE :**
+  - Création d'une vue de consultation riche (`view-page.blade.php`) pour les SAE : design premium avec header dynamique (blurs décoratifs), logo circulaire, badges de certification, et sections structurées pour la Vision, Mission, Objectifs et Services.
+  - Ajout de statistiques clés dans la vue SAE (Entrepreneurs, Programmes, Projets accompagnés).
+  - Implémentation d'une page dédiée `SaeDocuments` (ManageRelatedRecords) pour la gestion des documents de la structure.
+  - Création de `SaeDocumentsTable` : affichage moderne en grille (grid layout) avec icônes intelligentes détectant automatiquement le type de fichier (PDF, Word, Excel, Image) et action de téléchargement sécurisée.
+  - Ajout de boutons d'action "Voir les documents" dans la table des SAE et dans l'en-tête de la vue détaillée.
+
+### Modifié
+
+- **Modèle Sae.php :**
+  - Ajout de la relation `documents` (HasMany).
+  - Implémentation de l'accesseur `logo_url` pour une récupération simplifiée des logos stockés.
+  - Optimisation de la relation `projets` pour le panel partenaire.
+
+- **Panel Partenaire - Améliorations UX :**
+  - **Table SAE :** Mise à jour cosmétique avec logos circulaires, affichage de l'université et de l'email avec fonction de copie.
+  - **Table Projets :** Mise à jour des actions record pour inclure un lien direct vers la page des livrables du projet.
+  - **Gestion des Livrables :** Sécurisation de `LivrableProjetsTable` en masquant les actions de modification/suppression pour le panel partenaire, autorisant uniquement la consultation et le téléchargement.
+
+- **Robustesse et Widgets :**
+  - **SAEStatsOverview.php :** Ajout d'une vérification de nullité sur l'association SAE de l'utilisateur pour éviter les erreurs fatales lors de la consultation du dashboard.
+
 ## [En cours] - 2026-01-22
 
 ### Ajouté

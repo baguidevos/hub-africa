@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Filament\Sae\Resources\RessourceCourResource\Schemas;
+
+use App\Models\RessourceCour;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+
+class RessourceCourInfolist
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components(
+                self::getResourceCourInfolist()
+            );
+    }
+
+    public static function getResourceCourInfolist()
+    {
+        return [
+            TextEntry::make('chemin_de_la_ressource'),
+
+            TextEntry::make('lien_drive_de_la_ressource'),
+
+            TextEntry::make('type_de_la_ressource'),
+
+            TextEntry::make('cours_id'),
+
+            TextEntry::make('created_at')
+                ->label('Created Date')
+                ->state(fn(?RessourceCour $record): string => $record?->created_at?->diffForHumans() ?? '-'),
+
+            TextEntry::make('updated_at')
+                ->label('Last Modified Date')
+                ->state(fn(?RessourceCour $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
+        ];
+    }
+}

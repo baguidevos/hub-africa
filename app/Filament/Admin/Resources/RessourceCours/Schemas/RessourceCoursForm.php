@@ -3,9 +3,7 @@
 namespace App\Filament\Admin\Resources\RessourceCours\Schemas;
 
 use App\Enums\TypeRessourceEnum;
-use App\Filament\Resources\RessourceCourResource\Schemas\RessourceCourForm;
 use App\Models\Cour;
-use App\Models\RessourceCour;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -13,9 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Utilities\Get;
-use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Auth;
 
 class RessourceCoursForm
 {

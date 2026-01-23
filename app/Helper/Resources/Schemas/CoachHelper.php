@@ -2,7 +2,7 @@
 
 namespace App\Helper\Resources\Schemas;
 
-use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
+use App\Filament\Sae\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Models\Sae;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;

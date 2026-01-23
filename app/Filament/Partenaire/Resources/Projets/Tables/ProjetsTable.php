@@ -3,40 +3,15 @@
 namespace App\Filament\Partenaire\Resources\Projets\Tables;
 
 use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
-use App\Filament\Coachs\Resources\Projets\ProjetResource;
-use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
-use App\Helper\NotificationHelper;
-use App\Models\Projet;
-use App\Models\TypeLivrableEntrepreneur;
-use App\Models\User;
+use App\Filament\Partenaire\Resources\Projets\ProjetResource;
+use App\Filament\Sae\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
-use Filament\Actions\AttachAction;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteAction;
-use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Infolists\Components\TextEntry;
-use Filament\Notifications\Notification;
-use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Html;
 use Filament\Support\Colors\Color;
-use Filament\Support\Enums\IconSize;
-use Filament\Support\Exceptions\Halt;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\View;
 use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Auth;
 
 class ProjetsTable
 {
@@ -67,15 +42,14 @@ class ProjetsTable
             ->emptyStateDescription('Veuillez accepter un projet pour le voir apparaître ici !')
             ->recordActionsAlignment('start')
             ->recordActions([
-                Action::make('detail')
+                ViewAction::make('detail')
                     ->label('Voir le projet')
                     ->button()
                     ->icon(Heroicon::Eye)
-                    ->url('/')
                     ->color(Color::Purple),
                 Action::make('document')
                     ->label('Voir les documents')
-                    ->url('/')
+                    ->url(fn($record) => ProjetResource::getUrl('livrables', ['record' => $record]))
                     ->button()
                     ->icon(Heroicon::DocumentCheck)
                     ->color(Color::Blue)

@@ -3,7 +3,7 @@
 namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
-use App\Filament\Resources\Projets\Schemas\ProjetInfolist;
+use App\Filament\Sae\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
 use App\Models\Entrepreneur;
 use App\Models\Projet as ModelsProjet;

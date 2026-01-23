@@ -8,6 +8,6 @@ class CourInfolist
 {
     public static function configure(Schema $schema): Schema
     {
-        return \App\Filament\Resources\CoursResource\Schemas\CourInfolist::configure($schema);
+        return \App\Filament\Sae\Resources\CoursResource\Schemas\CourInfolist::configure($schema);
     }
 }

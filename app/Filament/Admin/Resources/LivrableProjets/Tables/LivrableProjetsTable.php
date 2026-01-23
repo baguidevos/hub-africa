@@ -3,15 +3,8 @@
 namespace App\Filament\Admin\Resources\LivrableProjets\Tables;
 
 use App\Filament\Admin\Resources\Projets\ProjetResource;
-use App\Filament\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
-use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteBulkAction;
-use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
-use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\IconSize;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;

@@ -2,7 +2,7 @@
 
 namespace App\Filament\Admin\Resources\RessourceCours\Schemas;
 
-use App\Filament\Resources\RessourceCourResource\Schemas\RessourceCourInfolist;
+use App\Filament\Sae\Resources\RessourceCourResource\Schemas\RessourceCourInfolist;
 use Filament\Schemas\Schema;
 
 class RessourceCoursInfolist
