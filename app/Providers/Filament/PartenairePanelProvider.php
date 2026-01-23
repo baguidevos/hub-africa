@@ -40,6 +40,7 @@ class PartenairePanelProvider extends PanelProvider
                 'Compte'
             ])
             ->login()
+            ->databaseNotificationsPolling(null)
             ->registration(PartenaireRegister::class)
             ->discoverResources(in: app_path('Filament/Partenaire/Resources'), for: 'App\Filament\Partenaire\Resources')
             ->discoverPages(in: app_path('Filament/Partenaire/Pages'), for: 'App\Filament\Partenaire\Pages')
@@ -52,7 +53,6 @@ class PartenairePanelProvider extends PanelProvider
             ->widgets([
                 PartenaireStatsOverview::class,
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
