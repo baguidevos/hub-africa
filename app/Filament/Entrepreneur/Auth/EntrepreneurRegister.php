@@ -11,6 +11,7 @@ use App\Models\Sae;
 use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
+use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
@@ -22,6 +23,7 @@ use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
@@ -29,22 +31,38 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
-class EntrepreneurRegister extends Page implements HasActions, HasSchemas
+class EntrepreneurRegister extends Register implements HasActions, HasSchemas
 {
     use AccessEntrepreneurResourceTrait;
     use InteractsWithActions;
     use InteractsWithSchemas;
 
-    //    use HasWizard;
+    protected Width|string|null $maxContentWidth = Width::ScreenTwoExtraLarge;
 
-    //    use HasMaxContentWidth;
-
-    protected Width|string|null $maxContentWidth = '';
     //    protected static ?string $slug = "coachs/coach-register";
 
     protected string $view = 'filament.entrepreneur.auth.entrepreneur-register';
 
     protected static ?string $title = 'Inscription Entrepreneur';
+
+    public function getTitle(): string|Htmlable
+    {
+        return "S'inscrire";
+    }
+
+    protected ?string $heading = "Lancez votre projet dès aujourd'hui";
+
+    protected ?string $subheading = "Rejoignez Hub-Africa et transformez votre vision en réalité.";
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        return $this->subheading;
+    }
+
+    public function getHeading(): string|Htmlable
+    {
+        return $this->heading;
+    }
 
     protected static bool $shouldRegisterNavigation = false;
 
@@ -93,9 +111,10 @@ Submit
 </x-filament::button>
 
 BLADE
-                ))),
+                            ))),
 
-            ])->statePath('data');
+            ]
+        )->statePath('data');
     }
 
     /**
@@ -151,11 +170,11 @@ BLADE
     private function findSae(int $id): Sae
     {
         $sae = Sae::find($id);
-        
+
         if (!$sae) {
             throw new \Exception("Le SAE sélectionné n'existe pas. Veuillez sélectionner un SAE valide.");
         }
-        
+
         return $sae;
     }
 
@@ -170,7 +189,7 @@ BLADE
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
         $sae = $this->findSae($data['sae_provenance']);
-        
+
         return Entrepreneur::create([
             'sae_id' => $sae->id,
             'nom' => $data['nom'],
@@ -236,14 +255,14 @@ BLADE
 
                 ->directory(function (Get $get, $operation) {
 
-                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae).'/'.'Livrable_projet/'.$get('nom').'_'.$get('prenom');
+                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . $get('nom') . '_' . $get('prenom');
                 })
                 ->visibility('public')
                 ->columns(1),
             FileUpload::make('affiche')
                 ->preserveFilenames()
                 ->disk('public')
-                ->directory(fn (Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae).'/'.'Livrable_projet/'.$get('nom').'_'.$get('prenom'))
+                ->directory(fn(Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . $get('nom') . '_' . $get('prenom'))
                 ->visibility('public')
                 ->columns(1),
         ];

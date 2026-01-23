@@ -15,15 +15,15 @@
         </div>
     @endauth
     @guest
-        <div class="flex gap-2 items-center justify-center mb-4">
-            <div class="size-5 flex items-center justify-center">
-                <img class="rounded-full " src="{{ asset('images/Image1.png') }}" width="50" height="50"
+        <div class="flex gap-2 items-center justify-center mb-16">
+            <div class="flex items-center justify-center">
+                <img class="rounded-full " src="{{ asset('images/koworkers.png') }}" width="200" height="200"
                     alt="Logo">
             </div>
-            <div>
+            {{-- <div>
                 <span>Plateforme entrepreuneurial</span> <br>
                 <span class="text-neutral-500 text-xs">IYBA-SEED</span>
-            </div>
+            </div> --}}
         </div>
     @endguest
 

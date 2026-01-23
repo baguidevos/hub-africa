@@ -11,6 +11,7 @@ use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Auth\Events\Registered;
+use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -32,24 +33,44 @@ use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 use App\Actions\UserCreateAction;
 use App\Livewire\RegistrationForm;
+use Illuminate\Contracts\Support\Htmlable;
 
-class CoachRegister extends Page implements HasActions, HasSchemas
+class CoachRegister extends Register implements HasActions, HasSchemas
 {
     use InteractsWithActions;
     use InteractsWithSchemas;
 
-//    use HasWizard;
+    //    use HasWizard;
 
-//    use HasMaxContentWidth;
+    //    use HasMaxContentWidth;
 
-    protected Width|string|null $maxContentWidth = "";
-//    protected static ?string $slug = "coachs/coach-register";
+    protected Width|string|null $maxContentWidth = Width::ScreenTwoExtraLarge;
+    //    protected static ?string $slug = "coachs/coach-register";
 
     protected string $view = 'filament.coachs.auth.coach-register';
 
-    protected static ?string $title = 'Inscription du coach';
+    protected static ?string $title = 'Inscription Coach';
+
+    public function getTitle(): string|Htmlable
+    {
+        return "S'inscrire";
+    }
+
+    protected ?string $heading = "Rejoignez notre réseau de coachs experts";
+
+    protected ?string $subheading = "Mettez votre expérience au service des entrepreneurs et boostez leur croissance.";
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        return $this->subheading;
+    }
+
+    public function getHeading(): string|Htmlable
+    {
+        return $this->heading;
+    }
     protected static bool $shouldRegisterNavigation = false;
-public bool $hasFullPageLayout = true;
+    public bool $hasFullPageLayout = true;
 
 
     public ?array $data = [];
@@ -135,9 +156,10 @@ public bool $hasFullPageLayout = true;
                                                 </x-filament::button>
 
                 BLADE
-                )))
+                            )))
 
-            ])->statePath('data');
+            ]
+        )->statePath('data');
     }
 
 
@@ -150,13 +172,13 @@ public bool $hasFullPageLayout = true;
         $user = DB::transaction(function (): Model {
 
             $data = $this->form->getState();
-//            dd($data);
+            //            dd($data);
 
             $sae = $this->findSae($data);
 
             $user = UserCreateAction::createUser($data, $sae, TypeUserEnum::Coach);
 
-//            $user->persona()->create([
+            //            $user->persona()->create([
 //                'nom' => $data['name'],
 //                'prenom' => $data['first_name'],
 //                'telephone' => $data['telephone'],
@@ -189,7 +211,7 @@ public bool $hasFullPageLayout = true;
 
             session()->regenerate();
 
-//            $this->form->model($user)->saveRelationships();
+            //            $this->form->model($user)->saveRelationships();
             return $user;
         });
 
@@ -237,7 +259,7 @@ public bool $hasFullPageLayout = true;
 
 
 
-//
+    //
 //    public function render(): View{
 //        return view('livewire.registration-form');
 //    }

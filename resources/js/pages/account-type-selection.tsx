@@ -51,6 +51,21 @@ export default function AccountTypeSelection() {
             ],
             loginPath: '/coachs/login',
             registerPath: '/coachs/register'
+        },
+        {
+            id: 'partenaire',
+            title: 'Partenaire',
+            description: 'Acteur institutionnel ou privé souhaitant soutenir et monitorer l\'écosystème entrepreneurial à travers les SAE.',
+            icon: Users,
+            color: 'green',
+            features: [
+                'Suivi des SAE et projets',
+                'Monitoring des performances',
+                'Accès aux rapports d\'impact',
+                'Visualisation des livrables'
+            ],
+            loginPath: '/partenaire/login',
+            registerPath: '/partenaire/register'
         }
     ];
 

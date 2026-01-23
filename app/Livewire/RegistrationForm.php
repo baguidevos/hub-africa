@@ -12,6 +12,7 @@ use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Auth\Events\Registered;
+use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
@@ -34,6 +35,7 @@ use Filament\Support\Enums\IconPosition;
 use Filament\Support\Enums\IconSize;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
@@ -42,7 +44,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 
-class RegistrationForm extends Page implements HasActions, HasSchemas
+class RegistrationForm extends Register implements HasActions, HasSchemas
 {
     use InteractsWithActions;
     use InteractsWithSchemas;
@@ -51,9 +53,14 @@ class RegistrationForm extends Page implements HasActions, HasSchemas
 
     //    use HasMaxContentWidth;
 
-    //    protected Width|string|null $maxContentWidth = "";
+    protected Width|string|null $maxContentWidth = Width::ScreenTwoExtraLarge;
+
     //    protected static bool $shouldRegisterNavigation = false;
-    protected static ?string $title = 'Inscription responsable et/ou SAE';
+    protected static ?string $title = 'Inscription Structure d\'Accompagnement';
+
+    protected ?string $heading = "Rejoignez notre réseau de structures d'accompagnement";
+
+    protected ?string $subheading = "Optimisez votre suivi et multipliez votre impact auprès des entrepreneurs.";
 
     protected string $view = 'livewire.registration-form';
 
@@ -61,6 +68,23 @@ class RegistrationForm extends Page implements HasActions, HasSchemas
 
     public ?array $data = [];
 
+
+    public function getTitle(): string|Htmlable
+    {
+        return "S'inscrire";
+    }
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        return $this->subheading;
+    }
+
+    public function getHeading(): string|Htmlable
+    {
+        return $this->heading;
+    }
+
+    protected static bool $shouldRegisterNavigation = false;
     public function mount(): void
     {
         $this->form->fill();
@@ -164,9 +188,10 @@ Js
                                                     Submit
                                                 </x-filament::button>
                 BLADE
-                ))),
+                            ))),
 
-            ])->statePath('data');
+            ]
+        )->statePath('data');
     }
 
     /**

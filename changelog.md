@@ -2,6 +2,28 @@
 
 ### Ajouté
 
+- **Harmonisation des pages d'inscription :**
+  - Mise à jour de toutes les pages d'inscription du panel Filament (**Partenaire**, **Entrepreneur**, **SAE/Responsable**, et **Coach**) avec des titres, en-têtes (headings) et sous-en-têtes (subheadings) personnalisés et cohérents.
+  - Utilisation de `x-filament-panels::page.simple` pour une mise en page épurée et professionnelle des formulaires d'inscription.
+  - Intégration de l'action de connexion (`loginAction`) directement dans le sous-en-tête pour faciliter la navigation.
+
+- **Identité Visuelle & UX :**
+  - Mise à jour globale des logos dans les vues d'authentification (`logo_view`) pour utiliser le logo "Koworkers" en grand format (200px) pour une meilleure visibilité.
+  - Nettoyage des textes redondants dans les en-têtes de logo.
+  - Refonte du profil **Partenaire** sur la page de sélection du type de compte (`account-type-selection.tsx`) : 
+    - Nouvelle description : "Acteur institutionnel ou privé souhaitant soutenir et monitorer l'écosystème entrepreneurial à travers les SAE."
+    - Liste de fonctionnalités actualisée : Suivi des SAE/projets, monitoring des performances, accès aux rapports d'impact et visualisation des livrables.
+
+### Modifié
+
+- **Refactorisation Technique (Authentication) :**
+  - Conversion des pages `EntrepreneurRegister`, `CoachRegister` et du composant `RegistrationForm` (SAE) pour étendre la classe `Filament\Auth\Pages\Register`.
+  - Harmonisation du `maxContentWidth` à `Width::ScreenTwoExtraLarge` sur toutes les pages d'inscription pour une meilleure exploitation de l'espace écran.
+  - Implémentation des méthodes `getTitle()`, `getHeading()` et `getSubheading()` dans les contrôleurs Livewire/Filament pour un contrôle dynamique des textes.
+  - Déplacement des slots d'en-tête dans `registration-form.blade.php` pour un meilleur espacement visuel.
+
+### Ajouté
+
 - **Panel Partenaire - Gestion des SAE :**
   - Création d'une vue de consultation riche (`view-page.blade.php`) pour les SAE : design premium avec header dynamique (blurs décoratifs), logo circulaire, badges de certification, et sections structurées pour la Vision, Mission, Objectifs et Services.
   - Ajout de statistiques clés dans la vue SAE (Entrepreneurs, Programmes, Projets accompagnés).
