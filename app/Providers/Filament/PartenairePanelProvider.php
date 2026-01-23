@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Partenaire\Auth\PartenaireRegister;
+use App\Filament\Partenaire\Widgets\PartenaireStatsOverview;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -32,6 +33,12 @@ class PartenairePanelProvider extends PanelProvider
                 'primary' => Color::Cyan,
             ])
             ->spa()
+            ->brandLogo(fn() => asset('images/koworkers.png'))
+            ->brandLogoHeight('4rem')
+            ->navigationGroups([
+                'Ressources',
+                'Compte'
+            ])
             ->login()
             ->registration(PartenaireRegister::class)
             ->discoverResources(in: app_path('Filament/Partenaire/Resources'), for: 'App\Filament\Partenaire\Resources')
@@ -43,8 +50,9 @@ class PartenairePanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Partenaire/Widgets'), for: 'App\Filament\Partenaire\Widgets')
             ->discoverClusters(in: app_path('Filament/Partenaire/Clusters'), for: 'App\Filament\Partenaire\Clusters')
             ->widgets([
+                PartenaireStatsOverview::class,
                 AccountWidget::class,
-                // FilamentInfoWidget::class,
+                FilamentInfoWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

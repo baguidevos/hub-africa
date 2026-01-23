@@ -9,6 +9,13 @@
   - Création de `SaeDocumentsTable` : affichage moderne en grille (grid layout) avec icônes intelligentes détectant automatiquement le type de fichier (PDF, Word, Excel, Image) et action de téléchargement sécurisée.
   - Ajout de boutons d'action "Voir les documents" dans la table des SAE et dans l'en-tête de la vue détaillée.
 
+- **Panel Partenaire - Dashboard & Navigation :**
+  - Implémentation d'un widget de statistiques globales (`PartenaireStatsOverview`) sur le tableau de bord : affichage du nombre total d'Entrepreneurs, Projets et SAE.
+  - Ajout de la ressource `EntrepreneurResource` en lecture seule (List et View) pour permettre aux partenaires de consulter la base des entrepreneurs.
+  - Réorganisation de la navigation : création d'un groupe de navigation "Ressources" regroupant les SAE, Projets et Entrepreneurs.
+  - Personnalisation de l'identité visuelle : ajout du logo "Koworkers" et mise à jour des icônes de navigation (Briefcase, BuildingOffice2, Users).
+  - Configuration de la navigation par groupe dans le `PartenairePanelProvider` (Ressources, Compte).
+
 ### Modifié
 
 - **Modèle Sae.php :**

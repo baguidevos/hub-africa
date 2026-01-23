@@ -28,8 +28,4 @@ class SaeDocuments extends ManageRelatedRecords
         return SaeDocumentsTable::configure($table);
     }
 
-    protected function modifyQuery(Builder $query): Builder
-    {
-        return $query->where('est_public', true);
-    }
 }

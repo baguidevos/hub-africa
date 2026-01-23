@@ -21,7 +21,10 @@ class SaeResource extends Resource
 {
     protected static ?string $model = Sae::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
+    protected static string|\UnitEnum|null $navigationGroup = 'Ressources';
+    
+
 
     protected static ?string $recordTitleAttribute = 'nom_sae';
 
