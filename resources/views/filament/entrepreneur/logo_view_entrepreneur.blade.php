@@ -16,10 +16,10 @@
     @endauth
     @guest
         <div class="flex gap-2 items-center justify-center mb-16">
-            <div class="flex items-center justify-center">
+            <a href="/" class="flex items-center justify-center">
                 <img class="rounded-full " src="{{ asset('images/koworkers.png') }}" width="200" height="200"
                     alt="Logo">
-            </div>
+            </a>
             {{-- <div>
                 <span>Plateforme entrepreuneurial</span> <br>
                 <span class="text-neutral-500 text-xs">IYBA-SEED</span>

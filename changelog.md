@@ -3,6 +3,7 @@
 ### Ajouté
 
 - **Harmonisation des pages d'inscription :**
+  - Ajout de liens vers la page d'accueil dans les vues d'authentification (`logo_view`) pour permettre aux utilisateurs de revenir à la page d'accueil.
   - Mise à jour de toutes les pages d'inscription du panel Filament (**Partenaire**, **Entrepreneur**, **SAE/Responsable**, et **Coach**) avec des titres, en-têtes (headings) et sous-en-têtes (subheadings) personnalisés et cohérents.
   - Utilisation de `x-filament-panels::page.simple` pour une mise en page épurée et professionnelle des formulaires d'inscription.
   - Intégration de l'action de connexion (`loginAction`) directement dans le sous-en-tête pour faciliter la navigation.
