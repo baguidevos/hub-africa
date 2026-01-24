@@ -3,6 +3,10 @@
 namespace App\Filament\Admin\Resources\Entrepreneurs\Schemas;
 
 use App\Enums\GenreEnum;
+use App\Enums\IndicatifEnum;
+use App\Enums\NationaliteEnum;
+use App\Enums\PaysEnum;
+use App\Enums\ProfessionEnum;
 use App\Helper\CompoenentHelper;
 use App\Models\Sae;
 use Filament\Forms\Components\Select;
@@ -12,6 +16,7 @@ use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Hash;
@@ -36,7 +41,6 @@ class EntrepreneurForm
 
 
     public static function getPersonalIformationsFields(?int $column, ?int $colSpan): array
-
     {
         return [
             Section::make('Informations de connexion')
@@ -46,11 +50,23 @@ class EntrepreneurForm
                     TextInput::make('nom')
                         ->label(__('Nom'))
                         ->required()
-                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                        ->minLength(2)
+                        ->maxLength(50)
+                        ->validationMessages([
+                            'required' => 'Le nom est obligatoire',
+                            'min' => 'Le nom doit contenir au moins 2 caractères',
+                            'max' => 'Le nom ne peut pas dépasser 50 caractères',
+                        ]),
                     TextInput::make('prenom')
                         ->label(__('Prénom'))
                         ->required()
-                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                        ->minLength(2)
+                        ->maxLength(50)
+                        ->validationMessages([
+                            'required' => 'Le prénom est obligatoire',
+                            'min' => 'Le prénom doit contenir au moins 2 caractères',
+                            'max' => 'Le prénom ne peut pas dépasser 50 caractères',
+                        ]),
                     TextInput::make('email')
                         ->label(__('filament-panels::auth/pages/register.form.email.label'))
                         ->email()
@@ -76,11 +92,11 @@ class EntrepreneurForm
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->dehydrated(false),
                     Select::make('sae_provenance')
-                    ->options(
-                        fn() => Sae::query()->pluck('nom_sae', 'id')
-                    )
+                        ->options(
+                            fn() => Sae::query()->pluck('nom_sae', 'id')
+                        )
                         ->required()
-                    ->searchable()
+                        ->searchable()
 
 
                 ])->columns(2)
@@ -89,41 +105,51 @@ class EntrepreneurForm
 
             Section::make('Informations personnelles supplémentaires')
                 ->columns($column)
-                ->columnSpan($colSpan)
+                ->columnSpanFull()
                 ->icon(Heroicon::UserCircle)
                 ->iconColor('primary')
                 ->components([
-//                        Select::make('user_id')
-//                            ->relationship('user', 'name')
-//                            ->required(),
-//                    TextInput::make('nom')
-//                        ->required(),
-//                    TextInput::make('prenom')
-//                        ->required(),
                     Select::make('genre')
                         ->options(GenreEnum::class)
                         ->required(),
                     FusedGroup::make([
                         Select::make('indicatif')
-                            ->options([
-                                '+228' => '+228 (Togo)',
-                                '+229' => '+229 (Bénin)',
-                            ])
+                            ->options(IndicatifEnum::class)
+                            ->searchable()
                             ->columnSpan(1)
-                            ->default('+228'),
+                            ->default(IndicatifEnum::Togo),
                         TextInput::make('telephone')
                             ->placeholder('92407089')
                             ->columnSpan(2),
                     ])->columns(3)->label('Téléphone'),
 
-                    TextInput::make('profession')
-                        ->required(),
-                    TextInput::make('nationalite')
-                        ->required(),
+                    Select::make('profession')
+                        ->options(ProfessionEnum::class)
+                        ->searchable()
+                        ->live()
+                        ->required()
+                        ->validationMessages(['required' => 'La profession est obligatoire']),
+                    TextInput::make('autre_profession')
+                        ->label('Précisez votre profession')
+                        ->hiddenJs(<<<'Js'
+$get('profession') !== 'Autre'
+Js
+                        )
+                        ->required(fn(Get $get) => $get('profession') === 'Autre')
+                        ->validationMessages(['required' => 'Veuillez préciser votre profession']),
+                    Select::make('nationalite')
+                        ->options(NationaliteEnum::class)
+                        ->searchable()
+                        ->required()
+                        ->validationMessages(['required' => 'La nationalité est obligatoire']),
                     TextInput::make('adresse')
-                        ->required(),
-                    TextInput::make('pays_residence')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'L\'adresse est obligatoire']),
+                    Select::make('pays_residence')
+                        ->options(PaysEnum::class)
+                        ->searchable()
+                        ->required()
+                        ->validationMessages(['required' => 'Le pays de résidence est obligatoire']),
                 ])
         ];
     }

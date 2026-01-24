@@ -2,6 +2,9 @@
 
 namespace App\Filament\Partenaire\Auth;
 
+use App\Enums\IndicatifEnum;
+use App\Enums\NationaliteEnum;
+use App\Enums\PaysEnum;
 use App\Models\Partenaire;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
@@ -15,6 +18,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -89,16 +93,24 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
                             ->label('Nom')
                             ->placeholder('Ex: Dupont')
                             ->required()
+                            ->minLength(2)
+                            ->maxLength(50)
                             ->validationMessages([
-                                'required' => 'Votre nom est requis pour créer votre compte.',
+                                'required' => 'Votre nom est obligatoire',
+                                'min' => 'Le nom doit contenir au moins 2 caractères',
+                                'max' => 'Le nom ne peut pas dépasser 50 caractères',
                             ]),
 
                         TextInput::make('prenom')
                             ->label('Prénom')
                             ->placeholder('Ex: Jean')
                             ->required()
+                            ->minLength(2)
+                            ->maxLength(50)
                             ->validationMessages([
-                                'required' => 'Votre prénom est requis.',
+                                'required' => 'Votre prénom est obligatoire',
+                                'min' => 'Le prénom doit contenir au moins 2 caractères',
+                                'max' => 'Le prénom ne peut pas dépasser 50 caractères',
                             ]),
 
                         TextInput::make('email')
@@ -149,10 +161,18 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
                             ->placeholder('Ex: Responsable des partenariats')
                             ->maxLength(255),
 
-                        TextInput::make('telephone')
-                            ->label('Téléphone de contact')
-                            ->placeholder('+228 92 00 00 00')
-                            ->maxLength(255),
+                        FusedGroup::make([
+                            Select::make('indicatif')
+                                ->options(IndicatifEnum::class)
+                                ->searchable()
+                                ->default(IndicatifEnum::Togo),
+                            TextInput::make('telephone')
+                                ->label('Téléphone de contact')
+                                ->placeholder('92 00 00 00')
+                                ->required()
+                                ->validationMessages(['required' => 'Le numéro de téléphone est obligatoire'])
+                                ->columnSpan(2),
+                        ])->columns(3)->label('Téléphone'),
 
                         TextInput::make('site_web')
                             ->label('Site internet / Profil LinkedIn')
@@ -203,14 +223,7 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
 
                         Select::make('pays')
                             ->label('Pays de résidence')
-                            ->options([
-                                'Togo' => 'Togo',
-                                'Bénin' => 'Bénin',
-                                'France' => 'France',
-                                'Côte d\'Ivoire' => 'Côte d\'Ivoire',
-                                'Sénégal' => 'Sénégal',
-                                'Autre' => 'Autre',
-                            ])
+                            ->options(PaysEnum::class)
                             ->searchable()
                             ->placeholder('Sélectionnez un pays'),
 
@@ -248,7 +261,7 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
                     'password' => $data['password'],
                     'entreprise' => $data['entreprise'] ?? null,
                     'poste' => $data['poste'] ?? null,
-                    'telephone' => $data['telephone'] ?? null,
+                    'telephone' => '(' . ($data['indicatif'] ?? '') . ')' . ($data['telephone'] ?? ''),
                     'site_web' => $data['site_web'] ?? null,
                     'type_partenaire' => $data['type_partenaire'],
                     'secteur_activite' => $data['secteur_activite'] ?? null,
@@ -296,6 +309,7 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
     public function registerAction()
     {
         return Action::make("S'inscrire")
+            ->label('Soumettre')
             ->submit('create')->extraAttributes(['class' => 'mt-4']);
     }
 

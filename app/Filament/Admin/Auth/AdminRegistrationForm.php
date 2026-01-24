@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Auth;
 
 use App\Actions\AdminActions\CreateAdminAction;
+use App\Enums\IndicatifEnum;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
@@ -49,12 +50,24 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
                     ->label(__('Nom'))
                     ->placeholder('Votre nom (ABALO)')
                     ->required()
-                    ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                    ->minLength(2)
+                    ->maxLength(50)
+                    ->validationMessages([
+                        'required' => 'Votre nom est obligatoire',
+                        'min' => 'Le nom doit contenir au moins 2 caractères',
+                        'max' => 'Le nom ne peut pas dépasser 50 caractères',
+                    ]),
                 TextInput::make('prenom')
                     ->label(__('Prénom'))
                     ->placeholder('Votre prénom (Afi)')
                     ->required()
-                    ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                    ->minLength(2)
+                    ->maxLength(50)
+                    ->validationMessages([
+                        'required' => 'Votre prénom est obligatoire',
+                        'min' => 'Le prénom doit contenir au moins 2 caractères',
+                        'max' => 'Le prénom ne peut pas dépasser 50 caractères',
+                    ]),
                 TextInput::make('email')
                     ->label(__('filament-panels::auth/pages/register.form.email.label'))
                     ->placeholder('Email (abalo@gmail.com)')
@@ -65,14 +78,13 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
                     ->unique('users', 'email'),
                 FusedGroup::make([
                     Select::make('indicatif')
-                        ->default('+228')
-                        ->options([
-                            '+228' => '+228 (Togo)',
-                        ]),
+                        ->options(IndicatifEnum::class)
+                        ->searchable()
+                        ->default(IndicatifEnum::Togo),
                     TextInput::make('telephone')
                         ->placeholder('92407089')
-//                    ->prefix('+228')
-//                    ->validationMessages(['required' => 'Ce champ est obligatoire'])
+                        ->required()
+                        ->validationMessages(['required' => 'Le numéro de téléphone est obligatoire'])
                         ->columnSpan(2),
                 ])->columns(3)->label('telephone'),
                 TextInput::make('password')
@@ -124,7 +136,7 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
     {
         return
             Action::make('create')
-                ->label('Sauvegarder')
+                ->label('Soumettre')
                 ->submit('create');
     }
 

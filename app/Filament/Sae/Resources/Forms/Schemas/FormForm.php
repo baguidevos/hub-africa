@@ -2,6 +2,7 @@
 
 namespace App\Filament\Sae\Resources\Forms\Schemas;
 
+use Carbon\Carbon;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\ColorPicker;
@@ -38,6 +39,9 @@ class FormForm
                                         TextInput::make('title')
                                             ->label('Titre du formulaire')
                                             ->required()
+                                            ->validationMessages([
+                                                'required' => 'Titre du formulaire est obligatoire',
+                                            ])
                                             ->maxLength(255)
                                             ->columnSpanFull(),
 
@@ -53,23 +57,13 @@ class FormForm
                                             ->label('Formulaire actif')
                                             ->default(true)
                                             ->helperText('Le formulaire peut être rempli par les utilisateurs'),
-
-                                        Toggle::make('allow_multiple_responses')
-                                            ->label('Autoriser plusieurs réponses')
-                                            ->default(true)
-                                            ->helperText('Un même utilisateur peut soumettre plusieurs fois'),
-
-                                        Toggle::make('collect_email')
-                                            ->label('Collecter l\'email')
-                                            ->default(false)
-                                            ->helperText('Demander l\'email du répondant'),
-
-                                        Toggle::make('require_login')
-                                            ->label('Authentification requise')
-                                            ->default(false)
-                                            ->helperText('Seuls les utilisateurs connectés peuvent répondre'),
-
-                                        DateTimePicker::make('closes_at')
+                                        DatePicker::make('closes_at')
+                                            ->minDate(Carbon::now())
+                                            ->native(false)
+                                            ->validationMessages([
+                                                'required' => 'La date de clôture est obligatoire',
+                                                'after_or_equal' => "La date minimale doit être plus grande que celle definie"
+                                            ])->required()
                                             ->label('Date de fermeture')
                                             ->helperText('Le formulaire sera automatiquement fermé à cette date'),
                                     ])->columns(2),
@@ -101,6 +95,9 @@ class FormForm
                                                         TextInput::make('nom_section')
                                                             ->label('Nom de la section')
                                                             ->live(onBlur: true)
+                                                            ->validationMessages([
+                                                                'required' => 'Nom de la section est obligatoire',
+                                                            ])
                                                             ->required(),
                                                         Builder::make('fields_definition')
                                                             ->label('Définition des champs')
@@ -128,109 +125,6 @@ class FormForm
                                     ]),
 
                             ]),
-
-                        // =====================
-                        // ONGLET CONFIGURATION (✅ JSON)
-                        // =====================
-                        Tabs\Tab::make('Configuration')
-                            ->schema([
-                                Section::make('Messages et notifications')
-                                    ->schema([
-                                        Textarea::make('settings.confirmation_message')
-                                            ->label('Message de confirmation')
-                                            ->default('Merci pour votre réponse !')
-                                            ->rows(2),
-
-                                        TextInput::make('settings.redirect_url')
-                                            ->label('URL de redirection')
-                                            ->url()
-                                            ->helperText('Rediriger vers cette URL après soumission'),
-
-                                        Toggle::make('settings.send_notification')
-                                            ->label('Envoyer une notification')
-                                            ->default(false)
-                                            ->reactive(),
-
-                                        TextInput::make('settings.notification_email')
-                                            ->label('Email de notification')
-                                            ->email()
-                                            ->visible(fn ($get) => $get('settings.send_notification'))
-                                            ->required(fn ($get) => $get('settings.send_notification')),
-                                    ])->columns(2),
-
-                                Section::make('Limites et comportement')
-                                    ->schema([
-                                        Toggle::make('settings.limit_responses')
-                                            ->label('Limiter le nombre de réponses')
-                                            ->default(false)
-                                            ->reactive(),
-
-                                        TextInput::make('settings.max_responses')
-                                            ->label('Nombre maximum de réponses')
-                                            ->numeric()
-                                            ->visible(fn ($get) => $get('settings.limit_responses'))
-                                            ->required(fn ($get) => $get('settings.limit_responses')),
-
-                                        Toggle::make('settings.progress_bar')
-                                            ->label('Afficher la barre de progression')
-                                            ->default(true),
-
-                                        Toggle::make('settings.shuffle_questions')
-                                            ->label('Mélanger l\'ordre des questions')
-                                            ->default(false),
-
-                                        Toggle::make('settings.auto_save')
-                                            ->label('Sauvegarde automatique')
-                                            ->default(false)
-                                            ->helperText('Sauvegarder les réponses en cours de saisie'),
-                                    ])->columns(2),
-                            ]),
-
-                        // =====================
-                        // ONGLET APPARENCE (✅ JSON)
-                        // =====================
-                        Tabs\Tab::make('Apparence')
-                            ->schema([
-                                Section::make('Personnalisation visuelle')
-                                    ->schema([
-                                        ColorPicker::make('theme.primary_color')
-                                            ->label('Couleur principale')
-                                            ->default('#6366f1'),
-
-                                        ColorPicker::make('theme.background_color')
-                                            ->label('Couleur de fond')
-                                            ->default('#ffffff'),
-
-                                        ColorPicker::make('theme.text_color')
-                                            ->label('Couleur du texte')
-                                            ->default('#1f2937'),
-
-                                        Select::make('theme.font_family')
-                                            ->label('Police de caractères')
-                                            ->options([
-                                                'Inter' => 'Inter',
-                                                'Roboto' => 'Roboto',
-                                                'Open Sans' => 'Open Sans',
-                                                'Lato' => 'Lato',
-                                                'Poppins' => 'Poppins',
-                                            ])
-                                            ->default('Inter'),
-
-                                        Select::make('theme.button_style')
-                                            ->label('Style des boutons')
-                                            ->options([
-                                                'rounded' => 'Arrondis',
-                                                'square' => 'Carrés',
-                                                'pill' => 'Pilule',
-                                            ])
-                                            ->default('rounded'),
-
-                                        Textarea::make('theme.custom_css')
-                                            ->label('CSS personnalisé')
-                                            ->rows(4)
-                                            ->helperText('CSS personnalisé pour styliser le formulaire'),
-                                    ])->columns(2),
-                            ]),
                     ])
                     ->columnSpanFull(),
             ]);
@@ -247,7 +141,7 @@ class FormForm
             ->icon(Heroicon::Pencil)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('text'),
                 TextInput::make('label')
@@ -278,7 +172,7 @@ class FormForm
             ->icon(Heroicon::DocumentText)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('textarea'),
                 TextInput::make('label')
@@ -307,7 +201,7 @@ class FormForm
             ->icon(Heroicon::AtSymbol)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('email'),
                 TextInput::make('label')
@@ -333,7 +227,7 @@ class FormForm
             ->icon(Heroicon::Hashtag)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('number'),
                 TextInput::make('label')
@@ -365,7 +259,7 @@ class FormForm
             ->icon(Heroicon::ChevronDown)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('select'),
                 TextInput::make('label')
@@ -390,7 +284,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -402,7 +296,7 @@ class FormForm
             ->icon(Heroicon::Radio)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('radio'),
                 TextInput::make('label')
@@ -427,7 +321,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -439,7 +333,7 @@ class FormForm
             ->icon(Heroicon::CheckBadge)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('checkbox'),
                 TextInput::make('label')
@@ -470,7 +364,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -482,7 +376,7 @@ class FormForm
             ->icon(Heroicon::CalendarDays)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('date'),
                 TextInput::make('label')
@@ -506,7 +400,7 @@ class FormForm
             ->icon(Heroicon::Clock)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('time'),
                 TextInput::make('label')
@@ -526,7 +420,7 @@ class FormForm
             ->icon(Heroicon::PaperClip)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('file'),
                 TextInput::make('label')
@@ -557,7 +451,7 @@ class FormForm
             ->icon(Heroicon::Link)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('url'),
                 TextInput::make('label')
@@ -580,7 +474,7 @@ class FormForm
             ->icon('heroicon-m-chevron-down')
             ->schema([
                 Hidden::make('id')
-                    ->default(fn () => 'field_'.uniqid()),
+                    ->default(fn() => 'field_' . uniqid()),
                 Hidden::make('type')
                     ->default('select'),
 
@@ -617,7 +511,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }

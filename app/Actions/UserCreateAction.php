@@ -18,14 +18,14 @@ class UserCreateAction
             'password' => $data['password'], //Il reste les conditions d'utilisation
             'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
             'genre' => $data['genre'],
-            'profession' => $data['profession'],
+            'profession' => $data['profession'] === 'Autre' ? ($data['autre_profession'] ?? 'Autre') : $data['profession'],
             'nationalite' => $data['nationalite'],
             'adresse' => $data['adresse'],
             'pays_residence' => $data['pays_residence'],
             'conditions_utilisation' => $data['conditions_utilisation'],
             'type_user_id' => TypeUser::firstWhere('libelle', $enum->value)['id'],
             'sae_id' => intval($sae_id),
-            ]);
+        ]);
     }
 
 }

@@ -26,6 +26,9 @@ class FormResponseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentChartBar;
 
+    protected static ?string $navigationLabel = 'Reponses aux formulaires';
+    protected static ?int $navigationSort = 5;
+
     protected static string|UnitEnum|null $navigationGroup = 'Appels a candidature';
 
     public static function form(Schema $schema): Schema

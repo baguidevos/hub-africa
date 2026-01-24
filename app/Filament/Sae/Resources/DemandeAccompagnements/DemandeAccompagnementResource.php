@@ -31,6 +31,8 @@ class DemandeAccompagnementResource extends Resource
 
     protected static string | \UnitEnum | null $navigationGroup = 'Appels a candidature';
 
+  protected static ?int $navigationSort = 2;
+
     protected static ?string $navigationLabel  = "Demandes d'accompagnement";
 
     public static function form(Schema $schema): Schema

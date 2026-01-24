@@ -3,6 +3,10 @@
 namespace App\Livewire;
 
 use App\Enums\GenreEnum;
+use App\Enums\IndicatifEnum;
+use App\Enums\NationaliteEnum;
+use App\Enums\PaysEnum;
+use App\Enums\ProfessionEnum;
 use App\Enums\TypeUserEnum;
 use App\Filament\Forms\Components\ImageRadioGroup;
 use App\Models\Sae;
@@ -109,16 +113,32 @@ class RegistrationForm extends Register implements HasActions, HasSchemas
                                     TextInput::make('name')
                                         ->label(__('Nom'))
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                                        ->minLength(2)
+                                        ->maxLength(50)
+                                        ->validationMessages([
+                                            'required' => 'Ce champ est obligatoire',
+                                            'min' => 'Le nom doit contenir au moins 2 caractères',
+                                            'max' => 'Le nom ne peut pas dépasser 50 caractères',
+                                        ]),
                                     TextInput::make('first_name')
                                         ->label(__('Prénom'))
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                                        ->minLength(2)
+                                        ->maxLength(50)
+                                        ->validationMessages([
+                                            'required' => 'Ce champ est obligatoire',
+                                            'min' => 'Le prénom doit contenir au moins 2 caractères',
+                                            'max' => 'Le prénom ne peut pas dépasser 50 caractères',
+                                        ]),
                                     TextInput::make('email')
                                         ->label(__('filament-panels::auth/pages/register.form.email.label'))
                                         ->email()
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire'])
+                                        ->validationMessages([
+                                            'required' => 'L\'adresse email est obligatoire',
+                                            'email' => 'L\'adresse email doit être une adresse valide',
+                                            'unique' => 'Cette adresse email est déjà utilisée',
+                                        ])
                                         ->maxLength(255)
                                         ->unique('users', 'email'),
                                     TextInput::make('password')
@@ -137,14 +157,17 @@ class RegistrationForm extends Register implements HasActions, HasSchemas
                                         ->password()
                                         ->revealable(filament()->arePasswordsRevealable())
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire'])
+                                        ->validationMessages([
+                                            'required' => 'La confirmation du mot de passe est obligatoire',
+                                            'same' => 'Les mots de passe ne correspondent pas',
+                                        ])
                                         ->dehydrated(false),
 
                                 ])->columns(2),
 
                             Fieldset::make('Informations supplémentaires')
                                 ->components(self::getFormSchema())->columns(2),
-                        ])->columns(2)->icon(Heroicon::UserCircle),
+                        ])->columns(1)->icon(Heroicon::UserCircle),
                     Wizard\Step::make('List des Sae à choisir')
                         ->description('Selectionnner votre Sea, si elle n\'existe pas activer le bouton')
                         ->components([
@@ -175,7 +198,7 @@ Js
                             Grid::make(3)
                                 ->components(self::getSaeSchema()),
                         ])->icon(Heroicon::OutlinedBuildingOffice2)
-                        ->hidden(fn(Get $get) => $get('belongsToSae')),
+                        ->hiddenJs(fn(Get $get) => $get('belongsToSae')),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
                                                 <x-filament::button
                                                     type='submit'
@@ -185,7 +208,7 @@ Js
                                                  <div wire:loading>
                                                     <x-filament::loading-indicator class="h-5 w-5" />
                                                  </div>
-                                                    Submit
+                                                    Soumettre
                                                 </x-filament::button>
                 BLADE
                             ))),
@@ -323,7 +346,7 @@ Js
             'password' => $data['password'], // Il reste les conditions d'utilisation
             'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
             'genre' => $data['genre'],
-            'profession' => $data['profession'],
+            'profession' => $data['profession'] === 'Autre' ? $data['autre_profession'] : $data['profession'],
             'nationalite' => $data['nationalite'],
             'adresse' => $data['adresse'],
             'pays_residence' => $data['pays_residence'],
@@ -347,35 +370,56 @@ Js
                 ->validationMessages(['required' => 'Ce champ est obligatoire']),
             FusedGroup::make([
                 Select::make('indicatif')
-                    ->options([
-                        '+228' => '+228 (Togo)',
-                        '+229' => '+229 (Bénin)',
-                    ]),
+                    ->options(IndicatifEnum::class)
+                    ->searchable(),
                 TextInput::make('telephone')
                     ->placeholder('(+228) 92407089')
-                    ->columnSpan(2),
+                    ->columnSpan(2)
+                    ->required()
+                    ->validationMessages([
+                        'required' => 'Le numéro de téléphone est obligatoire',
+                    ]),
             ])->columns(3)->label('telephone'),
 
             Select::make('genre')
                 ->options(GenreEnum::class)
                 ->required()
                 ->validationMessages(['required' => 'Ce champ est obligatoire']),
-            TextInput::make('profession')
+            Select::make('profession')
+                ->options(ProfessionEnum::class)
+                ->searchable()
+                ->live()
                 ->required()
-                ->validationMessages(['required' => 'Ce champ est obligatoire']),
-            TextInput::make('nationalite')
-                ->required(),
+                ->validationMessages(['required' => 'La profession est obligatoire']),
+            TextInput::make('autre_profession')
+                ->label('Précisez votre profession')
+                ->hiddenJs(<<<'Js'
+$get('profession') !== 'Autre'
+Js
+                )
+                ->required(fn(Get $get) => $get('profession') === 'Autre')
+                ->validationMessages(['required' => 'Veuillez préciser votre profession']),
+            Select::make('nationalite')
+                ->options(NationaliteEnum::class)
+                ->searchable()
+                ->required()
+                ->validationMessages([
+                    'required' => 'La nationalité est obligatoire',
+                ]),
             TextInput::make('adresse')
                 ->required()
                 ->validationMessages(['required' => 'Ce champ est obligatoire']),
-            TextInput::make('pays_residence')
+            Select::make('pays_residence')
+                ->options(PaysEnum::class)
+                ->searchable()
                 ->required()
-                ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                ->validationMessages(['required' => 'Le pays de résidence est obligatoire']),
             //                                    Toggle::make('statut_approbation')
             //                                        ->required(),
             Checkbox::make('conditions_utilisation')
                 ->required()
                 ->accepted()
+                ->label(fn() => new HtmlString('J\'accepte les <a href="/terms" target="_blank" style="text-decoration-line: underline; color: #E44CBC">conditions d\'utilisation</a>'))
                 ->validationMessages(['accepted' => 'Vous devez accepter les conditions d\'utilisation']),
 
         ];
@@ -399,14 +443,22 @@ Js
                     ->preload()
                     ->options(
                         TypeSae::pluck('libelle', 'id')->toArray()
-                    ),
+                    )
+                    ->required()
+                    ->validationMessages([
+                        'required' => 'Veuillez sélectionner au moins un type de SAE',
+                    ]),
 
             ])->columns(2)
                 ->label('Nom et type Sae'),
             TextInput::make('nom_universite')
                 ->default('Aucune')
                 ->placeholder('Université d\'appartenance')
-                ->columns(1),
+                ->columns(1)
+                ->required()
+                ->validationMessages([
+                    'required' => 'Le nom de l\'université est obligatoire (veuillez saisir "Aucune" si non applicable)',
+                ]),
             TextInput::make('email_sae')
                 ->label('Email address')
                 ->placeholder('Email du SAE')
@@ -415,6 +467,9 @@ Js
                 ->columns(1),
             FileUpload::make('logo')
                 ->required()
+                ->validationMessages([
+                    'required' => 'Le logo de la structure est obligatoire',
+                ])
                 ->preserveFilenames()
                 ->disk('public')
                 ->visibility('public')
@@ -424,15 +479,20 @@ Js
                 ->columnSpanFull()
                 ->components([
                     RichEditor::make('vision')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'La vision est obligatoire']),
                     RichEditor::make('mission')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'La mission est obligatoire']),
                     RichEditor::make('objectifs')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'Les objectifs sont obligatoires']),
                     RichEditor::make('services')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'Les services sont obligatoires']),
                     RichEditor::make('description')
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'La description est obligatoire']),
                 ]),
         ];
     }

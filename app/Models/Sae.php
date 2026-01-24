@@ -115,6 +115,14 @@ class Sae extends Model
         return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
     }
 
+    /**
+     * Retourne les formulaires actifs et dont la date de clôture est future ou non définie
+     */
+    public function formulairesActifs()
+    {
+        return $this->formulaires()->actifsOuverts();
+    }
+
 
     // Observer
     protected static function booted()

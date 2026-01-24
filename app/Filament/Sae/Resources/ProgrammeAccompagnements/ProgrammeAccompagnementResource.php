@@ -7,6 +7,7 @@ use App\Filament\Sae\Resources\ProgrammeAccompagnements\RelationManagers\Projets
 use App\Helper\NotificationHelper;
 use App\Models\ProgrammeAccompagnement;
 use BackedEnum;
+use Carbon\Carbon;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -61,14 +62,6 @@ class ProgrammeAccompagnementResource extends Resource
     {
         return $schema
             ->components([
-                //                TextEntry::make('updated_at')
-                //                    ->label('Last Modified Date')
-                //                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
-                //
-                //                TextEntry::make('created_at')
-                //                    ->label('Created Date')
-                //                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
-
                 Grid::make(2)
                     ->columnSpanFull()
                     ->components([
@@ -80,7 +73,7 @@ class ProgrammeAccompagnementResource extends Resource
                             // ->readOnly()
                             ->native(false)
                             ->required()
-                            ->belowContent(Auth::user()->sae->formulaires ? '' : Action::make('formulaire')
+                            ->belowContent(Auth::user()?->sae?->formulaires ? '' : Action::make('formulaire')
                                 ->label('Créer un formulaire')
                                 ->url(FormResource::getUrl('create'), shouldOpenInNewTab: true)
                                 ->icon(Heroicon::ClipboardDocument)
@@ -142,20 +135,27 @@ class ProgrammeAccompagnementResource extends Resource
                 DatePicker::make('debut_inscription')
                     ->label('Date de début des inscriptions au programme')
                     ->required()
+                    ->minDate(Carbon::now())
                     ->native(false),
                 DatePicker::make('fin_inscription')
                     ->label('Date de fin des inscriptions au programme')
                     ->required()
+                    ->minDate(Carbon::now()->addDay())
+                    ->maxDate(Carbon::now()->addYear())
                     ->native(false),
 
                 DatePicker::make('date_debut')
                     ->required()
+                    ->minDate(Carbon::now())
+                    ->maxDate(Carbon::now()->addYear())
                     ->label('Date de debut du programme')
                     ->native(false),
 
                 DatePicker::make('date_fin')
                     ->label('Date de fin du programme')
                     ->required()
+                    ->minDate(Carbon::now()->addDay())
+                    ->maxDate(Carbon::now()->addYear())
                     ->native(false),
 
                 Hidden::make('sae_id')

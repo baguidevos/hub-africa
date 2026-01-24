@@ -1,3 +1,42 @@
+# Changelog - 24 Janvier 2026
+
+Résumé des améliorations et corrections apportées aujourd'hui sur le projet **IYBA-SEED**.
+
+## 🌟 Nouvelles Fonctionnalités & Améliorations
+
+### 📋 Harmonisation des Formulaires d'Inscription
+- **Refactoring via Enums** : Création et intégration de `PaysEnum`, `IndicatifEnum`, `ProfessionEnum` et `NationaliteEnum` pour centraliser les données de sélection.
+- **Logique "Autre" Profession** : Implémentation d'un champ texte conditionnel pour la profession "Autre" sur tous les panels (SAE, Coach, Entrepreneur, Partenaire).
+- **Validation Renforcée** : Ajout de règles de longueur (min/max) sur les noms et prénoms, et standardisation du format de téléphone.
+- **Traduction** : Traduction systématique des messages de validation et des boutons d'action (ex: "Submit" -> "Soumettre").
+
+### 🏗️ Modèles & Logique Métier
+- **Modèle Sae** : Ajout de la méthode `formulairesActifs()` pour récupérer uniquement les formulaires ouverts.
+- **Modèle Form** : Correction du scope `scopeActifsOuverts` pour inclure les formulaires avec une date de clôture future.
+- **UserCreateAction** : Centralisation de la logique de création d'utilisateur pour gérer proprement la profession personnalisée.
+
+### ⚡ Expérience Utilisateur (UX) & Design
+- **API hiddenJs** : Migration des logiques de visibilité (étape SAE, profession) vers l'API JS côté client pour une fluidité accrue.
+- **Refinement UI** : Ajustement des colonnes dans le formulaire entrepreneur pour une meilleure lisibilité (`columnSpanFull`).
+- **Standardisation des Libellés** : Harmonisation des boutons de soumission ("Soumettre le formulaire") à travers tous les panels.
+
+## 🐞 Corrections de Bugs
+
+### 🛠️ Panel SAE - Profil
+- **Crash Fix** : Résolution de l'erreur `PropertyNotFoundException` sur les pages "Mot de passe" et "Informations personnelles" en ajoutant les traits manquants et en corrigeant les chemins de vue.
+
+## 🔍 Diagnostics en cours
+- **Erreur "Page Expired"** : Analyse en cours du formulaire entrepreneur (pistes : configuration PHP `post_max_size` ou timeouts de session lors de l'upload de médias volumineux).
+
+## 📂 Fichiers Majeurs Modifiés
+- `app/Models/Sae.php` & `app/Models/Form.php`
+- `app/Livewire/RegistrationForm.php`
+- `app/Filament/Traits/AutresInfosFormTrait.php`
+- `app/Enums/` (Nouveaux fichiers)
+- Tous les formulaires `Register.php` des différents panels.
+
+---
+
 ## [En cours] - 2026-01-23
 
 ### Ajouté

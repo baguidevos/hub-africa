@@ -15,7 +15,7 @@ class Form extends Model
 
     use HasFactory;
 
-     protected $fillable = [
+    protected $fillable = [
         'uuid',
         'sae_id',
         'user_id',
@@ -101,7 +101,7 @@ class Form extends Model
     /**
      * Récupérer le nombre de réponses
      */
-//    public function getResponsesCountAttribute(): int
+    //    public function getResponsesCountAttribute(): int
 //    {
 //        return $this->responses()->count();
 //    }
@@ -116,17 +116,20 @@ class Form extends Model
     public function isActive(): bool
     {
         return $this->is_active &&
-               ($this->closes_at === null || $this->closes_at->isFuture());
+            ($this->closes_at === null || $this->closes_at->isFuture());
     }
 
-        /**
+    /**
      * 🔍 Scope pour récupérer les formulaires actifs et encore ouverts
      */
     public function scopeActifsOuverts($query)
     {
         return $query
             ->where('is_active', true)
-            ->whereNull('closes_at');
+            ->where(function ($query) {
+                $query->whereNull('closes_at')
+                    ->orWhere('closes_at', '>', now());
+            });
     }
 
     /**
@@ -145,7 +148,7 @@ class Form extends Model
                     $field['type'] = $fieldBlock['type'];
                     $allFields[] = $field;
                 }
-            } 
+            }
             // Structure plate
             elseif (isset($block['data']['id'])) {
                 $field = $block['data'];

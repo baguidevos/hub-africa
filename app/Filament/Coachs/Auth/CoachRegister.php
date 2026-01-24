@@ -94,11 +94,23 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                     TextInput::make('name')
                                         ->label(__('Nom'))
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                                        ->minLength(2)
+                                        ->maxLength(50)
+                                        ->validationMessages([
+                                            'required' => 'Le nom est obligatoire',
+                                            'min' => 'Le nom doit contenir au moins 2 caractères',
+                                            'max' => 'Le nom ne peut pas dépasser 50 caractères',
+                                        ]),
                                     TextInput::make('first_name')
                                         ->label(__('Prénom'))
                                         ->required()
-                                        ->validationMessages(['required' => 'Ce champ est obligatoire']),
+                                        ->minLength(2)
+                                        ->maxLength(50)
+                                        ->validationMessages([
+                                            'required' => 'Le prénom est obligatoire',
+                                            'min' => 'Le prénom doit contenir au moins 2 caractères',
+                                            'max' => 'Le prénom ne peut pas dépasser 50 caractères',
+                                        ]),
                                     TextInput::make('email')
                                         ->label(__('filament-panels::auth/pages/register.form.email.label'))
                                         ->email()

@@ -36,7 +36,7 @@ class CompoenentHelper
     public static function getFileUploadComponent(string $fieldName,Closure $directory, string $disk)
     {
 
-        return FileUpload::make($fieldName, $directory, $disk)
+        return FileUpload::make($fieldName)
             ->label('Livrable')
             ->preserveFilenames()
             ->disk($disk)

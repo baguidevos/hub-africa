@@ -2,7 +2,7 @@
     <div class="flex flex-col items-start justify-center">
         @auth('entrepreneur')
             <span>
-                <p>{{auth()->guard('entrepreneur')->user()->nom}}</p>
+                <p>{{auth()->guard('entrepreneur')->user()?->nom}}</p>
                 <p>
                     <b>Entrepreneur</b>
                 </p>
@@ -11,9 +11,9 @@
 
         @auth('web')
             <span>
-                <p>{{auth()->user()->name}}</p>
+                <p>{{auth()->user()?->name}}</p>
                 <p>
-                    <b>{{auth()->user()->typeUser->libelle}}</b>
+                    <b>{{auth()->user()?->typeUser?->libelle ?? ''}}</b>
                 </p>
             </span>
         @endauth

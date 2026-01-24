@@ -42,15 +42,17 @@ class CoachsPanelProvider extends PanelProvider
             ->registration(CoachRegister::class)
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
-            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn(): string => Blade::render('<livewire:type-sae-component />'))
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn(): string => Blade::render('<livewire:type-sae-component />')
+            )
             ->brandLogo(fn() => view('filament.coach.logo_view_coach'))
             ->viteTheme('resources/css/filament/coachs/theme.css')
             ->discoverResources(in: app_path('Filament/Coachs/Resources'), for: 'App\Filament\Coachs\Resources')
             ->discoverPages(in: app_path('Filament/Coachs/Pages'), for: 'App\Filament\Coachs\Pages')
             ->discoverClusters(app_path('Filament/Coachs/Clusters'), 'App\Filament\Coachs\Clusters')
             ->pages([
-//                Dashboard::class,
+                    //                Dashboard::class,
                 CoachDashboard::class
             ])
             ->sidebarWidth(Auth::guest() ?? '0rem')

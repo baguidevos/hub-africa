@@ -33,28 +33,39 @@ class SaesPanelProvider extends PanelProvider
             ->path('saes')
             ->login()
             ->registration(RegistrationForm::class)
-//            ->profile(isSimple: false)
-            ->renderHook( PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn (): string => Blade::render('<livewire:type-sae-component />'))
+            //            ->profile(isSimple: false)
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn(): string => Blade::render('<livewire:type-sae-component />')
+            )
             ->spa(hasPrefetching: true)
-//            ->simplePageMaxContentWidth('2rem')
+            //            ->simplePageMaxContentWidth('2rem')
             ->colors([
                 // 'primary' => Color::generatePalette('#FAF1F8'),
                 'primary' => Color::generatePalette('#9AE600'),
                 // 'primary' => Color::generatePalette('#FF2600'),
             ])
-//            ->registrationRouteSlug()
+            //            ->registrationRouteSlug()
             ->databaseNotifications()
-           ->databaseNotificationsPolling(null)
-            ->brandLogo(fn () => view('filament.sae.logo_view_sae'))
+            ->databaseNotificationsPolling(null)
+            ->brandLogo(fn() => view('filament.sae.logo_view_sae'))
             ->sidebarCollapsibleOnDesktop()
             ->sidebarFullyCollapsibleOnDesktop()
+            ->navigationGroups([
+                'Appels a candidature',
+                'Gestion de projets',
+                'Documentation',
+                'Formations',
+                'Rédactions',
+                'Structure',
+                'Profile'
+            ])
             ->viteTheme('resources/css/filament/saes/theme.css')
             ->discoverResources(in: app_path('Filament/Sae/Resources'), for: 'App\Filament\Sae\Resources')
             ->discoverPages(in: app_path('Filament/Sae/Pages'), for: 'App\Filament\Sae\Pages')
             ->discoverClusters(app_path('Filament/Sae/Clusters'), for: 'App\Filament\Sae\Clusters')
             ->pages([
-                //    Dashboard::class,
+                    //    Dashboard::class,
                 DashBoardSae::class,
             ])->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Sae/Widgets'), for: 'App\Filament\Sae\Widgets')

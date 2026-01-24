@@ -107,7 +107,7 @@ size='lg'
 <div wire:loading>
     <x-filament::loading-indicator class="h-5 w-5" />
 </div>
-Submit
+Soumettre le fomulaire
 </x-filament::button>
 
 BLADE
@@ -164,7 +164,7 @@ BLADE
 
     /**
      * Trouve un SAE par son ID
-     * 
+     *
      * @throws \Exception Si le SAE n'est pas trouvé
      */
     private function findSae(int $id): Sae
@@ -198,7 +198,7 @@ BLADE
             'password' => $data['password'],
             'telephone' => $data['telephone'],
             'genre' => $data['genre'],
-            'profession' => $data['profession'],
+            'profession' => $data['profession'] === 'Autre' ? ($data['autre_profession'] ?? 'Autre') : $data['profession'],
             'nationalite' => $data['nationalite'],
             'adresse' => $data['adresse'],
             'niveau_etude' => $data['niveau_etude'],

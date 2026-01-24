@@ -59,15 +59,17 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
-            ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn(): string => Blade::render('<livewire:type-sae-component />'))
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn(): string => Blade::render('<livewire:type-sae-component />')
+            )
             ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
             ->viteTheme('resources/css/filament/entrepreneur/theme.css')
             ->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverResources(in: app_path('Filament/Entrepreneur/Resources'), for: 'App\Filament\Entrepreneur\Resources')
             ->discoverPages(in: app_path('Filament/Entrepreneur/Pages'), for: 'App\Filament\Entrepreneur\Pages')
             ->pages([
-                //                Dashboard::class,
+                    //                Dashboard::class,
                 EntrepreneurDashboard::class,
             ])
             ->resourceEditPageRedirect('index')
