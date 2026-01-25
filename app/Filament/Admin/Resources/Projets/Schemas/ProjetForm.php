@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\Projets\Schemas;
 
 use App\Enums\NiveauAccompagnementEnum;
+use App\Enums\ODDEnum;
 use App\Models\Sae;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
@@ -186,9 +187,14 @@ class ProjetForm
                             //     return $state;
                             // }),
                             TextInput::make('domaine_projet'),
-                            TextInput::make('odd'),
+                            Select::make('odd')
+                                ->native(false)
+                                ->searchable()
+                                ->multiple()
+                                ->options(ODDEnum::class),
                             Select::make('etape_actuelle')
                                 ->native(false)
+                                ->searchable()
                                 ->options(NiveauAccompagnementEnum::class),
                         ])->columnSpanFull(),
                     self::getRichEditorComponent('problematique'),

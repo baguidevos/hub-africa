@@ -4,15 +4,27 @@
 
 ### Ajouté
 
+- **Tests de fonctionnalités :**
+  - Ajout de tests pour le tableau de bord des coachs (`tests/Feature/CoachDashboardTest.php`).
+  - Ajout de tests pour la page de gestion des livrables (`tests/Feature/DataGroupTest.php`).
+  - Mise à jour des tests pour la liste des entrepreneurs (`tests/Feature/EntrepreneursTest.php`).
+  - Ajout des enum pour les ODD et remplacement des champs select par des enums au niveau de `ProjetForm.php`.
+
 - **Identité Visuelle :**
   - Ajout des fichiers favicon (`favicon.ico`, `favicon.svg`).
   - Configuration du favicon sur tous les panels Filament (**Admin**, **Coachs**, **Entrepreneur**, **Partenaire**).
 
 ### Modifié
 
+- **Panel Coach - Amélioration UX :**
+  - Les dossiers de projets dans la page "Livrables des projets" (`DataGroup.php`) sont désormais des liens cliquables redirigeant vers les détails du projet.
+
+- **Panel Admin - Nettoyage :**
+  - Nettoyage du schéma de formulaire de projet (`ProjetForm.php`) : suppression de code commenté et rationalisation des champs de téléchargement.
+
 - **Amélioration UX - Inscription SAE :**
   - Mise à jour du formulaire d'inscription SAE (`RegistrationForm.php`) avec un message d'aide dynamique pour les structures non répertoriées.
-  - Ajustement de la disposition du formulaire d'inscription coach (`CoachRegister.php`) pour une meilleure lisibilité (passage à une colonne pour les infos personnelles).
+  - Ajustement de la disposition du formulaire d'inscription coach (`CoachRegister.php`) pour une meilleure lisibilité.
 
 - **Configuration :**
   - Initialisation du fichier de configuration Filament (`config/filament.php`).
