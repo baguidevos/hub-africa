@@ -47,6 +47,7 @@ class CoachsPanelProvider extends PanelProvider
                 fn(): string => Blade::render('<livewire:type-sae-component />')
             )
             ->brandLogo(fn() => view('filament.coach.logo_view_coach'))
+            ->favicon(fn() => asset('favicon.svg'))
             ->viteTheme('resources/css/filament/coachs/theme.css')
             ->discoverResources(in: app_path('Filament/Coachs/Resources'), for: 'App\Filament\Coachs\Resources')
             ->discoverPages(in: app_path('Filament/Coachs/Pages'), for: 'App\Filament\Coachs\Pages')

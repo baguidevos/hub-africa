@@ -141,7 +141,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
                             Fieldset::make('Informations supplémentaires')
                                 ->components(RegistrationForm::getFormSchema())->columns(2),
-                        ])->columns(2)->icon(Heroicon::UserCircle),
+                        ])->columns(1)->icon(Heroicon::UserCircle),
                     Wizard\Step::make('List des Sae à choisir')
                         ->skipRenderAfterStateUpdated()
                         ->description('Selectionner votre SAE')

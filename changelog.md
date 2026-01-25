@@ -1,4 +1,23 @@
-# Changelog - 24 Janvier 2026
+# Changelog - 25 Janvier 2026
+
+## [En cours] - 2026-01-25
+
+### Ajouté
+
+- **Identité Visuelle :**
+  - Ajout des fichiers favicon (`favicon.ico`, `favicon.svg`).
+  - Configuration du favicon sur tous les panels Filament (**Admin**, **Coachs**, **Entrepreneur**, **Partenaire**).
+
+### Modifié
+
+- **Amélioration UX - Inscription SAE :**
+  - Mise à jour du formulaire d'inscription SAE (`RegistrationForm.php`) avec un message d'aide dynamique pour les structures non répertoriées.
+  - Ajustement de la disposition du formulaire d'inscription coach (`CoachRegister.php`) pour une meilleure lisibilité (passage à une colonne pour les infos personnelles).
+
+- **Configuration :**
+  - Initialisation du fichier de configuration Filament (`config/filament.php`).
+
+
 
 Résumé des améliorations et corrections apportées aujourd'hui sur le projet **IYBA-SEED**.
 

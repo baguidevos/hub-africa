@@ -49,6 +49,7 @@ class SaesPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
             ->brandLogo(fn() => view('filament.sae.logo_view_sae'))
+            ->favicon(fn() => asset('favicon.svg'))
             ->sidebarCollapsibleOnDesktop()
             ->sidebarFullyCollapsibleOnDesktop()
             ->navigationGroups([

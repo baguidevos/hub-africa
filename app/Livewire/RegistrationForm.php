@@ -198,7 +198,7 @@ Js
                             Grid::make(3)
                                 ->components(self::getSaeSchema()),
                         ])->icon(Heroicon::OutlinedBuildingOffice2)
-                        ->hiddenJs(fn(Get $get) => $get('belongsToSae')),
+                        ->hidden(fn(Get $get) => $get('belongsToSae')),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
                                                 <x-filament::button
                                                     type='submit'

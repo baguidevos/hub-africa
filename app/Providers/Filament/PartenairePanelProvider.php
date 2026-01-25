@@ -40,6 +40,7 @@ class PartenairePanelProvider extends PanelProvider
                 'Compte'
             ])
             ->login()
+            ->favicon(fn() => asset('favicon.svg'))
             ->databaseNotificationsPolling(null)
             ->registration(PartenaireRegister::class)
             ->discoverResources(in: app_path('Filament/Partenaire/Resources'), for: 'App\Filament\Partenaire\Resources')

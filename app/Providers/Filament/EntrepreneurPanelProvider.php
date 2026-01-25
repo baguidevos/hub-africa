@@ -59,6 +59,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
+            ->favicon(fn() => asset('favicon.svg'))
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />')
