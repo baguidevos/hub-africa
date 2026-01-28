@@ -1,3 +1,18 @@
+# Changelog - 28 Janvier 2026
+
+## [En cours] - 2026-01-28
+
+### Ajouté
+- **Gestion des ODD (Objectifs de Développement Durable) :**
+  - Ajout du cast `array` sur le champ `odd` dans le modèle `Projet` pour supporter le stockage JSON des sélections multiples.
+  - Mise à jour des vues `projet_table_vue.blade.php` et `projet_card.blade.php` pour afficher les ODD sous forme de badges dans une boucle.
+
+### Modifié
+- **Inscription Entrepreneur :**
+  - Suppression de l'option `navigate: true` lors de la redirection après inscription dans `EntrepreneurRegister.php` pour assurer une redirection classique stable.
+
+---
+
 # Changelog - 25 Janvier 2026
 
 ## [En cours] - 2026-01-25

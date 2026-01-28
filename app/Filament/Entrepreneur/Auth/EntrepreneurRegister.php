@@ -143,7 +143,7 @@ BLADE
 
             Filament::auth()->loginUsingId($user->id);
 
-            return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard', navigate: true);
+            return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard');
 
         } catch (\Exception $e) {
             Notification::make('erreur_inscription')

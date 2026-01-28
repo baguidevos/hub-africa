@@ -1,3 +1,4 @@
+-- Active: 1767775211199@@127.0.0.1@3306
 <!-- Card Projet Partenaire -->
 {{-- <div class="max-w-md w-full rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
     <div class="relative">
@@ -67,7 +68,7 @@
                 <x-filament::icon icon="heroicon-m-briefcase" class="w-4 h-4 text-gray-500" />
                 <span>
                     {{ $getRecord()->nom_du_projet }}
-                </span>
+                </span>f
             </h3>
             <p class="text-sm text-blue-600 dark:text-amber-500 flex items-center gap-2">
                 <x-filament::icon icon="heroicon-m-user" class="w-4 h-4 text-gray-500" />
@@ -123,9 +124,12 @@
 
         <!-- Avatars -->
         <div class="flex -space-x-2">
-           <x-filament::badge color="primary" icon="heroicon-m-hashtag">
-                ODD : {{ $getRecord()->odd }}
-            </x-filament::badge>
+            ODD : 
+            @foreach ($getRecord()?->odd ?? [] as $odd)
+                <x-filament::badge color="primary" icon="heroicon-m-hashtag">
+                    {{ $odd }}
+                </x-filament::badge>
+            @endforeach
         </div>
     </div>
 </div>

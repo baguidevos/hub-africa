@@ -23,6 +23,7 @@ class Projet extends Model
         'niveau_accompagnement' => NiveauAccompagnementEnum::class,
         'montant_levee_fonds' => 'decimal:2',
         'montant_investi' => 'decimal:2',
+        'odd' => 'array',
     ];
 
     public function entrepreneur(): BelongsTo
@@ -48,7 +49,8 @@ class Projet extends Model
 
     public function programmeAccompagnements(): BelongsToMany
     {
-        return $this->belongsToMany(ProgrammeAccompagnement::class,
+        return $this->belongsToMany(
+            ProgrammeAccompagnement::class,
             'projet_programme',
             'projet_id',
             'programme_accompagnement_id'
@@ -68,7 +70,7 @@ class Projet extends Model
      */
     public function getMontantLeveFormateAttribute(): string
     {
-        return number_format($this->montant_levee_fonds, 0, ',', ' ').' €';
+        return number_format($this->montant_levee_fonds, 0, ',', ' ') . ' €';
     }
 
     /**
@@ -76,7 +78,7 @@ class Projet extends Model
      */
     public function getMontantInvestiFormateAttribute(): string
     {
-        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ').' €' : 'N/A';
+        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ') . ' €' : 'N/A';
     }
 
     /**
@@ -97,15 +99,15 @@ class Projet extends Model
 
     public function getLogoUrlAttribute(): ?string
     {
-        return $this->attributes['logo'] ? asset('storage/'.$this->attributes['logo']) : null;
+        return $this->attributes['logo'] ? asset('storage/' . $this->attributes['logo']) : null;
     }
 
     public function getAfficheUrlAttribute(): ?string
     {
-        return $this->attributes['affiche'] ? asset('storage/'.$this->attributes['affiche']) : null;
+        return $this->attributes['affiche'] ? asset('storage/' . $this->attributes['affiche']) : null;
     }
 
-        /**
+    /**
      * Récupérer le coach principal du projet
      */
     public function coach()
