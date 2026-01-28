@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\CustomLogin;
 use App\Filament\Coachs\Auth\CoachRegister;
 use App\Filament\Coachs\Pages\CoachDashboard;
 use Filament\Http\Middleware\Authenticate;
@@ -37,7 +38,7 @@ class CoachsPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->spa(hasPrefetching: true)
-            ->login()
+            ->login(CustomLogin::class)
             ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
             ->databaseNotifications()

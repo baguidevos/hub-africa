@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+use App\Filament\Auth\CustomLogin;
 use App\Http\Middleware\EnsureFormCompleted;
 
 class EntrepreneurPanelProvider extends PanelProvider
@@ -55,7 +56,7 @@ class EntrepreneurPanelProvider extends PanelProvider
                 'primary' => Color::Purple,
             ])
             ->authGuard('entrepreneur')
-            ->login()
+            ->login(CustomLogin::class)
             ->registration(EntrepreneurRegister::class)
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)

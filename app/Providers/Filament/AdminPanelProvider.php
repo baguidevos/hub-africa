@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Admin\Auth\AdminRegistrationForm;
+use App\Filament\Auth\CustomLogin;
 use App\Http\Middleware\RedirectToPanelMiddleware;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -33,7 +34,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::generatePalette('#8E0063'),
                 'info' => Color::generatePalette('#024A43'),
             ])
-            ->login()
+            ->login(CustomLogin::class)
             ->registration(AdminRegistrationForm::class)
             ->authGuard('admin')
             //            ->registration()

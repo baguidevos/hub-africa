@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\CustomLogin;
 use App\Filament\Sae\Pages\DashBoardSae;
 use App\Http\Middleware\RedirectToPanelMiddleware;
 use App\Livewire\RegistrationForm;
@@ -31,7 +32,7 @@ class SaesPanelProvider extends PanelProvider
             ->default()
             ->id('saes')
             ->path('saes')
-            ->login()
+            ->login(CustomLogin::class)
             ->registration(RegistrationForm::class)
             //            ->profile(isSimple: false)
             ->renderHook(

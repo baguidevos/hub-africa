@@ -47,25 +47,26 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
-                        ->getStateUsing(function ($record): string {
-                            $fileExtension = pathinfo(storage_path('app/private/'.$record->chemin_livrable), PATHINFO_EXTENSION);
+                        ->getStateUsing(
+                            function ($record): string {
+                                $fileExtension = pathinfo(storage_path('app/private/' . $record->chemin_livrable), PATHINFO_EXTENSION);
 
-                            if ($fileExtension == 'docx') {
-                                return asset('images/icon/doc.png');
-                            }
-                            if ($fileExtension == 'pdf') {
-                                return asset('images/icon/pdf1.png');
-                            }
-                            if ($fileExtension == 'xls') {
-                                return asset('images/icon/xls.png');
-                            }
+                                if ($fileExtension == 'docx') {
+                                    return asset('images/icon/doc.png');
+                                }
+                                if ($fileExtension == 'pdf') {
+                                    return asset('images/icon/pdf1.png');
+                                }
+                                if ($fileExtension == 'xls') {
+                                    return asset('images/icon/xls.png');
+                                }
 
-                            return asset('images/icon/default.png');
-                        }
+                                return asset('images/icon/default.png');
+                            }
                         )->alignCenter()->imageSize(100),
                     TextColumn::make('titre_livrable')
                         ->weight(FontWeight::ExtraBold)
@@ -91,15 +92,19 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                 //
                 Action::make('telecharger_livrable')
                     ->label('Télécharger')
+                    ->hiddenLabel()
                     ->link()
+                    ->button()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->url(fn ($record) => Storage::download($record->chemin_livrable)),
+                    ->url(fn($record) => Storage::disk('public')->download($record->chemin_livrable)),
                 //                Action::make('telecharger_livrable')
                 //                    ->label('Voir')
                 //                    ->link()
                 //                    ->url(fn($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
                 DeleteAction::make()
+                    ->hiddenLabel()
+                    ->button()
                     ->action(function (LivrableProjet $record) {
                         Storage::disk('local')->delete($record->chemin_livrable);
 

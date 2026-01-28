@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\CustomLogin;
 use App\Filament\Partenaire\Auth\PartenaireRegister;
 use App\Filament\Partenaire\Widgets\PartenaireStatsOverview;
 use Filament\Http\Middleware\Authenticate;
@@ -39,7 +40,7 @@ class PartenairePanelProvider extends PanelProvider
                 'Ressources',
                 'Compte'
             ])
-            ->login()
+            ->login(CustomLogin::class)
             ->favicon(fn() => asset('favicon.svg'))
             ->databaseNotificationsPolling(null)
             ->registration(PartenaireRegister::class)
