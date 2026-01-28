@@ -11,12 +11,13 @@ class UserCreateAction
 
     public static function createUser(array $data, int $sae_id, TypeUserEnum $enum): User
     {
+
         return User::create([
             'name' => $data['name'],
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], //Il reste les conditions d'utilisation
-            'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
+            'telephone' => '(' . $data['indicatif']->value . ')' . $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'] === 'Autre' ? ($data['autre_profession'] ?? 'Autre') : $data['profession'],
             'nationalite' => $data['nationalite'],

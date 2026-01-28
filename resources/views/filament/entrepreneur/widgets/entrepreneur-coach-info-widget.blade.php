@@ -37,7 +37,7 @@
                     <div class="pt-3 border-t border-gray-200 dark:border-gray-700">
                         <div class="flex items-center justify-between">
                             <span class="text-sm text-gray-600 dark:text-gray-400">
-                                Projets accompagnés
+                                Projets accompagnés par le coach
                             </span>
                             <span class="text-xl font-bold text-primary-600">
                                 {{ $nbProjets }}

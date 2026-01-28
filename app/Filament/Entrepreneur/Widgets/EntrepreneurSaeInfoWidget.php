@@ -8,10 +8,11 @@ class EntrepreneurSaeInfoWidget extends Widget
 {
     protected string $view = 'filament.entrepreneur.widgets.entrepreneur-sae-info-widget';
 
-    protected int|string|array $columnSpan = [
-        'md' => 6,
-        'xl' => 6,
-    ];
+    // protected int|string|array $columnSpan = [
+    //     'md' => 6,
+    //     'xl' => 6,
+    //     'lg' => 2,
+    // ];
 
     public static function canView(): bool
     {

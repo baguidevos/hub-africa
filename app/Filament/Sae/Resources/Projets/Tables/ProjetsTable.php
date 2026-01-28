@@ -55,7 +55,7 @@ class ProjetsTable
             ->emptyStateActions([
                 Action::make('acceptation')
                     ->label('Voir les demandes')
-                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
+                    ->url(fn() => DemandeAccompagnementResource::getUrl()),
             ])
             ->emptyStateDescription('Veuillez accepter un projet pour le voir apparaître ici !')
             ->recordActionsAlignment('center')
@@ -73,7 +73,7 @@ class ProjetsTable
                             //                        ->options(User::whereTypeUserId(TypeUser::whereLibelle(TypeUserEnum::Coach)->first()->id)->pluck('name', 'id'))
                             //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
                         ])
-                        ->disabled(fn (Projet $record) => $record->users()->exists())
+                        ->disabled(fn(Projet $record) => $record->users()->exists())
                         ->attachAnother(false)
                         // ->disabled(fn($record)=> )
                         ->modalHeading("Attribution d'un coach au projet")
@@ -95,6 +95,23 @@ class ProjetsTable
                         ->color('info')
                         ->size('lg')
                         ->modalSubmitActionLabel('Attribuer'),
+                    Action::make('detach_coach')
+                        ->label('Désassigner le coach')
+                        ->icon(Heroicon::UserMinus)
+                        ->color('danger')
+                        ->requiresConfirmation()
+                        ->modalHeading('Retirer le coach du projet ?')
+                        ->modalDescription('Êtes-vous sûr de vouloir retirer le coach assigné à ce projet ?')
+                        ->modalSubmitActionLabel('Retirer')
+                        ->visible(fn(Projet $record) => $record->users()->exists())
+                        ->action(function (Projet $record) {
+                            $record->users()->detach();
+
+                            Notification::make()
+                                ->title('Coach retiré avec succès')
+                                ->success()
+                                ->send();
+                        }),
                     Action::make('jointure')
                         ->icon(Heroicon::Link)
                         ->label('Joindre un livrable')
@@ -116,9 +133,9 @@ class ProjetsTable
                                             ->reactive()
                                             ->options(TypeLivrableEntrepreneur::pluck('libelle', 'id'))
                                             ->belowContent(
-                                                fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
+                                                fn($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
                                             )
-                                            ->required(fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
+                                            ->required(fn($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
                                         TextInput::make('lien_drive')
                                             ->nullable(),
                                     ]),
@@ -137,7 +154,7 @@ class ProjetsTable
                                             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
                                                 $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                                return str($nom_sae)->slug().'/'.'Livrable_projet/'.$record->entrepreneur->nom.'_'.$record->entrepreneur->prenom;
+                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . $record->entrepreneur->nom . '_' . $record->entrepreneur->prenom;
                                             }
                                         }
                                     )
@@ -156,7 +173,7 @@ class ProjetsTable
                                 //     'type_livrable_entrepreneur_id' => $data['chemin_livrable'],
                                 //     'titre_livrable' => end($dernier_element)
                                 // ]);
-
+                
                                 /**
                                  * @var Projet
                                  */
@@ -168,7 +185,7 @@ class ProjetsTable
                                     'text_du_lien' => end($dernier_element),
                                 ]);
                                 // dd($data, $record, );
-
+                
                                 NotificationHelper::displayNotification(
                                     'Soumission livrable',
                                     'Le livrable a été soumis avec succès',
@@ -177,7 +194,7 @@ class ProjetsTable
                                 )->iconSize(IconSize::TwoExtraLarge);
                             }
 
-                            if (! isset($data['chemin_livrable'])) {
+                            if (!isset($data['chemin_livrable'])) {
 
                                 // le content du modal lors de l'erreur (bug)
                                 $action->modalContent(Html::make('Erreur'));

@@ -96,10 +96,12 @@
                     </div>
                     <div>
                         <h4 class="font-medium text-gray-400  dark:text-gray-600 mb-2">ODD</h4>
-                        <span
-                            class="inline-flex items-center px-2 py-1 rounded text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                            {{ $projet->odd }}
-                        </span>
+                        @foreach ($projet->odd as $odd)
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                {{ $odd }}
+                            </span>
+                        @endforeach
                     </div>
                 </div>
             </div>

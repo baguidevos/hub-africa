@@ -9,10 +9,11 @@ class EntrepreneurCoachInfoWidget extends Widget
 {
     protected string $view = 'filament.entrepreneur.widgets.entrepreneur-coach-info-widget';
 
-     protected int | string | array $columnSpan = [
-        'md' => 6,
-        'xl' => 6,
-    ];
+    //  protected int | string | array $columnSpan = [
+    //     'md' => 6,
+    //     'xl' => 6,
+    //     'lg' => 2,
+    // ];
 
     public static function canView(): bool
     {
@@ -42,7 +43,7 @@ class EntrepreneurCoachInfoWidget extends Widget
             'coach' => $coach,
             'nomComplet' => trim($coach->name . ' ' . $coach->prenom),
             'email' => $coach->email,
-            'telephone' => $coach->indicatif . ' ' . $coach->telephone,
+            'telephone' => $coach->telephone,
             'nbProjets' => $nbProjetsCoach,
         ];
     }

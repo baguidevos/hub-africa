@@ -5,9 +5,15 @@
 ### Ajouté
 - **Gestion des ODD (Objectifs de Développement Durable) :**
   - Ajout du cast `array` sur le champ `odd` dans le modèle `Projet` pour supporter le stockage JSON des sélections multiples.
-  - Mise à jour des vues `projet_table_vue.blade.php` et `projet_card.blade.php` pour afficher les ODD sous forme de badges dans une boucle.
+  - Mise à jour des vues `projet_table_vue.blade.php`, `projet_card.blade.php` et `vue-projet-entrepreneur.blade.php` pour afficher les ODD sous forme de badges dans une boucle.
+- **Panel SAE :**
+  - Ajout d'une action "Désassigner le coach" dans la table des projets (`ProjetsTable`).
 
 ### Modifié
+- **Panel Entrepreneur :**
+  - Optimisation des widgets d'information Coach et SAE : ajustement du `columnSpan` et correction de l'affichage du téléphone (sans indicatif séparé) ainsi que du libellé "Projets accompagnés par le coach".
+- **Core / Actions :**
+  - Correction de la création d'utilisateur (`UserCreateAction`) pour inclure correctement l'indicatif téléphonique lors de la concaténation.
 - **Inscription Entrepreneur :**
   - Suppression de l'option `navigate: true` lors de la redirection après inscription dans `EntrepreneurRegister.php` pour assurer une redirection classique stable.
 
