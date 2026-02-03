@@ -41,6 +41,8 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 
     protected static string $resource = ProjetResource::class;
 
+    protected static ?string $navigationLabel = 'Livrables';
+
     protected static string|UnitEnum|null $navigationGroup = 'Projet';
 
     public Projet $projet;
@@ -65,7 +67,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')->state(asset('images/icon/word.jpeg'))->alignCenter()->imageSize(100),
@@ -100,7 +102,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
                     ->link()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->url(fn ($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
+                    ->url(fn($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
                 //                Action::make('telecharger_livrable')
                 //                    ->label('Voir')
                 //                    ->link()
