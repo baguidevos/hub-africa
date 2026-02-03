@@ -20,6 +20,7 @@ use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -478,19 +479,19 @@ Js
             Grid::make(2)
                 ->columnSpanFull()
                 ->components([
-                    RichEditor::make('vision')
+                    MarkdownEditor::make('vision')
                         ->required()
                         ->validationMessages(['required' => 'La vision est obligatoire']),
-                    RichEditor::make('mission')
+                    MarkdownEditor::make('mission')
                         ->required()
                         ->validationMessages(['required' => 'La mission est obligatoire']),
-                    RichEditor::make('objectifs')
+                    MarkdownEditor::make('objectifs')
                         ->required()
                         ->validationMessages(['required' => 'Les objectifs sont obligatoires']),
-                    RichEditor::make('services')
+                    MarkdownEditor::make('services')
                         ->required()
                         ->validationMessages(['required' => 'Les services sont obligatoires']),
-                    RichEditor::make('description')
+                    MarkdownEditor::make('description')
                         ->required()
                         ->validationMessages(['required' => 'La description est obligatoire']),
                 ]),

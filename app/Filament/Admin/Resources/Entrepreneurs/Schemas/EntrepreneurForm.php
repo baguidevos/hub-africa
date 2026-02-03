@@ -96,6 +96,7 @@ class EntrepreneurForm
                             fn() => Sae::query()->pluck('nom_sae', 'id')
                         )
                         ->required()
+                        ->validationMessages(['required' => 'La SAE est obligatoire'])
                         ->searchable()
 
 
