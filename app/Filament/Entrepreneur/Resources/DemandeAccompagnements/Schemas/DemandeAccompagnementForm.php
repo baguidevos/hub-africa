@@ -136,15 +136,15 @@ class DemandeAccompagnementForm
                     ->columnSpanFull()
                     ->required()
                     ->maxLength(2000)
-                    ->toolbarButtons([
-                        'bold',
-                        'italic',
-                        'underline',
-                        'bulletList',
-                        'orderedList',
-                        'undo',
-                        'redo',
-                    ])
+                    // ->toolbarButtons([
+                    //     'bold',
+                    //     'italic',
+                    //     'underline',
+                    //     'bulletList',
+                    //     'orderedList',
+                    //     'undo',
+                    //     'redo',
+                    // ])
                     ->placeholder('Décrivez votre projet, vos besoins et pourquoi vous souhaitez intégrer ce programme d\'accompagnement...'),
             ]);
     }
