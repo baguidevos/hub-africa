@@ -94,7 +94,6 @@ jobs:
             **/.env.local
             **/.gitignore
             **/package-lock.json
-            **/composer.lock
             **/.DS_Store
             **/README.md
             **/.github/**

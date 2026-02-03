@@ -7,6 +7,7 @@ use App\Enums\ODDEnum;
 use App\Models\Sae;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -47,13 +48,22 @@ class ProjetForm
     private static function getRichEditorComponent(string $fieldName)
     {
 
-        return RichEditor::make($fieldName)
-            ->toolbarButtons([
-                ['bold', 'italic', 'underline'],
-                ['h2', 'h3', 'alignStart', 'alignCenter', 'alignEnd'],
-                ['bulletList', 'orderedList'],
-                ['undo', 'redo'],
-            ]);
+        return MarkdownEditor::make($fieldName)
+            // ->toolbarButtons([
+            //     'bold',
+            //     'italic',
+            //     'underline',
+            //     'h2',
+            //     'h3',
+            //     'alignStart',
+            //     'alignCenter',
+            //     'alignEnd',
+            //     'bulletList',
+            //     'orderedList',
+            //     'undo',
+            //     'redo',
+            // ])
+            ;
     }
 
     public static function getAfficheAndLogoFormDependOnPage($components): array
