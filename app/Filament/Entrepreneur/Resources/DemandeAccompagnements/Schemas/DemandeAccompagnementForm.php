@@ -55,6 +55,7 @@ use App\Models\Entrepreneur;
 use App\Models\Sae;
 use Closure;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Utilities\Get;
@@ -130,7 +131,7 @@ class DemandeAccompagnementForm
                     ->disabled(fn (Get $get): bool => ! $get('sae_id'))  // CHANGÉ : sae_id au lieu de sae
                     ->live(),
 
-                RichEditor::make('commentaire')
+                MarkdownEditor::make('commentaire')
                     ->label('Votre message au SAE')
                     ->columnSpanFull()
                     ->required()
