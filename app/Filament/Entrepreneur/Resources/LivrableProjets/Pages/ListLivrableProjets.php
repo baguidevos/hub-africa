@@ -10,7 +10,7 @@ class ListLivrableProjets extends ListRecords
 {
     protected static string $resource = LivrableProjetResource::class;
 
-    protected ?string $heading = "Data group";
+    protected ?string $heading = "Livrables du projet";
 
     protected static ?string $breadcrumb = 'Liste des fichiers du projet';
 
