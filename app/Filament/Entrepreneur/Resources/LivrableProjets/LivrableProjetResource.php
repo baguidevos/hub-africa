@@ -39,7 +39,9 @@ class LivrableProjetResource extends Resource
     protected static string | UnitEnum | null $navigationGroup = 'Projet';
 
 
-    protected static ?string $navigationLabel = "DataGroup";
+    protected static ?string $navigationLabel = "Livrables";
+
+     protected ?string $heading = "Livrables du projet";
 
     protected static ?string $recordTitleAttribute = 'titre_livrable';
 
