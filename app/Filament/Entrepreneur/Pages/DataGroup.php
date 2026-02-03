@@ -43,6 +43,8 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 
     protected static ?string $navigationLabel = 'Livrables';
 
+    protected ?string $heading = "Livrables du projet";
+
     protected static string|UnitEnum|null $navigationGroup = 'Projet';
 
     public Projet $projet;
