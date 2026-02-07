@@ -37,13 +37,12 @@ jobs:
             **/tests/**
             **/.github/**
 
-      # 3. Installer PHP si composer.json modifié
-      # - name: Setup PHP
-      #   if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
-      #   uses: shivammathur/setup-php@v2
-      #   with:
-      #     php-version: "8.2"
-      #     extensions: mbstring, pdo, pdo_mysql, bcmath
+      # 3. Installer PHP pour Composer
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, pdo, pdo_mysql, bcmath
 
       # 4. Installer Node.js si package.json modifié
       # - name: Setup Node.js

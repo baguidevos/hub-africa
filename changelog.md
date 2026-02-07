@@ -26,6 +26,8 @@
   - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
   - Mise a jour de la version php de 8.3 a 8.4 en ligne
   - Run composer update en prod
+- **CI/CD (Déploiement) :**
+  - Correction du workflow `deploy.yml` : réactivation de l'étape "Setup PHP" et configuration explicite de la version PHP à **8.4** pour alignement avec les dépendances du projet.
 
 ---
 
