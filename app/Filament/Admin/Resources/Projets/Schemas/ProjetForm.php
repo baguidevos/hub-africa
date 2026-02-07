@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Projets\Schemas;
 
+use App\Enums\DomaineProjetEnum;
 use App\Enums\NiveauAccompagnementEnum;
 use App\Enums\ODDEnum;
 use App\Models\Sae;
@@ -63,7 +64,8 @@ class ProjetForm
             //     'undo',
             //     'redo',
             // ])
-            ;
+            ->required()
+            ->validationMessages(['required' => "Ce champ $fieldName est obligatoire"]);
     }
 
     public static function getAfficheAndLogoFormDependOnPage($components): array
@@ -91,7 +93,7 @@ class ProjetForm
                         $entrepreneur = $record->entrepreneur?->load('sae');
                         $sae_nom = Str::slug($entrepreneur->sae?->nom_sae);
 
-                        return $sae_nom.'/'.'Livrable_projet/'.$entrepreneur->nom_complet;
+                        return $sae_nom . '/' . 'Livrable_projet/' . $entrepreneur->nom_complet;
                     }
                 })
                 ->deleteUploadedFileUsing(function ($file) {
@@ -113,7 +115,7 @@ class ProjetForm
                         $entrepreneur = $record->entrepreneur?->load('sae');
                         $sae_nom = Str::slug($entrepreneur->sae?->nom_sae);
 
-                        return $sae_nom.'/'.'Livrable_projet/'.$entrepreneur->nom_complet;
+                        return $sae_nom . '/' . 'Livrable_projet/' . $entrepreneur->nom_complet;
                     }
                 })
                 ->columns(1),
@@ -168,7 +170,9 @@ class ProjetForm
             ->components(
                 [
                     TextInput::make('nom_du_projet')
+                        ->label('Nom du projet')
                         ->required()
+                        ->validationMessages(['required' => 'Le nom du projet est obligatoire'])
                         ->columnSpanFull(),
                     // TODO: je dois générer after le m et des dossiers du fichier en me basant sur le dernier projet existant
                     ...$files,
@@ -196,16 +200,27 @@ class ProjetForm
                             //     }
                             //     return $state;
                             // }),
-                            TextInput::make('domaine_projet'),
+                            Select::make('domaine_projet')
+                                ->label('Domaine du projet')
+                                ->options(DomaineProjetEnum::class)
+                                ->searchable()
+                                ->native(false)
+                                ->required()
+                                ->validationMessages(['required' => 'Le domaine du projet est obligatoire']),
                             Select::make('odd')
                                 ->native(false)
                                 ->searchable()
                                 ->multiple()
-                                ->options(ODDEnum::class),
+                                ->options(ODDEnum::class)
+                                ->required()
+                                ->validationMessages(['required' => 'Veuillez sélectionner au moins un ODD']),
                             Select::make('etape_actuelle')
                                 ->native(false)
                                 ->searchable()
-                                ->options(NiveauAccompagnementEnum::class),
+                                ->options(NiveauAccompagnementEnum::class)
+                                ->default(NiveauAccompagnementEnum::Incubation)
+                                ->required()
+                                ->validationMessages(['required' => 'L\'étape actuelle est obligatoire']),
                         ])->columnSpanFull(),
                     self::getRichEditorComponent('problematique'),
                     self::getRichEditorComponent('presentation_produit_service'),

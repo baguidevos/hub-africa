@@ -1,3 +1,26 @@
+# Changelog - 07 Février 2026
+
+## [En cours] - 2026-02-07
+
+### Ajouté
+- **Gestion des Domaines et Statuts (Enums) :**
+  - Création de `DomaineEtudeEnum`, `DomaineProjetEnum` et `StatutProfessionnelEnum` pour standardiser les sélections dans les formulaires.
+- **Validation des Formulaires :**
+  - Ajout de messages de validation complets en français pour tous les champs obligatoires dans les formulaires Entrepreneur et Projet.
+
+### Modifié
+- **Formulaire Entrepreneur :**
+  - Le champ "Niveau d'étude" est désormais un menu déroulant avec une option "Autre" permettant de saisir une valeur personnalisée.
+  - Utilisation des nouveaux Enums pour les champs "Domaine d'étude" et "Statut professionnel".
+- **Formulaire Projet :**
+  - Utilisation de `DomaineProjetEnum` pour le champ "Domaine du projet".
+  - Ajout d'une valeur par défaut ("Incubation") pour l'étape actuelle du projet.
+- **Inscription Entrepreneur :**
+  - Amélioration du nommage des dossiers de livrables (utilisation de `Str::slug`).
+  - Correction de la redirection après inscription.
+
+---
+
 # Changelog - 28 Janvier 2026
 
 ## [En cours] - 2026-01-28

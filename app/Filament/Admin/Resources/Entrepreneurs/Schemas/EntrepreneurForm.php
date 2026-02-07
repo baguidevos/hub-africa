@@ -2,11 +2,13 @@
 
 namespace App\Filament\Admin\Resources\Entrepreneurs\Schemas;
 
+use App\Enums\DomaineEtudeEnum;
 use App\Enums\GenreEnum;
 use App\Enums\IndicatifEnum;
 use App\Enums\NationaliteEnum;
 use App\Enums\PaysEnum;
 use App\Enums\ProfessionEnum;
+use App\Enums\StatutProfessionnelEnum;
 use App\Helper\CompoenentHelper;
 use App\Models\Sae;
 use Filament\Forms\Components\Select;
@@ -112,7 +114,8 @@ class EntrepreneurForm
                 ->components([
                     Select::make('genre')
                         ->options(GenreEnum::class)
-                        ->required(),
+                        ->required()
+                        ->validationMessages(['required' => 'Le genre est obligatoire']),
                     FusedGroup::make([
                         Select::make('indicatif')
                             ->options(IndicatifEnum::class)
@@ -165,9 +168,70 @@ Js
                 ->components([
                     Grid::make(3)
                         ->components([
-                            TextInput::make('niveau_etude'),
-                            TextInput::make('statut_professionnel'),
-                            TextInput::make('domaine_etude'),
+                            Select::make('niveau_etude')
+                                ->options([
+                                    'Primaire' => 'Primaire',
+                                    'Secondaire' => 'Secondaire',
+                                    'Baccalauréat' => 'Baccalauréat',
+                                    'BAC+2' => 'BAC+2',
+                                    'BAC+3' => 'BAC+3',
+                                    'BAC+5' => 'BAC+5',
+                                    'Doctorat' => 'Doctorat',
+                                    'Autre' => 'Autre',
+                                ])
+                                ->live()
+                                ->afterStateHydrated(function (Select $component, $state) {
+                                    $options = [
+                                        'Primaire',
+                                        'Secondaire',
+                                        'Baccalauréat',
+                                        'BAC+2',
+                                        'BAC+3',
+                                        'BAC+5',
+                                        'Doctorat',
+                                        'Autre',
+                                    ];
+                                    if ($state && !in_array($state, $options)) {
+                                        $component->state('Autre');
+                                    }
+                                })
+                                ->required()
+                                ->validationMessages(['required' => 'Le niveau d\'étude est obligatoire'])
+                                ->dehydrateStateUsing(fn($state, Get $get) => $state === 'Autre' ? $get('autre_niveau_etude') : $state),
+                            TextInput::make('autre_niveau_etude')
+                                ->label("Précisez votre niveau d'étude")
+                                ->visible(fn(Get $get) => $get('niveau_etude') === 'Autre')
+                                ->required(fn(Get $get) => $get('niveau_etude') === 'Autre')
+                                ->validationMessages(['required' => 'Veuillez préciser votre niveau d\'étude'])
+                                ->dehydrated(false)
+                                ->afterStateHydrated(function (TextInput $component, $record) {
+                                    $options = [
+                                        'Primaire',
+                                        'Secondaire',
+                                        'Baccalauréat',
+                                        'BAC+2',
+                                        'BAC+3',
+                                        'BAC+5',
+                                        'Doctorat',
+                                        'Autre',
+                                    ];
+                                    if ($record && $record->niveau_etude && !in_array($record->niveau_etude, $options)) {
+                                        $component->state($record->niveau_etude);
+                                    }
+                                }),
+                            Select::make('statut_professionnel')
+                                ->options(StatutProfessionnelEnum::class)
+                                ->searchable()
+                                ->native(false)
+                                ->required()
+                                ->validationMessages(['required' => 'Le statut professionnel est obligatoire']),
+                            Select::make('domaine_etude')
+                                ->label('Domaine d\'étude')
+                                ->options(DomaineEtudeEnum::class)
+                                ->searchable()
+                                ->native(false)
+                                ->required()
+                                ->validationMessages(['required' => 'Le domaine d\'étude est obligatoire']),
                         ])->columnSpanFull(),
                     CompoenentHelper::getRichEditorComponent('passions'),
                     CompoenentHelper::getRichEditorComponent('realisations_personnelles'),

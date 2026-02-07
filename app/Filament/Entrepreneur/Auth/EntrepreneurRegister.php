@@ -14,6 +14,7 @@ use Filament\Actions\Contracts\HasActions;
 use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Utilities\Get;
@@ -141,7 +142,7 @@ BLADE
                 ->success()
                 ->send();
 
-            Filament::auth()->loginUsingId($user->id);
+            // Filament::auth()->loginUsingId($user->id);
 
             return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard');
 
@@ -201,7 +202,7 @@ BLADE
             'profession' => $data['profession'] === 'Autre' ? ($data['autre_profession'] ?? 'Autre') : $data['profession'],
             'nationalite' => $data['nationalite'],
             'adresse' => $data['adresse'],
-            'niveau_etude' => $data['niveau_etude'],
+            'niveau_etude' => $data['niveau_etude'] === 'Autre' ? ($data['autre_niveau_etude'] ?? 'Autre') : $data['niveau_etude'],
             'statut_professionnel' => $data['statut_professionnel'],
             'domaine_etude' => $data['domaine_etude'],
             'passions' => $data['passions'],
@@ -217,6 +218,7 @@ BLADE
      */
     private function createProject(array $data, Entrepreneur $entrepreneur): void
     {
+        // dd($data);
         $entrepreneur->projet()->create([
             'nom_du_projet' => $data['nom_du_projet'],
             'logo' => $data['logo'],
@@ -255,15 +257,19 @@ BLADE
 
                 ->directory(function (Get $get, $operation) {
 
-                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . $get('nom') . '_' . $get('prenom');
+                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
                 })
                 ->visibility('public')
+                ->required()
+                ->validationMessages(['required' => 'Le logo est obligatoire'])
                 ->columns(1),
             FileUpload::make('affiche')
                 ->preserveFilenames()
                 ->disk('public')
-                ->directory(fn(Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . $get('nom') . '_' . $get('prenom'))
+                ->directory(fn(Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom')))
                 ->visibility('public')
+                ->required()
+                ->validationMessages(['required' => 'L\'affiche est obligatoire'])
                 ->columns(1),
         ];
     }
