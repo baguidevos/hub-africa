@@ -258,7 +258,7 @@ Js
                     ->title('Enrégistrement effectué')
                     ->body('Votre compte a été créer avec succès')
                     ->success()
-                    ->sendToDatabase(Auth::user());
+                    ->sendToDatabase($user);
 
                 return $user;
             });
@@ -297,7 +297,7 @@ Js
                     ->title('Enrégistrement effectué')
                     ->body('Votre compte a été créer avec succès')
                     ->success()
-                    ->sendToDatabase(Auth::user());
+                    ->sendToDatabase($user);
 
                 return $user;
             });

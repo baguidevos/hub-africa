@@ -26,6 +26,7 @@
 - **Inscription SAE (RegistrationForm) :**
   - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
   - Désactivation complète de la connexion automatique après inscription (tous les cas de figure) pour assurer une redirection contrôlée.
+  - Correction de l'envoi des notifications en base de données : utilisation de l'instance `$user` locale au lieu de `Auth::user()` (car l'utilisateur n'est plus connecté automatiquement).
   - Mise a jour de la version php de 8.3 a 8.4 en ligne
   - Run composer update en prod
 - **CI/CD (Déploiement) :**
