@@ -12,6 +12,7 @@
 - **Formulaire Entrepreneur :**
   - Le champ "Niveau d'étude" est désormais un menu déroulant avec une option "Autre" permettant de saisir une valeur personnalisée.
   - Utilisation des nouveaux Enums pour les champs "Domaine d'étude" et "Statut professionnel".
+  - Désactivation de la validation obligatoire sur le champ "Précisez votre niveau d'étude" (autre_niveau_etude).
 - **Formulaire Projet :**
   - Utilisation de `DomaineProjetEnum` pour le champ "Domaine du projet".
   - Ajout d'une valeur par défaut ("Incubation") pour l'étape actuelle du projet.
@@ -24,7 +25,7 @@
   - Mise à jour des dépendances via `composer update` et publication des assets Filament.
 - **Inscription SAE (RegistrationForm) :**
   - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
-  - Désactivation de la connexion automatique après inscription pour éviter les redirections inattendues.
+  - Désactivation complète de la connexion automatique après inscription (tous les cas de figure) pour assurer une redirection contrôlée.
   - Mise a jour de la version php de 8.3 a 8.4 en ligne
   - Run composer update en prod
 - **CI/CD (Déploiement) :**

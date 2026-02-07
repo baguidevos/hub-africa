@@ -290,7 +290,7 @@ Js
 
                 event(new Registered($user));
 
-                Filament::auth()->loginUsingId($user->id);
+                // Filament::auth()->loginUsingId($user->id);
 
 
                 Notification::make('enregistrement')

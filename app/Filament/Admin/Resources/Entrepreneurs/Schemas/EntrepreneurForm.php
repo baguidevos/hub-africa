@@ -201,7 +201,7 @@ Js
                             TextInput::make('autre_niveau_etude')
                                 ->label("Précisez votre niveau d'étude")
                                 ->visible(fn(Get $get) => $get('niveau_etude') === 'Autre')
-                                ->required(fn(Get $get) => $get('niveau_etude') === 'Autre')
+                                // ->required(fn(Get $get) => $get('niveau_etude') === 'Autre')
                                 ->validationMessages(['required' => 'Veuillez préciser votre niveau d\'étude'])
                                 ->dehydrated(false)
                                 ->afterStateHydrated(function (TextInput $component, $record) {
