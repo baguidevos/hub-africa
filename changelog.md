@@ -18,6 +18,8 @@
 - **Inscription Entrepreneur :**
   - Amélioration du nommage des dossiers de livrables (utilisation de `Str::slug`).
   - Correction de la redirection après inscription.
+- **Identité Visuelle (Logo Views) :**
+  - Restriction de l'affichage des logos de SAE et informations utilisateur aux sessions authentifiées spécifiques de chaque panel (Admin, Entrepreneur, Coach, SAE) pour éviter les chevauchements de données.
 
 ---
 
