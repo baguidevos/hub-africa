@@ -345,7 +345,8 @@ Js
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], // Il reste les conditions d'utilisation
-            'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
+            'telephone' => $data['telephone'],
+            'indicatif' => $data['indicatif'],
             'genre' => $data['genre'],
             'profession' => $data['profession'] === 'Autre' ? $data['autre_profession'] : $data['profession'],
             'nationalite' => $data['nationalite'],

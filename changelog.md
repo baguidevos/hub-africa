@@ -20,6 +20,10 @@
   - Correction de la redirection après inscription.
 - **Identité Visuelle (Logo Views) :**
   - Restriction de l'affichage des logos de SAE et informations utilisateur aux sessions authentifiées spécifiques de chaque panel (Admin, Entrepreneur, Coach, SAE) pour éviter les chevauchements de données.
+- **Maintenance & Dépendances :**
+  - Mise à jour des dépendances via `composer update` et publication des assets Filament.
+- **Inscription SAE (RegistrationForm) :**
+  - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
 
 ---
 
