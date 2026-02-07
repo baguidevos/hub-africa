@@ -25,6 +25,7 @@
 - **Inscription SAE (RegistrationForm) :**
   - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
   - Mise a jour de la version php de 8.3 a 8.4 en ligne
+  - Run composer update en prod
 
 ---
 
