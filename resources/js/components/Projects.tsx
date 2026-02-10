@@ -190,7 +190,7 @@ export default function Projects() {
                                         {/* Image */}
                                         <div className="aspect-square mb-6 overflow-hidden rounded-2xl bg-gray-100">
                                             <img
-                                                src={`${baseUrl}/public/storage/${project.image}`}
+                                                src={`${baseUrl}/storage/${project.image}`}
                                                 alt={project.title}
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                             />
