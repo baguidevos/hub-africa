@@ -26,6 +26,7 @@ class SaesTable
                     ->label('Email address')
                     ->searchable(),
                 ImageColumn::make('logo')
+                ->state(fn($record) => $record->logoUrl)
                 ->disk('public'),
                 TextColumn::make('deleted_at')
                     ->dateTime()

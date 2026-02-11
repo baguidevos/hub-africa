@@ -1,3 +1,14 @@
+# Changelog - 11 Février 2026
+
+## [En cours] - 2026-02-11
+
+### Modifié
+- **Ressource SAE (Admin) :**
+  - **SaeInfolist** : Refonte complète de la vue détaillée avec une structure en sections (Identification, Logo, Vision/Mission, Services, Entrepreneurs, Statistiques, Infos Système). Ajout d'icônes Heroicons, de badges de couleur, et de calculs de statistiques dynamiques (projets actifs, financements levés, montants totaux).
+  - **SaesTable** : Activation du chargement différé (`deferLoading()`) pour optimiser les performances et affichage des logos en format circulaire.
+
+---
+
 # Changelog - 07 Février 2026
 
 ## [En cours] - 2026-02-07

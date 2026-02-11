@@ -50,6 +50,7 @@ class SaeInfolist
                         ->schema([
                             ImageEntry::make('logo')
                                 ->label('Logo du SAE')
+                                ->state(fn($record) => $record->logoUrl)
                                 ->circular()
                                 ->size(150)
                                 ->placeholder('Aucun logo'),
