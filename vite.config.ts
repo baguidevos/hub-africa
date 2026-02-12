@@ -9,6 +9,7 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css',
                 'resources/js/app.tsx',
+                'resources/js/sidebar.js',
                 'resources/css/filament/saes/theme.css',
                 'resources/css/filament/coachs/theme.css',
                 'resources/css/filament/entrepreneur/theme.css',

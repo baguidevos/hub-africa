@@ -61,7 +61,10 @@ class SaesPanelProvider extends PanelProvider
                 'Structure',
                 'Profile'
             ])
-            ->viteTheme('resources/css/filament/saes/theme.css')
+            ->viteTheme([
+                'resources/css/filament/saes/theme.css',
+                'resources/js/sidebar.js'
+            ])
             ->discoverResources(in: app_path('Filament/Sae/Resources'), for: 'App\Filament\Sae\Resources')
             ->discoverPages(in: app_path('Filament/Sae/Pages'), for: 'App\Filament\Sae\Pages')
             ->discoverClusters(app_path('Filament/Sae/Clusters'), for: 'App\Filament\Sae\Clusters')

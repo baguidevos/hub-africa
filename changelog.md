@@ -1,3 +1,22 @@
+# Changelog - 12 Février 2026
+
+## [En cours] - 2026-02-12
+
+### Ajouté
+- **Assets :**
+  - Nouveau script `resources/js/sidebar.js` pour gérer le défilement automatique vers l'élément actif de la barre latérale.
+
+### Modifié
+- **Panel SAE (`SaesPanelProvider`) :**
+  - Activation de la barre latérale rétractable sur ordinateur (`sidebarCollapsibleOnDesktop`, `sidebarFullyCollapsibleOnDesktop`).
+  - Intégration du script `sidebar.js` dans le thème Vite du panel.
+  - Ajustement dynamique de la largeur de la barre latérale pour les invités.
+  - Mise à jour de la palette de couleurs primaire avec un vert plus vif.
+- **Configuration Vite :**
+  - Ajout de `resources/js/sidebar.js` dans les points d'entrée de build de `vite.config.ts`.
+
+---
+
 # Changelog - 11 Février 2026
 
 ## [En cours] - 2026-02-11
