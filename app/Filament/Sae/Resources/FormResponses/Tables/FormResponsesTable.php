@@ -12,6 +12,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class FormResponsesTable
 {
@@ -47,8 +48,18 @@ class FormResponsesTable
             ])
             ->filters([
                 SelectFilter::make('form_id')
-                    ->relationship('form', 'title')
+                    ->relationship('form', 'title', fn(Builder $query) => $query->where('sae_id', auth()->user()->sae_id))
                     ->label('Filtrer par formulaire'),
+                SelectFilter::make('programme')
+                    ->label('Filtrer par programme')
+                    ->options(fn() => \App\Models\ProgrammeAccompagnement::where('sae_id', auth()->user()->sae_id)->pluck('nom_du_programme', 'id'))
+                    ->query(function (Builder $query, array $data) {
+                        if ($data['value']) {
+                            $query->whereHas('form.programmeAccompagnement', function (Builder $query) use ($data) {
+                                $query->where('id', $data['value']);
+                            });
+                        }
+                    }),
                 TernaryFilter::make('is_complete')
                     ->label('Statut de complétion'),
             ])
@@ -57,16 +68,16 @@ class FormResponsesTable
                     ->label('Formulaire')
                     ->icon('heroicon-o-document-text')
                     ->color('success')
-                    ->modalHeading(fn ($record) => "Réponses au formulaire de {$record->entrepreneur->nom}")
+                    ->modalHeading(fn($record) => "Réponses au formulaire de {$record->entrepreneur->nom}")
                     ->modalSubmitAction(false)
                     ->modalCancelAction(false)
                     ->slideOver()
                     ->modalWidth(Width::Full)
                     ->schema([
                         ViewEntry::make('form_response_preview')
-                            ->view('components.voir_formulaire_rempli', fn ($record) => compact('record')),
+                            ->view('components.voir_formulaire_rempli', fn($record) => compact('record')),
                     ])
-                   // ->visible(fn ($record): bool => $record->formResponse()->exists())
+                    // ->visible(fn ($record): bool => $record->formResponse()->exists())
                     ->button(),
                 // ViewAction::make(),
                 // EditAction::make(),

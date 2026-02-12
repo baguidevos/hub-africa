@@ -24,10 +24,10 @@ class DocumentsSaeResource extends Resource
     protected static ?string $model = DocumentsSae::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
-    protected static string | UnitEnum | null $navigationGroup = 'Documentation';
+    protected static string|UnitEnum|null $navigationGroup = 'Documentation';
     protected static ?string $navigationLabel = "Documents";
 
-       public static function canAccess(): bool
+    public static function canAccess(): bool
     {
         return !Auth::guest();
     }
@@ -54,21 +54,21 @@ class DocumentsSaeResource extends Resource
         ];
     }
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->where('sae_id', auth()->user()->sae_id)
+            ->withoutGlobalScopes([
+                SoftDeletingScope::class,
+            ]);
+    }
+
     public static function getPages(): array
     {
         return [
             'index' => ListDocumentsSaes::route('/'),
-//            'create' => CreateDocumentsSae::route('/create'),
             'view' => ViewDocumentsSae::route('/{record}'),
             'edit' => EditDocumentsSae::route('/{record}/edit'),
         ];
-    }
-
-    public static function getRecordRouteBindingEloquentQuery(): Builder
-    {
-        return parent::getRecordRouteBindingEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
     }
 }

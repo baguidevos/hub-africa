@@ -12,6 +12,11 @@
   - Intégration du script `sidebar.js` dans le thème Vite du panel.
   - Ajustement dynamique de la largeur de la barre latérale pour les invités.
   - Mise à jour de la palette de couleurs primaire avec un vert plus vif.
+  - **Filtrage des données :**
+    - Restriction des **Réponses aux formulaires**, des **Projets** et des **Documents** à la structure (SAE) de l'utilisateur connecté.
+    - Ajout de filtres par **Programme** dans les tables de réponses et de projets.
+    - Ajout de filtres par **Domaine**, **Étape** et **Levée de fonds** dans la table des projets.
+    - Ajout d'un filtre par **Type de document** dans la table des documents.
 - **Configuration Vite :**
   - Ajout de `resources/js/sidebar.js` dans les points d'entrée de build de `vite.config.ts`.
 

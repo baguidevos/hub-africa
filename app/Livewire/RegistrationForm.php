@@ -438,7 +438,7 @@ Js
                     ->required()
                     ->columns(1),
                 Select::make('type_sae_id')
-                    // ->relationship('typeSaes','libelle')
+                    ->relationship('typeSaes','libelle')
                     ->placeholder('Selection type de SAE')
                     ->label('Choisir le type de sae')
                     ->multiple()
@@ -454,8 +454,10 @@ Js
             ])->columns(2)
                 ->label('Nom et type Sae'),
             TextInput::make('nom_universite')
-                ->default('Aucune')
+                ->default('Structure Indépendante')
+                ->label('Nom de l\'université')
                 ->placeholder('Université d\'appartenance')
+                ->afterLabel('Si vous êtes une structure indépendante, veuillez saisir "Structure Indépendante"')
                 ->columns(1)
                 ->required()
                 ->validationMessages([

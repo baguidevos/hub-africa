@@ -30,8 +30,11 @@ use Filament\Support\Enums\IconSize;
 use Filament\Support\Exceptions\Halt;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\View;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
@@ -48,7 +51,18 @@ class ProjetsTable
 
             ])->contentGrid(['xs' => 1, 'md' => 2, 'lg' => 3])->extraAttributes(['class' => 'p-0'])
             ->filters([
-                TrashedFilter::make(),
+                SelectFilter::make('programme_accompagnements')
+                    ->relationship('programmeAccompagnements', 'nom_du_programme', fn(Builder $query) => $query->where('sae_id', Auth::user()->sae_id))
+                    ->label('Filtrer par programme'),
+                SelectFilter::make('domaine_projet')
+                    ->options(\App\Enums\DomaineProjetEnum::class)
+                    ->label('Domaine'),
+                SelectFilter::make('etape_actuelle')
+                    ->options(\App\Enums\NiveauAccompagnementEnum::class)
+                    ->label('Étape actuelle'),
+                TernaryFilter::make('a_leve_des_fonds')
+                    ->label('Levée de fonds'),
+                // TrashedFilter::make(),
             ])
             ->emptyStateHeading('Aucun projet accepté')
             ->emptyStateDescription('Veuillez accepter un projet !')

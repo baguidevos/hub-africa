@@ -16,6 +16,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class FormResponseResource extends Resource
@@ -51,6 +52,14 @@ class FormResponseResource extends Resource
         return [
             //
         ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->whereHas('form', function (Builder $query) {
+                $query->where('sae_id', auth()->user()->sae_id);
+            });
     }
 
     public static function getPages(): array
