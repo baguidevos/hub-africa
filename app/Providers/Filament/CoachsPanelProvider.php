@@ -46,6 +46,14 @@ class CoachsPanelProvider extends PanelProvider
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />')
             )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn(): string => view('filament.components.auth_links_modal')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE,
+                fn(): string => view('filament.components.register_links_modal')->render(),
+            )
             ->brandLogo(fn() => view('filament.coach.logo_view_coach'))
             ->favicon(fn() => asset('favicon.svg'))
             ->viteTheme('resources/css/filament/coachs/theme.css')

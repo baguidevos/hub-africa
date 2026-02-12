@@ -38,6 +38,14 @@ class SaesPanelProvider extends PanelProvider
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />')
             )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn(): string => view('filament.components.auth_links_modal')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE,
+                fn(): string => view('filament.components.register_links_modal')->render(),
+            )
             ->spa(hasPrefetching: true)
             //            ->simplePageMaxContentWidth('2rem')
             ->colors([

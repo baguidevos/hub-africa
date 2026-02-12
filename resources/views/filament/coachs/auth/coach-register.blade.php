@@ -1,4 +1,6 @@
 <x-filament-panels::page.simple>
+    {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE) }}
+
     {{-- Page content --}}
 
     <div>
@@ -24,7 +26,6 @@
                 <div>
                     {{ $this->form }}
                 </div>
-
             </form>
 
         </div>

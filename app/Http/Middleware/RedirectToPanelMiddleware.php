@@ -11,10 +11,10 @@ class RedirectToPanelMiddleware
     public function handle(Request $request, Closure $next)
     {
 
-//        dd(Filament::getId());
-        if (Filament::getId() == 'seas'){
-            if(\Auth::guest()){
-//                redirect()->to_route('filament.saes.login');
+        //        dd(Filament::getId());
+        if (Filament::getId() == 'seas') {
+            if (\Auth::guest()) {
+                //                redirect()->to_route('filament.saes.login');
             }
         }
         return $next($request);

@@ -1,4 +1,5 @@
 <x-filament-panels::page.simple>
+    {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE) }}
     <div class="">
         {{-- <div class="flex justify-center items-center gap-6 w-full py-10">
             <img class="block" src="{{asset('images/Image1.png')}}" alt="Logo" width="122" height="100">
@@ -21,7 +22,6 @@
             <div>
                 {{ $this->form }}
             </div>
-
         </form>
 
     </div>

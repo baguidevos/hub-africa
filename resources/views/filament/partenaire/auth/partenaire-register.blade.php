@@ -1,4 +1,5 @@
 <x-filament-panels::page.simple>
+    {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE) }}
     <x-slot name="heading">
         {{ $this->getHeading() }}
     </x-slot>
@@ -16,4 +17,5 @@
             {{ $this->registerAction() }}
         </div>
     </form>
+
 </x-filament-panels::page.simple>

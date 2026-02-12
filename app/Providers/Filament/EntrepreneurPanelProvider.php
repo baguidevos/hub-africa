@@ -64,6 +64,14 @@ class EntrepreneurPanelProvider extends PanelProvider
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
                 fn(): string => Blade::render('<livewire:type-sae-component />')
             )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn(): string => view('filament.components.auth_links_modal')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE,
+                fn(): string => view('filament.components.register_links_modal')->render(),
+            )
             ->brandLogo(fn() => view('filament.entrepreneur.logo_view_entrepreneur'))
             ->viteTheme('resources/css/filament/entrepreneur/theme.css')
             ->sidebarWidth(Auth::guest() ?? '0rem')

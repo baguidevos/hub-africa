@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::generatePalette('#8E0063'),
                 'info' => Color::generatePalette('#024A43'),
             ])
-            ->login()
+            ->login(\App\Filament\Admin\Auth\AdminLogin::class)
             ->registration(AdminRegistrationForm::class)
             ->authGuard('admin')
             //            ->registration()
