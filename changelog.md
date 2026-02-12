@@ -25,6 +25,19 @@
   - Correction d'une erreur `foreach()` qui survenait lorsque les ODD d'un projet étaient nuls.
   - Sécurisation de l'affichage du nom du projet avec l'opérateur null-safe.
 
+### Authentification & Inscription
+- **Login Panel Admin :**
+  - Création d'une page de connexion sur mesure `AdminLogin` avec un design premium.
+  - Raffinement du rendu du formulaire et de l'action d'authentification pour un meilleur contrôle visuel.
+  - Configuration du `AdminPanelProvider` pour utiliser cette nouvelle page.
+- **Modales de Liens d'Authentification :**
+  - Création de `auth_links_modal.blade.php` pour les liens de **connexion** (affichée après le formulaire via `AUTH_LOGIN_FORM_AFTER`).
+  - Création de `register_links_modal.blade.php` pour les liens d'**inscription** (affichée avant le formulaire via `AUTH_REGISTER_FORM_BEFORE`).
+  - Intégration dans tous les panels (`Entrepreneur`, `SAE`, `Coach`, `Partenaire`) et dans les vues d'inscription personnalisées.
+- **Redirection Post-Login :**
+  - Implémentation du middleware `RedirectToPanelMiddleware` pour orienter les utilisateurs vers la sélection de type de compte.
+  - Mise à jour de `AuthenticatedSessionController` pour rediriger `/login` vers `/account-type-selection`.
+
 ---
 
 # Changelog - 11 Février 2026

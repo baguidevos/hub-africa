@@ -11,11 +11,14 @@
     </x-slot>
 
     <div class="mt-8">
-        <x-filament-panels::form wire:submit="authenticate">
+        <form wire:submit="authenticate">
             {{ $this->form }}
 
-            <x-filament-panels::form.actions :actions="$this->getCachedFormActions()" :full-width="$this->hasFullWidthFormActions()" />
-        </x-filament-panels::form>
+            {{-- <x-filament-panels::form.actions :actions="$this->getCachedFormActions()" :full-width="$this->hasFullWidthFormActions()" /> --}}
+            <div class="mt-4">
+                {{ $this->formActions() }}
+            </div>
+        </form>
     </div>
 
     <div class="mt-6 text-center text-sm text-gray-500">

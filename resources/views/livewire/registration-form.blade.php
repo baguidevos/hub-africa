@@ -14,7 +14,7 @@
             <x-slot name="subheading">
                 {{ $this->getSubheading() }}
 
-                {{ $this->loginAction }}
+                {{ $this->loginAction->label('Connectez-vous à votre compte existant') }}
             </x-slot>
         </div>
 
