@@ -5,10 +5,11 @@
     <div class="relative">
         <img class="w-full h-64 object-cover" src="{{ $getRecord()?->afficheUrl ?? asset('placeholder.jpg') }}"
             alt="Nature scene">
-        <div class="absolute top-0 right-0 text-white px-2 py-1 m-2 rounded-md text-sm font-semibold flex justify-center gap-2 items-center">
+        <div
+            class="absolute top-0 right-0 text-white px-2 py-1 m-2 rounded-md text-sm font-semibold flex justify-center gap-2 items-center">
             {{-- @dd($getRecord()?->odd) --}}
-            <span>ODD :</span> 
-            @foreach ($getRecord()?->odd as $odd)
+            <span>ODD :</span>
+            @foreach ($getRecord()?->odd ?? [] as $odd)
                 <x-filament::badge color="primary" icon="heroicon-m-hashtag">
                     {{ $odd }}
                 </x-filament::badge>
@@ -23,7 +24,7 @@
             <h6 class="dark:text-white text-gray-800">
                 <span>Titre</span><br>
                 <span class="font-bold">
-                    {{ $getRecord()->nom_du_projet }}
+                    {{ $getRecord()?->nom_du_projet }}
                 </span>
             </h6>
         </div>

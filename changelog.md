@@ -20,6 +20,11 @@
 - **Configuration Vite :**
   - Ajout de `resources/js/sidebar.js` dans les points d'entrée de build de `vite.config.ts`.
 
+### Fix
+- **Vue des Projets (`projet_table_vue`) :**
+  - Correction d'une erreur `foreach()` qui survenait lorsque les ODD d'un projet étaient nuls.
+  - Sécurisation de l'affichage du nom du projet avec l'opérateur null-safe.
+
 ---
 
 # Changelog - 11 Février 2026
