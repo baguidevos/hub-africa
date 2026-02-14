@@ -10,6 +10,12 @@
   - Configuration des seuils de notation par type de livrable : ajout de `note_max` (défaut 20), `note_min_validation` (défaut 10) et `niveau_concerne` dans `TypeLivrableEntrepreneur`.
   - Mise à jour du formulaire d'évaluation (`DataGroupDetailProjet`) pour utiliser dynamiquement la note maximale du type de livrable.
   - Affichage des statuts sous forme de badges et des notes dans la grille des livrables.
+- **Intégrité des Données (Suppression en Cascade) :**
+  - Implémentation de la logique de suppression en cascade dans le modèle `Entrepreneur` pour nettoyer automatiquement toutes les données liées lors de la suppression d'un compte.
+  - **Projet :** Suppression automatique du projet associé, de ses fichiers (logo, affiche), de ses livrables (fichiers inclus), et détachement des relations (Coachs, SAEs, Programmes).
+  - **Demande d'Accompagnement :** Suppression automatique des notations et des réponses aux formulaires associées.
+  - **Accompagnement Actif :** Suppression automatique des suivis en cours.
+  - **Livrables :** Suppression physique des fichiers sur le disque lors de la suppression de l'enregistrement en base de données.
 
 ---
 

@@ -8,6 +8,7 @@ use App\Filament\Admin\Resources\Projets\ProjetResource;
 use App\Models\Projet;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
@@ -282,6 +283,7 @@ class ProjetsTable
                     ->color('info'),
                 EditAction::make()
                     ->color('warning'),
+                    DeleteAction::make('Supprimer')
             ])
             ->headerActions([
                  FilamentExportHeaderAction::make('exporter')

@@ -138,6 +138,7 @@ class Projet extends Model
         });
 
         static::deleting(function ($projet) {
+            // Delete related files
             if ($projet->logo && Storage::disk('public')->exists($projet->logo)) {
                 Storage::disk('public')->delete($projet->logo);
             }
@@ -145,6 +146,18 @@ class Projet extends Model
             if ($projet->affiche && Storage::disk('public')->exists($projet->affiche)) {
                 Storage::disk('public')->delete($projet->affiche);
             }
+
+            // Delete livrables (Let LivrableProjet handle its own file deletion if necessary, or just delete records)
+            $projet->livrables()->each(function ($livrable) {
+                // If LivrableProjet has file cleanup logic, it should be in its own model.
+                // For now we just delete the record.
+                $livrable->delete();
+            });
+
+            // Detach relationships
+            $projet->users()->detach();
+            $projet->saes()->detach();
+            $projet->programmeAccompagnements()->detach();
         });
     }
 }

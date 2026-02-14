@@ -32,7 +32,7 @@ class ProjetResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Entrepreneur;
 
 
-    protected static ?string $recordTitleAttribute = 'odd';
+    // protected static ?string $recordTitleAttribute = 'odd';
 
     public static function form(Schema $schema): Schema
     {

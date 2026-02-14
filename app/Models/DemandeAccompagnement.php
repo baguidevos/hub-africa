@@ -15,7 +15,7 @@ class DemandeAccompagnement extends Model
 {
     use HasFactory, SoftDeletes, HasNotifications;
 
-        protected $fillable = [
+    protected $fillable = [
         'entrepreneur_id',
         'sae_id',
         'programme_accompagnement_id',
@@ -34,17 +34,17 @@ class DemandeAccompagnement extends Model
         return $this->belongsTo(Entrepreneur::class);
     }
 
-      public function sae(): BelongsTo
+    public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);
     }
 
     public function programmeAccompagnement(): BelongsTo
     {
-        return $this->belongsTo(ProgrammeAccompagnement::class,)
-//            ->whereHas('sae')
+        return $this->belongsTo(ProgrammeAccompagnement::class, )
+            //            ->whereHas('sae')
 //            ->where('sae_id', Auth::guard('entrepreneur')->user()->saes->last()->id)
-            ;
+        ;
     }
 
     public function notation()
@@ -95,5 +95,18 @@ class DemandeAccompagnement extends Model
     public function aRempliLeFormulaire(): bool
     {
         return $this->formResponse()->exists();
+    }
+
+    protected static function booted()
+    {
+        static::deleting(function ($demande) {
+            if ($demande->notation) {
+                $demande->notation->delete();
+            }
+
+            if ($demande->formResponse) {
+                $demande->formResponse->delete();
+            }
+        });
     }
 }

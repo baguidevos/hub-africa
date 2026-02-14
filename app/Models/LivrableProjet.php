@@ -40,4 +40,13 @@ class LivrableProjet extends Model
     {
         return $this->belongsTo(TypeLivrableEntrepreneur::class);
     }
+
+    protected static function booted()
+    {
+        static::deleting(function ($livrable) {
+            if ($livrable->chemin_livrable && \Illuminate\Support\Facades\Storage::disk('public')->exists($livrable->chemin_livrable)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($livrable->chemin_livrable);
+            }
+        });
+    }
 }

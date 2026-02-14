@@ -97,7 +97,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
      */
     public function getNomCompletAttribute(): string
     {
-        return $this->nom.'_'.$this->prenom;
+        return $this->nom . '_' . $this->prenom;
     }
 
     /**
@@ -105,7 +105,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
      */
     public function getInitialesAttribute(): string
     {
-        return substr($this->prenom, 0, 1).substr($this->nom, 0, 1);
+        return substr($this->prenom, 0, 1) . substr($this->nom, 0, 1);
     }
 
     /**
@@ -121,7 +121,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
      */
     public function scopeByProfession($query, $profession)
     {
-        return $query->where('profession', 'like', '%'.$profession.'%');
+        return $query->where('profession', 'like', '%' . $profession . '%');
     }
 
     // Méthodes de logique métier pour les règles de validation
@@ -200,5 +200,28 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
     public function doitRemplirUnFormulaire(): bool
     {
         return $this->aPendingFormulaire() !== null;
+    }
+
+    protected static function booted()
+    {
+        static::deleting(function (Entrepreneur $entrepreneur) {
+            // Delete DemandeAccompagnements
+            $entrepreneur->demandesAccompagnement()->each(function (DemandeAccompagnement $demande) {
+                $demande->delete();
+            });
+
+            // Delete AccompagnementActifs
+            $entrepreneur->accompagnementsActifs()->each(function (AccompagnementActif $accompagnement) {
+                $accompagnement->delete();
+            });
+
+            // Delete Projet
+            if ($entrepreneur->projet) {
+                $entrepreneur->projet->delete();
+            }
+
+            // Detach SAEs
+            $entrepreneur->saes()->detach();
+        });
     }
 }
