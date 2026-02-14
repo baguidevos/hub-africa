@@ -78,9 +78,13 @@ class SaeInfolist
                         TextEntry::make('mission')
                             ->label('Mission')
                             ->prose()
+                            ->beforeLabel(Action::make('mission')
+                            ->hiddenLabel()
+                                ->icon(Heroicon::OutlinedFlag)
+                                ->disabled()
+                                ->size('sm')
+                             )
                             ->markdown()
-                            ->icon(Heroicon::OutlinedFlag)
-                            ->iconPosition(IconPosition::Before)
                             ->color('success'),
 
                         TextEntry::make('objectifs')
