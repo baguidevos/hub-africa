@@ -16,6 +16,11 @@
   - **Demande d'Accompagnement :** Suppression automatique des notations et des réponses aux formulaires associées.
   - **Accompagnement Actif :** Suppression automatique des suivis en cours.
   - **Livrables :** Suppression physique des fichiers sur le disque lors de la suppression de l'enregistrement en base de données.
+  - **SAE :** Implémentation de la suppression complète d'une SAE (Structure d'Appui à l'Entrepreneuriat).
+    - Suppression automatique des données liées : Documents, Formulaires, Programmes d'accompagnement, Événements, Activités, Posts (Blog), Cours.
+    - Suppression des utilisateurs associés (Coachs, Responsables).
+    - Détachement des relations (Types de SAE, Types de Documents, Entrepreneurs, Projets).
+    - Suppression du logo du système de fichiers.
 
 ---
 

@@ -138,9 +138,51 @@ class Sae extends Model
         });
 
         static::deleting(function ($sae) {
+            // 1. Supprimer le logo
             if ($sae->logo && Storage::disk('public')->exists($sae->logo)) {
                 Storage::disk('public')->delete($sae->logo);
             }
+
+            // 2. Supprimer les relations directes (HasMany)
+            // Utiliser each() pour déclencher les événements deleting des modèles enfants si nécessaire (ex: suppression de fichiers)
+
+            $sae->documents()->each(function ($document) {
+                $document->delete();
+            });
+
+            $sae->formulaires()->each(function ($form) {
+                $form->delete();
+            });
+
+            $sae->programmeAccompagnements()->each(function ($programme) {
+                $programme->delete();
+            });
+
+            $sae->evenements()->each(function ($evenement) {
+                $evenement->delete();
+            });
+
+            $sae->activites()->each(function ($activite) {
+                $activite->delete();
+            });
+
+            $sae->posts()->each(function ($post) {
+                $post->delete();
+            });
+
+            $sae->cours()->each(function ($cour) {
+                $cour->delete();
+            });
+
+            $sae->users()->each(function ($user) {
+                $user->delete();
+            });
+
+            // 3. Détacher les relations ManyToMany
+            $sae->typeSaes()->detach();
+            $sae->typeDocuments()->detach();
+            $sae->entrepreneurs()->detach();
+            $sae->projets()->detach();
         });
     }
 }
