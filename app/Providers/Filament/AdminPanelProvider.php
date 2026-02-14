@@ -39,7 +39,10 @@ class AdminPanelProvider extends PanelProvider
             //            ->registration()
             ->brandLogo(fn() => view('logo_views.logo_view_admin'))
             ->favicon(fn() => asset('favicon.svg'))
-            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->viteTheme([
+                'resources/css/filament/admin/theme.css',
+                'resources/js/sidebar.js'
+            ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->discoverClusters(in: app_path('Filament/Admin/Clusters'), for: 'App\Filament\Admin\Clusters')
