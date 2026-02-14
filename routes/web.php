@@ -12,6 +12,8 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
+
+
 Route::get('seed_admin', function () {
     \App\Models\Admin::firstOrCreate([
         'nom' => "HIDA",
@@ -24,6 +26,10 @@ Route::get('seed_admin', function () {
         'password' => Hash::make('password'),
         'remember_token' => Str::random(10),
     ]);
+    return 'Admin user created';
+});
+
+
 Route::get('seed_admin_urbain', function () {
     \App\Models\Admin::firstOrCreate([
         'nom' => "AMOUSSOU GAFAN",
@@ -36,7 +42,6 @@ Route::get('seed_admin_urbain', function () {
         'password' => Hash::make('Cube45@sae'),
         'remember_token' => Str::random(10),
     ]);
-
     return 'Admin user created';
 });
 
