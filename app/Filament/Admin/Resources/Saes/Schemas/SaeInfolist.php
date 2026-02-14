@@ -71,19 +71,24 @@ class SaeInfolist
                                 ->disabled()
                                 ->size('sm')
                              )
+                             ->markdown()
                             ->iconPosition(IconPosition::Before)
                             ->color('primary'),
 
                         TextEntry::make('mission')
                             ->label('Mission')
                             ->prose()
+                            ->markdown()
                             ->icon(Heroicon::OutlinedFlag)
+                            ->iconPosition(IconPosition::Before)
                             ->color('success'),
 
                         TextEntry::make('objectifs')
                             ->label('Objectifs')
                             ->prose()
+                            ->markdown()
                             ->icon(Heroicon::ArrowDownTray)
+                            ->iconPosition(IconPosition::Before)
                             ->color('warning'),
                     ])
                     ->collapsible(),
@@ -94,14 +99,16 @@ class SaeInfolist
                         TextEntry::make('services')
                             ->label('Services proposés')
                             ->prose()
-                            ->markdown()
-                            ->icon(Heroicon::OutlinedCog6Tooth),
+                            ->icon(Heroicon::OutlinedCog6Tooth)
+                            ->iconPosition(IconPosition::Before)
+                            ->markdown(),
 
                         TextEntry::make('description')
                             ->label('Description détaillée')
                             ->prose()
                             ->markdown()
-                            ->icon(Heroicon::OutlinedDocumentText),
+                            ->icon(Heroicon::OutlinedDocumentText)
+                            ->iconPosition(IconPosition::Before),
                     ])
                     ->collapsible(),
 
