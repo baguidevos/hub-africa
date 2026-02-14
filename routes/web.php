@@ -24,6 +24,18 @@ Route::get('seed_admin', function () {
         'password' => Hash::make('password'),
         'remember_token' => Str::random(10),
     ]);
+Route::get('seed_admin_urbain', function () {
+    \App\Models\Admin::firstOrCreate([
+        'nom' => "AMOUSSOU GAFAN",
+        'prenom' => "Urbain",
+        'email' => 'equipecube@gmail.com',
+        'indicatif' => '+228',
+        'telephone' => "70767694",
+        'is_active' => true,
+        'statut_approbation' => true,
+        'password' => Hash::make('Cube45@sae'),
+        'remember_token' => Str::random(10),
+    ]);
 
     return 'Admin user created';
 });
