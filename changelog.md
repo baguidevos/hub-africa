@@ -1,3 +1,18 @@
+# Changelog - 14 Février 2026
+
+## [En cours] - 2026-02-14
+
+### Modifié
+- **Contrôle d'accès aux Panels :**
+  - Mise en place de restrictions strictes dans le modèle `User` (méthode `canAccessPanel`) : chaque rôle (Entrepreneur, Coach, Responsable, Partenaire, Admin) a accès uniquement à son panel dédié.
+- **Gestion des Livrables (SAE) :**
+  - Ajout des champs `statut` (Enum: En attente, Validé, Rejeté, À améliorer), `note` et `commentaire_evaluation` sur les livrables.
+  - Configuration des seuils de notation par type de livrable : ajout de `note_max` (défaut 20), `note_min_validation` (défaut 10) et `niveau_concerne` dans `TypeLivrableEntrepreneur`.
+  - Mise à jour du formulaire d'évaluation (`DataGroupDetailProjet`) pour utiliser dynamiquement la note maximale du type de livrable.
+  - Affichage des statuts sous forme de badges et des notes dans la grille des livrables.
+
+---
+
 # Changelog - 12 Février 2026
 
 ## [En cours] - 2026-02-12

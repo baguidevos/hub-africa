@@ -17,11 +17,28 @@ class Admin extends Authenticatable implements FilamentUser, HasName
     protected $guarded = [];
 
 
-    public function canAccessPanel(Panel $panel): bool{
+     public function canAccessPanel(Panel $panel): bool
+    {
+        if ($panel->getId() === 'saes') {
+            return false;
+        }
 
-        return true;
+        if ($panel->getId() === 'admin') {
+            return true;
+        }
+
+        if ($panel->getId() === 'coachs') {
+            return false;
+        }
+        if ($panel->getId() === 'partanaire') {
+            return false;
+        }
+        if ($panel->getId() === 'entrepreneur') {
+            return false;
+        }
+
+        return false;
     }
-
 
     protected function casts(): array
     {

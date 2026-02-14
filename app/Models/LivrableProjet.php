@@ -17,6 +17,13 @@ class LivrableProjet extends Model
         'titre_livrable',
         'chemin_livrable',
         'lien_drive',
+        'statut',
+        'commentaire_evaluation',
+        'note',
+    ];
+
+    protected $casts = [
+        'statut' => \App\Enums\StatutLivrableEnum::class,
     ];
 
     public function entrepreneur(): BelongsTo

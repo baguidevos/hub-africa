@@ -16,6 +16,9 @@ class TypeLivrableEntrepreneur extends Model
         'libelle',
         'est_obligatoire',
         'sae_id',
+        'note_max',
+        'note_min_validation',
+        'niveau_concerne',
     ];
 
     public function sae(): BelongsTo

@@ -46,28 +46,35 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
-                        ->getStateUsing(function ($record): string {
-                            $fileExtension = pathinfo(storage_path($record->chemin_livrable), PATHINFO_EXTENSION);
+                        ->getStateUsing(
+                            function ($record): string {
+                                $fileExtension = pathinfo(storage_path($record->chemin_livrable), PATHINFO_EXTENSION);
 
-                            if ($fileExtension == 'docx') {
-                                return asset('images/icon/doc.png');
-                            }
-                            if ($fileExtension == 'pdf') {
-                                return asset('images/icon/pdf1.png');
-                            }
-                            if ($fileExtension == 'xls') {
-                                return asset('images/icon/xls.png');
-                            }
+                                if ($fileExtension == 'docx') {
+                                    return asset('images/icon/doc.png');
+                                }
+                                if ($fileExtension == 'pdf') {
+                                    return asset('images/icon/pdf1.png');
+                                }
+                                if ($fileExtension == 'xls') {
+                                    return asset('images/icon/xls.png');
+                                }
 
-                            return asset('images/icon/default.png');
-                        }
+                                return asset('images/icon/default.png');
+                            }
                         )->alignCenter()->imageSize(100),
                     TextColumn::make('titre_livrable')
                         ->weight(FontWeight::ExtraBold)
+                        ->alignCenter(),
+                    TextColumn::make('statut')
+                        ->badge()
+                        ->alignCenter(),
+                    TextColumn::make('note')
+                        ->formatStateUsing(fn($record) => $record->note !== null ? $record->note . '/' . ($record->typeProjet?->note_max ?? 20) : '-')
                         ->alignCenter(),
                 ])
                     ->alignCenter()
@@ -92,16 +99,16 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                     ->hiddenLabel()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true, 'wire:navigate' => false])
-                    ->action(fn($record)=> Storage::download($record->chemin_livrable))
-                    // ->url(fn ($record) => asset('storage/' . $record->chemin_livrable))
-                    ,
+                    ->action(fn($record) => Storage::download($record->chemin_livrable))
+                // ->url(fn ($record) => asset('storage/' . $record->chemin_livrable))
+                ,
                 //                Action::make('telecharger_livrable')
                 //                    ->label('Voir')
                 //                    ->link()
                 //                    ->url(fn($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
                 DeleteAction::make()
-                ->hiddenLabel()
-                ->button()
+                    ->hiddenLabel()
+                    ->button()
                     ->action(function (LivrableProjet $record) {
                         Storage::disk('public')->delete($record->chemin_livrable);
 
@@ -113,7 +120,38 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                             ->icon(Heroicon::CheckCircle)
                             ->iconColor('success')
                             ->iconSize(IconSize::TwoExtraLarge)
-                            ->color('success')
+                            ->send();
+                    }),
+                Action::make('evaluer')
+                    ->label('Évaluer')
+                    ->button()
+                    ->color('warning')
+                    ->icon(Heroicon::Pencil)
+                    ->fillForm(fn(LivrableProjet $record) => [
+                        'statut' => $record->statut,
+                        'note' => $record->note,
+                        'commentaire_evaluation' => $record->commentaire_evaluation,
+                    ])
+                    ->form(fn(LivrableProjet $record) => [
+                        \Filament\Forms\Components\Select::make('statut')
+                            ->options(\App\Enums\StatutLivrableEnum::class)
+                            ->required(),
+                        \Filament\Forms\Components\TextInput::make('note')
+                            ->numeric()
+                            ->maxValue($record->typeProjet?->note_max ?? 20)
+                            ->minValue(0)
+                            ->suffix('/' . ($record->typeProjet?->note_max ?? 20))
+                            ->helperText('Note min. pour validation : ' . ($record->typeProjet?->note_min_validation ?? 10)),
+                        \Filament\Forms\Components\Textarea::make('commentaire_evaluation')
+                            ->label('Commentaire')
+                            ->rows(3),
+                    ])
+                    ->action(function (LivrableProjet $record, array $data) {
+                        $record->update($data);
+
+                        Notification::make()
+                            ->title('Évaluation enregistrée')
+                            ->success()
                             ->send();
                     }),
             ])

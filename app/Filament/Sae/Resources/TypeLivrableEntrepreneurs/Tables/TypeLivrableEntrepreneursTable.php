@@ -24,20 +24,27 @@ class TypeLivrableEntrepreneursTable
         return $table
             ->columns([
                 TextColumn::make('libelle')
-                ->label('Libelle'),
+                    ->label('Libelle'),
                 IconColumn::make('est_obligatoire')
-                ->label('Livrable Obligatoire')
-                ->boolean(),
+                    ->label('Livrable Obligatoire')
+                    ->boolean(),
+                TextColumn::make('niveau_concerne')
+                    ->label('Niveau concerné')
+                    ->badge(),
+                TextColumn::make('note_max')
+                    ->label('Note Max'),
+                TextColumn::make('note_min_validation')
+                    ->label('Note Min Validation'),
             ])
             ->filters([
                 TrashedFilter::make(),
             ])
             ->recordActions([
                 Action::make('obligatoire')
-                ->label('Rendre obligatoire')
-                ->action(fn($record) => $record->update(['est_obligatoire' => !$record->est_obligatoire]))
+                    ->label('Rendre obligatoire')
+                    ->action(fn($record) => $record->update(['est_obligatoire' => !$record->est_obligatoire]))
                     ->color('info')
-                ->button(),
+                    ->button(),
                 ActionGroup::make([
                     ViewAction::make(),
                     EditAction::make(),
@@ -45,7 +52,7 @@ class TypeLivrableEntrepreneursTable
                 ])->button()
                     ->icon(Heroicon::OutlinedEllipsisVertical)
                     ->label('Autres actions')
-                ->color('primary')
+                    ->color('primary')
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -40,12 +40,15 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        if ($panel->getId() === 'admin' && $this->isAdmin()) {
+        if ($panel->getId() === 'admin') {
             return false;
         }
 
         if ($panel->getId() === 'coachs' && $this->isCoach()) {
             return true;
+        }
+        if ($panel->getId() === 'partanaire') {
+            return false;
         }
         if ($panel->getId() === 'entrepreneur') {
             return false;
