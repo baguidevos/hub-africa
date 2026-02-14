@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->spa(hasPrefetching: true)
             ->colors([
-                'primary' => Color::generatePalette('#E60023'),
+                'primary' => Color::generatePalette('#030118'),
                 'info' => Color::generatePalette('#024A43'),
             ])
             ->login(\App\Filament\Admin\Auth\AdminLogin::class)
