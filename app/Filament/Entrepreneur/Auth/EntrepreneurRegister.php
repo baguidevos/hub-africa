@@ -29,6 +29,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NewEntrepreneurRegistration;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
@@ -143,6 +145,11 @@ BLADE
                 ->send();
 
             // Filament::auth()->loginUsingId($user->id);
+
+            // Envoi d'un email au SAE si présent
+            if ($user->sae?->email_sae) {
+                Mail::to($user->sae->email_sae)->send(new NewEntrepreneurRegistration($user));
+            }
 
             return $this->redirectRoute('filament.entrepreneur.pages.entrepreneur-dashboard');
 

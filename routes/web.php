@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\TypeUserEnum;
+use App\Mail\TestMail;
 use App\Models\Sae;
 use App\Models\TypeUser;
 use Illuminate\Support\Facades\Hash;
@@ -13,6 +14,12 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+
+
+Route::get('/test-mail', function () {
+    Mail::to('test@example.com')->send(new TestMail());
+    return 'Email envoyé';
+});
 
 Route::get('seed_admin', function () {
     \App\Models\Admin::firstOrCreate([

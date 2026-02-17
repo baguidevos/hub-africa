@@ -6,6 +6,7 @@ use App\Enums\DomaineProjetEnum;
 use App\Enums\NiveauAccompagnementEnum;
 use App\Enums\ODDEnum;
 use App\Models\Sae;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
@@ -18,6 +19,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
 class ProjetForm
@@ -219,7 +221,28 @@ class ProjetForm
                                 ->options(NiveauAccompagnementEnum::class)
                                 ->default(NiveauAccompagnementEnum::Incubation)
                                 ->required()
-                                ->validationMessages(['required' => 'L\'étape actuelle est obligatoire']),
+                                ->validationMessages(['required' => 'L\'étape actuelle est obligatoire'])
+                                ->hintAction(
+                                    Action::make('explanation')
+                                        ->icon('heroicon-m-question-mark-circle')
+                                        ->label('En savoir plus')
+                                        ->color('warning')
+                                        ->modalHeading('Les étapes d\'accompagnement')
+                                        ->modalContent(fn() => new HtmlString('
+                                            <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                                                <p>🚀 <strong>Préincubation</strong><br>
+                                                Vous êtes à l’étape d’idée ou de prototypage. Vous cherchez à valider votre concept.</p>
+                                                
+                                                <p>🌱 <strong>Incubation</strong><br>
+                                                Vous avez déjà validé votre prototype et votre modèle économique. Vous souhaitez maintenant être accompagné vers le marché.</p>
+                                                
+                                                <p>📈 <strong>Accélération</strong><br>
+                                                Vous maîtrisez déjà votre marché, vous êtes en croissance et vous souhaitez mobiliser des ressources pour passer à l’échelle.</p>
+                                            </div>
+                                        '))
+                                        ->modalCancelActionLabel('Fermer')
+                                        ->modalSubmitAction(false)
+                                ),
                         ])->columnSpanFull(),
                     self::getRichEditorComponent('problematique'),
                     self::getRichEditorComponent('presentation_produit_service'),

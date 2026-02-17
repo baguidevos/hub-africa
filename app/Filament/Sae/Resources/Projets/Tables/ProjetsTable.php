@@ -37,6 +37,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ProjectAssignedToCoach;
+use App\Mail\CoachAssignedToEntrepreneur;
 
 class ProjetsTable
 {
@@ -102,6 +105,16 @@ class ProjetsTable
                                         ->label('Consulter')
                                         ->url(ProjetResource::getUrl('view', ['record' => $record], panel: filament()->getPanel('coachs')->getId())),
                                 ])->sendToDatabase($coach);
+
+                            // Envoi d'un email au coach si présent
+                            if ($coach->email) {
+                                Mail::to($coach->email)->send(new ProjectAssignedToCoach($record, $coach));
+                            }
+
+                            // Envoi d'un email à l'entrepreneur si présent
+                            if ($record->entrepreneur?->email) {
+                                Mail::to($record->entrepreneur->email)->send(new CoachAssignedToEntrepreneur($record, $coach));
+                            }
 
                         })
                         // ->button()

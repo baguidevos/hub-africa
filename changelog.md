@@ -18,6 +18,15 @@
     - `IndicatifEnum` : Ajout de nombreux indicatifs téléphoniques africains.
     - `PaysEnum` & `NationaliteEnum` : Ajout d'une liste exhaustive de pays et nationalités.
     - `DomaineProjetEnum` & `DomaineEtudeEnum` : Ajout de dizaines de nouveaux secteurs d'activités et domaines d'études.
+- **Notifications Email (HUB-AFRICA) :**
+  - Implémentation d'une suite complète de notifications automatisées avec templates Blade professionnels :
+    - **Nouvelle demande d'accompagnement** : Alerte envoyée à la SAE lorsqu'un entrepreneur soumet une demande.
+    - **Nouvelle inscription entrepreneur** : Notification à la SAE lors de l'inscription d'un porteur de projet.
+    - **Verdict de demande** : Email automatique à l'entrepreneur (Accepté/Refusé) incluant le feedback du responsable.
+    - **Nouvelle inscription coach** : Alerte envoyée à la SAE lorsqu'un coach rejoint sa structure.
+    - **Attribution de projet (Coach)** : Notification au coach lorsqu'un projet lui est assigné.
+    - **Attribution de projet (Entrepreneur)** : Notification à l'entrepreneur de l'assignation de son coach et de son expertise.
+  - Mise à jour de la signature globale des emails pour refléter la marque **HUB-AFRICA**.
 
 ### Modifié
 - **Raffinements des Formulaires de Projet :**

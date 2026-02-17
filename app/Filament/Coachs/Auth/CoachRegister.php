@@ -34,6 +34,8 @@ use Illuminate\Validation\Rules\Password;
 use App\Actions\UserCreateAction;
 use App\Livewire\RegistrationForm;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NewCoachRegistration;
 
 class CoachRegister extends Register implements HasActions, HasSchemas
 {
@@ -222,6 +224,11 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                 ->send();
 
             session()->regenerate();
+
+            // Envoi d'un email au SAE si présent
+            if ($user->sae?->email_sae) {
+                Mail::to($user->sae->email_sae)->send(new NewCoachRegistration($user));
+            }
 
             //            $this->form->model($user)->saveRelationships();
             return $user;

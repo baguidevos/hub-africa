@@ -374,6 +374,11 @@ Js
             FusedGroup::make([
                 Select::make('indicatif')
                     ->options(IndicatifEnum::class)
+                    ->required()
+                    ->validationMessages([
+                        'required' => 'L\'indicatif de téléphone est obligatoire',
+                    ])
+                    ->default(IndicatifEnum::Togo)
                     ->searchable(),
                 TextInput::make('telephone')
                     ->placeholder('(+228) 92407089')
