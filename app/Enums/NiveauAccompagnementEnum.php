@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum NiveauAccompagnementEnum: string implements  HasColor, HasLabel, HasIcon
+enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
 {
     case Preincubation = "pre_incubation";
     case Incubation = "incubation";
@@ -25,9 +25,9 @@ enum NiveauAccompagnementEnum: string implements  HasColor, HasLabel, HasIcon
     public function getLabel(): string|Htmlable|null
     {
         return match ($this) {
-            self::Preincubation => __('Pré incubation'),
-            self::Incubation => __('Incubation'),
-            self::Acceleration => __('Accélération'),
+            self::Preincubation => __('Préincubation (vous êtes à l’étape d’idée ou de prototypage)'),
+            self::Incubation => __('Incubation (vous avez déjà validé votre prototype et un modèle économique et vous voulez être accompagné-e au marché)'),
+            self::Acceleration => __('Accélération (vous maîtrisez votre marché, vous êtes en croissance et vous voulez mobiliser des ressources pour passer à l’échelle)'),
         };
     }
 

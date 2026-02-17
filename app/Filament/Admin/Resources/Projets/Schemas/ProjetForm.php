@@ -208,6 +208,7 @@ class ProjetForm
                                 ->required()
                                 ->validationMessages(['required' => 'Le domaine du projet est obligatoire']),
                             Select::make('odd')
+                                ->label('ODD')
                                 ->native(false)
                                 ->searchable()
                                 ->multiple()
@@ -260,6 +261,7 @@ class ProjetForm
                     )
                     ->default(0),
                 TextInput::make('montant_investi')
+                    ->label('Apport personnel dans le projet')
                     ->belowContent(Html::make(str("**La somme que vous avez vous même investie jusqu'ici**")
                         ->markdown()
                         ->sanitizeHtml())

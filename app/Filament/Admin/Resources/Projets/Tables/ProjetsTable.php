@@ -37,7 +37,8 @@ class ProjetsTable
             ->columns([
                 TextColumn::make('entrepreneur')
                     ->label('Entrepreneur')
-                    ->formatStateUsing(fn ($record) =>
+                    ->formatStateUsing(
+                        fn($record) =>
                         $record->entrepreneur->nom . ' ' . $record->entrepreneur->prenom
                     )
                     ->searchable(['entrepreneur.nom', 'entrepreneur.prenom'])
@@ -59,7 +60,7 @@ class ProjetsTable
                 TextColumn::make('etape_actuelle')
                     ->label('Étape')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn(string $state): string => match ($state) {
                         'Idéation' => 'gray',
                         'Validation' => 'warning',
                         'Développement' => 'info',
@@ -97,10 +98,10 @@ class ProjetsTable
                     ->numeric()
                     ->sortable()
                     ->toggleable()
-                    ->visible(fn ($record) => $record?->a_leve_des_fonds),
+                    ->visible(fn($record) => $record?->a_leve_des_fonds),
 
                 TextColumn::make('montant_investi')
-                    ->label('Montant investi')
+                    ->label('Apport personnel dans le projet')
                     ->money('XOF')
                     ->badge()
                     ->color('info')
@@ -153,7 +154,8 @@ class ProjetsTable
                 Group::make('a_leve_des_fonds')
                     ->label('Financement')
                     ->collapsible()
-                    ->getTitleFromRecordUsing(fn ($record) =>
+                    ->getTitleFromRecordUsing(
+                        fn($record) =>
                         $record->a_leve_des_fonds ? 'Projets financés' : 'Projets non financés'
                     ),
 
@@ -209,13 +211,13 @@ class ProjetsTable
                 Filter::make('montant_levee_fonds')
                     ->label('Montant levé')
                     ->schema([
-                       Grid::make(2)
+                        Grid::make(2)
                             ->schema([
-                               TextInput::make('montant_min')
+                                TextInput::make('montant_min')
                                     ->label('Montant min')
                                     ->numeric()
                                     ->prefix('XOF'),
-                               TextInput::make('montant_max')
+                                TextInput::make('montant_max')
                                     ->label('Montant max')
                                     ->numeric()
                                     ->prefix('XOF'),
@@ -225,11 +227,11 @@ class ProjetsTable
                         return $query
                             ->when(
                                 $data['montant_min'],
-                                fn (Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '>=', $montant),
+                                fn(Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '>=', $montant),
                             )
                             ->when(
                                 $data['montant_max'],
-                                fn (Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '<=', $montant),
+                                fn(Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '<=', $montant),
                             );
                     }),
 
@@ -276,17 +278,19 @@ class ProjetsTable
                 Action::make('voir_livrable')
                     ->label('Voir livrables')
                     ->url(fn($record) =>
-                    ProjetResource::getUrl('livrables',
-                        ['record' => $record],
-                        panel: filament()->getPanel('admin')->getId())),
+                        ProjetResource::getUrl(
+                            'livrables',
+                            ['record' => $record],
+                            panel: filament()->getPanel('admin')->getId()
+                        )),
                 ViewAction::make()
                     ->color('info'),
                 EditAction::make()
                     ->color('warning'),
-                    DeleteAction::make('Supprimer')
+                DeleteAction::make('Supprimer')
             ])
             ->headerActions([
-                 FilamentExportHeaderAction::make('exporter')
+                FilamentExportHeaderAction::make('exporter')
                     ->outlined()
                     ->disabled()
                     ->directDownload()

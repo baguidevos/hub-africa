@@ -11,6 +11,7 @@ use App\Enums\ProfessionEnum;
 use App\Enums\StatutProfessionnelEnum;
 use App\Helper\CompoenentHelper;
 use App\Models\Sae;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -20,8 +21,10 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 
 class EntrepreneurForm
@@ -94,12 +97,48 @@ class EntrepreneurForm
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->dehydrated(false),
                     Select::make('sae_provenance')
+                        ->label('Structure d\'accompagnement (SAE)')
                         ->options(
                             fn() => Sae::query()->pluck('nom_sae', 'id')
                         )
                         ->required()
                         ->validationMessages(['required' => 'La SAE est obligatoire'])
                         ->searchable()
+                        ->hintAction(
+                            Action::make('instructions')
+                                ->icon('heroicon-m-question-mark-circle')
+                                ->color('warning')
+                                ->label('En savoir plus')
+                                ->modalHeading('Informations sur la structure d\'accompagnement')
+                                ->modalContent(fn() => new HtmlString('
+                                    <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                                        <p>🔍 <strong>Vous ne trouvez pas votre structure ?</strong><br>
+                                        Si votre structure d\'accompagnement ne figure pas dans la liste ci-dessus, vous pouvez l\'ajouter vous-même en cliquant sur le bouton <span class="px-2 py-0.5 rounded bg-danger-50 text-danger-600 font-bold border border-danger-200">+ (en rouge)</span> situé juste à droite de ce champ.</p>
+                                        
+                                        <p>🚀 <strong>Aucune structure d\'accompagnement ?</strong><br>
+                                        Si vous ne provenez d\'aucune structure et que vous souhaitez soumettre une candidature libre, veuillez rechercher et sélectionner l\'option <strong>"Candidature spontanée"</strong> dans la liste.</p>
+                                    </div>
+                                '))
+                                ->modalCancelActionLabel('Fermer')
+                                ->modalSubmitAction(false)
+                        )
+                        ->createOptionForm(fn() => \App\Livewire\RegistrationForm::getSaeSchema(forEntrepreneur: true))
+                        ->createOptionAction(
+                            fn(Action $action) => $action
+                                ->modalWidth(Width::FitContent)
+                                ->button()
+                                ->hiddenLabel()
+                                ->color('danger'),
+                        )
+                        ->createOptionUsing(function (array $data): int {
+                            $saeData = \Illuminate\Support\Arr::except($data, ['type_sae_id']);
+                            // dd($saeData);
+                            $sae = Sae::create($saeData);
+                            if (isset($data['type_sae_id'])) {
+                                $sae->typeSaes()->attach($data['type_sae_id']);
+                            }
+                            return $sae->id;
+                        })
 
 
                 ])->columns(2)

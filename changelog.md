@@ -1,3 +1,30 @@
+# Changelog - 17 Février 2026
+
+## [En cours] - 2026-02-17
+
+### Ajouté
+- **Gestion des SAE à l'inscription :**
+  - Ajout d'une fonctionnalité de création de SAE à la volée directement depuis le formulaire d'inscription des entrepreneurs.
+  - Implémentation d'une action "En savoir plus" (icône d'aide) sur le champ SAE, ouvrant une modale d'instructions détaillées sur l'ajout de structure ou la "Candidature spontanée".
+  - Marquage automatique des SAE créées via le formulaire comme `est_officiel`.
+  - Ajout des colonnes `est_officiel` et `est_system_sae` à la table `saes` via migrations.
+
+### Modifié
+- **Raffinements des Formulaires de Projet :**
+  - Standardisation de l'étiquette "odd" en **"ODD"** (Objectifs de Développement Durable) dans les formulaires Admin/SAE, les tables et les infolists.
+  - Renommage du champ "Montant investi" en **"Apport personnel dans le projet"** pour une meilleure clarté sémantique.
+- **Inscription Entrepreneur :**
+  - Les uploads de **Logo** et d'**Affiche** projet sont désormais optionnels.
+  - Mise à jour des niveaux d'accompagnement avec des descriptions détaillées (Préincubation, Incubation, Accélération) dans l'énumération `NiveauAccompagnementEnum`.
+  - Le champ **"Sae provenance"** est désormais optionnel pour permettre l'inscription de porteurs de projets indépendants.
+  - Organisation automatique des livrables des entrepreneurs indépendants dans un dossier `independant/` sur le disque.
+- **Interface Utilisateur (UX) :**
+  - Colorisation en **orange** du hint d'instruction et en **rouge** du bouton d'ajout de SAE pour une meilleure visibilité dans le formulaire.
+  - Mise à jour du thème de couleur (warning) pour les liens "Autre type d'inscription/connexion" dans les modales d'authentification.
+  - Rendu optionnel de la majorité des champs SAE (vision, mission, etc.) lorsque la structure est ajoutée par un entrepreneur.
+
+---
+
 # Changelog - 14 Février 2026
 
 ## [En cours] - 2026-02-14

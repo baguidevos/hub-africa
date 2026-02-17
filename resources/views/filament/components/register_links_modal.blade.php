@@ -1,5 +1,5 @@
 <div class="mt-4 text-center">
-    <x-filament::link icon="heroicon-m-user-group" tag="button"
+    <x-filament::link icon="heroicon-m-user-group" tag="button" color="warning"
         x-on:click="$dispatch('open-modal', { id: 'register-links-modal' })" size="sm">
         {{ __('Autre type d\'inscription ?') }}
     </x-filament::link>

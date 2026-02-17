@@ -37,7 +37,8 @@ class ProjetForm
 
                 TextInput::make('domaine_projet'),
 
-                TextInput::make('odd'),
+                TextInput::make('odd')
+                    ->label('ODD'),
 
                 TextInput::make('resume_projet'),
 
@@ -54,6 +55,7 @@ class ProjetForm
                     ->numeric(),
 
                 TextInput::make('montant_investi')
+                    ->label('Apport personnel dans le projet')
                     ->numeric(),
 
                 TextInput::make('ce_que_vous_avez_realise'),

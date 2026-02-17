@@ -168,8 +168,12 @@ BLADE
      *
      * @throws \Exception Si le SAE n'est pas trouvé
      */
-    private function findSae(int $id): Sae
+    private function findSae(?int $id): ?Sae
     {
+        if (!$id) {
+            return null;
+        }
+
         $sae = Sae::find($id);
 
         if (!$sae) {
@@ -189,10 +193,10 @@ BLADE
      */
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
-        $sae = $this->findSae($data['sae_provenance']);
+        $sae = $this->findSae($data['sae_provenance'] ?? null);
 
         return Entrepreneur::create([
-            'sae_id' => $sae->id,
+            'sae_id' => $sae?->id,
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],
@@ -256,20 +260,21 @@ BLADE
                 ->disk('public')
 
                 ->directory(function (Get $get, $operation) {
-
-                    return Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
+                    $sae = Sae::find($get('sae_provenance'));
+                    $sae_nom = $sae ? $sae->nom_sae : 'Independant';
+                    return Str::slug($sae_nom) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
                 })
                 ->visibility('public')
-                ->required()
-                ->validationMessages(['required' => 'Le logo est obligatoire'])
                 ->columns(1),
             FileUpload::make('affiche')
                 ->preserveFilenames()
                 ->disk('public')
-                ->directory(fn(Get $get) => Str::slug(Sae::find($get('sae_provenance'))?->nom_sae) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom')))
+                ->directory(function (Get $get) {
+                    $sae = Sae::find($get('sae_provenance'));
+                    $sae_nom = $sae ? $sae->nom_sae : 'Independant';
+                    return Str::slug($sae_nom) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
+                })
                 ->visibility('public')
-                ->required()
-                ->validationMessages(['required' => 'L\'affiche est obligatoire'])
                 ->columns(1),
         ];
     }

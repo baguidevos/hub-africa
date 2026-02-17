@@ -324,6 +324,7 @@ Js
                 'nom_sae' => $data['nom_sae'],
                 'nom_universite' => $data['nom_universite'],
                 'logo' => $data['logo'],
+                'est_officiel' => true,
                 'vision' => $data['vision'],
                 'mission' => $data['mission'],
                 'objectifs' => $data['objectifs'],
@@ -428,7 +429,7 @@ Js
     }
 
 
-    public static function getSaeSchema(): array
+    public static function getSaeSchema(bool $forEntrepreneur = false): array
     {
         return [
             FusedGroup::make([
@@ -438,7 +439,7 @@ Js
                     ->required()
                     ->columns(1),
                 Select::make('type_sae_id')
-                    ->relationship('typeSaes','libelle')
+                    ->relationship('typeSaes', 'libelle')
                     ->placeholder('Selection type de SAE')
                     ->label('Choisir le type de sae')
                     ->multiple()
@@ -446,7 +447,7 @@ Js
                     ->options(
                         TypeSae::pluck('libelle', 'id')->toArray()
                     )
-                    ->required()
+                    ->required(!$forEntrepreneur)
                     ->validationMessages([
                         'required' => 'Veuillez sélectionner au moins un type de SAE',
                     ]),
@@ -457,7 +458,8 @@ Js
                 ->default('Structure Indépendante')
                 ->label('Nom de l\'université')
                 ->placeholder('Université d\'appartenance')
-                ->afterLabel('Si vous êtes une structure indépendante, veuillez saisir "Structure Indépendante"')
+                ->hintColor('warning')
+                ->hint('Si vous êtes une structure indépendante, veuillez saisir "Structure Indépendante"')
                 ->columns(1)
                 ->required()
                 ->validationMessages([
@@ -467,7 +469,7 @@ Js
                 ->label('Email address')
                 ->placeholder('Email du SAE')
                 ->email()
-                ->required()
+                ->required(!$forEntrepreneur)
                 ->columns(1),
             FileUpload::make('logo')
                 ->required()
@@ -483,19 +485,19 @@ Js
                 ->columnSpanFull()
                 ->components([
                     MarkdownEditor::make('vision')
-                        ->required()
+                        ->required(!$forEntrepreneur)
                         ->validationMessages(['required' => 'La vision est obligatoire']),
                     MarkdownEditor::make('mission')
-                        ->required()
+                        ->required(!$forEntrepreneur)
                         ->validationMessages(['required' => 'La mission est obligatoire']),
                     MarkdownEditor::make('objectifs')
-                        ->required()
+                        ->required(!$forEntrepreneur)
                         ->validationMessages(['required' => 'Les objectifs sont obligatoires']),
                     MarkdownEditor::make('services')
-                        ->required()
+                        ->required(!$forEntrepreneur)
                         ->validationMessages(['required' => 'Les services sont obligatoires']),
                     MarkdownEditor::make('description')
-                        ->required()
+                        ->required(!$forEntrepreneur)
                         ->validationMessages(['required' => 'La description est obligatoire']),
                 ]),
         ];
