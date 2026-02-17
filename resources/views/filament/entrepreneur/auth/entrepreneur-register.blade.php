@@ -22,7 +22,7 @@
                 {{ $this->form }}
             </div>
         </form>
-
     </div>
+
 
 </x-filament-panels::page.simple>

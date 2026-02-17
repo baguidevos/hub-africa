@@ -71,6 +71,11 @@ class AdminPanelProvider extends PanelProvider
             ->resourceCreatePageRedirect('index')
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->renderHook(
+                \Filament\Tables\View\TablesRenderHook::TOOLBAR_GROUPING_SELECTOR_AFTER,
+                fn(): string => \Illuminate\Support\Facades\Blade::render('@livewire(\'currency-selector\')'),
+                scopes: \App\Filament\Admin\Resources\Projets\Pages\ListProjets::class,
+            );
     }
 }

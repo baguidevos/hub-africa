@@ -12,6 +12,7 @@
 .env.backup
 .env.production
 .env.local
+.gemini.md
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

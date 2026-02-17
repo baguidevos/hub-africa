@@ -9,6 +9,15 @@
   - Ajout d'une action "En savoir plus" (icône d'aide) sur le champ **"Niveau d'accompagnement"**, ouvrant une modale explicative pour chaque étape (Préincubation, Incubation, Accélération).
   - Marquage automatique des SAE créées via le formulaire comme `est_officiel`.
   - Ajout des colonnes `est_officiel` et `est_system_sae` à la table `saes` via migrations.
+- **Sélecteur de Devise :**
+  - Implémentation d'un composant Livewire `CurrencySelector` permettant de changer la devise globale (XOF, USD, EUR).
+  - Intégration du sélecteur dans la barre d'outils de la table des projets via le Hook `TOOLBAR_GROUPING_SELECTOR_AFTER`.
+  - Persistance de la devise choisie en session pour une utilisation dynamique dans les tables et infolists.
+- **Référentiel de Données (Enums) :**
+  - Expansion massive des énumérations pour couvrir davantage de pays africains, nationalités et domaines :
+    - `IndicatifEnum` : Ajout de nombreux indicatifs téléphoniques africains.
+    - `PaysEnum` & `NationaliteEnum` : Ajout d'une liste exhaustive de pays et nationalités.
+    - `DomaineProjetEnum` & `DomaineEtudeEnum` : Ajout de dizaines de nouveaux secteurs d'activités et domaines d'études.
 
 ### Modifié
 - **Raffinements des Formulaires de Projet :**
@@ -23,6 +32,13 @@
   - Colorisation en **orange** du hint d'instruction et en **rouge** du bouton d'ajout de SAE pour une meilleure visibilité dans le formulaire.
   - Mise à jour du thème de couleur (warning) pour les liens "Autre type d'inscription/connexion" dans les modales d'authentification.
   - Rendu optionnel de la majorité des champs SAE (vision, mission, etc.) lorsque la structure est ajoutée par un entrepreneur.
+- **Performance & Nettoyage :**
+  - Nettoyage des composants `ProjetsTable` et `ListProjets` (suppression de code commenté et imports inutilisés).
+  - Optimisation des onglets de filtrage dans `ListProjets`.
+- **Configuration :**
+  - Mise à jour de `config/translatable.php` pour définir le Français (`fr`) comme langue par défaut et de repli.
+- **Maintenance :**
+  - Installation du package `ymsoft/filament-money`.
 
 ---
 

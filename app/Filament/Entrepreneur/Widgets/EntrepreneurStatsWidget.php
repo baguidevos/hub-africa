@@ -22,7 +22,7 @@ class EntrepreneurStatsWidget extends StatsOverviewWidget
 
         // Récupérer le coach
         $coach = User::whereHas('projets', function ($query) use ($entrepreneur) {
-            $query->where('projets.id', $entrepreneur->projet->id);
+            $query->where('projets.id', $entrepreneur->projet?->id);
         })->first();
 
         $nbProjetsCoach = $coach ? $coach->projets()->count() : 0;

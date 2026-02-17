@@ -47,6 +47,7 @@ class EntrepreneurForm
 
     public static function getPersonalIformationsFields(?int $column, ?int $colSpan): array
     {
+
         return [
             Section::make('Informations de connexion')
                 ->icon(Heroicon::OutlinedUser)
@@ -114,7 +115,7 @@ class EntrepreneurForm
                                     <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
                                         <p>🔍 <strong>Vous ne trouvez pas votre structure ?</strong><br>
                                         Si votre structure d\'accompagnement ne figure pas dans la liste ci-dessus, vous pouvez l\'ajouter vous-même en cliquant sur le bouton <span class="px-2 py-0.5 rounded bg-danger-50 text-danger-600 font-bold border border-danger-200">+ (en rouge)</span> situé juste à droite de ce champ.</p>
-                                        
+
                                         <p>🚀 <strong>Aucune structure d\'accompagnement ?</strong><br>
                                         Si vous ne provenez d\'aucune structure et que vous souhaitez soumettre une candidature libre, veuillez rechercher et sélectionner l\'option <strong>"Candidature spontanée"</strong> dans la liste.</p>
                                     </div>

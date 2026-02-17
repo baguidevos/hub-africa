@@ -32,9 +32,9 @@ class Projet extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
 
-    public ModelsProjet $projet;
+    public ?ModelsProjet $projet = null;
 
-    public Entrepreneur $entrepreneur;
+    public ?Entrepreneur $entrepreneur = null;
 
     /**
      * @var array<string, mixed> | null
@@ -47,14 +47,14 @@ class Projet extends Page
         return [
             Action::make('aff_projet')
                 ->label('Afficher le projet')
-//            ->url(route('entrepreneur.projet-record.view',['record' => $this->getRecord()->id ?? 'null'] )
+                //            ->url(route('entrepreneur.projet-record.view',['record' => $this->getRecord()->id ?? 'null'] )
                 ->slideOver()
                 ->modalHeading("Demande d'accompagnement de {$this->projet?->nom_du_proje}")
                 ->modalSubmitAction(false)
                 ->modalFooterActions([])
                 ->modalCancelAction(false)
-//            ->modalContent()
-                ->schema(fn (Schema $schema) => ProjetInfolist::configure($schema)->record($this->projet)),
+                //            ->modalContent()
+                ->schema(fn(Schema $schema) => ProjetInfolist::configure($schema)->record($this->projet)),
             // ->button()
 
         ];
@@ -87,7 +87,7 @@ class Projet extends Page
 
         $record = $this->projet;
 
-        if (! $record) {
+        if (!$record) {
             $record = new ModelsProjet;
         }
 
@@ -105,7 +105,7 @@ class Projet extends Page
     }
 
 
-     protected function getFormActions()
+    protected function getFormActions()
     {
         return
             Action::make('save')
@@ -128,25 +128,25 @@ class Projet extends Page
         return TextEntry::make($field)->inlineLabel()
             ->extraAttributes(['class' => 'block w-full max-w-none rounded-lg bg-gray-50 px-3 py-3 text-gray-800 shadow-sm ring-1 ring-gray-950/10 dark:prose-invert dark:bg-transparent dark:text-gray-400 dark:ring-white/10 sm:text-sm [&>ol]:list-decimal  [&>ul]:list-disc [&>ol>li]:pl-8 [&>ul>li]:pl-8'])
             ->extraEntryWrapperAttributes(['class' => "prose block w-full max-w-none rounded-lg bg-gray-50 px-3 py-3 text-gray-500 shadow-sm ring-1 ring-gray-950/10 dark:prose-invert dark:bg-transparent dark:text-gray-400 dark:ring-white/10 sm:text-sm"])
-            ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state))
+            ->formatStateUsing(fn(string $state): HtmlString => new HtmlString($state))
             ->columnSpanFull();
     }
 
     public function getAfficheAndLogoFieldForEntrepreneurPanel()
     {
-        $sae_name = Auth::user()->sae?->nom_sae;
+        $sae_name = auth()->guard('entrepreneur')->user()->sae?->nom_sae;
 
         return [
             FileUpload::make('logo')
                 ->preserveFilenames()
                 ->disk('public')
-                ->directory(Str::slug($sae_name).'/'.'Livrable_projet/'.$this->entrepreneur->nom_complet)
+                ->directory(Str::slug($sae_name) . '/' . 'Livrable_projet/' . $this->entrepreneur->nom_complet)
                 ->visibility('public')
                 ->columns(1),
             FileUpload::make('affiche')
                 ->preserveFilenames()
                 ->disk('public')
-                ->directory(Str::slug($sae_name).'/'.'Livrable_projet/'.$this->entrepreneur->nom_complet)
+                ->directory(Str::slug($sae_name) . '/' . 'Livrable_projet/' . $this->entrepreneur->nom_complet)
                 ->visibility('public')
                 ->columns(1),
         ];
