@@ -6,6 +6,7 @@
 - **Gestion des SAE à l'inscription :**
   - Ajout d'une fonctionnalité de création de SAE à la volée directement depuis le formulaire d'inscription des entrepreneurs.
   - Implémentation d'une action "En savoir plus" (icône d'aide) sur le champ SAE, ouvrant une modale d'instructions détaillées sur l'ajout de structure ou la "Candidature spontanée".
+  - Ajout d'une action "En savoir plus" (icône d'aide) sur le champ **"Niveau d'accompagnement"**, ouvrant une modale explicative pour chaque étape (Préincubation, Incubation, Accélération).
   - Marquage automatique des SAE créées via le formulaire comme `est_officiel`.
   - Ajout des colonnes `est_officiel` et `est_system_sae` à la table `saes` via migrations.
 
