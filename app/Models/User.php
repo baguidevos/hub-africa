@@ -34,6 +34,33 @@ class User extends Authenticatable implements FilamentUser
 
     protected $guarded = [];
 
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'is_active' => 'boolean',
+            'statut_approbation' => 'boolean',
+        ];
+    }
+
+
     public function canAccessPanel(Panel $panel): bool
     {
         if ($panel->getId() === 'saes' && $this->isResponsable()) {
@@ -73,40 +100,54 @@ class User extends Authenticatable implements FilamentUser
 
     }
 
-    // public function opportunites(): HasMany
-    // {
-    //     return $this->hasMany(Opportunite::class);
-    // }
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
 
     public function projets(): BelongsToMany
     {
         return $this->belongsToMany(Projet::class, 'projet_user', 'user_id', 'projet_id')->withPivot(['id']);
     }
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    // SAEs secondaires (nouvelles relations)
+    public function saesSecondaires()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'is_active' => 'boolean',
-            'statut_approbation' => 'boolean',
-        ];
+        return $this->belongsToMany(Sae::class)
+            ->withPivot(['role', 'date_debut', 'date_fin', 'is_active'])
+            ->withTimestamps();
     }
+
+    // SAEs secondaires actives uniquement
+    public function saesSecondairesActives()
+    {
+        return $this->saesSecondaires()
+            ->wherePivot('is_active', true);
+    }
+
+    // TOUTES les SAEs (principale + secondaires)
+    public function toutesLesSaes()
+    {
+        $principale = $this->sae ? collect([$this->sae]) : collect();
+        $secondaires = $this->saesSecondaires()->wherePivot('is_active', true)->get();
+
+        return $principale->concat($secondaires)->unique('id');
+    }
+
+    public function getRoleDansSae($saeId): ?string
+    {
+        if ($this->sae_id == $saeId) {
+            return 'principal'; // ou depuis type_user
+        }
+
+        $pivot = $this->saesSecondaires()
+            ->where('sae_id', $saeId)
+            ->first()?->pivot;
+
+        return $pivot?->role;
+    }
+
+    // public function opportunites(): HasMany
+    // {
+    //     return $this->hasMany(Opportunite::class);
+    // }
+
 
     /**
      * les methodes pour de la logique metier
@@ -141,6 +182,12 @@ class User extends Authenticatable implements FilamentUser
         return $this->statut_approbation;
     }
 
+    // Vérifier si appartient à une SAE (principale ou secondaire)
+    public function appartientASae($saeId): bool
+    {
+        return $this->sae_id == $saeId
+            || $this->saesSecondaires()->where('sae_id', $saeId)->exists();
+    }
 
     public function isInSae(Sae $sae): bool
     {

@@ -6,13 +6,16 @@ namespace App\Filament\Coachs\Auth;
 use App\Enums\TypeUserEnum;
 use App\Filament\Admin\Resources\Personas\Schemas\PersonaForm;
 use App\Filament\Forms\Components\ImageRadioGroup;
+use App\Mail\NewCoachDemandeAppartenance;
 use App\Models\Sae;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Auth\Events\Registered;
 use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -151,9 +154,47 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
                             ImageRadioGroup::make('sae')
                                 ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
-                                ->label('Listes des Saes')
+                                ->label('Selectionner votre Sae principal')
+                                ->hintAction(
+                                    Action::make('explanation')
+                                        ->icon('heroicon-m-question-mark-circle')
+                                        ->label('Lire avant de continuer')
+                                        ->color('warning')
+                                        ->size('xl')
+                                        ->modalHeading('Les étapes d\'accompagnement')
+                                        ->modalContent(fn() => view('hint_views.sae_principal'))
+                                        ->modalCancelActionLabel('Fermer')
+                                        ->modalSubmitAction(false)
+                                )->hintIconTooltip('Cliquez moi')
+                                ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                 ->disabled(false)
+                                ->estCoach(false)
                                 ->required(),
+                            CheckboxList::make('saesSecondaires')
+                            ->extraInputAttributes(['class' => 'peer'])
+                             ->hintAction(
+                                    Action::make('explanation')
+                                        ->icon('heroicon-m-question-mark-circle')
+                                        ->label('Lire avant de continuer')
+                                        ->color('warning')
+                                        ->size('xl')
+                                        ->modalHeading('Les étapes d\'accompagnement')
+                                        ->modalContent(fn() => view('hint_views.saes_secondaires'))
+                                        ->modalCancelActionLabel('Fermer')
+                                        ->modalSubmitAction(false)
+                                )->hintIconTooltip('Cliquez moi')
+                            ->skipRenderAfterStateUpdated()
+                                ->options(
+                                    Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])
+                                        ->mapWithKeys(function ($sae) {
+                                            return [
+                                                $sae->id => view('hint_views.sae_checkbox_list_card', compact('sae')),
+                                            ];
+                                        })
+                                )->columns(3)
+                                ->allowHtml()
+                                ->searchable()
+                                ->label('Liste des SAES secondaire'),
 
                         ])
                 ])->submitAction(new HtmlString(Blade::render(<<<BLADE
@@ -183,6 +224,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
     public function create()
     {
 
+        // dd($this->form->getState());
         $user = DB::transaction(function (): Model {
 
             $data = $this->form->getState();
@@ -192,19 +234,9 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
             $user = UserCreateAction::createUser($data, $sae, TypeUserEnum::Coach);
 
-            //            $user->persona()->create([
-//                'nom' => $data['name'],
-//                'prenom' => $data['first_name'],
-//                'telephone' => $data['telephone'],
-//                'genre' => $data['genre'],
-//                'profession' => $data['profession'],
-//                'nationalite' => $data['nationalite'],
-//                'adresse' => $data['adresse'],
-//                'pays_residence' => $data['pays_residence'],
-//                'type_persona_id' => TypePersona::Responsable->value,
-//                'sae_id' => $sae->id,
-//
-//            ]);
+            if(isset($data['saesSecondaires']) && !empty($data['saesSecondaires'])) {
+                $user->saesSecondaires()->sync($data['saesSecondaires']);
+            }
 
 
             event(new Registered($user));
@@ -230,12 +262,19 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                 Mail::to($user->sae->email_sae)->send(new NewCoachRegistration($user));
             }
 
+            // Envoi d'email aux autres saes
+            if(!empty($user->saesSecondaires)) {
+                $user->saesSecondaires()->sync($user->sae_id);  //J'enleve la sae principal
+
+                $user->load('saesSecondaires');
+                foreach($user->saesSecondaires as $saeSecondaire) {
+                    Mail::to($saeSecondaire->email_sae)->send(new NewCoachDemandeAppartenance($user));
+                }
+            }
+
             //            $this->form->model($user)->saveRelationships();
             return $user;
         });
-
-        // ds()->model($user);
-        // ds(\filament()->getPanel('coachs')?->getUrl());
 
         //rediriger vers une page de message invitant a attendre a être approuvé
         return to_route('filament.coachs.pages.coach-dashboard');
@@ -256,31 +295,4 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
         return $sae;
     }
-
-    private function createPersona(array $data, User $user, int $saeId = null)
-    {
-
-        $user->persona()->create([
-            'nom' => $data['name'],
-            'prenom' => $data['first_name'],
-            'telephone' => $data['telephone'],
-            'genre' => $data['genre'],
-            'profession' => $data['profession'],
-            'nationalite' => $data['nationalite'],
-            'adresse' => $data['adresse'],
-            'pays_residence' => $data['pays_residence'],
-            'type_persona_id' => TypeUserEnum::Coach->value,
-            'sae_id' => intval($saeId),
-
-        ]);
-    }
-
-
-
-
-    //
-//    public function render(): View{
-//        return view('livewire.registration-form');
-//    }
-
 }

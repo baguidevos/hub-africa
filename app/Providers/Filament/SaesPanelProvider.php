@@ -46,7 +46,6 @@ class SaesPanelProvider extends PanelProvider
                 PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE,
                 fn(): string => view('filament.components.register_links_modal')->render(),
             )
-            ->authGuard('web')
             ->spa(hasPrefetching: true)
             //            ->simplePageMaxContentWidth('2rem')
             ->colors([

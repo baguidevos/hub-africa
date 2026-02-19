@@ -40,6 +40,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ProjectAssignedToCoach;
 use App\Mail\CoachAssignedToEntrepreneur;
+use App\Enums\TypeUserEnum;
+use App\Models\TypeUser;
+use App\Services\AuthServices;
 
 class ProjetsTable
 {
@@ -86,16 +89,40 @@ class ProjetsTable
                                 ->label('Nom du coach')
                                 ->searchable()
                                 ->preload()
-                                ->relationship('users', 'name'),
-                            //                        ->options(User::whereTypeUserId(TypeUser::whereLibelle(TypeUserEnum::Coach)->first()->id)->pluck('name', 'id'))
-                            //                        ->options(Auth::user()->sae->coachs->pluck('name','id'))
+                                ->options(function () {
+                                    $sae = AuthServices::AuthUserSae();
+                                    $coachTypeId = TypeUser::whereLibelle(TypeUserEnum::Coach->value)->first()?->id;
+
+                                    $coaches = User::query()
+                                        ->where('type_user_id', $coachTypeId)
+                                        ->where(
+                                            fn(Builder $query) => $query
+                                                ->where('sae_id', $sae->id)
+                                                ->orWhereHas('saesSecondaires', fn(Builder $q) => $q->where('sae_id', $sae->id))
+                                        )
+                                        ->get();
+
+                                    $principals = $coaches->where('sae_id', $sae->id)
+                                        ->mapWithKeys(fn(User $user) => [$user->id => $user->name]);
+
+                                    $secondaries = $coaches->where('sae_id', '!=', $sae->id)
+                                        ->mapWithKeys(fn(User $user) => [$user->id => $user->name]);
+
+                                    return [
+                                        'Coachs Principaux' => $principals->toArray(),
+                                        'Coachs Secondaires' => $secondaries->toArray(),
+                                    ];
+                                }),
                         ])
                         ->disabled(fn(Projet $record) => $record->users()->exists())
                         ->attachAnother(false)
                         // ->disabled(fn($record)=> )
                         ->modalHeading("Attribution d'un coach au projet")
                         ->action(function ($data, $record) {
-                            $coach = User::find($data['coach_id']);
+                            $coachId = $data['coach_id'];
+                            $record->users()->attach($coachId);
+
+                            $coach = User::find($coachId);
 
                             Notification::make('evnoi_coach_attibution')
                                 ->title('Attibution de projet')

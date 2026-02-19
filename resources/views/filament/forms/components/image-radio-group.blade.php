@@ -2,6 +2,8 @@
     :component="$getFieldWrapperView()"
     :field="$field"
 >
+
+@dump($field->est_coach)
     <div
         x-data="{ state: $wire.$entangle(@js($getStatePath())) }"
         {{ $getExtraAttributeBag() }}
@@ -13,7 +15,7 @@
         @foreach($field->options as $sae)
 
         <div class="relative space-y-4">
-            <input x-on:click="state = $event.target.value" type="radio" id="alpine-checkbox-{{$sae['id']}}" @disabled($field->isDisabled())  name="sea_selection" value="{{$sae['id']}}" class="hidden peer">
+            <input x-on:click="state = $event.target.value" type="{{ $field->est_coach ? 'checkbox' : 'radio' }}" id="alpine-checkbox-{{$sae['id']}}" @disabled($field->isDisabled())  name="sea_selection" value="{{$sae['id']}}" class="hidden peer">
 
             <label for="alpine-checkbox-{{$sae['id']}}" class="relative inline-flex items-center justify-between w-full p-5 border rounded-lg cursor-pointer group border-neutral-800/50 dark:border-neutral-200/50 dark:text-white dark:bg-blue-200/20 peer-disabled:border-neutral-800 dark:peer-disabled:text-neutral-100/30 peer-disabled:cursor-not-allowed peer-checked:bg-blue-200/50 peer-checked:border-blue-700 dark:peer-checked:text-white">
             <svg class="absolute right-0 top-0 p-0 peer-checked:block hidden" width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

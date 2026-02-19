@@ -44,7 +44,8 @@ class CoachsPanelProvider extends PanelProvider
             ->databaseNotificationsPolling(null)
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn(): string => Blade::render('<livewire:type-sae-component />')
+                fn(): string => Blade::render('<livewire:type-sae-component />'),
+                scopes: 'coachs'
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,

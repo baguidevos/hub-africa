@@ -106,8 +106,31 @@ class Sae extends Model
     }
 
 
+    // Users ayant cette SAE comme secondaire
+    public function usersSecondaires()
+    {
+        return $this->belongsToMany(User::class, 'sae_user')
+            ->withPivot(['role', 'date_debut', 'date_fin', 'is_active'])
+            ->withTimestamps();
+    }
 
 
+    // TOUS les users (principaux + secondaires)
+    public function tousLesUsers()
+    {
+        $principaux = $this->users;
+        $secondaires = $this->usersSecondaires;
+
+        return $principaux->concat($secondaires)->unique('id');
+    }
+
+    // Tous les coaches (principal + secondaires)
+    public function tousLesCoaches()
+    {
+        return $this->tousLesUsers()->filter(function ($user) {
+            return $user->type_user_id == TypeUserEnum::Coach; // ou votre logique
+        });
+    }
 
     //Methodes utiles
     public function programmeAccompagnementActifs()

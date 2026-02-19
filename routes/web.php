@@ -37,6 +37,25 @@ Route::get('seed_admin', function () {
 });
 
 
+Route::get('maintenance', function () {
+
+    if(app()->isDownForMaintenance()){
+        return 'Maintenance activé';
+    }
+    Artisan::call('down');
+
+    return 'Maintennace activé';
+})->name('maintenance');
+
+Route::get('maintenance-up', function () {
+
+    if(app()->isDownForMaintenance()){
+        Artisan::call('up');
+    }
+
+    return 'Maintennace désactivé';
+})->name('maintenance-up');
+
 Route::get('seed_admin_urbain', function () {
     \App\Models\Admin::firstOrCreate([
         'nom' => "AMOUSSOU GAFAN",

@@ -11,6 +11,8 @@ class ImageRadioGroup extends Field
 
     public array $options = [];
 
+    public $est_coach = false;
+
     public bool $disabled = false;
 
 
@@ -25,6 +27,20 @@ class ImageRadioGroup extends Field
     {
         return $this->options;
     }
+
+    public function estCoach(bool $estCoach = false): static
+    {
+        $this->est_coach = $estCoach;
+
+        return $this;
+    }
+
+    public function getEstCoach(): bool
+    {
+        return $this->est_coach;
+    }
+
+
 
 }
 

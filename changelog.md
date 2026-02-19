@@ -1,3 +1,28 @@
+# Changelog - 19 Février 2026
+
+## [En cours] - 2026-02-19
+
+### Ajouté
+- **Gestion des Coachs Secondaires :**
+  - Implémentation d'un système permettant aux coachs de demander à rejoindre d'autres SAE (SAE secondaires) depuis leur panel.
+  - Ajout de la page **"SAEs Secondaires"** dans le panel Coach avec deux tableaux : "Mes SAEs Secondaires" (suivi des demandes) et "Autres SAEs" (possibilité de rejoindre).
+  - Envoi automatique d'une notification en base de données et d'un email (`NewCoachDemandeAppartenance`) aux responsables de la SAE lors d'une nouvelle demande.
+  - Ajout de la page **"Coachs Secondaires"** dans le panel SAE (groupe Structure) pour permettre aux responsables de gérer les demandes.
+  - Actions **"Accepter"** (active le coach et envoie un email de confirmation) et **"Retirer"** pour les coachs secondaires dans le panel SAE.
+  - Création du mailable `SecondaryCoachAccepted` pour notifier les coachs de l'acceptation de leur demande.
+
+### Modifié
+- **Panel Coach - Vision des Projets :**
+  - Ajout d'un **filtre par SAE** (principale ou secondaire active) dans la table des projets pour permettre aux coachs de segmenter leur travail par structure.
+  - Amélioration de la méthode `toutesLesSaes()` dans le modèle `User` pour ne retourner que les SAE secondaires dont le statut est actif.
+- **Panel SAE - Attribution de Coach :**
+  - Refonte du sélecteur de coach lors de l'attribution d'un projet :
+    - Les coachs sont désormais regroupés par catégories : **"Coachs Principaux"** et **"Coachs Secondaires"**.
+    - Inclusion des coachs secondaires dans la liste de sélection pour permettre leur assignation aux projets de la structure d'accueil.
+  - Correction d'un bug dans `ProjetsTable.php` qui empêchait l'enregistrement effectif de l'attribution du coach en base de données (manque de l'appel à `attach()`).
+
+---
+
 # Changelog - 17 Février 2026
 
 ## [En cours] - 2026-02-17
