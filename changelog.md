@@ -1,6 +1,49 @@
+# Changelog - 23 Février 2026
+
+## [En cours] - 2026-02-23
+
+### Ajouté
+
+- **Système de Demande Coach (`DemandeCoach`) :**
+  - Création du modèle `DemandeCoach` avec ses relations (`coach`, `entrepreneur`, `programmeAccompagnement`) et le cast `StatutDemandeEnum` sur le champ `statut`.
+  - Migration `create_demande_coaches_table` avec clés étrangères vers `users` (coach), `entrepreneurs` et `programme_accompagnements`.
+  - **Panel Coach :** Nouvelle ressource `DemandeCoachResource` permettant aux coachs de soumettre une proposition d'accompagnement pour un entrepreneur de leur SAE, en sélectionnant optionnellement un programme d'accompagnement et en rédigeant un message.
+  - **Panel SAE :** Ressource `DemandeCoachResource` (lecture seule + actions) permettant aux responsables de consulter toutes les demandes, de les **Accepter** (crée automatiquement un `AccompagnementActif` et notifie le coach) ou de les **Refuser** (avec commentaire obligatoire et notification email).
+  - Envoi automatique d'un email transactionnel `DemandeCoachMailable` :
+    - **Type `created`** : envoyé au responsable SAE à la création d'une nouvelle demande.
+    - **Type `replied`** : envoyé au coach lors d'une acceptation ou d'un refus.
+  - Création du Mailable `DemandeCoachMailable` avec sélection du template Blade selon le `$type` (`created` ou `replied`).
+
+- **Vue Profil Coach dans la page Coachs Secondaires :**
+  - Ajout d'un bouton **"Profil"** (slide-over) sur chaque ligne de la table `CoachsSecondaires` dans le panel SAE.
+  - Le panneau affiche 4 sections : **Identité**, **Appartenance à cette SAE**, **Activité de coaching** (projets, SAEs actives, demandes totales/en attente) et **Résultats des demandes** (acceptées/refusées) — permettant une prise de décision informée.
+  - Ajout de la relation `demandesCoach()` (`HasMany`) sur le modèle `User` pour comptabiliser les demandes de chaque coach.
+
+- **Enum `StatutDemandeEnum` :**
+  - Ajout de la méthode `badgeClass()` retournant la classe CSS correspondante au statut (acceptée, refusée, en attente).
+
+### Modifié
+
+- **Templates Email Blade — Refonte design premium :**
+  - `new-coach-demande-appartenance.blade.php` : Refonte complète avec header dégradé, carte profil candidat structurée, bannière d'information et footer HUB-AFRICA.
+  - `demande_coach/created.blade.php` : Nouveau design avec grid Coachs/Entrepreneurs, bloc message doré et bloc programme optionnel.
+  - `demande_coach/replied.blade.php` : Refonte avec badge de statut dynamique (vert/rouge/ambre via `@switch`) et bloc commentaire responsable conditionnel.
+  - Correction d'une erreur syntaxique PHP (`unexpected token ":"`) causée par des directives `@switch`/`@case` présentes à l'intérieur d'un commentaire Blade `{{-- --}}` qui étaient quand même compilées.
+  - Alignement des classes CSS des badges de statut sur les valeurs réelles de l'enum (`status-badge--acceptee`, `status-badge--refusee`, `status-badge--en_attente`).
+
+- **`StatutDemandeEnum` :** Correction de l'indentation dans `getIcon()` et normalisation de l'espacement autour du signe `=` pour `case Refuse`.
+
+### Fix
+
+- **`DemandeCoachMailable`** : Ajout d'une ligne vide pour la lisibilité dans la méthode `envelope()`.
+- **Panel SAE - `ManageDemandeCoaches`** : Suppression d'une déclaration de classe dupliquée (`ManageDemandeCoaches extends ManageRecords`) générée par un remplacement imprecis.
+
+---
+
 # Changelog - 19 Février 2026
 
 ## [En cours] - 2026-02-19
+
 
 ### Ajouté
 - **Gestion des Coachs Secondaires :**

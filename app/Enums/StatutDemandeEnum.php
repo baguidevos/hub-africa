@@ -13,7 +13,7 @@ enum StatutDemandeEnum: string implements HasLabel, HasColor, HasIcon
 {
     case En_Attente = 'en_attente';
     case Accepte = 'acceptee';
-    case Refuse= 'refusee';
+    case Refuse = 'refusee';
 
     /**
      * @return string
@@ -43,10 +43,21 @@ enum StatutDemandeEnum: string implements HasLabel, HasColor, HasIcon
 
     public function getIcon(): string|BackedEnum|null
     {
-       return match ($this) {
-         self::En_Attente => Heroicon::ArrowPath,
-           self::Accepte => Heroicon::CheckCircle,
-           self::Refuse => Heroicon::XCircle,
-       };
+        return match ($this) {
+            self::En_Attente => Heroicon::ArrowPath,
+            self::Accepte => Heroicon::CheckCircle,
+            self::Refuse => Heroicon::XCircle,
+        };
+    }
+
+
+
+    public function badgeClass(): string
+    {
+        return match ($this) {
+            self::Accepte => 'status-badge--accepted',
+            self::Refuse => 'status-badge--refused',
+            default => 'status-badge--pending',
+        };
     }
 }

@@ -33,6 +33,10 @@ class SaesPanelProvider extends PanelProvider
             ->path('saes')
             ->login()
             ->registration(RegistrationForm::class)
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn(): string => view('components.panels.saes.type_user')->render(),
+            )
             //            ->profile(isSimple: false)
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,

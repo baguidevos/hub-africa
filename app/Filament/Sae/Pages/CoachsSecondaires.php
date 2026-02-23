@@ -3,10 +3,15 @@
 namespace App\Filament\Sae\Pages;
 
 use Filament\Actions\Action;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Pages\Page;
 use App\Models\User;
 use App\Models\Sae;
 use App\Services\AuthServices;
+use App\Enums\StatutDemandeEnum;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
@@ -25,8 +30,8 @@ class CoachsSecondaires extends Page implements HasTable
     use AccessResourceTrait;
 
 
-        protected static string|\BackedEnum|null $navigationIcon = Heroicon::UserGroup;
-    protected static string | \UnitEnum | null $navigationGroup = 'Structure';
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::UserGroup;
+    protected static string|\UnitEnum|null $navigationGroup = 'Structure';
 
 
     protected string $view = 'filament.sae.pages.coachs-secondaires';
@@ -74,6 +79,106 @@ class CoachsSecondaires extends Page implements HasTable
                     }),
             ])
             ->actions([
+                Action::make('voir_profil')
+                    ->label('Profil')
+                    ->icon(Heroicon::Eye)
+                    ->color('info')
+                    ->button()
+                    ->modalHeading(fn(User $record) => "Profil de {$record->getFilamentName()}")
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Fermer')
+                    ->slideOver()
+                    ->modalWidth(Width::TwoExtraLarge)
+                    ->schema(function (User $record) use ($sae) {
+                        $pivot = $record->saesSecondaires()->where('sae_id', $sae->id)->first()?->pivot;
+
+                        // Projets accompagnés
+                        $projetsCount = $record->projets()->count();
+
+                        // Demandes DemandeCoach
+                        $demandesTotal = $record->demandesCoach()->count();
+                        $demandesAcceptee = $record->demandesCoach()->where('statut', StatutDemandeEnum::Accepte->value)->count();
+                        $demandesRefusee = $record->demandesCoach()->where('statut', StatutDemandeEnum::Refuse->value)->count();
+                        $demandesEnAttente = $record->demandesCoach()->where('statut', StatutDemandeEnum::En_Attente->value)->count();
+
+                        // SAEs principales
+                        $saePrincipale = $record->sae?->nom_sae ?? '—';
+
+                        // SAEs secondaires count
+                        $saesSecondairesCount = $record->saesSecondaires()->wherePivot('is_active', true)->count();
+
+                        // Statut dans cette SAE
+                        $statutSae = $pivot?->is_active ? '✅ Actif' : '⏳ En attente de validation';
+                        $rejointLe = $pivot?->created_at?->format('d/m/Y') ?? '—';
+
+                        return [
+                            Section::make('Identité')
+                                ->columns(2)
+                                ->schema([
+                                    TextEntry::make('_name')
+                                        ->label('Nom complet')
+                                        ->state($record->getFilamentName()),
+                                    TextEntry::make('_email')
+                                        ->label('Email')
+                                        ->state($record->email),
+                                    TextEntry::make('_phone')
+                                        ->label('Téléphone')
+                                        ->state($record->numero_telephone ?? '—'),
+                                    TextEntry::make('_sae_principale')
+                                        ->label('SAE principale')
+                                        ->state($saePrincipale),
+                                ]),
+                            Section::make('Appartenance à cette SAE')
+                                ->columns(2)
+                                ->schema([
+                                    TextEntry::make('_statut_sae')
+                                        ->label('Statut')
+                                        ->state($statutSae),
+                                    TextEntry::make('_rejoint_le')
+                                        ->label('Demande reçue le')
+                                        ->state($rejointLe),
+                                ]),
+                            Section::make('Activité de coaching')
+                                ->columns(4)
+                                ->schema([
+                                    TextEntry::make('_projets')
+                                        ->label('Projets accompagnés')
+                                        ->state($projetsCount)
+                                        ->badge()
+                                        ->color('info'),
+                                    TextEntry::make('_saes_secondaires')
+                                        ->label('SAEs secondaires actives')
+                                        ->state($saesSecondairesCount)
+                                        ->badge()
+                                        ->color('primary'),
+                                    TextEntry::make('_demandes_total')
+                                        ->label('Demandes soumises')
+                                        ->state($demandesTotal)
+                                        ->badge()
+                                        ->color('gray'),
+                                    TextEntry::make('_demandes_en_attente')
+                                        ->label('En attente')
+                                        ->state($demandesEnAttente)
+                                        ->badge()
+                                        ->color('warning'),
+                                ]),
+                            Section::make('Résultats des demandes')
+                                ->columns(2)
+                                ->schema([
+                                    TextEntry::make('_demandes_acceptees')
+                                        ->label('Demandes acceptées')
+                                        ->state($demandesAcceptee)
+                                        ->badge()
+                                        ->color('success'),
+                                    TextEntry::make('_demandes_refusees')
+                                        ->label('Demandes refusées')
+                                        ->state($demandesRefusee)
+                                        ->badge()
+                                        ->color('danger'),
+                                ]),
+                        ];
+                    }),
+
                 Action::make('accepter')
                     ->label('Accepter')
                     ->icon('heroicon-o-check-circle')

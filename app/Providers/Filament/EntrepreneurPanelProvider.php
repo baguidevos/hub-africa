@@ -57,6 +57,10 @@ class EntrepreneurPanelProvider extends PanelProvider
             ->authGuard('entrepreneur')
             ->login()
             ->registration(EntrepreneurRegister::class)
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn(): string => view('components.panels.entrepreneur.type_user')->render(),
+            )
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
             ->favicon(fn() => asset('favicon.svg'))

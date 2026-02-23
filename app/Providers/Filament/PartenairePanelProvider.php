@@ -53,6 +53,10 @@ class PartenairePanelProvider extends PanelProvider
             ->favicon(fn() => asset('favicon.svg'))
             ->databaseNotificationsPolling(null)
             ->registration(PartenaireRegister::class)
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
+                fn(): string => view('components.panels.partenaire.type_user')->render(),
+            )
             ->discoverResources(in: app_path('Filament/Partenaire/Resources'), for: 'App\Filament\Partenaire\Resources')
             ->discoverPages(in: app_path('Filament/Partenaire/Pages'), for: 'App\Filament\Partenaire\Pages')
             ->viteTheme('resources/css/filament/partenaire/theme.css')

@@ -23,15 +23,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        FilamentView::registerRenderHook(
-            PanelsRenderHook::USER_MENU_BEFORE,
-            fn() => view('components.type_user'),
-        );
+        //        FilamentView::registerRenderHook(
+//            PanelsRenderHook::USER_MENU_BEFORE,
+//            fn() => view('components.type_user'),
+//        );
         FilamentView::registerRenderHook(
             PanelsRenderHook::FOOTER,
-            fn (): View => \view('components.global_loader')
+            fn(): View => \view('components.global_loader')
         );
 
-//        Model::unguard();
+        //        Model::unguard();
     }
 }

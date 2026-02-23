@@ -40,6 +40,10 @@ class CoachsPanelProvider extends PanelProvider
             ->login()
             ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn(): string => view('components.panels.coachs.type_user')->render(),
+            )
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
             ->renderHook(

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Enums\TypeUserEnum;
+use App\Models\DemandeCoach;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -104,6 +105,11 @@ class User extends Authenticatable implements FilamentUser
     public function projets(): BelongsToMany
     {
         return $this->belongsToMany(Projet::class, 'projet_user', 'user_id', 'projet_id')->withPivot(['id']);
+    }
+
+    public function demandesCoach(): HasMany
+    {
+        return $this->hasMany(DemandeCoach::class, 'coach_id');
     }
 
     // SAEs secondaires (nouvelles relations)
