@@ -223,6 +223,8 @@ Js
      */
     public function create()
     {
+
+        dd($this->form->getState());
         // TODO: créer une fonction séparée pour créer le compte si sae choisi
         $data = $this->form->getState();
 
@@ -444,7 +446,7 @@ Js
                     ->required()
                     ->columns(1),
                 Select::make('type_sae_id')
-                    ->relationship('typeSaes', 'libelle')
+                    // ->relationship('typeSaes', 'libelle')
                     ->placeholder('Selection type de SAE')
                     ->label('Choisir le type de sae')
                     ->multiple()
