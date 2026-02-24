@@ -224,7 +224,7 @@ Js
     public function create()
     {
 
-        dd($this->form->getState());
+        // dd($this->form->getState());
         // TODO: créer une fonction séparée pour créer le compte si sae choisi
         $data = $this->form->getState();
 
