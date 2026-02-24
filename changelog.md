@@ -1,3 +1,13 @@
+# Changelog - 24 Février 2026
+
+## [En cours] - 2026-02-24
+
+### Ajouté
+- **Intégrité des données :**
+  - Ajout d'une migration pour implémenter la suppression en cascade (`cascadeOnDelete`) sur la clé étrangère `sae_id` de la table `users`. Cela garantit que les utilisateurs (coachs, responsables) sont automatiquement supprimés lorsque leur SAE parente est supprimée.
+
+---
+
 # Changelog - 23 Février 2026
 
 ## [En cours] - 2026-02-23
