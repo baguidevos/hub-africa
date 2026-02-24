@@ -3,7 +3,7 @@
     :field="$field"
 >
 
-@dump($field->est_coach)
+
     <div
         x-data="{ state: $wire.$entangle(@js($getStatePath())) }"
         {{ $getExtraAttributeBag() }}
