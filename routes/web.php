@@ -17,7 +17,7 @@ Route::get('/', function () {
 
 
 Route::get('/test-mail', function () {
-    Mail::to('test@example.com')->send(new TestMail());
+    Mail::to('davidhida108@gmail.com')->send(new TestMail());
     return 'Email envoyé';
 });
 
