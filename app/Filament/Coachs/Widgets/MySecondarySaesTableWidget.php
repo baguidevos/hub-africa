@@ -24,6 +24,8 @@ class MySecondarySaesTableWidget extends BaseWidget
             )
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
+                    ->state(fn($record) => $record->logoUrl)
+                    ->disk('public')
                     ->circular()
                     ->label('Logo'),
                 Tables\Columns\TextColumn::make('nom_sae')
