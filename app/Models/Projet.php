@@ -115,6 +115,47 @@ class Projet extends Model
         return $this->users()->first();
     }
 
+    public function getNextLevel(): ?NiveauAccompagnementEnum
+    {
+        return match ($this->niveau_accompagnement) {
+            NiveauAccompagnementEnum::Preincubation => NiveauAccompagnementEnum::Incubation,
+            NiveauAccompagnementEnum::Incubation => NiveauAccompagnementEnum::Acceleration,
+            NiveauAccompagnementEnum::Acceleration => null,
+            default => null,
+        };
+    }
+
+    public function canMoveToNextLevel($saeId): bool
+    {
+        if (!$this->getNextLevel()) {
+            return false;
+        }
+
+        $mandatoryTypes = \App\Models\TypeLivrableEntrepreneur::where('sae_id', $saeId)
+            ->where('niveau_concerne', $this->niveau_accompagnement)
+            ->where('est_obligatoire', true)
+            ->get();
+
+        foreach ($mandatoryTypes as $type) {
+            $livrable = $this->livrables()
+                ->where('type_livrable_entrepreneur_id', $type->id)
+                ->first();
+
+            if (!$livrable) {
+                return false;
+            }
+
+            $isValidByStatus = $livrable->statut === \App\Enums\StatutLivrableEnum::Valide;
+            $isValidByNote = $livrable->note !== null && $livrable->note >= $type->note_min_validation;
+
+            if (!$isValidByStatus && !$isValidByNote) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     // Observer
     protected static function booted()
     {

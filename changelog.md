@@ -1,3 +1,19 @@
+# Changelog - 28 Février 2026
+
+## [En cours] - 2026-02-28
+
+### Ajouté
+- **Système d'Accompagnement :**
+  - Implémentation d'une fonctionnalité de passage au niveau supérieur pour les projets dans le panel SAE.
+  - Ajout du bouton "Passer au niveau suivant" sur la page de détail du projet (`DataGroupDetailProjet`). Le bouton n'est visible que lorsque tous les documents obligatoires du niveau actuel sont validés (statut valider ou note >= note minimale).
+
+### Modifié
+- **Modèle `Projet` :**
+  - Ajout de la méthode `getNextLevel()` pour définir la séquence des niveaux d'accompagnement.
+  - Ajout de la méthode `canMoveToNextLevel($saeId)` pour vérifier automatiquement l'éligibilité d'un projet au niveau supérieur.
+
+---
+
 # Changelog - 24 Février 2026
 
 ## [En cours] - 2026-02-24

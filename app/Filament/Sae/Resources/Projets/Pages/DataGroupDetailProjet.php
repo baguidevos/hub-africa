@@ -43,6 +43,30 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
         $this->projet = $record;
     }
 
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('passerAuNiveauSuivant')
+                ->label('Passer au niveau suivant')
+                ->color('success')
+                ->icon(Heroicon::ArrowTrendingUp)
+                ->visible(fn() => $this->projet->canMoveToNextLevel(auth()->user()->sae_id))
+                ->requiresConfirmation()
+                ->action(function () {
+                    $nextLevel = $this->projet->getNextLevel();
+                    if ($nextLevel) {
+                        $this->projet->update(['niveau_accompagnement' => $nextLevel]);
+
+                        Notification::make()
+                            ->title('Niveau mis à jour')
+                            ->body("Le projet est passé au niveau : " . $nextLevel->getLabel())
+                            ->success()
+                            ->send();
+                    }
+                }),
+        ];
+    }
+
     public function table(Table $table): Table
     {
         return $table
