@@ -6,7 +6,7 @@
                     {{ $greeting }}, {{ $prenom }} {{ $nom }} !
                 </h2>
                 <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Bienvenue sur votre espace entrepreneur KOWORKERS
+                    Bienvenue sur votre espace entrepreneur HUB-AFRICA
                 </p>
             </div>
 
