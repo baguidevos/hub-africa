@@ -6,7 +6,7 @@
                     {{ $greeting }}, Coach {{ $prenom }} {{ $nom }} !
                 </h2>
                 <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Bienvenue sur votre espace coach IYBA-SEED
+                    Bienvenue sur votre espace cher coach !!!
                 </p>
             </div>
             <div class="flex flex-col items-center gap-4">
