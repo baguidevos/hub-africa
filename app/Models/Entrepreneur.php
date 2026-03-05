@@ -33,6 +33,8 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'indicatif' => \App\Enums\IndicatifEnum::class,
+        'pays_residence' => \App\Enums\PaysEnum::class,
     ];
 
     // Relations

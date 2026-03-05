@@ -33,6 +33,8 @@ class CoachsSecondaires extends Page implements HasTable
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::UserGroup;
     protected static string|\UnitEnum|null $navigationGroup = 'Structure';
 
+    protected static ?int $navigationSort = -8;
+
 
     protected string $view = 'filament.sae.pages.coachs-secondaires';
 

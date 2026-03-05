@@ -34,7 +34,6 @@ class EntrepreneurForm
 
 
     public static function getPersonalIformationsFields(?int $column, ?int $colSpan): array
-
     {
         return [
             Section::make('Informations de connexion')
@@ -74,11 +73,11 @@ class EntrepreneurForm
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->dehydrated(false),
                     Select::make('sae_provenance')
-                    ->options(
-                        fn() => Sae::query()->pluck('nom_sae', 'id')
-                    )
+                        ->options(
+                            fn() => Sae::query()->pluck('nom_sae', 'id')
+                        )
                         ->required()
-                    ->searchable()
+                        ->searchable()
 
 
                 ])->columns(2)
@@ -91,7 +90,7 @@ class EntrepreneurForm
                 ->icon(Heroicon::UserCircle)
                 ->iconColor('primary')
                 ->components([
-//                        Select::make('user_id')
+                    //                        Select::make('user_id')
 //                            ->relationship('user', 'name')
 //                            ->required(),
 //                    TextInput::make('nom')
@@ -103,12 +102,9 @@ class EntrepreneurForm
                         ->required(),
                     FusedGroup::make([
                         Select::make('indicatif')
-                            ->options([
-                                '+228' => '+228 (Togo)',
-                                '+229' => '+229 (Bénin)',
-                            ])
+                            ->options(\App\Enums\IndicatifEnum::class)
                             ->columnSpan(1)
-                            ->default('+228'),
+                            ->default(\App\Enums\IndicatifEnum::Togo),
                         TextInput::make('telephone')
                             ->placeholder('92407089')
                             ->columnSpan(2),

@@ -53,7 +53,7 @@ class AdminInfolist
 
                         TextEntry::make('full_phone')
                             ->label('Téléphone complet')
-                            ->state(fn ($record) => $record->telephone ? $record->indicatif . ' ' . $record->telephone : 'Non renseigné'),
+                            ->state(fn($record) => $record->telephone ? ($record->indicatif?->value ?? '') . ' ' . $record->telephone : 'Non renseigné'),
                     ])
                     ->columns(2),
 

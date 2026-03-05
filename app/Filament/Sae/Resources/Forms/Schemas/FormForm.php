@@ -33,55 +33,73 @@ class FormForm
                         // ONGLET GÉNÉRAL
                         // =====================
                         Tabs\Tab::make('Général')
+                            ->icon(Heroicon::InformationCircle)
                             ->schema([
-                                Section::make('Informations générales')
+                                Grid::make(2)
                                     ->schema([
-                                        TextInput::make('title')
-                                            ->label('Titre du formulaire')
-                                            ->required()
-                                            ->validationMessages([
-                                                'required' => 'Titre du formulaire est obligatoire',
-                                            ])
-                                            ->maxLength(255)
-                                            ->columnSpanFull(),
+                                        Section::make('Informations générales')
+                                            ->description('Définissez les éléments de base de votre formulaire.')
+                                            ->icon(Heroicon::OutlinedDocumentText)
+                                            ->schema([
+                                                TextInput::make('title')
+                                                    ->label('Titre du formulaire')
+                                                    ->required()
+                                                    ->placeholder('Ex: Candidature Programme Alpha')
+                                                    ->validationMessages([
+                                                        'required' => 'Le titre du formulaire est obligatoire',
+                                                    ])
+                                                    ->maxLength(255)
+                                                    ->columnSpanFull(),
 
-                                        Textarea::make('description')
-                                            ->label('Description')
-                                            ->rows(3)
-                                            ->columnSpanFull(),
+                                                Textarea::make('description')
+                                                    ->label('Description courte')
+                                                    ->placeholder('Entrez une description pour aider les candidats...')
+                                                    ->rows(3)
+                                                    ->columnSpanFull(),
+                                            ])->columnSpan(1),
+
+                                        Section::make('Paramètres de publication')
+                                            ->description('Contrôlez la visibilité et la clôture.')
+                                            ->icon(Heroicon::OutlinedGlobeAlt)
+                                            ->schema([
+                                                Toggle::make('is_active')
+                                                    ->label('Statut Actif')
+                                                    ->onColor('success')
+                                                    ->offColor('danger')
+                                                    ->default(true)
+                                                    ->helperText('Si désactivé, le formulaire ne sera pas accessible.'),
+
+                                                DateTimePicker::make('closes_at')
+                                                    ->label('Date et heure de clôture')
+                                                    ->minDate(Carbon::now())
+                                                    ->native(false)
+                                                    ->prefixIcon(Heroicon::Calendar)
+                                                    ->validationMessages([
+                                                        'required' => 'La date de clôture est obligatoire',
+                                                        'after_or_equal' => "La date doit être dans le futur."
+                                                    ])
+                                                    ->required()
+                                                    ->helperText('Le formulaire sera automatiquement fermé à cette date.'),
+                                            ])->columnSpan(1),
                                     ]),
-
-                                Section::make('Paramètres')
-                                    ->schema([
-                                        Toggle::make('is_active')
-                                            ->label('Formulaire actif')
-                                            ->default(true)
-                                            ->helperText('Le formulaire peut être rempli par les utilisateurs'),
-                                        DatePicker::make('closes_at')
-                                            ->minDate(Carbon::now())
-                                            ->native(false)
-                                            ->validationMessages([
-                                                'required' => 'La date de clôture est obligatoire',
-                                                'after_or_equal' => "La date minimale doit être plus grande que celle definie"
-                                            ])->required()
-                                            ->label('Date de fermeture')
-                                            ->helperText('Le formulaire sera automatiquement fermé à cette date'),
-                                    ])->columns(2),
                             ]),
 
                         // =====================
                         // ONGLET CHAMPS (✅ JSON)
                         // =====================
                         Tabs\Tab::make('Champs')
+                            ->icon(Heroicon::Bars3BottomLeft)
                             ->schema([
                                 Section::make('Construction du formulaire')
-                                    ->description('Choisissez les champs pour créer votre formulaire')
+                                    ->description('Structurez votre formulaire en ajoutant des sections et des champs.')
                                     ->schema([
                                         // ✅ BUILDER POUR STOCKAGE JSON
                                         Builder::make('corps_formulaire')
-                                            ->label('Définisser le corp du formulaire')
-                                            ->addActionLabel('Ajouter une section')
+                                            ->label('Structure du formulaire')
+                                            ->addActionLabel('Ajouter une nouvelle section')
                                             ->blockNumbers(false)
+                                            ->collapsible()
+                                            ->collapsed(fn($state) => count($state ?? []) > 1)
                                             ->blocks([
                                                 Block::make('section')
                                                     ->label(function (?array $state): string {
@@ -89,18 +107,20 @@ class FormForm
                                                             return 'Nouvelle section';
                                                         }
 
-                                                        return $state['nom_section'] ?? 'Sans titre';
+                                                        return ($state['nom_section'] ?? 'Sans titre') . ' (Section)';
                                                     })
+                                                    ->icon(Heroicon::QueueList)
                                                     ->schema([
                                                         TextInput::make('nom_section')
-                                                            ->label('Nom de la section')
+                                                            ->label('Titre de la section')
+                                                            ->placeholder('Ex: Informations personnelles')
                                                             ->live(onBlur: true)
                                                             ->validationMessages([
-                                                                'required' => 'Nom de la section est obligatoire',
+                                                                'required' => 'Le nom de la section est obligatoire',
                                                             ])
                                                             ->required(),
                                                         Builder::make('fields_definition')
-                                                            ->label('Définition des champs')
+                                                            ->label('Champs de la section')
                                                             ->blocks([
                                                                 self::getTextFieldBlock(),
                                                                 self::getTextareaFieldBlock(),
@@ -118,7 +138,8 @@ class FormForm
                                                             ->reorderable()
                                                             ->collapsible()
                                                             ->cloneable()
-                                                            ->addActionLabel('Ajouter un champ')
+                                                            // ->gridContainer()
+                                                            ->addActionLabel('Ajouter un champ spécifique')
                                                             ->columnSpanFull(),
                                                     ]),
                                             ]),
@@ -137,8 +158,8 @@ class FormForm
     private static function getTextFieldBlock(): Builder\Block
     {
         return Builder\Block::make('text')
-            ->label('Champ texte')
-            ->icon(Heroicon::Pencil)
+            ->label('Champ texte (Ligne simple)')
+            ->icon(Heroicon::OutlinedPencilSquare)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -168,8 +189,8 @@ class FormForm
     private static function getTextareaFieldBlock(): Builder\Block
     {
         return Builder\Block::make('textarea')
-            ->label('Zone de texte')
-            ->icon(Heroicon::DocumentText)
+            ->label('Zone de texte (Multi-lignes)')
+            ->icon(Heroicon::OutlinedDocumentText)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -197,8 +218,8 @@ class FormForm
     private static function getEmailFieldBlock(): Builder\Block
     {
         return Builder\Block::make('email')
-            ->label('Email')
-            ->icon(Heroicon::AtSymbol)
+            ->label('Adresse Email')
+            ->icon(Heroicon::OutlinedAtSymbol)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -223,8 +244,8 @@ class FormForm
     private static function getNumberFieldBlock(): Builder\Block
     {
         return Builder\Block::make('number')
-            ->label('Nombre')
-            ->icon(Heroicon::Hashtag)
+            ->label('Nombre / Chiffre')
+            ->icon(Heroicon::OutlinedHashtag)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -255,8 +276,8 @@ class FormForm
     private static function getSelectFieldBlock(): Builder\Block
     {
         return Builder\Block::make('select')
-            ->label('Liste déroulante')
-            ->icon(Heroicon::ChevronDown)
+            ->label('Liste de sélection')
+            ->icon(Heroicon::OutlinedListBullet)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -292,8 +313,8 @@ class FormForm
     private static function getRadioFieldBlock(): Builder\Block
     {
         return Builder\Block::make('radio')
-            ->label('Boutons radio')
-            ->icon(Heroicon::Radio)
+            ->label('Choix unique (Radio)')
+            ->icon(Heroicon::OutlinedCheckCircle)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -329,8 +350,8 @@ class FormForm
     private static function getCheckboxFieldBlock(): Builder\Block
     {
         return Builder\Block::make('checkbox')
-            ->label('Cases à cocher')
-            ->icon(Heroicon::CheckBadge)
+            ->label('Choix multiples (Checkbox)')
+            ->icon(Heroicon::OutlinedSquaresPlus)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -372,8 +393,8 @@ class FormForm
     private static function getDateFieldBlock(): Builder\Block
     {
         return Builder\Block::make('date')
-            ->label('Date')
-            ->icon(Heroicon::CalendarDays)
+            ->label('Sélection de date')
+            ->icon(Heroicon::OutlinedCalendar)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -396,8 +417,8 @@ class FormForm
     private static function getTimeFieldBlock(): Builder\Block
     {
         return Builder\Block::make('time')
-            ->label('Heure')
-            ->icon(Heroicon::Clock)
+            ->label('Sélection d\'heure')
+            ->icon(Heroicon::OutlinedClock)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),
@@ -416,8 +437,8 @@ class FormForm
     private static function getFileFieldBlock(): Builder\Block
     {
         return Builder\Block::make('file')
-            ->label('Fichier')
-            ->icon(Heroicon::PaperClip)
+            ->label('Téléchargement de fichier')
+            ->icon(Heroicon::OutlinedCloudArrowUp)
             ->schema([
                 Hidden::make('id')
                     ->default(fn() => 'field_' . uniqid()),

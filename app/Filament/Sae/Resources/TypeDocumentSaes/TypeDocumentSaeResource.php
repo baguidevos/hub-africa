@@ -27,7 +27,7 @@ class TypeDocumentSaeResource extends Resource
 
     protected static string | \UnitEnum | null $navigationGroup = 'Documentation';
 
-    protected static ?string $navigationLabel  = 'Type de document';
+    protected static ?string $navigationLabel  = 'Vos Types de document';
 
     public static function canAccess(): bool
     {

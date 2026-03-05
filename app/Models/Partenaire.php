@@ -26,6 +26,7 @@ class Partenaire extends Authenticatable implements FilamentUser, HasName
         'password' => 'hashed',
         'is_active' => 'boolean',
         'is_verified' => 'boolean',
+        'pays' => \App\Enums\PaysEnum::class,
     ];
 
     /**

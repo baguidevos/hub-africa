@@ -17,7 +17,7 @@ class Admin extends Authenticatable implements FilamentUser, HasName
     protected $guarded = [];
 
 
-     public function canAccessPanel(Panel $panel): bool
+    public function canAccessPanel(Panel $panel): bool
     {
         if ($panel->getId() === 'saes') {
             return false;
@@ -43,7 +43,8 @@ class Admin extends Authenticatable implements FilamentUser, HasName
     protected function casts(): array
     {
         return [
-            'role' => AdminEnum::class
+            'role' => AdminEnum::class,
+            'indicatif' => \App\Enums\IndicatifEnum::class,
         ];
     }
 

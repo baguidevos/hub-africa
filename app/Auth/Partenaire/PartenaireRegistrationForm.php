@@ -164,9 +164,10 @@ Js
                                                     Submit
                                                 </x-filament::button>
                 BLADE
-                ))),
+                            ))),
 
-            ])->statePath('data');
+            ]
+        )->statePath('data');
     }
 
     /**
@@ -296,7 +297,7 @@ Js
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], // Il reste les conditions d'utilisation
-            'telephone' => '(' . $data['indicatif'] . ')' . $data['telephone'],
+            'telephone' => '(' . ($data['indicatif']?->value ?? '') . ')' . $data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
             'nationalite' => $data['nationalite'],
@@ -322,10 +323,7 @@ Js
                 ->validationMessages(['required' => 'Ce champ est obligatoire']),
             FusedGroup::make([
                 Select::make('indicatif')
-                    ->options([
-                        '+228' => '+228 (Togo)',
-                        '+229' => '+229 (Bénin)',
-                    ]),
+                    ->options(\App\Enums\IndicatifEnum::class),
                 TextInput::make('telephone')
                     ->placeholder('(+228) 92407089')
                     ->columnSpan(2),

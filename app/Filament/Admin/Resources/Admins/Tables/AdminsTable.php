@@ -39,14 +39,14 @@ class AdminsTable
 
                 TextColumn::make('telephone')
                     ->label('Téléphone')
-                    ->formatStateUsing(fn($record) => $record->indicatif . ' ' . $record->telephone)
+                    ->formatStateUsing(fn($record) => ($record->indicatif?->value ?? '') . ' ' . $record->telephone)
                     ->searchable(['telephone'])
                     ->sortable(),
 
                 SelectColumn::make('role')
                     ->label('Rôle')
-//                    ->selectablePlaceholder(false)
-                        ->placeholder('Changer le rôle')
+                    //                    ->selectablePlaceholder(false)
+                    ->placeholder('Changer le rôle')
                     ->options(AdminEnum::class),
 
                 IconColumn::make('is_active')

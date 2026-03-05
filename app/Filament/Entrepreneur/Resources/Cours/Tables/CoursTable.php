@@ -24,31 +24,27 @@ class CoursTable
             ->columns([
                 Stack::make([
                     ImageColumn::make('lien_video')
-                        ->getStateUsing(function ($record) {
-                            $final_url = "https://img.youtube.com/vi/" . basename(parse_url($record->lien_video, PHP_URL_PATH)) . "/0.jpg";
-
-                            return $final_url;
-                        })
+                        ->label('Aperçu Vidéo')
+                        ->getStateUsing(fn($record) => $record->getYoutubeThumbnailUrl())
                         ->extraAttributes(['class' => 'mb-2'])
                         ->extraImgAttributes(['class' => 'rounded-md'])
-//                ->getStateUsing(fn() => asset('play.webp'))
                         ->url(fn($record) => $record->lien_video)
                         ->openUrlInNewTab()
                         ->square()
-                       ->imageSize(170)
+                        ->imageSize(170)
                         ->alignCenter(),
                     TextColumn::make('nom_du_cours')
                         ->weight(FontWeight::ExtraBold)
                         ->alignCenter()
-                    ->searchable(),
+                        ->searchable(),
 
                     Grid::make()
-                    ->schema([
-                        TextColumn::make('niveau')
-                            ->getStateUsing(fn() => "Niveau :"),
-                        TextColumn::make('etape_accompagnement')
-                    ])->grow(false)
-                    ->extraAttributes(['class' => 'gap-0'])
+                        ->schema([
+                            TextColumn::make('niveau')
+                                ->getStateUsing(fn() => "Niveau :"),
+                            TextColumn::make('etape_accompagnement')
+                        ])->grow(false)
+                        ->extraAttributes(['class' => 'gap-0'])
                 ])
                     ->alignCenter()
                     ->alignment(Alignment::Center)
@@ -71,12 +67,12 @@ class CoursTable
                     ->button()
                     ->color('info')
                     ->tooltip('Suivre le cour')
-                ->hiddenLabel(),
-//                EditAction::make(),
+                    ->hiddenLabel(),
+                //                EditAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-//                    DeleteBulkAction::make(),
+                    //                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

@@ -28,12 +28,8 @@ class CoursTable
                     ->markdown(),
 
                 ImageColumn::make('lien_video')
-                    ->getStateUsing(function ($record) {
-                        $final_url = "https://img.youtube.com/vi/" . basename(parse_url($record->lien_video, PHP_URL_PATH)) . "/0.jpg";
-
-                        return $final_url;
-                    })
-//                ->getStateUsing(fn() => asset('play.webp'))
+                    ->label('Aperçu Vidéo')
+                    ->getStateUsing(fn($record) => $record->getYoutubeThumbnailUrl())
                     ->url(fn($record) => $record->lien_video)
                     ->openUrlInNewTab()
                     ->square(),
@@ -55,7 +51,7 @@ class CoursTable
             ->emptyStateActions([
                 Action::make('creer_cours')
                     ->label('Créer un cour')
-                    ->url(CoursResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
+                    ->url(CoursResource::getUrl('create', panel: filament()->getPanel('saes')->getId()))
             ])
             ->filters([
                 //

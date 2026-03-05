@@ -3,6 +3,29 @@
 ## [En cours] - 2026-03-05
 
 ### Ajouté
+- **Gestion des Formulaires SAE :**
+  - Ajout d'une fonctionnalité de prévisualisation dynamique du formulaire directement depuis la page d'édition.
+  - Implémentation d'un en-tête d'actions collant (sticky header) avec les boutons "Enregistrer modification" et "Prévisualiser le rendu".
+- **Standardisation Vidéo :**
+  - Centralisation de la logique d'extraction et d'affichage des vidéos YouTube dans le modèle `Cour` (`getYoutubeVideoId`, `getYoutubeEmbedUrl`, `getYoutubeThumbnailUrl`).
+
+### Modifié
+- **Amélioration UI/UX des Formulaires :**
+  - Refonte complète de l'interface de construction de formulaire (`FormairePage` et `FormForm`) : ajout d'icônes descriptives, organisation du schéma en colonnes, et passage des sections en mode repliable par défaut.
+  - Modernisation visuelle des pages de rendu des formulaires (`formulaire-test.blade.php` et `complete-form.blade.php`) : design premium, typographie renforcée et support amélioré du mode sombre.
+  - Passage en mode pleine largeur (`w-full`) pour les conteneurs de formulaires de test et de complétion.
+- **Standardisation des Tables de Cours :**
+  - Mise à jour des tables `CoursTable` dans les panels Admin, SAE et Entrepreneur pour utiliser les nouvelles méthodes de rendu vidéo (affichage uniforme des miniatures).
+- **Navigation SAE :**
+  - Modification des labels de navigation pour plus de clarté : "Vos Documents" et "Vos Types de document".
+
+---
+
+# Changelog - 05 Mars 2026
+
+## [En cours] - 2026-03-05
+
+### Ajouté
 - **Niveau d'Accompagnement :**
   - Ajout du niveau "Financement" dans `NiveauAccompagnementEnum`.
 

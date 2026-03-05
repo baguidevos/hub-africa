@@ -25,7 +25,7 @@ class DocumentsSaeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
     protected static string|UnitEnum|null $navigationGroup = 'Documentation';
-    protected static ?string $navigationLabel = "Documents";
+    protected static ?string $navigationLabel = "Vos Documents";
 
     public static function canAccess(): bool
     {

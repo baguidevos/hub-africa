@@ -261,7 +261,7 @@ class PartenaireRegister extends Register implements HasActions, HasSchemas
                     'password' => $data['password'],
                     'entreprise' => $data['entreprise'] ?? null,
                     'poste' => $data['poste'] ?? null,
-                    'telephone' => '(' . ($data['indicatif'] ?? '') . ')' . ($data['telephone'] ?? ''),
+                    'telephone' => '(' . ($data['indicatif']?->value ?? '') . ')' . ($data['telephone'] ?? ''),
                     'site_web' => $data['site_web'] ?? null,
                     'type_partenaire' => $data['type_partenaire'],
                     'secteur_activite' => $data['secteur_activite'] ?? null,

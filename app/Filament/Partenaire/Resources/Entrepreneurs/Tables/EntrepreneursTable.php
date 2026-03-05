@@ -7,6 +7,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
 
 class EntrepreneursTable
@@ -80,6 +81,12 @@ class EntrepreneursTable
             ])
             ->recordActions([
                 ViewAction::make(),
+                Action::make('voir_projet')
+                    ->label('Voir le projet')
+                    ->icon('heroicon-o-briefcase')
+                    ->color('info')
+                    ->url(fn($record) => $record->projet ? \App\Filament\Partenaire\Resources\Projets\ProjetResource::getUrl('view', ['record' => $record->projet->id]) : null)
+                    ->hidden(fn($record) => !$record->projet),
             ]);
     }
 }

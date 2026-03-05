@@ -1,0 +1,13 @@
+﻿commit cde926a400d5ff0c0cf0efdb097a72a0e2017e51
+Author: hbddevos <davidhida108@gmail.com>
+Date:   Thu Mar 5 06:25:24 2026 +0000
+
+    feat: passage au niveau sup├®rieur et ajustement de la validation
+    
+    - Ajout modale et v├®rification de la note minimum et statut valid├® pour le passage de niveau
+    
+    - D├®sactivation du bouton de passage de niveau si non ├®ligible
+    
+    - Ajout du niveau financement
+    
+    - Mise ├á jour du changelog

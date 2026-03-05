@@ -35,12 +35,16 @@ use App\Enums\StatutAccompagnementActifEnum;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\DemandeCoachMailable;
+use UnitEnum;
 
 class DemandeCoachResource extends Resource
 {
     protected static ?string $model = DemandeCoach::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBoxArrowDown;
+
+    protected static string | UnitEnum | null $navigationGroup = 'Appels a candidature';
+    protected static ?int $navigationSort = 35;
 
     public static function form(Schema $schema): Schema
     {

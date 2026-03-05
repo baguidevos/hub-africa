@@ -58,6 +58,7 @@ class User extends Authenticatable implements FilamentUser
             'password' => 'hashed',
             'is_active' => 'boolean',
             'statut_approbation' => 'boolean',
+            'indicatif' => \App\Enums\IndicatifEnum::class,
         ];
     }
 
