@@ -1,3 +1,27 @@
+# Changelog - 05 Mars 2026
+
+## [En cours] - 2026-03-05
+
+### Ajouté
+- **Niveau d'Accompagnement :**
+  - Ajout du niveau "Financement" dans `NiveauAccompagnementEnum`.
+
+### Modifié
+- **Modèle `Projet` & Éligibilité :**
+  - Le passage au niveau supérieur (`getNextLevel` et `canMoveToNextLevel`) se base désormais sur `etape_actuelle` au lieu de `niveau_accompagnement`.
+  - Durcissement de la règle de validation des documents obligatoires : un document doit désormais être validé par son statut **ET** avoir la note minimale requise.
+  - Mise à jour conjointe de `etape_actuelle` et `niveau_accompagnement` lors du passage au niveau supérieur.
+- **Interface Utilisateur (`DataGroupDetailProjet`) :**
+  - Le bouton "Passer au niveau suivant" est désormais toujours affiché mais désactivé s'il n'est pas éligible.
+  - Ajout d'une modale de confirmation affichant explicitement le passage du niveau actuel au niveau suivant.
+- **Génération de chemins de fichiers :**
+  - Amélioration du formatage (slug) des dossiers de livrables dans `GlobalFunctions` et `ProjetsTable`, utilisant explicitement `_` comme séparateur.
+- **Modélisation de données :**
+  - Ajouts des casts sur `TypeLivrableEntrepreneur` (`est_obligatoire` et `niveau_concerne`).
+  - Nettoyage de code (retrait d'un `dd()` oublié dans `LivrableProjetResource`).
+
+---
+
 # Changelog - 28 Février 2026
 
 ## [En cours] - 2026-02-28

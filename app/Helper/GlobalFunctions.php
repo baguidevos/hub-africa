@@ -23,7 +23,7 @@ final class GlobalFunctions
 
             return str($nom_sae)
                 ->slug()
-                ->append('/Livrable_projet/'.$entrepreneur->nom_complet)
+                ->append('/Livrable_projet/'.str($entrepreneur->nom_complet)->slug(separator:'_'))
                 ->toString();
         };
     }
@@ -43,7 +43,7 @@ final class GlobalFunctions
 
             return str($nom_sae)
                 ->slug()
-                ->append('/Livrable_projet/'.$entrepreneur->nom_complet)
+                ->append('/Livrable_projet/'.str($entrepreneur->nom_complet)->slug(separator:'_'))
                 ->toString();
         };
     }

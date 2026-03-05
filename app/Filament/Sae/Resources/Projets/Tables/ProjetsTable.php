@@ -208,7 +208,7 @@ class ProjetsTable
                                             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
                                                 $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . $record->entrepreneur->nom . '_' . $record->entrepreneur->prenom;
+                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . str($record->entrepreneur->nom)->slug(separator: '_') . '_' . str($record->entrepreneur->prenom)->slug(separator: '_');
                                             }
                                         }
                                     )

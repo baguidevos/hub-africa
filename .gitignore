@@ -21,6 +21,9 @@ npm-debug.log
 yarn-error.log
 /auth.json
 
+t.html
+t copy.html
+
 # IDEs
 /.fleet
 /.idea

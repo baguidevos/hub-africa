@@ -1,0 +1,199 @@
+﻿diff --git a/.gitignore b/.gitignore
+index f345687..d72b911 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -21,6 +21,9 @@ npm-debug.log
+ yarn-error.log
+ /auth.json
+ 
++t.html
++t copy.html
++
+ # IDEs
+ /.fleet
+ /.idea
+diff --git a/app/Enums/NiveauAccompagnementEnum.php b/app/Enums/NiveauAccompagnementEnum.php
+index e56a7eb..0934202 100644
+--- a/app/Enums/NiveauAccompagnementEnum.php
++++ b/app/Enums/NiveauAccompagnementEnum.php
+@@ -13,6 +13,7 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
+     case Preincubation = "pre_incubation";
+     case Incubation = "incubation";
+     case Acceleration = "acc├®l├®ration";
++    case Financement = "financement";
+ 
+     /**
+      * @return string
+@@ -28,6 +29,7 @@ public function getLabel(): string|Htmlable|null
+             self::Preincubation => __('Pr├®incubation (vous ├¬tes ├á lÔÇÖ├®tape dÔÇÖid├®e ou de prototypage)'),
+             self::Incubation => __('Incubation (vous avez d├®j├á valid├® votre prototype et un mod├¿le ├®conomique et vous voulez ├¬tre accompagn├®-e au march├®)'),
+             self::Acceleration => __('Acc├®l├®ration (vous ma├«trisez votre march├®, vous ├¬tes en croissance et vous voulez mobiliser des ressources pour passer ├á lÔÇÖ├®chelle)'),
++            self::Financement => __('Financement (vous ma├«trisez votre march├®, vous ├¬tes en croissance et vous voulez mobiliser des ressources pour passer ├á lÔÇÖ├®chelle)'),
+         };
+     }
+ 
+@@ -37,6 +39,7 @@ public function getColor(): string|array|null
+             self::Preincubation => "info",
+             self::Incubation => "danger",
+             self::Acceleration => "success",
++            self::Financement => "warning",
+         };
+     }
+ 
+@@ -46,6 +49,7 @@ public function getIcon(): string|\BackedEnum|null
+             self::Preincubation => Heroicon::Identification,
+             self::Incubation => Heroicon::Envelope,
+             self::Acceleration => Heroicon::ChartBar,
++            self::Financement => Heroicon::CurrencyDollar,
+         };
+     }
+ }
+diff --git a/app/Filament/Entrepreneur/Resources/LivrableProjets/LivrableProjetResource.php b/app/Filament/Entrepreneur/Resources/LivrableProjets/LivrableProjetResource.php
+index 56eabfb..dac0f9a 100644
+--- a/app/Filament/Entrepreneur/Resources/LivrableProjets/LivrableProjetResource.php
++++ b/app/Filament/Entrepreneur/Resources/LivrableProjets/LivrableProjetResource.php
+@@ -102,7 +102,7 @@ public static function joinFileAction()
+                 fn(Schema $schema) => LivrableProjetForm::configure($schema)
+             )->action(function (array $data, Action $action) {
+ 
+-                dd($data);  
++                // dd($data);  
+ 
+                 if (isset($data['chemin_livrable'])) {
+                     $dernier_element = explode('/', $data['chemin_livrable']);
+diff --git a/app/Filament/Sae/Resources/Projets/Pages/DataGroupDetailProjet.php b/app/Filament/Sae/Resources/Projets/Pages/DataGroupDetailProjet.php
+index 1dd2913..9262076 100644
+--- a/app/Filament/Sae/Resources/Projets/Pages/DataGroupDetailProjet.php
++++ b/app/Filament/Sae/Resources/Projets/Pages/DataGroupDetailProjet.php
+@@ -50,16 +50,27 @@ protected function getHeaderActions(): array
+                 ->label('Passer au niveau suivant')
+                 ->color('success')
+                 ->icon(Heroicon::ArrowTrendingUp)
+-                ->visible(fn() => $this->projet->canMoveToNextLevel(auth()->user()->sae_id))
++                ->disabled(fn() => !$this->projet->canMoveToNextLevel(auth()->user()->sae_id))
+                 ->requiresConfirmation()
++                ->modalHeading('Passage au niveau sup├®rieur')
++                ->modalDescription(fn() => new \Illuminate\Support\HtmlString(
++                    "├ètes-vous s├╗r de vouloir faire passer ce projet du niveau <strong>" .
++                    ($this->projet->etape_actuelle->name ?? $this->projet->niveau_accompagnement->name ?? 'Actuel') .
++                    "</strong> au niveau <strong>" .
++                    $this->projet->getNextLevel()?->name .
++                    "</strong> ?"
++                ))
+                 ->action(function () {
+                     $nextLevel = $this->projet->getNextLevel();
+                     if ($nextLevel) {
+-                        $this->projet->update(['niveau_accompagnement' => $nextLevel]);
++                        $this->projet->update([
++                            'niveau_accompagnement' => $nextLevel,
++                            'etape_actuelle' => $nextLevel,
++                        ]);
+ 
+                         Notification::make()
+                             ->title('Niveau mis ├á jour')
+-                            ->body("Le projet est pass├® au niveau : " . $nextLevel->getLabel())
++                            ->body("Le projet est pass├® au niveau : " . $nextLevel->name)
+                             ->success()
+                             ->send();
+                     }
+diff --git a/app/Filament/Sae/Resources/Projets/Tables/ProjetsTable.php b/app/Filament/Sae/Resources/Projets/Tables/ProjetsTable.php
+index 7cfbe9c..c962a08 100644
+--- a/app/Filament/Sae/Resources/Projets/Tables/ProjetsTable.php
++++ b/app/Filament/Sae/Resources/Projets/Tables/ProjetsTable.php
+@@ -208,7 +208,7 @@ function (?Model $record) {
+                                             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
+                                                 $nom_sae = Auth::user()->sae?->nom_sae;
+ 
+-                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . $record->entrepreneur->nom . '_' . $record->entrepreneur->prenom;
++                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . str($record->entrepreneur->nom)->slug(separator: '_') . '_' . str($record->entrepreneur->prenom)->slug(separator: '_');
+                                             }
+                                         }
+                                     )
+diff --git a/app/Helper/GlobalFunctions.php b/app/Helper/GlobalFunctions.php
+index 7e8a6b3..923a3e0 100644
+--- a/app/Helper/GlobalFunctions.php
++++ b/app/Helper/GlobalFunctions.php
+@@ -23,7 +23,7 @@ public static function getEntrepreneurLivrablePath(): Closure
+ 
+             return str($nom_sae)
+                 ->slug()
+-                ->append('/Livrable_projet/'.$entrepreneur->nom_complet)
++                ->append('/Livrable_projet/'.str($entrepreneur->nom_complet)->slug(separator:'_'))
+                 ->toString();
+         };
+     }
+@@ -43,7 +43,7 @@ public static function getEntrepreneurLivrablePathSaeAndCoachSide(): Closure
+ 
+             return str($nom_sae)
+                 ->slug()
+-                ->append('/Livrable_projet/'.$entrepreneur->nom_complet)
++                ->append('/Livrable_projet/'.str($entrepreneur->nom_complet)->slug(separator:'_'))
+                 ->toString();
+         };
+     }
+diff --git a/app/Models/Projet.php b/app/Models/Projet.php
+index 72bcc11..2cf013e 100644
+--- a/app/Models/Projet.php
++++ b/app/Models/Projet.php
+@@ -21,6 +21,7 @@ class Projet extends Model
+     protected $casts = [
+         'a_leve_des_fonds' => 'boolean',
+         'niveau_accompagnement' => NiveauAccompagnementEnum::class,
++        'etape_actuelle' => NiveauAccompagnementEnum::class,
+         'montant_levee_fonds' => 'decimal:2',
+         'montant_investi' => 'decimal:2',
+         'odd' => 'array',
+@@ -117,10 +118,10 @@ public function coach()
+ 
+     public function getNextLevel(): ?NiveauAccompagnementEnum
+     {
+-        return match ($this->niveau_accompagnement) {
++        return match ($this->etape_actuelle) {
+             NiveauAccompagnementEnum::Preincubation => NiveauAccompagnementEnum::Incubation,
+             NiveauAccompagnementEnum::Incubation => NiveauAccompagnementEnum::Acceleration,
+-            NiveauAccompagnementEnum::Acceleration => null,
++            NiveauAccompagnementEnum::Acceleration => NiveauAccompagnementEnum::Financement,
+             default => null,
+         };
+     }
+@@ -132,7 +133,7 @@ public function canMoveToNextLevel($saeId): bool
+         }
+ 
+         $mandatoryTypes = \App\Models\TypeLivrableEntrepreneur::where('sae_id', $saeId)
+-            ->where('niveau_concerne', $this->niveau_accompagnement)
++            ->where('niveau_concerne', $this->etape_actuelle)
+             ->where('est_obligatoire', true)
+             ->get();
+ 
+@@ -148,7 +149,7 @@ public function canMoveToNextLevel($saeId): bool
+             $isValidByStatus = $livrable->statut === \App\Enums\StatutLivrableEnum::Valide;
+             $isValidByNote = $livrable->note !== null && $livrable->note >= $type->note_min_validation;
+ 
+-            if (!$isValidByStatus && !$isValidByNote) {
++            if (!$isValidByStatus || !$isValidByNote) {
+                 return false;
+             }
+         }
+diff --git a/app/Models/TypeLivrableEntrepreneur.php b/app/Models/TypeLivrableEntrepreneur.php
+index c15c9d5..21860df 100644
+--- a/app/Models/TypeLivrableEntrepreneur.php
++++ b/app/Models/TypeLivrableEntrepreneur.php
+@@ -15,12 +15,17 @@ class TypeLivrableEntrepreneur extends Model
+     protected $fillable = [
+         'libelle',
+         'est_obligatoire',
+-        'sae_id',
++        'sae_id', 
+         'note_max',
+         'note_min_validation',
+         'niveau_concerne',
+     ];
+ 
++    protected $casts = [
++        'est_obligatoire' => 'boolean',
++        'niveau_concerne' => NiveauAccompagnementEnum::class,
++    ];
++
+     public function sae(): BelongsTo
+     {
+         return $this->belongsTo(Sae::class);

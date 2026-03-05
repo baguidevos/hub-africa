@@ -15,10 +15,15 @@ class TypeLivrableEntrepreneur extends Model
     protected $fillable = [
         'libelle',
         'est_obligatoire',
-        'sae_id',
+        'sae_id', 
         'note_max',
         'note_min_validation',
         'niveau_concerne',
+    ];
+
+    protected $casts = [
+        'est_obligatoire' => 'boolean',
+        'niveau_concerne' => NiveauAccompagnementEnum::class,
     ];
 
     public function sae(): BelongsTo

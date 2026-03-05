@@ -21,6 +21,7 @@ class Projet extends Model
     protected $casts = [
         'a_leve_des_fonds' => 'boolean',
         'niveau_accompagnement' => NiveauAccompagnementEnum::class,
+        'etape_actuelle' => NiveauAccompagnementEnum::class,
         'montant_levee_fonds' => 'decimal:2',
         'montant_investi' => 'decimal:2',
         'odd' => 'array',
@@ -117,10 +118,10 @@ class Projet extends Model
 
     public function getNextLevel(): ?NiveauAccompagnementEnum
     {
-        return match ($this->niveau_accompagnement) {
+        return match ($this->etape_actuelle) {
             NiveauAccompagnementEnum::Preincubation => NiveauAccompagnementEnum::Incubation,
             NiveauAccompagnementEnum::Incubation => NiveauAccompagnementEnum::Acceleration,
-            NiveauAccompagnementEnum::Acceleration => null,
+            NiveauAccompagnementEnum::Acceleration => NiveauAccompagnementEnum::Financement,
             default => null,
         };
     }
@@ -132,7 +133,7 @@ class Projet extends Model
         }
 
         $mandatoryTypes = \App\Models\TypeLivrableEntrepreneur::where('sae_id', $saeId)
-            ->where('niveau_concerne', $this->niveau_accompagnement)
+            ->where('niveau_concerne', $this->etape_actuelle)
             ->where('est_obligatoire', true)
             ->get();
 
@@ -148,7 +149,7 @@ class Projet extends Model
             $isValidByStatus = $livrable->statut === \App\Enums\StatutLivrableEnum::Valide;
             $isValidByNote = $livrable->note !== null && $livrable->note >= $type->note_min_validation;
 
-            if (!$isValidByStatus && !$isValidByNote) {
+            if (!$isValidByStatus || !$isValidByNote) {
                 return false;
             }
         }

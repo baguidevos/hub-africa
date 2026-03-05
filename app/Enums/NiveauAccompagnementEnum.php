@@ -13,6 +13,7 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
     case Preincubation = "pre_incubation";
     case Incubation = "incubation";
     case Acceleration = "accélération";
+    case Financement = "financement";
 
     /**
      * @return string
@@ -28,6 +29,7 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
             self::Preincubation => __('Préincubation (vous êtes à l’étape d’idée ou de prototypage)'),
             self::Incubation => __('Incubation (vous avez déjà validé votre prototype et un modèle économique et vous voulez être accompagné-e au marché)'),
             self::Acceleration => __('Accélération (vous maîtrisez votre marché, vous êtes en croissance et vous voulez mobiliser des ressources pour passer à l’échelle)'),
+            self::Financement => __('Financement (vous maîtrisez votre marché, vous êtes en croissance et vous voulez mobiliser des ressources pour passer à l’échelle)'),
         };
     }
 
@@ -37,6 +39,7 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
             self::Preincubation => "info",
             self::Incubation => "danger",
             self::Acceleration => "success",
+            self::Financement => "warning",
         };
     }
 
@@ -46,6 +49,7 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
             self::Preincubation => Heroicon::Identification,
             self::Incubation => Heroicon::Envelope,
             self::Acceleration => Heroicon::ChartBar,
+            self::Financement => Heroicon::CurrencyDollar,
         };
     }
 }

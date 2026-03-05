@@ -50,16 +50,27 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                 ->label('Passer au niveau suivant')
                 ->color('success')
                 ->icon(Heroicon::ArrowTrendingUp)
-                ->visible(fn() => $this->projet->canMoveToNextLevel(auth()->user()->sae_id))
+                ->disabled(fn() => !$this->projet->canMoveToNextLevel(auth()->user()->sae_id))
                 ->requiresConfirmation()
+                ->modalHeading('Passage au niveau supérieur')
+                ->modalDescription(fn() => new \Illuminate\Support\HtmlString(
+                    "Êtes-vous sûr de vouloir faire passer ce projet du niveau <strong>" .
+                    ($this->projet->etape_actuelle->name ?? $this->projet->niveau_accompagnement->name ?? 'Actuel') .
+                    "</strong> au niveau <strong>" .
+                    $this->projet->getNextLevel()?->name .
+                    "</strong> ?"
+                ))
                 ->action(function () {
                     $nextLevel = $this->projet->getNextLevel();
                     if ($nextLevel) {
-                        $this->projet->update(['niveau_accompagnement' => $nextLevel]);
+                        $this->projet->update([
+                            'niveau_accompagnement' => $nextLevel,
+                            'etape_actuelle' => $nextLevel,
+                        ]);
 
                         Notification::make()
                             ->title('Niveau mis à jour')
-                            ->body("Le projet est passé au niveau : " . $nextLevel->getLabel())
+                            ->body("Le projet est passé au niveau : " . $nextLevel->name)
                             ->success()
                             ->send();
                     }
