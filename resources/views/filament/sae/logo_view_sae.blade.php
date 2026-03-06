@@ -3,8 +3,7 @@
         @if (auth()->guard('web')->check() && auth()->guard('web')->user()->isResponsable())
             <div class="flex gap-2 items-center justify-center">
                 <div class="w-[40px] h-[40px] flex items-center justify-center">
-                    <img class="rounded-full " src="{{ asset('') }}storage/{{ auth('web')->user()?->sae?->logoUrl }}"
-                        alt="Logo">
+                    <img class="rounded-full " src="{{ auth('web')->user()?->sae?->logoUrl }}" alt="Logo">
                 </div>
                 <div>
                     <span>SAE {{ auth('web')->user()?->sae?->nom_sae }}</span> <br>
