@@ -18,16 +18,17 @@ class EntrepreneurDashboard extends Dashboard
         return [
             \App\Filament\Entrepreneur\Widgets\EntrepreneurGreetingWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurStatsWidget::class,
+            // \App\Filament\Entrepreneur\Widgets\EntrepreneurLivrablesWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurCoachInfoWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurSaeInfoWidget::class,
         ];
     }
 
-        /**
+    /**
      * Personnaliser le sous-titre selon le rôle
      */
-    public function getSubheading(): string | null
+    public function getSubheading(): string|null
     {
-            return 'Gérez vos projets et suivez votre accompagnement !';
+        return 'Gérez vos projets et suivez votre accompagnement !';
     }
 }

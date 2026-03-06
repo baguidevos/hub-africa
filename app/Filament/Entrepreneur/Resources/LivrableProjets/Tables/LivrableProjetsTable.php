@@ -52,7 +52,15 @@ class LivrableProjetsTable
                         )->alignCenter()->imageSize(100),
                     TextColumn::make('titre_livrable')
                         ->weight(FontWeight::ExtraBold)
-                        ->alignCenter()
+                        ->alignCenter(),
+                    TextColumn::make('statut')
+                        ->badge()
+                        ->alignCenter(),
+                    TextColumn::make('note')
+                        ->formatStateUsing(fn($state) => $state !== null ? "Note : {$state}" : '')
+                        ->color(fn($state) => $state >= 12 ? 'success' : 'danger')
+                        ->badge()
+                        ->alignCenter(),
                 ])
                     ->alignCenter()
                     ->alignment(Alignment::Center)
