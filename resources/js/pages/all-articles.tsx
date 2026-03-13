@@ -20,30 +20,10 @@ interface AllArticlesProps {
     articles: Article[];
 }
 
-export default function AllArticles({ articles: initialArticles }: AllArticlesProps) {
-    const [articles, setArticles] = useState<Article[]>(initialArticles);
-    const [loading, setLoading] = useState(!initialArticles || initialArticles.length === 0);
-    const [error, setError] = useState<string | null>(null);
+export default function AllArticles({ articles }: AllArticlesProps) {
     const [activeFilter, setActiveFilter] = useState('Tous');
-
-    useEffect(() => {
-        if (!initialArticles || initialArticles.length === 0) {
-            const fetchArticles = async () => {
-                try {
-                    const response = await fetch('/api/articles');
-                    const data = await response.json();
-                    setArticles(data);
-                } catch (error) {
-                    console.error('Erreur lors du chargement des articles:', error);
-                    setError('Erreur lors du chargement des articles');
-                } finally {
-                    setLoading(false);
-                }
-            };
-
-            fetchArticles();
-        }
-    }, [initialArticles]);
+    const loading = !articles;
+    const error = null;
 
     if (loading) {
         return (

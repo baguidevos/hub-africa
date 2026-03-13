@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import EmptyState from './ui/EmptyState';
 import { Calendar, ArrowRight, FileText } from 'lucide-react';
@@ -14,28 +13,13 @@ interface Article {
     slug: string;
 }
 
-export default function Articles() {
-    const [articles, setArticles] = useState<Article[]>([]);
-    const [loading, setLoading] = useState(true);
+interface ArticlesProps {
+    articles: Article[];
+}
 
-    useEffect(() => {
-        const fetchArticles = async () => {
-            try {
-                const response = await fetch('/api/articles');
-                const data = await response.json();
-                setArticles(data);
-            } catch (error) {
-                console.error('Erreur lors du chargement des articles:', error);
-                setArticles([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchArticles();
-    }, []);
-
-    if (loading) {
+export default function Articles({ articles }: ArticlesProps) {
+    // Si articles n'est pas encore chargé
+    if (!articles) {
         return (
             <section className="py-24 px-6 lg:px-16 bg-white">
                 <div className="max-w-7xl mx-auto">

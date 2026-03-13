@@ -122,7 +122,7 @@ export default function ArticleDetailPage({ article }: ArticleDetailPageProps) {
 
                                 <div className="flex items-center gap-4">
                                     <Link
-                                        href="/"
+                                        href="/articles"
                                         className="inline-flex items-center px-6 py-3 bg-gray-50 hover:bg-lime-400 text-gray-700 hover:text-white shadow-sm hover:shadow-lg transition-all duration-200"
                                     >
                                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

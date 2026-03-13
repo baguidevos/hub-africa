@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Head } from '@inertiajs/react';
+import React, { useState } from 'react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 
@@ -20,43 +20,8 @@ interface Event {
     current_participants?: number;
 }
 
-export default function EventDetail() {
-    const [event, setEvent] = useState<Event | null>(null);
-    const [loading, setLoading] = useState(true);
+export default function EventDetail({ event }: { event: Event }) {
     const [participating, setParticipating] = useState(false);
-
-    useEffect(() => {
-        // Récupérer l'ID de l'événement depuis l'URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const eventId = urlParams.get('id');
-
-        if (!eventId) {
-            setLoading(false);
-            return;
-        }
-
-        const fetchEvent = async () => {
-            try {
-                // Récupérer l'événement spécifique depuis l'API
-                const response = await fetch(`/api/events/${eventId}`);
-
-                if (!response.ok) {
-                    throw new Error('Événement non trouvé');
-                }
-
-                const foundEvent = await response.json();
-                console.log('Event trouvé:', foundEvent);
-                setEvent(foundEvent);
-            } catch (error) {
-                console.error('Erreur lors du chargement de l\'événement:', error);
-                setEvent(null);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEvent();
-    }, []);
 
     const handleParticipate = () => {
         setParticipating(true);
@@ -67,26 +32,6 @@ export default function EventDetail() {
         }, 1000);
     };
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-gray-50">
-                <AppBar showBackButton={false} />
-                <div className="pt-24 pb-16 px-6 lg:px-16">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="h-8 bg-gray-300 rounded mb-4 animate-pulse"></div>
-                        <div className="h-4 bg-gray-300 rounded mb-8 w-2/3 animate-pulse"></div>
-                        <div className="h-64 bg-gray-300 rounded mb-8 animate-pulse"></div>
-                        <div className="space-y-4">
-                            <div className="h-4 bg-gray-300 rounded animate-pulse"></div>
-                            <div className="h-4 bg-gray-300 rounded animate-pulse"></div>
-                            <div className="h-4 bg-gray-300 rounded w-3/4 animate-pulse"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
     if (!event) {
         return (
             <div className="min-h-screen bg-gray-50">
@@ -95,7 +40,12 @@ export default function EventDetail() {
                     <div className="max-w-4xl mx-auto text-center">
                         <h1 className="text-2xl font-bold text-gray-900 mb-4">Événement non trouvé</h1>
                         <p className="text-gray-600 mb-8">L'événement que vous recherchez n'existe pas ou a été supprimé.</p>
-                        <p className="text-sm text-gray-500">Vérifiez l'ID dans l'URL ou consultez la console pour plus de détails.</p>
+                        <Link
+                            href="/all-events"
+                            className="inline-flex items-center px-6 py-3 bg-lime-400 text-black font-semibold rounded-lg hover:bg-lime-500 transition-colors"
+                        >
+                            Retour aux événements
+                        </Link>
                     </div>
                 </div>
             </div>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useInView } from 'framer-motion';
+import { Link } from '@inertiajs/react';
 import AppBar from './AppBar';
 import Projects from './Projects';
 
@@ -98,18 +99,21 @@ export default function LandingPage() {
                                 variants={fadeInUp}
                                 className="flex flex-col sm:flex-row gap-4 pt-4"
                             >
-                                <motion.button
+                                <motion.div
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    onClick={() => window.location.href = '/account-type-selection'}
-                                    className="bg-brand-primary text-black px-8 py-4 font-bold hover:bg-brand-primary/90 transition-all duration-300 shadow-lg hover:shadow-2xl rounded-xl flex items-center justify-center gap-3 group"
+                                    className="flex"
                                 >
-                                    <span>Démarrer mon projet avec Hub-Africa</span>
-                                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </motion.button>
-
+                                    <Link
+                                        href="/account-type-selection"
+                                        className="bg-brand-primary text-black px-8 py-4 font-bold hover:bg-brand-primary/90 transition-all duration-300 shadow-lg hover:shadow-2xl rounded-xl flex items-center justify-center gap-3 group w-full"
+                                    >
+                                        <span>Démarrer mon projet avec Hub-Africa</span>
+                                        <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                        </svg>
+                                    </Link>
+                                </motion.div>
                             </motion.div>
 
                             {/* Stats (New Design Layout) */}

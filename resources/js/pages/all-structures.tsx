@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import SimpleAnimate from '../components/SimpleAnimate';
@@ -17,37 +17,10 @@ interface SaeData {
     tags: string[];
 }
 
-export default function AllStructures() {
-    const [structures, setStructures] = useState<SaeData[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+export default function AllStructures({ saes }: { saes: SaeData[] }) {
     const [activeFilter, setActiveFilter] = useState('Toutes');
-
-    useEffect(() => {
-        const fetchSaes = async () => {
-            try {
-                console.log('Fetching SAEs...');
-                const response = await fetch('/api/saes');
-                console.log('Response status:', response.status);
-                
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                
-                const data = await response.json();
-                console.log('SAEs data received:', data);
-                setStructures(data);
-            } catch (err) {
-                console.error('Error fetching SAEs:', err);
-                // En cas d'erreur, garder la liste vide pour afficher l'état vide
-                setStructures([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchSaes();
-    }, []);
+    const structures = saes || [];
+    const loading = false;
 
     const categories = ['Toutes', 'Couveuse', 'Fablab', 'Incubateur', 'Coworking', 'Recherche', 'Innovation'];
 
@@ -185,7 +158,7 @@ export default function AllStructures() {
                                         </div>
                                         
                                         {/* Bouton moderne */}
-                                        <a 
+                                        <Link
                                             href={`/sae/${structure.id}`}
                                             className="group/btn w-full inline-flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg text-gray-700 hover:text-white text-sm font-medium transition-all duration-200"
                                         >
@@ -193,7 +166,7 @@ export default function AllStructures() {
                                             <svg className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                             </svg>
-                                        </a>
+                                        </Link>
                                     </div>
                                     
                                 </div>

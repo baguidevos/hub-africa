@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import EmptyState from './ui/EmptyState';
-import { ArrowRight, Building2, MapPin } from 'lucide-react';
+import { ArrowRight, Building2 } from 'lucide-react';
 
 interface SaeData {
     id: number;
@@ -15,32 +14,13 @@ interface SaeData {
     tags: string[];
 }
 
-export default function SupportStructures() {
-    const [structures, setStructures] = useState<SaeData[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+interface SupportStructuresProps {
+    saes: SaeData[];
+}
 
-    useEffect(() => {
-        const fetchSaes = async () => {
-            try {
-                const response = await fetch('/api/saes');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
-                const data = await response.json();
-                setStructures(data);
-            } catch (err) {
-                console.error('Error fetching SAEs:', err);
-                setStructures([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchSaes();
-    }, []);
-
-    if (loading) {
+export default function SupportStructures({ saes }: SupportStructuresProps) {
+    // Si saes n'est pas encore chargé
+    if (!saes) {
         return (
             <section className="py-24 px-6 lg:px-16 bg-gray-50">
                 <div className="max-w-7xl mx-auto">
@@ -72,10 +52,7 @@ export default function SupportStructures() {
         );
     }
 
-    if (error) {
-        return null; // Or a minimal error state
-    }
-
+    // Grid
     return (
         <section className="py-24 px-6 lg:px-16 bg-gray-50">
             <div className="max-w-7xl mx-auto">
@@ -93,9 +70,9 @@ export default function SupportStructures() {
                 </div>
 
                 {/* Grid */}
-                {structures.length > 0 ? (
+                {saes.length > 0 ? (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {structures.slice(0, 6).map((structure) => (
+                        {saes.slice(0, 6).map((structure) => (
                             <Link
                                 key={structure.id}
                                 href={`/sae/${structure.id}`}
@@ -161,7 +138,7 @@ export default function SupportStructures() {
                 )}
 
                 {/* View All Button */}
-                {structures.length > 0 && (
+                {saes.length > 0 && (
                     <div className="text-center mt-12">
                         <Link
                             href="/structures"

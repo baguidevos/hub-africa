@@ -78,13 +78,13 @@ export default function Footer() {
                         <ul className="space-y-3">
                             {quickLinks.map((link) => (
                                 <li key={link.name}>
-                                    <a
+                                    <Link
                                         href={link.href}
                                         className="text-gray-600 hover:text-brand-primary transition-colors duration-200 text-sm flex items-center group"
                                     >
                                         <span className="w-0 group-hover:w-2 h-0.5 bg-brand-primary mr-0 group-hover:mr-2 transition-all duration-200"></span>
                                         {link.name}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>

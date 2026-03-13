@@ -17,31 +17,13 @@ interface ProjectData {
     };
 }
 
-export default function Projects() {
-    const [projects, setProjects] = useState<ProjectData[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+interface ProjectsProps {
+    projects: ProjectData[];
+}
+
+export default function Projects({ projects }: ProjectsProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const baseUrl = window.location.origin;
-
-    useEffect(() => {
-        const fetchProjects = async () => {
-            try {
-                const response = await fetch('/api/projets');
-                if (!response.ok) {
-                    throw new Error('Erreur lors du chargement des projets');
-                }
-                const data = await response.json();
-                setProjects(data);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Une erreur est survenue');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProjects();
-    }, []);
 
     // Nombre de cartes visibles selon la taille de l'écran
     const getVisibleCards = () => {
@@ -62,7 +44,7 @@ export default function Projects() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const maxIndex = Math.max(0, projects.length - visibleCards);
+    const maxIndex = projects ? Math.max(0, projects.length - visibleCards) : 0;
 
     const handlePrev = () => {
         setCurrentIndex(prev => Math.max(0, prev - 1));
@@ -72,14 +54,8 @@ export default function Projects() {
         setCurrentIndex(prev => Math.min(maxIndex, prev + 1));
     };
 
-    // Couleurs de catégorie - Updated to match the blue theme from the image mostly, but keeping variety if needed.
-    // The image shows a consistent blue for categories. Let's use a nice blue default.
-    const getCategoryColor = (tag: string) => {
-        // Using a consistent blue style as per the design reference which looks cleaner
-        return '#2F3284'; // brand-secondary
-    };
-
-    if (loading) {
+    // Loading state is now handled by the parent or by checking if projects exists
+    if (!projects) {
         return (
             <section className="py-24 px-6 lg:px-16 bg-white">
                 <div className="max-w-7xl mx-auto">
@@ -96,21 +72,6 @@ export default function Projects() {
                                 <div className="h-6 bg-gray-200 rounded w-5/6"></div>
                             </div>
                         ))}
-                    </div>
-                </div>
-            </section>
-        );
-    }
-
-    if (error) {
-        return (
-            <section className="py-24 px-6 lg:px-16 bg-white">
-                <div className="max-w-7xl mx-auto text-center">
-                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                        Découvrez nos projets
-                    </h2>
-                    <div className="text-red-600">
-                        <p>Erreur lors du chargement des projets: {error}</p>
                     </div>
                 </div>
             </section>

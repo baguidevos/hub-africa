@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 import EmptyState from '../components/ui/EmptyState';
@@ -21,28 +21,10 @@ interface Event {
     current_participants?: number;
 }
 
-export default function AllEvents() {
-    const [events, setEvents] = useState<Event[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function AllEvents({ events: initialEvents }: { events: Event[] }) {
     const [filter, setFilter] = useState('all');
-
-    useEffect(() => {
-        const fetchEvents = async () => {
-            try {
-                const response = await fetch('/api/events');
-                const data = await response.json();
-                setEvents(data);
-            } catch (error) {
-                console.error('Erreur lors du chargement des événements:', error);
-                // En cas d'erreur, garder la liste vide pour afficher l'état vide
-                setEvents([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEvents();
-    }, []);
+    const events = initialEvents || [];
+    const loading = false;
 
     const filteredEvents = filter === 'all'
         ? events
@@ -201,15 +183,15 @@ export default function AllEvents() {
                                         </div>
 
                                         {/* Action button */}
-                                        <button
-                                            onClick={() => window.location.href = `/event-detail?id=${event.id}`}
+                                        <Link
+                                            href={`/event/${event.slug}`}
                                             className="w-full group/btn flex items-center justify-center px-4 py-2.5 bg-gray-50 hover:bg-lime-400 shadow-sm hover:shadow-lg transition-all duration-200"
                                         >
                                             <span className="text-sm font-medium text-gray-700 group-hover:text-black">En savoir plus</span>
                                             <svg className="w-4 h-4 ml-2 text-gray-400 group-hover:text-black group-hover/btn:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                                             </svg>
-                                        </button>
+                                        </Link>
                                     </div>
                                 </div>
                             ))}

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import EmptyState from './ui/EmptyState';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 interface Event {
     id: number;
@@ -13,28 +13,13 @@ interface Event {
     slug: string;
 }
 
-export default function Events() {
-    const [events, setEvents] = useState<Event[]>([]);
-    const [loading, setLoading] = useState(true);
+interface EventsProps {
+    events: Event[];
+}
 
-    useEffect(() => {
-        const fetchEvents = async () => {
-            try {
-                const response = await fetch('/api/events');
-                const data = await response.json();
-                setEvents(data);
-            } catch (error) {
-                console.error('Erreur lors du chargement des événements:', error);
-                setEvents([]);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEvents();
-    }, []);
-
-    if (loading) {
+export default function Events({ events }: EventsProps) {
+    // Si events n'est pas encore chargé (bien qu'il devrait l'être via Inertia)
+    if (!events) {
         return (
             <section className="py-24 px-6 lg:px-16 relative bg-white">
                 <div className="max-w-7xl mx-auto">
@@ -141,15 +126,15 @@ export default function Events() {
                 {/* Bottom CTA */}
                 {events.length > 0 && (
                     <div className="mt-20 text-center">
-                        <button
-                            onClick={() => window.location.href = '/all-events'}
+                        <Link
+                            href="/all-events"
                             className="inline-flex items-center px-8 py-4 bg-brand-primary text-black font-semibold rounded-lg hover:bg-brand-primary/90 transition-all duration-200 shadow-sm hover:shadow-md"
                         >
                             <span>Voir tous les événements</span>
                             <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                             </svg>
-                        </button>
+                        </Link>
                     </div>
                 )}
             </div>

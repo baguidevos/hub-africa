@@ -10,7 +10,14 @@ import Articles from './Articles';
 import Contact from './Contact';
 import Footer from './Footer';
 
-export default function Presentation() {
+interface PresentationProps {
+    projets: any[];
+    events: any[];
+    saes: any[];
+    articles: any[];
+}
+
+export default function Presentation({ projets, events, saes, articles }: PresentationProps) {
     return (
         <div className="min-h-screen bg-white">
             {/* Mission Section */}
@@ -18,19 +25,19 @@ export default function Presentation() {
 
             {/* Events Section */}
             <div id="events">
-                <Events />
+                <Events events={events} />
             </div>
 
  
 
             {/* Projects Section */}
             <div id="projects">
-                <Projects />
+                <Projects projects={projets} />
             </div>
 
             {/* Support Structures Section */}
             <div id="structures">
-                <SupportStructures />
+                <SupportStructures saes={saes} />
             </div>
 
             {/* Testimonials Section */}
@@ -43,7 +50,9 @@ export default function Presentation() {
             <Partners />
 
             {/* Articles Section */}
-            <Articles />
+            <div id="articles">
+                <Articles articles={articles} />
+            </div>
 
             {/* CTA Section */}
             <CTA />

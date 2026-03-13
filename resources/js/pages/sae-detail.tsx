@@ -111,48 +111,8 @@ const ProjectCard = ({ projet }: { projet: SaeDetailData['projets'][0] }) => (
     </Link>
 );
 
-export default function SaeDetailPage({ id }: SaeDetailPageProps) {
-    const [sae, setSae] = useState<SaeDetailData | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchSaeDetail = async () => {
-            try {
-                const response = await fetch(`/api/saes/${id}`);
-                if (!response.ok) throw new Error('Erreur lors du chargement des détails du SAE');
-                const data = await response.json();
-                setSae(data);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Une erreur est survenue');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        if (id) fetchSaeDetail();
-    }, [id]);
-
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-gray-50 font-dm-sans">
-                <AppBar />
-                <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24">
-                    <div className="animate-pulse space-y-8">
-                        <div className="h-64 bg-gray-200 rounded-3xl w-full"></div>
-                        <div className="grid lg:grid-cols-3 gap-8">
-                            <div className="lg:col-span-2 space-y-8">
-                                <div className="h-96 bg-gray-200 rounded-2xl"></div>
-                            </div>
-                            <div className="h-96 bg-gray-200 rounded-2xl"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
-    if (error || !sae) {
+export default function SaeDetailPage({ sae }: { sae: SaeDetailData }) {
+    if (!sae) {
         return (
             <div className="min-h-screen bg-gray-50 font-dm-sans">
                 <AppBar />
@@ -162,7 +122,7 @@ export default function SaeDetailPage({ id }: SaeDetailPageProps) {
                             <Building2 className="w-8 h-8 text-red-400" />
                         </div>
                         <h2 className="text-2xl font-bold text-gray-900 mb-3">Structure non trouvée</h2>
-                        <p className="text-gray-600 mb-8">{error || "La structure que vous recherchez n'existe pas."}</p>
+                        <p className="text-gray-600 mb-8">La structure que vous recherchez n'existe pas.</p>
                         <Link
                             href="/"
                             className="inline-flex items-center justify-center px-6 py-3 bg-brand-secondary text-white font-medium rounded-xl hover:bg-opacity-90 transition-all w-full"

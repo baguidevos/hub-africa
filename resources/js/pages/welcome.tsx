@@ -2,7 +2,14 @@ import { Head } from '@inertiajs/react';
 import LandingPage from '@/components/LandingPage';
 import Presentation from '@/components/Presentation';
 
-export default function Welcome() {
+interface WelcomeProps {
+    projets: any[];
+    events: any[];
+    saes: any[];
+    articles: any[];
+}
+
+export default function Welcome({ projets, events, saes, articles }: WelcomeProps) {
     return (
         <>
             <Head title="Bienvenue">
@@ -15,7 +22,12 @@ export default function Welcome() {
             <LandingPage />
 
             {/* Sections de contenu */}
-            <Presentation />
+            <Presentation 
+                projets={projets} 
+                events={events} 
+                saes={saes} 
+                articles={articles} 
+            />
         </>
     );
 }
