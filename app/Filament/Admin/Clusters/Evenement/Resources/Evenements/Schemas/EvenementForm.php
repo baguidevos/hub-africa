@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Schemas;
 
 use App\Enums\EvenementStatusEnum;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -41,6 +42,12 @@ class EvenementForm
                             ->required(),
                         TextInput::make('max_participants')
                             ->numeric(),
+                        FileUpload::make('affiche')
+                            ->label('Affiche / Image de l\'événement')
+                            ->image()
+                            ->disk('public')
+                            ->directory('evenements/affiches')
+                            ->columnSpanFull(),
                     ])
             ]);
     }

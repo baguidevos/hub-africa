@@ -3,6 +3,15 @@ import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
 
+interface Activite {
+    id: number;
+    titre: string;
+    description?: string;
+    date_debut?: string;
+    date_fin?: string;
+    lieu?: string;
+}
+
 interface Event {
     id: number;
     title: string;
@@ -18,6 +27,7 @@ interface Event {
     statut?: string;
     max_participants?: number;
     current_participants?: number;
+    activites?: Activite[];
 }
 
 export default function EventDetail({ event }: { event: Event }) {
@@ -185,6 +195,52 @@ export default function EventDetail({ event }: { event: Event }) {
                                         style={{ width: `${((event.current_participants || 0) / event.max_participants) * 100}%` }}
                                     ></div>
                                 </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Activités */}
+                    {event.activites && event.activites.length > 0 && (
+                        <div className="mb-8">
+                            <h2 className="text-xl font-semibold text-gray-900 mb-6">Programme de l'événement</h2>
+                            <div className="space-y-4">
+                                {event.activites.map((activite, index) => (
+                                    <div key={activite.id} className="bg-white p-6 shadow-sm border-l-4 border-lime-400">
+                                        <div className="flex items-start gap-4">
+                                            {/* Numéro */}
+                                            <div className="flex-shrink-0 w-10 h-10 bg-lime-400 flex items-center justify-center font-bold text-black text-sm">
+                                                {index + 1}
+                                            </div>
+                                            <div className="flex-1">
+                                                <h3 className="font-bold text-gray-900 mb-1">{activite.titre}</h3>
+                                                {activite.description && (
+                                                    <p className="text-gray-600 text-sm mb-3 leading-relaxed">{activite.description}</p>
+                                                )}
+                                                <div className="flex flex-wrap gap-4 text-xs text-gray-500">
+                                                    {activite.date_debut && (
+                                                        <div className="flex items-center gap-1">
+                                                            <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                                                <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                                                            </svg>
+                                                            <span>{new Date(activite.date_debut).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                                                            {activite.date_fin && (
+                                                                <span>→ {new Date(activite.date_fin).toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                    {activite.lieu && (
+                                                        <div className="flex items-center gap-1">
+                                                            <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                                                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                                                            </svg>
+                                                            <span>{activite.lieu}</span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     )}

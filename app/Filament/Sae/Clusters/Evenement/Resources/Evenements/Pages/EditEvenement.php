@@ -22,4 +22,22 @@ class EditEvenement extends EditRecord
             RestoreAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $sae_id = auth()->user()->sae_id;
+
+        // Extraire les activités avant la création
+        $activites = $data['activites'] ?? [];
+        unset($data['activites']);
+
+
+        // Associer les activités
+        foreach ($activites as $activite) {
+            $activite['sae_id'] = $sae_id;
+            $this->record->activites()->updateOrCreate($activite);
+        }
+
+        return $data;
+    }
 }

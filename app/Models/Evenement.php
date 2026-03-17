@@ -22,6 +22,7 @@ class Evenement extends Model
         'lieu',
         'statut',
         'max_participants',
+        'affiche',
     ];
 
     protected $casts = [
@@ -29,6 +30,14 @@ class Evenement extends Model
         'date_fin' => 'datetime',
         'statut' => EvenementStatusEnum::class,
     ];
+
+    // protected static function booted(): void
+    // {
+    //     static::created(function (Evenement $evenement): void {
+    //         // Propager le sae_id aux activités créées avec l'événement
+    //         $evenement->activites()->update(['sae_id' => $evenement->sae_id]);
+    //     });
+    // }
 
     public function sae(): BelongsTo
     {

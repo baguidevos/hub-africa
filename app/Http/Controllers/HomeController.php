@@ -52,14 +52,23 @@ class HomeController extends Controller
             ->get()
             ->map(function ($event) {
                 return [
-                    'id' => $event->id,
-                    'title' => $event->titre,
-                    'description' => $event->description,
-                    'image' => $event->sae && $event->sae->logo ? asset('storage/' . $event->sae->logo) : 'https://via.placeholder.com/400x300?text=Événement',
-                    'category' => 'Événement',
-                    'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
-                    'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
-                    'slug' => (string)$event->id,
+                    'id'               => $event->id,
+                    'title'            => $event->titre,
+                    'description'      => $event->description,
+                    'image'            => $event->affiche
+                        ? asset('storage/' . $event->affiche)
+                        : ($event->sae && $event->sae->logo
+                            ? asset('storage/' . $event->sae->logo)
+                            : 'https://via.placeholder.com/400x300?text=Événement'),
+                    'category'         => 'Événement',
+                    'author'           => $event->sae ? $event->sae->nom_sae : 'Organisateur',
+                    'created_at'       => $event->created_at ? $event->created_at->format('d/m/Y') : null,
+                    'slug'             => (string) $event->id,
+                    'date_debut'       => $event->date_debut ? $event->date_debut->toISOString() : null,
+                    'date_fin'         => $event->date_fin ? $event->date_fin->toISOString() : null,
+                    'lieu'             => $event->lieu,
+                    'statut'           => $event->statut?->value ?? $event->statut,
+                    'max_participants' => $event->max_participants,
                 ];
             });
 

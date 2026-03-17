@@ -1,3 +1,24 @@
+# Changelog - 17 Mars 2026
+
+## [En cours] - 2026-03-17
+
+### Ajouté
+- **Gestion des Événements :**
+  - Ajout du champ `affiche` (image de l'événement) au modèle `Evenement`.
+  - Migration pour la colonne `affiche` dans la table `evenements`.
+  - Intégration du composant `FileUpload` pour l'affiche dans les formulaires Filament (Admin et SAE).
+  - Affichage automatique des activités liées sur la page de détail de l'événement (`event-detail.tsx`).
+
+### Modifié
+- **Navigation & Affichage :**
+  - Correction de la navigation vers les détails d'un événement depuis la page d'accueil (utilisation de `Link` au lieu de `div`).
+  - Standardisation des données envoyées par `EventController` et `HomeController` pour assurer la cohérence avec le modèle (id, dates, lieu, statut, participants).
+  - Priorisation de l'affiche de l'événement sur le logo de la SAE pour les visuels des cartes et détails.
+- **Backend :**
+  - Amélioration de la logique de synchronisation des activités lors de l'édition d'un événement dans le panel SAE.
+
+---
+
 # Changelog - 05 Mars 2026
 
 ## [En cours] - 2026-03-05

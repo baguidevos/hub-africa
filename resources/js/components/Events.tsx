@@ -11,6 +11,11 @@ interface Event {
     author: string;
     created_at: string | null;
     slug: string;
+    date_debut?: string;
+    date_fin?: string;
+    lieu?: string;
+    statut?: string;
+    max_participants?: number;
 }
 
 interface EventsProps {
@@ -56,7 +61,7 @@ export default function Events({ events }: EventsProps) {
                 {events.length > 0 ? (
                     <div className="grid md:grid-cols-3 gap-12">
                         {events.map((event) => (
-                            <div key={event.id} className="group cursor-pointer">
+                            <Link key={event.id} href={`/event/${event.slug}`} className="group block cursor-pointer">
                                 {/* Image Container */}
                                 <div className="aspect-square rounded-[2rem] overflow-hidden mb-6 bg-gray-100 relative">
                                     {event.image ? (
@@ -92,7 +97,7 @@ export default function Events({ events }: EventsProps) {
                                         dangerouslySetInnerHTML={{ __html: event.description }}
                                     />
                                 </div>
-                            </div>
+                            </Link>
                         ))}
                     </div>
                 ) : (
