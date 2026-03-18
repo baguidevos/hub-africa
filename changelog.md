@@ -3,19 +3,25 @@
 ## [En cours] - 2026-03-17
 
 ### Ajouté
+- **Système d'Inscription aux Événements :**
+  - Création du composant `RegistrationModal.tsx` pour permettre aux participants de s'inscrire via un formulaire modal.
+  - Implémentation du `ParticipantController` pour gérer l'enregistrement des inscriptions en base de données.
+  - Ajout de la route POST `/events/{evenement}/participants` pour le traitement des inscriptions.
+  - Validation des inscriptions : vérification de la capacité maximale de l'événement et unicité de l'email par événement.
+  - Intégration du bouton d'inscription fonctionnel sur la page `event-detail.tsx`.
 - **Gestion des Événements :**
   - Ajout du champ `affiche` (image de l'événement) au modèle `Evenement`.
   - Migration pour la colonne `affiche` dans la table `evenements`.
   - Intégration du composant `FileUpload` pour l'affiche dans les formulaires Filament (Admin et SAE).
-  - Affichage automatique des activités liées sur la page de détail de l'événement (`event-detail.tsx`).
 
 ### Modifié
-- **Navigation & Affichage :**
+- **Navigation & Identité Visuelle :**
+  - Mise à jour du `Footer.tsx` : affichage dynamique de l'email de contact (via config) et mise à jour du numéro de téléphone (+228 92 40 70 89).
   - Correction de la navigation vers les détails d'un événement depuis la page d'accueil (utilisation de `Link` au lieu de `div`).
   - Standardisation des données envoyées par `EventController` et `HomeController` pour assurer la cohérence avec le modèle (id, dates, lieu, statut, participants).
-  - Priorisation de l'affiche de l'événement sur le logo de la SAE pour les visuels des cartes et détails.
+  - Utilisation d'une image par défaut (`event_default.png`) quand aucune affiche ou logo SAE n'est disponible.
 - **Backend :**
-  - Amélioration de la logique de synchronisation des activités lors de l'édition d'un événement dans le panel SAE.
+  - Amélioration de la logique de synchronisation des activités lors de l'édition d'un événement dans le panel SAE (via `EditEvenement.php`).
 
 ---
 

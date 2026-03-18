@@ -3,13 +3,14 @@ import LandingPage from '@/components/LandingPage';
 import Presentation from '@/components/Presentation';
 
 interface WelcomeProps {
+    mail: string;
     projets: any[];
     events: any[];
     saes: any[];
     articles: any[];
 }
 
-export default function Welcome({ projets, events, saes, articles }: WelcomeProps) {
+export default function Welcome({ projets, events, saes, articles, mail }: WelcomeProps) {
     return (
         <>
             <Head title="Bienvenue">
@@ -22,11 +23,12 @@ export default function Welcome({ projets, events, saes, articles }: WelcomeProp
             <LandingPage />
 
             {/* Sections de contenu */}
-            <Presentation 
-                projets={projets} 
-                events={events} 
-                saes={saes} 
-                articles={articles} 
+            <Presentation
+                mail={mail}
+                projets={projets}
+                events={events}
+                saes={saes}
+                articles={articles}
             />
         </>
     );

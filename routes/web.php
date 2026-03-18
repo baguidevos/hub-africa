@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SaeController;
 use App\Http\Controllers\ArticleController;
@@ -50,7 +51,9 @@ Route::get('/api/saes/{id}', [ApiSaeController::class, 'show'])->name('api.saes.
 
 Route::get('/api/events', [ApiEventController::class, 'index'])->name('api.events');
 Route::get('/api/events/{id}', [ApiEventController::class, 'show'])->name('api.events.detail');
-
+Route::post('/events/{evenement}/participants', [ParticipantController::class, 'store'])
+    ->name('events.participants.store');
+ 
 // System & Utility Routes
 Route::get('/test-mail', [SystemController::class, 'testMail']);
 Route::get('maintenance', [SystemController::class, 'maintenanceDown'])->name('maintenance');

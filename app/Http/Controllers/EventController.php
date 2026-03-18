@@ -22,9 +22,7 @@ class EventController extends Controller
                     'description' => $event->description,
                     'image' => $event->affiche
                         ? asset('storage/' . $event->affiche)
-                        : ($event->sae && $event->sae->logo
-                            ? asset('storage/' . $event->sae->logo)
-                            : 'https://via.placeholder.com/400x300?text=Événement'),
+                        : asset('images/event_default.png'),
                     'category' => 'Événement',
                     'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
                     'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
@@ -46,6 +44,7 @@ class EventController extends Controller
     public function show($id)
     {
         $event = Evenement::with(['sae', 'activites'])->findOrFail($id);
+        $mail = config('mail.from.address');
 
         $data = [
             'id' => $event->id,
@@ -53,9 +52,7 @@ class EventController extends Controller
             'description' => $event->description,
             'image' => $event->affiche
                 ? asset('storage/' . $event->affiche)
-                : ($event->sae && $event->sae->logo
-                    ? asset('storage/' . $event->sae->logo)
-                    : 'https://via.placeholder.com/800x400?text=Événement'),
+                : asset('images/event_default.png'),
             'category' => 'Événement',
             'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
             'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
@@ -77,6 +74,6 @@ class EventController extends Controller
             }),
         ];
 
-        return Inertia::render('event-detail', ['event' => $data]);
+        return Inertia::render('event-detail', ['event' => $data, 'mail' => $mail]);
     }
 }

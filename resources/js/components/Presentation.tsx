@@ -11,13 +11,14 @@ import Contact from './Contact';
 import Footer from './Footer';
 
 interface PresentationProps {
+    mail: any;
     projets: any[];
     events: any[];
     saes: any[];
     articles: any[];
 }
 
-export default function Presentation({ projets, events, saes, articles }: PresentationProps) {
+export default function Presentation({ projets, events, saes, articles, mail}: PresentationProps) {
     return (
         <div className="min-h-screen bg-white">
             {/* Mission Section */}
@@ -63,7 +64,7 @@ export default function Presentation({ projets, events, saes, articles }: Presen
             </div>
 
             {/* Footer */}
-            <Footer />
+            <Footer mail={mail} />
         </div>
     );
 }

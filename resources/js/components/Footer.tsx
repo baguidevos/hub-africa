@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { MapPin, Mail, Phone, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ mail }: { mail: string }) {
     const currentYear = new Date().getFullYear();
 
     const quickLinks = [
@@ -125,7 +125,7 @@ export default function Footer() {
                                 <div>
                                     <p className="text-gray-600 text-sm leading-relaxed">
                                         Lomé, Togo<br />
-                                        Université de Lomé
+                                        {/* Université de Lomé */}
                                     </p>
                                 </div>
                             </div>
@@ -134,8 +134,8 @@ export default function Footer() {
                                     <Mail className="w-5 h-5 text-brand-primary" />
                                 </div>
                                 <div>
-                                    <a href="mailto:contact@hub-africa.tg" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">
-                                        contact@hub-africa.tg
+                                    <a href={`mailto:${mail}`} className="text-gray-600 hover:text-brand-primary text-sm transition-colors">
+                                        {mail}
                                     </a>
                                 </div>
                             </div>
@@ -145,7 +145,7 @@ export default function Footer() {
                                 </div>
                                 <div>
                                     <a href="tel:+22890000000" className="text-gray-600 hover:text-brand-primary text-sm transition-colors">
-                                        +228 XX XX XX XX
+                                        +228 92 40 70 89
                                     </a>
                                 </div>
                             </div>

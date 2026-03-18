@@ -17,6 +17,8 @@ class HomeController extends Controller
      */
     public function index()
     {
+
+        $mail = config('mail.from.address');
         $projets = Projet::with(['entrepreneur.sae', 'users'])
             ->whereHas('entrepreneur.demandesAccompagnement', function ($query) {
                 $query->where('statut_demande', 'acceptee');
@@ -57,9 +59,7 @@ class HomeController extends Controller
                     'description'      => $event->description,
                     'image'            => $event->affiche
                         ? asset('storage/' . $event->affiche)
-                        : ($event->sae && $event->sae->logo
-                            ? asset('storage/' . $event->sae->logo)
-                            : 'https://via.placeholder.com/400x300?text=Événement'),
+                        : asset('images/event_default.png'),
                     'category'         => 'Événement',
                     'author'           => $event->sae ? $event->sae->nom_sae : 'Organisateur',
                     'created_at'       => $event->created_at ? $event->created_at->format('d/m/Y') : null,
@@ -107,6 +107,7 @@ class HomeController extends Controller
             });
 
         return Inertia::render('welcome', [
+            'mail' => $mail,
             'projets' => $projets,
             'events' => $events,
             'saes' => $saes,

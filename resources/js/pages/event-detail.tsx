@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
+import RegistrationModal from '../components/RegistrationModal';
 
 interface Activite {
     id: number;
@@ -30,16 +31,14 @@ interface Event {
     activites?: Activite[];
 }
 
-export default function EventDetail({ event }: { event: Event }) {
+export default function EventDetail({ event, mail }: { event: Event, mail: any }) {
     const [participating, setParticipating] = useState(false);
+    const [showRegisterModal, setShowRegisterModal] = useState(false);
 
     const handleParticipate = () => {
-        setParticipating(true);
-        // Ici, vous pouvez ajouter la logique pour s'inscrire à l'événement
-        setTimeout(() => {
-            setParticipating(false);
-            alert('Inscription réussie ! Vous recevrez un email de confirmation.');
-        }, 1000);
+
+        console.log(mail);
+        setShowRegisterModal(true);
     };
 
     if (!event) {
@@ -265,11 +264,19 @@ export default function EventDetail({ event }: { event: Event }) {
                             }
                         </button>
                     </div>
-
+                    <RegistrationModal
+                        isOpen={showRegisterModal}
+                        onClose={() => setShowRegisterModal(false)}
+                        eventId={event.id}
+                        onSuccess={() => {
+                            // Increment participant count locally – simple UI update
+                            // In a full app you might refetch the event data.
+                        }}
+                    />
                 </div>
             </div>
 
-            <Footer />
+            <Footer mail={mail} />
         </div>
     );
 }
