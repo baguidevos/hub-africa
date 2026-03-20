@@ -42,6 +42,7 @@ class PartenairePanelProvider extends PanelProvider
                 'Compte'
             ])
             ->login()
+            ->passwordReset()
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
                 fn(): string => view('filament.components.auth_links_modal')->render(),

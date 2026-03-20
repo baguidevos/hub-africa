@@ -35,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->login(\App\Filament\Admin\Auth\AdminLogin::class)
             ->registration(AdminRegistrationForm::class)
+            ->passwordReset()
             ->renderHook(
                 \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
                 fn(): string => view('components.panels.admin.type_user')->render(),

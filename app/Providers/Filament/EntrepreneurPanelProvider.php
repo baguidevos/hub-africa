@@ -56,6 +56,7 @@ class EntrepreneurPanelProvider extends PanelProvider
             ])
             ->authGuard('entrepreneur')
             ->login()
+            ->passwordReset()
             ->registration(EntrepreneurRegister::class)
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,

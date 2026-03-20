@@ -1,3 +1,15 @@
+# Changelog - 20 Mars 2026
+
+## [En cours] - 2026-03-20
+
+### Ajouté
+- **Système de Réinitialisation du Mot de Passe :**
+  - Activation de la fonctionnalité `passwordReset()` dans tous les panels Filament (`Admin`, `Coachs`, `Entrepreneur`, `Partenaire`, `Saes`).
+  - Ajout des interfaces `CanResetPassword` et des traits `Notifiable` aux modèles `Admin`, `Entrepreneur` et `Partenaire` pour permettre l'envoi des emails de récupération.
+  - Configuration de la file d'attente en mode `sync` dans l'environnement local pour assurer l'envoi immédiat des mails transactionnels.
+
+---
+
 # Changelog - 17 Mars 2026
 
 ## [En cours] - 2026-03-17

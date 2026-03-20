@@ -13,9 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Notifications\Notifiable;
 
-class Entrepreneur extends Authenticatable implements FilamentUser, HasName
+class Entrepreneur extends Authenticatable implements FilamentUser, HasName, CanResetPassword
 {
     use HasFactory, Notifiable, SoftDeletes;
 

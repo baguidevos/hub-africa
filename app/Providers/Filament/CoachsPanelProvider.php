@@ -38,6 +38,7 @@ class CoachsPanelProvider extends PanelProvider
             ])
             ->spa(hasPrefetching: true)
             ->login()
+            ->passwordReset()
             ->registrationRouteSlug('register')
             ->registration(CoachRegister::class)
             ->renderHook(
