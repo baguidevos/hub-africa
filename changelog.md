@@ -7,6 +7,13 @@
   - Activation de la fonctionnalité `passwordReset()` dans tous les panels Filament (`Admin`, `Coachs`, `Entrepreneur`, `Partenaire`, `Saes`).
   - Ajout des interfaces `CanResetPassword` et des traits `Notifiable` aux modèles `Admin`, `Entrepreneur` et `Partenaire` pour permettre l'envoi des emails de récupération.
   - Configuration de la file d'attente en mode `sync` dans l'environnement local pour assurer l'envoi immédiat des mails transactionnels.
+- **Optimisation des Notifications Email :**
+  - Mise à jour de 8 templates d'email pour inclure des liens directs vers les ressources Filament (`route()`) au lieu de liens statiques.
+  - Redirection intelligente selon le panel cible (Admin, SAE, Coach, Entrepreneur).
+- **Amélioration de l'Inscription Coach :**
+  - Refonte du Wizard d'inscription : séparation du choix de la SAE principale et des SAE secondaires en deux étapes distinctes.
+  - Ajout de composants `Callout` informatifs pour guider le coach sur l'importance du choix de la structure.
+  - Amélioration des messages d'aide et des modales explicatives.
 
 ---
 

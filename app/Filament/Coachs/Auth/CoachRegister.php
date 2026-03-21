@@ -19,12 +19,16 @@ use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Html;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Enums\Size;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
@@ -147,21 +151,30 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                             Fieldset::make('Informations supplémentaires')
                                 ->components(RegistrationForm::getFormSchema())->columns(2),
                         ])->columns(1)->icon(Heroicon::UserCircle),
-                    Wizard\Step::make('List des Sae à choisir')
+                    Wizard\Step::make('Choix de la SAE principale')
                         ->skipRenderAfterStateUpdated()
-                        ->description('Selectionner votre SAE')
+                        ->description('Sélectionnez votre structure d\'accompagnement (SAE) principale')
                         ->components([
+                            Callout::make('info')
+                                ->description(fn() => (new HtmlString(" <div class='p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400'>
+     <p>🚀 <strong>Sae principal</strong><br>
+         Vous devez choisir la structure d'accompagnemant a laquelle vous appartenez.
+        Si vous n'appartenez a aucune structure, choisissez <b>\"Structure système dans la liste des structures\"</b>.
+        </p>
+ </div>")))
+                                ->info()
+                                ->iconSize(IconSize::ExtraExtraLarge),
 
                             ImageRadioGroup::make('sae')
                                 ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
-                                ->label('Selectionner votre Sae principal')
+                                ->label('Sélectionner votre SAE principale')
                                 ->hintAction(
                                     Action::make('explanation')
                                         ->icon('heroicon-m-question-mark-circle')
                                         ->label('Lire avant de continuer')
                                         ->color('warning')
                                         ->size('xl')
-                                        ->modalHeading('Les étapes d\'accompagnement')
+                                        ->modalHeading('Le rôle de la SAE principale')
                                         ->modalContent(fn() => view('hint_views.sae_principal'))
                                         ->modalCancelActionLabel('Fermer')
                                         ->modalSubmitAction(false)
@@ -170,20 +183,37 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                 ->disabled(false)
                                 ->estCoach(false)
                                 ->required(),
+                        ]),
+                    Wizard\Step::make('Choix des SAE secondaires')
+                        ->skipRenderAfterStateUpdated()
+                        ->description('Sélectionnez d\'autres structures avec lesquelles vous souhaitez collaborer (Optionnel)')
+                        ->components([
+                             Callout::make('info')
+                                ->description(fn() => (new HtmlString("
+                                 <div class=\"p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400\">
+     <p>🚀 <strong>Sae Secondaires</strong><br>
+         Veuillez choisir les SAES pour lesquelles vous voulez devenir <strong>COACH</strong>. Si aucune ne vous intéresse vous pouvez continuer. Vous
+         avez la possibilité de le faire depuis votre panel plus tard.
+        </p>
+ </div>
+
+                                ")))
+                                ->info()
+                                ->iconSize(IconSize::ExtraExtraLarge),
                             CheckboxList::make('saesSecondaires')
-                            ->extraInputAttributes(['class' => 'peer'])
-                             ->hintAction(
+                                ->extraInputAttributes(['class' => 'peer'])
+                                ->hintAction(
                                     Action::make('explanation')
                                         ->icon('heroicon-m-question-mark-circle')
-                                        ->label('Lire avant de continuer')
+                                        ->label('Plus de détails')
                                         ->color('warning')
                                         ->size('xl')
-                                        ->modalHeading('Les étapes d\'accompagnement')
+                                        ->modalHeading('Le rôle des SAE secondaires')
                                         ->modalContent(fn() => view('hint_views.saes_secondaires'))
                                         ->modalCancelActionLabel('Fermer')
                                         ->modalSubmitAction(false)
                                 )->hintIconTooltip('Cliquez moi')
-                            ->skipRenderAfterStateUpdated()
+                                ->skipRenderAfterStateUpdated()
                                 ->options(
                                     Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])
                                         ->mapWithKeys(function ($sae) {
@@ -194,8 +224,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                 )->columns(3)
                                 ->allowHtml()
                                 ->searchable()
-                                ->label('Liste des SAES secondaire'),
-
+                                ->label('Liste des SAE secondaires'),
                         ])
                 ])->submitAction(new HtmlString(Blade::render(<<<BLADE
 
@@ -234,7 +263,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
             $user = UserCreateAction::createUser($data, $sae, TypeUserEnum::Coach);
 
-            if(isset($data['saesSecondaires']) && !empty($data['saesSecondaires'])) {
+            if (isset($data['saesSecondaires']) && !empty($data['saesSecondaires'])) {
                 $user->saesSecondaires()->sync($data['saesSecondaires']);
             }
 
@@ -263,11 +292,11 @@ class CoachRegister extends Register implements HasActions, HasSchemas
             }
 
             // Envoi d'email aux autres saes
-            if(!empty($user->saesSecondaires)) {
+            if (!empty($user->saesSecondaires)) {
                 $user->saesSecondaires()->sync($user->sae_id);  //J'enleve la sae principal
 
                 $user->load('saesSecondaires');
-                foreach($user->saesSecondaires as $saeSecondaire) {
+                foreach ($user->saesSecondaires as $saeSecondaire) {
                     Mail::to($saeSecondaire->email_sae)->send(new NewCoachDemandeAppartenance($user));
                 }
             }
