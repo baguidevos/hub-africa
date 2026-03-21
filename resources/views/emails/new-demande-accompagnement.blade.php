@@ -311,7 +311,7 @@
                         <p class="cbt">{!! $demandeAccompagnement->commentaire !!}</p>
                     </div>
                 @endif
-                <div class="cta"><a href="#" class="btn">Consulter la demande →</a></div>
+                <div class="cta"><a href="{{ route('filament.saes.resources.demande-accompagnements.index') }}" class="btn">Consulter la demande sur la plateforme →</a></div>
             </div>
             <div class="ef">
                 <div class="flogo">HUB-AFRICA</div>

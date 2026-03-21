@@ -353,7 +353,7 @@
                 </div>
 
                 <div class="cta-section">
-                    <a href="#" class="cta-button">Gérer l'inscription →</a>
+                   <div class="cta"><a href="{{ route('filament.saes.resources.demande-coaches.edit', ['record' => $coach]) }}" class="btn">Consulter la demande du coach →</a></div>
                 </div>
             </div>
 

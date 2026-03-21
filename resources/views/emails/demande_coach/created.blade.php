@@ -392,7 +392,7 @@
 
                 <!-- CTA -->
                 <div class="cta-section">
-                    <a href="#" class="cta-button">Consulter la demande dans le SAE →</a>
+                    <a href="{{ route('filament.saes.resources.demande-accompagnements.edit', ['record' => $demande]) }}" class="cta-button">Consulter la demande dans le SAE →</a>
                 </div>
             </div>
 

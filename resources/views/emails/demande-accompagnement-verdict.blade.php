@@ -476,7 +476,7 @@
                 <div class="divider"></div>
 
                 <div class="cta-section">
-                    <a href="#" class="cta-button">Consulter mon tableau de bord →</a>
+                   <div class="cta"><a href="{{ route('filament.entrepreneur.resources.demande-accompagnements.index') }}" class="btn">Consulter ma demande sur la plateforme →</a></div>
                 </div>
             </div>
 

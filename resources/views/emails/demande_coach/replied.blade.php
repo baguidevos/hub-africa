@@ -370,7 +370,7 @@
 
                 <p class="closing-text">
                     Pour toute question, n'hésitez pas à vous rapprocher de votre responsable
-                    ou à consulter votre espace personnel sur la plateforme.<br><br>
+                    ou à consulter votre espace personnel sur la plateforme en cliquant <a href="{{ route('filament.coachs.pages.dashboard') }}">ici</a>.<br><br>
                     Cordialement,<br>
                     <strong>L'équipe HUB-AFRICA</strong>
                 </p>

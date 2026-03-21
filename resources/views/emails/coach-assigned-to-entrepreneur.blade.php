@@ -364,7 +364,7 @@
                 </p>
 
                 <div class="cta-section">
-                    <a href="#" class="cta-button">Accéder à mon tableau de bord →</a>
+                   <div class="cta"><a href="{{ route('filament.entrepreneur.pages.dashboard') }}" class="btn">Accéder au projet sur la plateforme →</a></div>
                 </div>
             </div>
 
