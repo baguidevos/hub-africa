@@ -103,6 +103,11 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
 
     }
 
+    public function requestedSae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class, 'requested_sae_id');
+    }
+
 
     public function projets(): BelongsToMany
     {

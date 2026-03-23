@@ -53,7 +53,33 @@ class Sae extends Model
 
     public function coachs()
     {
-        return $this->users()->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach)->first()?->id);
+        return $this->users()->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach->value)->first()?->id);
+    }
+
+    public function pendingCoachs(): HasMany
+    {
+        return $this->hasMany(User::class, 'requested_sae_id')->where('type_user_id', '=', TypeUser::whereLibelle(TypeUserEnum::Coach->value)->first()?->id);
+    }
+
+    public function allCoachsQuery()
+    {
+        $typeCoachId = TypeUser::whereLibelle(TypeUserEnum::Coach->value)->first()?->id;
+
+        return User::query()
+            ->where('type_user_id', $typeCoachId)
+            ->where(function ($query) {
+                $query->where('sae_id', $this->id)
+                    ->orWhere('requested_sae_id', $this->id);
+            });
+    }
+
+    public function allUsersQuery()
+    {
+        return User::query()
+            ->where(function ($query) {
+                $query->where('sae_id', $this->id)
+                    ->orWhere('requested_sae_id', $this->id);
+            });
     }
 
     /**
@@ -74,6 +100,15 @@ class Sae extends Model
         return $this->belongsToMany(Entrepreneur::class, 'sae_entrepreneur', 'sae_id', 'entrepreneur_id')
             ->withPivot(['rejoint_le'])
             ->withTimestamps();
+    }
+
+    public function allEntrepreneursQuery()
+    {
+        return Entrepreneur::query()
+            ->where(function ($query) {
+                $query->where('sae_id', $this->id)
+                    ->orWhere('requested_sae_id', $this->id);
+            });
     }
 
     public function programmeAccompagnements()

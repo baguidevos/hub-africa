@@ -139,7 +139,7 @@ BLADE
             });
 
             Notification::make('creation_compte')
-                ->title('Inscription réussie. Attendre la validation de votre compte par votre responsable !')
+                ->title('Inscription réussie. Votre demande d\'adhésion est en attente de validation par la SAE sélectionnée !')
                 ->icon(Heroicon::CheckCircle)
                 ->success()
                 ->send();
@@ -203,7 +203,8 @@ BLADE
         $sae = $this->findSae($data['sae_provenance'] ?? null);
 
         return Entrepreneur::create([
-            'sae_id' => $sae?->id,
+            'sae_id' => null,
+            'requested_sae_id' => $sae?->id,
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],

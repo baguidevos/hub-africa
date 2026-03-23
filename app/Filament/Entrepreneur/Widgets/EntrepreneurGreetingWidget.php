@@ -28,6 +28,8 @@ class EntrepreneurGreetingWidget extends Widget
             'greeting' => $greeting,
             'nom' => $entrepreneur->nom,
             'prenom' => $entrepreneur->prenom,
+            'statut_approbation' => $entrepreneur->statut_approbation,
+            'requested_sae_nom' => $entrepreneur->requestedSae?->nom_sae,
         ];
     }
 

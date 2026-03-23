@@ -36,6 +36,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName, Can
         'password' => 'hashed',
         'indicatif' => \App\Enums\IndicatifEnum::class,
         'pays_residence' => \App\Enums\PaysEnum::class,
+        'statut_approbation' => 'boolean',
     ];
 
     // Relations
@@ -74,6 +75,11 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName, Can
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class, 'sae_id', 'id');
+    }
+
+    public function requestedSae(): BelongsTo
+    {
+        return $this->belongsTo(Sae::class, 'requested_sae_id');
     }
 
     //    public function lastSae()

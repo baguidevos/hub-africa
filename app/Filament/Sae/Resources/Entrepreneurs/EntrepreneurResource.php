@@ -76,6 +76,6 @@ class EntrepreneurResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->whereBelongsTo(AuthServices::AuthUserSae(), 'sae');
+        return AuthServices::AuthUserSae()->allEntrepreneursQuery();
     }
 }

@@ -313,7 +313,7 @@
                     <div class="ir"><span class="il">Coach</span><span class="iv">{{ $coach->name }}
                             {{ $coach->prenom }}</span></div>
                 </div>
-                <div class="cta"><a href="{{ route('filament.coachs.pages.dashboard') }}" class="btn">Accéder à mon espace coach →</a></div>
+                <div class="cta"><a href="{{ route('filament.coachs.pages.coach-dashboard') }}" class="btn">Accéder à mon espace coach →</a></div>
             </div>
             <div class="ef">
                 <div class="flogo">HUB-AFRICA</div>

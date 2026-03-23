@@ -259,9 +259,9 @@ class CoachRegister extends Register implements HasActions, HasSchemas
             $data = $this->form->getState();
             //            dd($data);
 
-            $sae = $this->findSae($data);
+            $sae_id = $this->findSae($data);
 
-            $user = UserCreateAction::createUser($data, $sae, TypeUserEnum::Coach);
+            $user = UserCreateAction::createUser($data, null, TypeUserEnum::Coach, $sae_id);
 
             if (isset($data['saesSecondaires']) && !empty($data['saesSecondaires'])) {
                 $user->saesSecondaires()->sync($data['saesSecondaires']);

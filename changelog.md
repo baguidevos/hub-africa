@@ -1,3 +1,22 @@
+# Changelog - 23 Mars 2026
+
+## [En cours] - 2026-03-23
+
+### Ajouté
+- **Workflow d'Approbation Entrepreneur (SAE) :**
+  - Implémentation d'un système d'adhésion différée : les entrepreneurs ne sont plus rattachés immédiatement à une SAE lors de l'inscription.
+  - Ajout des colonnes `requested_sae_id` et `statut_approbation` à la table `entrepreneurs`.
+  - Création d'une action "Approuver l'adhésion" dans le panel SAE pour valider les nouveaux entrepreneurs.
+  - Système de badges de statut (En attente / Approuvé) dans la liste des entrepreneurs du panel SAE.
+  - Restriction d'accès globale dans le panel Entrepreneur : les ressources (Business Plans, Cours, Livrables, Demandes) sont masquées tant que le compte n'est pas approuvé.
+  - Mise à jour du Dashboard Entrepreneur : affichage d'un message d'alerte informatif en cas d'approbation en attente.
+  - Suppression automatique des widgets de statistiques et d'informations SAE/Coach sur le dashboard si non approuvé.
+- **Maintenance & Base de Données :**
+  - Normalisation du champ `sae_id` dans la table `entrepreneurs` (nullable avec contrainte `onDelete('set null')`).
+  - Amélioration de la méthode `allEntrepreneursQuery()` dans le modèle `Sae` pour inclure les candidatures en attente.
+
+---
+
 # Changelog - 20 Mars 2026
 
 ## [En cours] - 2026-03-20
@@ -336,12 +355,12 @@
   - Utilisation de `DomaineProjetEnum` pour le champ "Domaine du projet".
   - Ajout d'une valeur par défaut ("Incubation") pour l'étape actuelle du projet.
 - **Inscription Entrepreneur :**
-  - Amélioration du nommage des dossiers de livrables (utilisation de `Str::slug`).
-  - Correction de la redirection après inscription.
-- **Identité Visuelle (Logo Views) :**
-  - Restriction de l'affichage des logos de SAE et informations utilisateur aux sessions authentifiées spécifiques de chaque panel (Admin, Entrepreneur, Coach, SAE) pour éviter les chevauchements de données.
-- **Maintenance & Dépendances :**
-  - Mise à jour des dépendances via `composer update` et publication des assets Filament.
+  - Mise à jour des dépendances via `composer update`
+  - feat: dynamic email links with Filament routes
+  - feat: implementation of delayed SAE association for coaches
+  - feat: unified coach approval logic in SAE panel (Users table and Coaches page)
+  - fix: make sae_id nullable and add requested_sae_id for pending memberships
+  - et publication des assets Filament.
 - **Inscription SAE (RegistrationForm) :**
   - Correction de l'enregistrement du téléphone : l'indicatif et le numéro sont désormais stockés dans deux colonnes distinctes au lieu d'être concaténés.
   - Désactivation complète de la connexion automatique après inscription (tous les cas de figure) pour assurer une redirection contrôlée.

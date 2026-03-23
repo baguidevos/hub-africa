@@ -7,6 +7,17 @@ trait AccessEntrepreneurResourceTrait {
 
     public static function canAccess(): bool
     {
-        return !Auth::guard('entrepreneur')->guest();
+        $user = Auth::guard('entrepreneur')->user();
+
+        if (!$user) {
+            return false;
+        }
+
+        // Le dashboard reste accessible pour voir le statut
+        if (static::class === \App\Filament\Entrepreneur\Pages\EntrepreneurDashboard::class) {
+            return true;
+        }
+
+        return (bool) $user->statut_approbation;
     }
 }

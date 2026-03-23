@@ -2,6 +2,8 @@
 
 namespace App\Filament\Sae\Resources\Entrepreneurs\Tables;
 
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -13,6 +15,8 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 
 class EntrepreneursTable
 {
@@ -24,7 +28,10 @@ class EntrepreneursTable
                 ColumnGroup::make('S.A.E.', [
                     TextColumn::make('sae.nom_sae')
                         ->label('Nom S.A.E.')
-                        ->searchable(isIndividual: true),
+                        ->searchable(isIndividual: true)
+                        ->placeholder('En attente d\'adhésion')
+                        ->color(fn ($record) => $record->sae_id ? 'primary' : 'warning')
+                        ->badge(fn ($record) => !$record->sae_id),
                     ImageColumn::make('sae.logo')
                         ->disk('public')
                         ->visibility('public')
@@ -99,8 +106,28 @@ class EntrepreneursTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    Action::make('approuver')
+                        ->label('Approuver l\'adhésion')
+                        ->icon(Heroicon::CheckBadge)
+                        ->color('success')
+                        ->hidden(fn ($record) => $record->sae_id !== null)
+                        ->requiresConfirmation()
+                        ->action(function ($record) {
+                            $record->update([
+                                'sae_id' => $record->requested_sae_id,
+                                'requested_sae_id' => null,
+                                'statut_approbation' => true,
+                            ]);
+
+                            Notification::make()
+                                ->title('Entrepreneur approuvé avec succès !')
+                                ->success()
+                                ->send();
+                        }),
+                ])
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

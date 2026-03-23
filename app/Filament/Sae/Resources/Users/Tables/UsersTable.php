@@ -57,7 +57,8 @@ class UsersTable
                 TextColumn::make('sae.nom_sae')
                     ->label('SAE')
                     ->badge()
-                    ->color('info')
+                    ->color(fn ($record) => $record->sae_id ? 'info' : 'warning')
+                    ->getStateUsing(fn ($record) => $record->sae_id ? $record->sae->nom_sae : ($record->requested_sae_id ? 'En attente d\'adhésion' : 'Aucun SAE'))
                     ->placeholder('Aucun SAE'),
 
                 IconColumn::make('is_active')
@@ -253,8 +254,16 @@ class UsersTable
                         )
                         ->modalSubmitActionLabel(fn ($record) => $record->statut_approbation ? 'Désapprouver' : 'Approuver')
                         ->action(function ($record) {
-                            $previousState = $record->statut_approbation;
-                            $record->update(['statut_approbation' => ! $record->statut_approbation]);
+                            $isApproving = ! $record->statut_approbation;
+                            
+                            $data = ['statut_approbation' => $isApproving];
+                            
+                            if ($isApproving && $record->requested_sae_id) {
+                                $data['sae_id'] = $record->requested_sae_id;
+                                $data['requested_sae_id'] = null;
+                            }
+                            
+                            $record->update($data);
 
                             Notification::make()
                                 ->title($record->statut_approbation ? 'Compte approuvé' : 'Compte désapprouvé')

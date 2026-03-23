@@ -5,11 +5,15 @@ namespace App\Helper\Resources\Schemas;
 use App\Filament\Sae\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Models\Sae;
 use Filament\Actions\Action;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Auth;
@@ -18,21 +22,75 @@ class CoachHelper
 {
     public static function configure(Table $table): Table
     {
-
         return $table->query(
-            Sae::find(Auth::user()->sae_id)
-                ->coachs()
-                ->getQuery()
+            \App\Services\AuthServices::AuthUserSae()->allCoachsQuery()
         )
             ->columns(
                 [
-                    TextColumn::make('name'),
-                    TextColumn::make('prenom'),
-                    TextColumn::make('email'),
+                    TextColumn::make('name')
+                        ->label('Nom')
+                        ->sortable()
+                        ->searchable(),
+                    TextColumn::make('prenom')
+                        ->label('Prénom')
+                        ->sortable()
+                        ->searchable(),
+                    TextColumn::make('email')
+                        ->label('Email')
+                        ->sortable()
+                        ->searchable(),
+                    IconColumn::make('statut_approbation')
+                        ->label('Approuvé')
+                        ->boolean()
+                        ->trueIcon('heroicon-o-check-badge')
+                        ->falseIcon('heroicon-o-clock')
+                        ->trueColor('success')
+                        ->falseColor('warning'),
+                    TextColumn::make('sae_status')
+                        ->label('Affiliation')
+                        ->badge()
+                        ->getStateUsing(fn($record) => $record->sae_id ? 'Affilié' : 'En attente d\'adhésion')
+                        ->color(fn($record) => $record->sae_id ? 'success' : 'warning'),
                 ]
             )
-            ->emptyStateHeading('Aucun projet accepté à ce jour')
-            ->emptyStateDescription('Veuillez accepter un projet et assigne un coach au projet !')
+            ->actions([
+                \Filament\Actions\ActionGroup::make([
+                    ViewAction::make(),
+                    EditAction::make(),
+                    Action::make('toggle_approval')
+                        ->label(fn ($record) => $record->statut_approbation ? 'Désapprouver' : 'Approuver')
+                        ->icon(fn ($record) => $record->statut_approbation ? 'heroicon-o-x-mark' : 'heroicon-o-check-badge')
+                        ->color(fn ($record) => $record->statut_approbation ? 'warning' : 'success')
+                        ->requiresConfirmation()
+                        ->modalHeading(fn ($record) => $record->statut_approbation ? 'Désapprouver le coach' : 'Approuver le coach')
+                        ->modalDescription(fn ($record) => $record->statut_approbation
+                            ? 'Êtes-vous sûr de vouloir désapprouver ce coach ?'
+                            : 'Êtes-vous sûr de vouloir approuver ce coach ? Il sera officiellement rattaché à votre SAE.'
+                        )
+                        ->modalSubmitActionLabel(fn ($record) => $record->statut_approbation ? 'Désapprouver' : 'Approuver')
+                        ->action(function ($record) {
+                            $isApproving = ! $record->statut_approbation;
+                            
+                            $data = ['statut_approbation' => $isApproving];
+                            
+                            if ($isApproving && $record->requested_sae_id) {
+                                $data['sae_id'] = $record->requested_sae_id;
+                                $data['requested_sae_id'] = null;
+                            }
+                            
+                            $record->update($data);
+
+                            Notification::make()
+                                ->title($record->statut_approbation ? 'Coach approuvé' : 'Coach désapprouvé')
+                                ->body("Le compte de {$record->name} {$record->prenom} a été ".
+                                       ($record->statut_approbation ? 'approuvé' : 'désapprouvé').' avec succès.')
+                                ->color($record->statut_approbation ? 'success' : 'warning')
+                                ->send();
+                        }),
+                ])
+            ])
+            ->emptyStateHeading('Aucun coach trouvé')
+            ->emptyStateDescription('Vous n\'avez pas encore de coach affilié ou en attente d\'adhésion.')
             ->emptyStateActions([
                 Action::make('acceptation')
                     ->label('Voir les demandes')

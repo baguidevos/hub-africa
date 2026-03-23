@@ -15,10 +15,17 @@ class EntrepreneurDashboard extends Dashboard
 
     protected function getHeaderWidgets(): array
     {
+        $user = Auth::guard('entrepreneur')->user();
+
+        if (!$user?->statut_approbation) {
+            return [
+                \App\Filament\Entrepreneur\Widgets\EntrepreneurGreetingWidget::class,
+            ];
+        }
+
         return [
             \App\Filament\Entrepreneur\Widgets\EntrepreneurGreetingWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurStatsWidget::class,
-            // \App\Filament\Entrepreneur\Widgets\EntrepreneurLivrablesWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurCoachInfoWidget::class,
             \App\Filament\Entrepreneur\Widgets\EntrepreneurSaeInfoWidget::class,
         ];

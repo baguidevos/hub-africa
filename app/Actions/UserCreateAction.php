@@ -9,7 +9,7 @@ use App\Models\User;
 class UserCreateAction
 {
 
-    public static function createUser(array $data, int $sae_id, TypeUserEnum $enum): User
+    public static function createUser(array $data, ?int $sae_id, TypeUserEnum $enum, ?int $requested_sae_id = null): User
     {
 
         return User::create([
@@ -25,7 +25,8 @@ class UserCreateAction
             'pays_residence' => $data['pays_residence'],
             'conditions_utilisation' => $data['conditions_utilisation'],
             'type_user_id' => TypeUser::firstWhere('libelle', $enum->value)['id'],
-            'sae_id' => intval($sae_id),
+            'sae_id' => $sae_id ? intval($sae_id) : null,
+            'requested_sae_id' => $requested_sae_id ? intval($requested_sae_id) : null,
         ]);
     }
 
