@@ -2,7 +2,9 @@
 
 ## [En cours] - 2026-03-23
 
-### Ajouté
+- **Ajustements UI & Communication (Entrepreneur) :**
+  - Mise à jour du template d'email `new-entrepreneur-registration` : le bouton redirige désormais vers la vue (`view`) au lieu de l'édition (`edit`) pour plus de sécurité.
+  - Désactivation de l'action `EditAction` sur la page `ViewEntrepreneur` pour restreindre les modifications directes depuis la vue.
 - **Workflow d'Approbation Entrepreneur (SAE) :**
   - Implémentation d'un système d'adhésion différée : les entrepreneurs ne sont plus rattachés immédiatement à une SAE lors de l'inscription.
   - Ajout des colonnes `requested_sae_id` et `statut_approbation` à la table `entrepreneurs`.

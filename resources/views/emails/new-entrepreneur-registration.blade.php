@@ -296,7 +296,7 @@
                     <p>Ce compte est actuellement <strong>en attente de validation</strong>. Rendez-vous sur votre
                         tableau de bord pour gérer cette inscription.</p>
                 </div>
-                <div class="cta"><a href="{{ route('filament.saes.resources.entrepreneurs.edit', ['record' => $entrepreneur]) }}" class="btn">Consulter le profil entrepreneur →</a></div>
+                <div class="cta"><a href="{{ route('filament.saes.resources.entrepreneurs.view', ['record' => $entrepreneur]) }}" class="btn">Consulter le profil entrepreneur →</a></div>
             </div>
             <div class="ef">
                 <div class="flogo">HUB-AFRICA</div>
