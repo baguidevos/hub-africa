@@ -17,6 +17,7 @@ class RedirectToPanelMiddleware
                 //                redirect()->to_route('filament.saes.login');
             }
         }
+
         return $next($request);
     }
 }

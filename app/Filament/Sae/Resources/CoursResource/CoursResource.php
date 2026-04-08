@@ -16,11 +16,12 @@ use Filament\Tables\Table;
 class CoursResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Cour::class;
 
     protected static ?string $slug = 'cours';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Formations';
+    protected static string|\UnitEnum|null $navigationGroup = 'Formations';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocument;
 

@@ -24,18 +24,19 @@ class Sae extends Model
         'services',
         'description',
     ];
+
     public function getLogoUrlAttribute(): ?string
     {
-        return $this->attributes['logo'] ? asset('storage/' . $this->attributes['logo']) : null;
+        return $this->attributes['logo'] ? asset('storage/'.$this->attributes['logo']) : null;
     }
 
-
-    //Relations
+    // Relations
 
     public function typeSaes(): BelongsToMany
     {
         return $this->belongsToMany(TypeSae::class, 'sae_type_sae', 'sae_id', 'type_sae_id');
     }
+
     public function typeDocuments(): BelongsToMany
     {
         return $this->belongsToMany(TypeDocumentSae::class);
@@ -87,7 +88,7 @@ class Sae extends Model
      */
     public function entrepreneurs2(): HasMany
     {
-        return $this->hasMany(Entrepreneur::class, );
+        return $this->hasMany(Entrepreneur::class);
     }
 
     public function formulaires(): HasMany
@@ -135,11 +136,11 @@ class Sae extends Model
     {
         return $this->hasMany(Post::class);
     }
+
     public function cours()
     {
         return $this->hasMany(Cour::class);
     }
-
 
     // Users ayant cette SAE comme secondaire
     public function usersSecondaires()
@@ -148,7 +149,6 @@ class Sae extends Model
             ->withPivot(['role', 'date_debut', 'date_fin', 'is_active'])
             ->withTimestamps();
     }
-
 
     // TOUS les users (principaux + secondaires)
     public function tousLesUsers()
@@ -167,7 +167,7 @@ class Sae extends Model
         });
     }
 
-    //Methodes utiles
+    // Methodes utiles
     public function programmeAccompagnementActifs()
     {
         return $this->programmeAccompagnements()->where('etat_de_fermeture', false);
@@ -180,7 +180,6 @@ class Sae extends Model
     {
         return $this->formulaires()->actifsOuverts();
     }
-
 
     // Observer
     protected static function booted()

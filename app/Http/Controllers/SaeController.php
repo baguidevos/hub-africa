@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Sae;
 use App\Models\Projet;
-use Illuminate\Http\Request;
+use App\Models\Sae;
 use Inertia\Inertia;
 
 class SaeController extends Controller
@@ -46,9 +45,9 @@ class SaeController extends Controller
         // Récupérer les projets des entrepreneurs de ce SAE ayant fait une demande acceptée
         $projets = Projet::whereHas('entrepreneur', function ($query) use ($id) {
             $query->where('sae_id', $id)
-                  ->whereHas('demandesAccompagnement', function ($q) {
-                      $q->where('statut_demande', 'acceptee');
-                  });
+                ->whereHas('demandesAccompagnement', function ($q) {
+                    $q->where('statut_demande', 'acceptee');
+                });
         })->with('entrepreneur')->get();
 
         $saeData = [

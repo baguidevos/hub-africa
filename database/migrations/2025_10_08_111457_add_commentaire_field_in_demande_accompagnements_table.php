@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('demande_accompagnements', function (Blueprint $table) {
-            if(!Schema::hasColumn('demande_accompagnements', 'commentaire')){
+            if (! Schema::hasColumn('demande_accompagnements', 'commentaire')) {
                 $table->longText('commentaire')->after('date_demande')->nullable();
             }
         });
@@ -20,11 +20,11 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-    */
+     */
     public function down(): void
     {
         Schema::table('demande_accompagnements', function (Blueprint $table) {
-            if(Schema::hasColumn('demande_accompagnements', 'commentaire')){
+            if (Schema::hasColumn('demande_accompagnements', 'commentaire')) {
                 $table->dropColumn('commentaire');
             }
             //

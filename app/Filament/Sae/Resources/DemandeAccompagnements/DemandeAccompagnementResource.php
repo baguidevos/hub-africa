@@ -25,15 +25,16 @@ use LaraDumps\LaraDumps\Livewire\Attributes\Ds;
 class DemandeAccompagnementResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = DemandeAccompagnement::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::HandRaised;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Appels a candidature';
+    protected static string|\UnitEnum|null $navigationGroup = 'Appels a candidature';
 
-  protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 2;
 
-    protected static ?string $navigationLabel  = "Demandes d'accompagnement";
+    protected static ?string $navigationLabel = "Demandes d'accompagnement";
 
     public static function form(Schema $schema): Schema
     {
@@ -50,9 +51,9 @@ class DemandeAccompagnementResource extends Resource
         return DemandeAccompagnementsTable::configure($table);
     }
 
-     public static function canAccess(): bool
+    public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 
     public static function getRelations(): array
@@ -75,6 +76,7 @@ class DemandeAccompagnementResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         $sae = Auth::user()->sae;
+
         return parent::getEloquentQuery()->whereBelongsTo($sae)->with(['entrepreneur.projet', 'programmeAccompagnement']);
     }
 

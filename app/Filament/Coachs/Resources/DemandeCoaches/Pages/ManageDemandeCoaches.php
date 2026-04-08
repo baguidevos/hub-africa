@@ -2,14 +2,14 @@
 
 namespace App\Filament\Coachs\Resources\DemandeCoaches\Pages;
 
+use App\Enums\TypeUserEnum;
 use App\Filament\Coachs\Resources\DemandeCoaches\DemandeCoachResource;
+use App\Mail\DemandeCoachMailable;
+use App\Models\User;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ManageRecords;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\DemandeCoachMailable;
-use App\Models\User;
-use App\Enums\TypeUserEnum;
 
 class ManageDemandeCoaches extends ManageRecords
 {
@@ -26,11 +26,12 @@ class ManageDemandeCoaches extends ManageRecords
             CreateAction::make()
                 ->mutateFormDataUsing(function (array $data): array {
                     $data['coach_id'] = Auth::id();
+
                     return $data;
                 })
                 ->after(function ($record) {
                     $responsables = User::where('sae_id', $record->sae_id)
-                        ->whereHas('typeUser', fn($query) => $query->where('libelle', TypeUserEnum::Responsable->value))
+                        ->whereHas('typeUser', fn ($query) => $query->where('libelle', TypeUserEnum::Responsable->value))
                         ->get();
 
                     foreach ($responsables as $responsable) {

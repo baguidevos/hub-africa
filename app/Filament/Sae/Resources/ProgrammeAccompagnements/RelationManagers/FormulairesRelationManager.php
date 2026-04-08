@@ -1,7 +1,6 @@
 <?php
+
 namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\RelationManagers;
-
-
 
 use App\Models\Formulaire;
 use Filament\Actions\BulkActionGroup;
@@ -42,11 +41,11 @@ class FormulairesRelationManager extends RelationManager
 
                 TextEntry::make('created_at')
                     ->label('Created Date')
-                    ->state(fn(?Formulaire $record): string => $record?->created_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?Formulaire $record): string => $record?->created_at?->diffForHumans() ?? '-'),
 
                 TextEntry::make('updated_at')
                     ->label('Last Modified Date')
-                    ->state(fn(?Formulaire $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?Formulaire $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
             ]);
     }
 
@@ -86,7 +85,7 @@ class FormulairesRelationManager extends RelationManager
                     ForceDeleteBulkAction::make(),
                 ]),
             ])
-            ->modifyQueryUsing(fn(Builder $query) => $query->withoutGlobalScopes([
+            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]));
     }

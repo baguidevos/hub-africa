@@ -13,6 +13,7 @@ class DashboardProjets extends Page
 
     // protected static ?string $cluster = ProjetsCluster::class;
     protected static BackedEnum|string|null $navigationIcon = Heroicon::ChartBar;
+
     protected static ?string $title = 'Dashboard Projets';
 
     public function getHeaderWidgets(): array

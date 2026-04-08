@@ -5,7 +5,6 @@ namespace App\Filament\Admin\Resources\Projets\Tables;
 use AlperenErsoy\FilamentExport\Actions\FilamentExportBulkAction;
 use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
 use App\Filament\Admin\Resources\Projets\ProjetResource;
-use App\Models\Projet;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -14,10 +13,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
-use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -38,8 +35,7 @@ class ProjetsTable
                 TextColumn::make('entrepreneur')
                     ->label('Entrepreneur')
                     ->formatStateUsing(
-                        fn($record) =>
-                        $record->entrepreneur->nom . ' ' . $record->entrepreneur->prenom
+                        fn ($record) => $record->entrepreneur->nom.' '.$record->entrepreneur->prenom
                     )
                     ->searchable(['entrepreneur.nom', 'entrepreneur.prenom'])
                     ->sortable(),
@@ -60,7 +56,7 @@ class ProjetsTable
                 TextColumn::make('etape_actuelle')
                     ->label('Étape')
                     ->badge()
-                    ->color(fn(string $state): string => match ($state) {
+                    ->color(fn (string $state): string => match ($state) {
                         'Idéation' => 'gray',
                         'Validation' => 'warning',
                         'Développement' => 'info',
@@ -98,7 +94,7 @@ class ProjetsTable
                     ->numeric()
                     ->sortable()
                     ->toggleable()
-                    ->visible(fn($record) => $record?->a_leve_des_fonds),
+                    ->visible(fn ($record) => $record?->a_leve_des_fonds),
 
                 TextColumn::make('montant_investi')
                     ->label('Apport personnel dans le projet')
@@ -155,8 +151,7 @@ class ProjetsTable
                     ->label('Financement')
                     ->collapsible()
                     ->getTitleFromRecordUsing(
-                        fn($record) =>
-                        $record->a_leve_des_fonds ? 'Projets financés' : 'Projets non financés'
+                        fn ($record) => $record->a_leve_des_fonds ? 'Projets financés' : 'Projets non financés'
                     ),
 
                 Group::make('entrepreneur.profession')
@@ -191,11 +186,11 @@ class ProjetsTable
                         return $query
                             ->when(
                                 $data['montant_min'],
-                                fn(Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '>=', $montant),
+                                fn (Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '>=', $montant),
                             )
                             ->when(
                                 $data['montant_max'],
-                                fn(Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '<=', $montant),
+                                fn (Builder $query, $montant): Builder => $query->where('montant_levee_fonds', '<=', $montant),
                             );
                     }),
 
@@ -209,17 +204,16 @@ class ProjetsTable
             ->recordActions([
                 Action::make('voir_livrable')
                     ->label('Voir livrables')
-                    ->url(fn($record) =>
-                        ProjetResource::getUrl(
-                            'livrables',
-                            ['record' => $record],
-                            panel: filament()->getPanel('admin')->getId()
-                        )),
+                    ->url(fn ($record) => ProjetResource::getUrl(
+                        'livrables',
+                        ['record' => $record],
+                        panel: filament()->getPanel('admin')->getId()
+                    )),
                 ViewAction::make()
                     ->color('info'),
                 EditAction::make()
                     ->color('warning'),
-                DeleteAction::make('Supprimer')
+                DeleteAction::make('Supprimer'),
             ])
             ->headerActions([
                 FilamentExportHeaderAction::make('exporter')
@@ -237,8 +231,8 @@ class ProjetsTable
                     RestoreBulkAction::make(),
 
                     FilamentExportBulkAction::make('exporter_selection')
-                        ->label('Exporter la sélection')
-                        ->icon(Heroicon::ArrowDownTray),
+                    ->label('Exporter la sélection')
+                    ->icon(Heroicon::ArrowDownTray),
                 ]),
             ])
             ->defaultSort('created_at', 'desc')

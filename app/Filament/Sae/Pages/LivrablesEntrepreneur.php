@@ -24,24 +24,23 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-use Pojet;
 
 class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasTable
 {
-    use InteractsWithActions;
-    use InteractsWithTable;
-    use InteractsWithSchemas;
     use AccessResourceTrait;
+    use InteractsWithActions;
+    use InteractsWithSchemas;
+    use InteractsWithTable;
 
-
-    protected ?string $heading = "Livrables des projets";
+    protected ?string $heading = 'Livrables des projets';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
-    protected static ?string $slug = "livrable-entrepreneur";
+
+    protected static ?string $slug = 'livrable-entrepreneur';
+
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::OutlinedFolderOpen;
-    protected static string | \UnitEnum | null $navigationGroup = "Documentation";
 
-
+    protected static string|\UnitEnum|null $navigationGroup = 'Documentation';
 
     protected string $view = 'livewire.projet.data-group';
 
@@ -49,38 +48,36 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
     {
         return $table
             ->deferLoading()
-            ->query(fn(): Builder => Projet::query()
+            ->query(fn (): Builder => Projet::query()
                 ->whereAttachedTo(Auth::user()->sae, 'saes'))
             ->columns([
                 Stack::make([
-//                   Grid::make(2)->extraAttributes(['class' => 'gap-0'])
-//                    ->schema([
+                    //                   Grid::make(2)->extraAttributes(['class' => 'gap-0'])
+                    //                    ->schema([
                     IconColumn::make('nom_du_projet')
-                        ->url(fn($record) =>
-                        ProjetResource::getUrl('datagroup',
+                        ->url(fn ($record) => ProjetResource::getUrl('datagroup',
                             ['record' => $record],
                             panel: filament()->getPanel('saes')->getId()))
                         ->icon(Heroicon::Folder)
                         ->size(IconSize::TwoExtraLarge)->alignCenter(),
                     TextColumn::make('nom_du_projet')
-                        ->url(fn($record) =>
-                        ProjetResource::getUrl('datagroup',
+                        ->url(fn ($record) => ProjetResource::getUrl('datagroup',
                             ['record' => $record],
                             panel: filament()->getPanel('saes')->getId()))
                         ->alignCenter(),
-//                    ])
-                ])
+                    //                    ])
+                ]),
             ])
             ->contentGrid(['xs' => 2, 'md' => 4, 'lg' => 6])
             ->filters([
                 //
             ])
-             ->emptyStateHeading('Aucun document de projet à ce jour')
-            ->emptyStateDescription("Veuillez accepter un projet !")
-             ->emptyStateActions([
+            ->emptyStateHeading('Aucun document de projet à ce jour')
+            ->emptyStateDescription('Veuillez accepter un projet !')
+            ->emptyStateActions([
                 Action::make('acceptation')
-                ->label('Voir les demandes')
-                ->url(fn()=> DemandeAccompagnementResource::getUrl())
+                    ->label('Voir les demandes')
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
             ])
             ->headerActions([
                 //
@@ -94,5 +91,4 @@ class LivrablesEntrepreneur extends Page implements HasActions, HasSchemas, HasT
                 ]),
             ]);
     }
-
 }

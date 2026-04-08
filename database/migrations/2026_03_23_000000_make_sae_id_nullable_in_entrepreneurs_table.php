@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('entrepreneurs', function (Blueprint $table) {
             // Dans certains environnements, la colonne est peut-être déjà présente mais non nullable
             // On s'assure qu'elle l'est et on ajuste la contrainte.
-            
+
             // On ignore l'erreur si la contrainte n'existe pas encore
             try {
                 $table->dropForeign(['sae_id']);
@@ -23,7 +23,7 @@ return new class extends Migration
             }
 
             $table->unsignedBigInteger('sae_id')->nullable()->change();
-            
+
             // On remet la contrainte avec cascadeOnDelete ou nullOnDelete selon le besoin.
             // Le projet semble utiliser nullOnDelete pour SAE provenance.
             $table->foreign('sae_id')->references('id')->on('saes')->onDelete('set null');

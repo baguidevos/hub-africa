@@ -4,11 +4,10 @@ namespace App\Filament\Partenaire\Resources\Projets\Pages;
 
 use App\Filament\Entrepreneur\Resources\LivrableProjets\Tables\LivrableProjetsTable;
 use App\Filament\Partenaire\Resources\Projets\ProjetResource;
+use BackedEnum;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use BackedEnum;
-
 
 class ProjetLivrables extends ManageRelatedRecords
 {

@@ -14,7 +14,7 @@ class MotDePasse extends Page
 
     protected static ?string $cluster = ProfileCluster::class;
 
-    protected static ?string $navigationLabel = "Mot de passe";
+    protected static ?string $navigationLabel = 'Mot de passe';
 
-    protected ?string $heading = "Mot de passe";
+    protected ?string $heading = 'Mot de passe';
 }

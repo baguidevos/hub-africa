@@ -67,10 +67,9 @@ class FormRenderer extends Component
         $this->startTracking();
     }
 
-
     // Mise à jour du FormRenderer pour supporter les sections
 
-// Ajouter cette méthode dans la classe FormRenderer
+    // Ajouter cette méthode dans la classe FormRenderer
     public function getFieldsBySection(): array
     {
         $sections = [];
@@ -91,18 +90,18 @@ class FormRenderer extends Component
     }
 
     public function getSectionTitle(string $sectionKey): string
-{
-    $titles = [
-        'general' => 'Informations générales',
-        'personal' => 'Informations personnelles',
-        'contact' => 'Contact',
-        'preferences' => 'Préférences',
-        'feedback' => 'Commentaires',
-        'documents' => 'Documents',
-    ];
+    {
+        $titles = [
+            'general' => 'Informations générales',
+            'personal' => 'Informations personnelles',
+            'contact' => 'Contact',
+            'preferences' => 'Préférences',
+            'feedback' => 'Commentaires',
+            'documents' => 'Documents',
+        ];
 
-    return $titles[$sectionKey] ?? ucfirst($sectionKey);
-}
+        return $titles[$sectionKey] ?? ucfirst($sectionKey);
+    }
 
     /**
      * Initialiser les réponses basées sur les champs JSON
@@ -582,9 +581,9 @@ class FormRenderer extends Component
     public function render()
     {
         return view('livewire.form-renderer')
-        ->layout('components.layouts.app', [
-            'title' => $this->form->title,
-            'description' => $this->form->description,
-        ]);
+            ->layout('components.layouts.app', [
+                'title' => $this->form->title,
+                'description' => $this->form->description,
+            ]);
     }
 }

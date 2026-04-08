@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\TestMail;
 use App\Models\Admin;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use App\Mail\TestMail;
 
 class SystemController extends Controller
 {
@@ -17,7 +16,8 @@ class SystemController extends Controller
      */
     public function testMail()
     {
-        Mail::to('davidhida108@gmail.com')->send(new TestMail());
+        Mail::to('davidhida108@gmail.com')->send(new TestMail);
+
         return 'Email envoyé';
     }
 
@@ -27,16 +27,17 @@ class SystemController extends Controller
     public function seedAdmin()
     {
         Admin::firstOrCreate([
-            'nom' => "HIDA",
-            'prenom' => "David",
+            'nom' => 'HIDA',
+            'prenom' => 'David',
             'email' => 'admin_user@gmail.com',
             'indicatif' => '+228',
-            'telephone' => "92407089",
+            'telephone' => '92407089',
             'is_active' => true,
             'statut_approbation' => true,
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
         ]);
+
         return 'Admin user created';
     }
 
@@ -46,16 +47,17 @@ class SystemController extends Controller
     public function seedAdminUrbain()
     {
         Admin::firstOrCreate([
-            'nom' => "AMOUSSOU GAFAN",
-            'prenom' => "Urbain",
+            'nom' => 'AMOUSSOU GAFAN',
+            'prenom' => 'Urbain',
             'email' => 'equipecube@gmail.com',
             'indicatif' => '+228',
-            'telephone' => "70767694",
+            'telephone' => '70767694',
             'is_active' => true,
             'statut_approbation' => true,
             'password' => Hash::make('Cube45@sae'),
             'remember_token' => Str::random(10),
         ]);
+
         return 'Admin user created';
     }
 
@@ -68,6 +70,7 @@ class SystemController extends Controller
             return 'Maintenance activé';
         }
         Artisan::call('down');
+
         return 'Maintennace activé';
     }
 
@@ -79,6 +82,7 @@ class SystemController extends Controller
         if (app()->isDownForMaintenance()) {
             Artisan::call('up');
         }
+
         return 'Maintennace désactivé';
     }
 }

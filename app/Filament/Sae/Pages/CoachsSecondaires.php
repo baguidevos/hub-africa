@@ -2,39 +2,36 @@
 
 namespace App\Filament\Sae\Pages;
 
+use App\Enums\StatutDemandeEnum;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
+use App\Mail\SecondaryCoachAccepted;
+use App\Models\Sae;
+use App\Models\User;
+use App\Services\AuthServices;
 use Filament\Actions\Action;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use App\Models\User;
-use App\Models\Sae;
-use App\Services\AuthServices;
-use App\Enums\StatutDemandeEnum;
 use Filament\Schemas\Components\Section;
-use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ImageColumn;
-use Filament\Notifications\Notification;
-use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use App\Mail\SecondaryCoachAccepted;
 use Illuminate\Support\Facades\Mail;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class CoachsSecondaires extends Page implements HasTable
 {
-    use InteractsWithTable;
     use AccessResourceTrait;
-
+    use InteractsWithTable;
 
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::UserGroup;
+
     protected static string|\UnitEnum|null $navigationGroup = 'Structure';
 
     protected static ?int $navigationSort = -8;
-
 
     protected string $view = 'filament.sae.pages.coachs-secondaires';
 
@@ -72,9 +69,10 @@ class CoachsSecondaires extends Page implements HasTable
                     ->badge()
                     ->getStateUsing(function ($record) use ($sae) {
                         $pivot = $record->saesSecondaires()->where('sae_id', $sae->id)->first()?->pivot;
+
                         return $pivot?->is_active ? 'Actif' : 'En attente';
                     })
-                    ->color(fn(string $state): string => match ($state) {
+                    ->color(fn (string $state): string => match ($state) {
                         'Actif' => 'success',
                         'En attente' => 'warning',
                         default => 'gray',
@@ -86,7 +84,7 @@ class CoachsSecondaires extends Page implements HasTable
                     ->icon(Heroicon::Eye)
                     ->color('info')
                     ->button()
-                    ->modalHeading(fn(User $record) => "Profil de {$record->getFilamentName()}")
+                    ->modalHeading(fn (User $record) => "Profil de {$record->getFilamentName()}")
                     ->modalSubmitAction(false)
                     ->modalCancelActionLabel('Fermer')
                     ->slideOver()
@@ -188,6 +186,7 @@ class CoachsSecondaires extends Page implements HasTable
                     ->requiresConfirmation()
                     ->hidden(function (User $record) use ($sae) {
                         $pivot = $record->saesSecondaires()->where('sae_id', $sae->id)->first()?->pivot;
+
                         return $pivot?->is_active;
                     })
                     ->action(function (User $record) use ($sae) {

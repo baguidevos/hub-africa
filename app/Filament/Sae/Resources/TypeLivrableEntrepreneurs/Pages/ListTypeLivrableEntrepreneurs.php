@@ -15,12 +15,13 @@ class ListTypeLivrableEntrepreneurs extends ListRecords
     {
         return [
             CreateAction::make()
-            ->label('Ajouter un type de livrable')
-            ->mutateDataUsing(function($data){
-                $data['sae_id'] = Auth::user()->sae_id;
-//                $tlentrepreneur = TypeLivrableEntrepreneur::create($data);
-                return $data;
-            } ),
+                ->label('Ajouter un type de livrable')
+                ->mutateDataUsing(function ($data) {
+                    $data['sae_id'] = Auth::user()->sae_id;
+
+                    //                $tlentrepreneur = TypeLivrableEntrepreneur::create($data);
+                    return $data;
+                }),
         ];
     }
 }

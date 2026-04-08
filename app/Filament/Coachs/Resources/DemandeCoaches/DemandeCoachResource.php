@@ -5,6 +5,8 @@ namespace App\Filament\Coachs\Resources\DemandeCoaches;
 use App\Filament\Coachs\Resources\DemandeCoaches\Pages\ManageDemandeCoaches;
 use App\Filament\Coachs\Resources\DemandeCoaches\Pages\ViewDemandeCoach;
 use App\Models\DemandeCoach;
+use App\Models\Entrepreneur;
+use App\Models\ProgrammeAccompagnement;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -16,23 +18,18 @@ use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\MarkdownEditor;
+use Filament\Forms\Components\Select;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Filament\Infolists\Components\TextEntry;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Sae;
-use App\Models\Entrepreneur;
-use App\Models\ProgrammeAccompagnement;
-use App\Enums\StatutDemandeEnum;
 
 class DemandeCoachResource extends Resource
 {
@@ -46,14 +43,14 @@ class DemandeCoachResource extends Resource
             ->components([
                 Select::make('sae_id')
                     ->label('Sae')
-                    ->options(fn() => Auth::user()->toutesLesSaes()->pluck('nom_sae', 'id'))
+                    ->options(fn () => Auth::user()->toutesLesSaes()->pluck('nom_sae', 'id'))
                     ->required()
                     ->live(),
                 Select::make('entrepreneur_id')
                     ->label('Entrepreneur')
                     ->options(function (callable $get) {
                         $saeId = $get('sae_id');
-                        if (!$saeId) {
+                        if (! $saeId) {
                             return [];
                         }
 
@@ -67,7 +64,7 @@ class DemandeCoachResource extends Resource
                     ->label('Programme d’accompagnement')
                     ->options(function (callable $get) {
                         $saeId = $get('sae_id');
-                        if (!$saeId) {
+                        if (! $saeId) {
                             return [];
                         }
 
@@ -110,7 +107,7 @@ class DemandeCoachResource extends Resource
                             ->columnSpanFull(),
                     ]),
                 Section::make('Réponse du responsable')
-                    ->hidden(fn($record) => blank($record->commentaire_responsable))
+                    ->hidden(fn ($record) => blank($record->commentaire_responsable))
                     ->schema([
                         TextEntry::make('commentaire_responsable')
                             ->label('')

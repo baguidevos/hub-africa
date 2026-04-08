@@ -10,8 +10,8 @@ use Filament\Support\Icons\Heroicon;
 class EvenementCluster extends Cluster
 {
     use AccessResourceTrait;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::AtSymbol;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Rédactions';
-
+    protected static string|\UnitEnum|null $navigationGroup = 'Rédactions';
 }

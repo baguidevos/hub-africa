@@ -14,7 +14,6 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 
@@ -69,15 +68,16 @@ class DocumentsSaesTable
             ])
             ->recordActions([
                 Action::make('switch')
-                    ->label(fn($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
-                    ->color(fn($record) => $record->est_public ? 'danger' : 'success')
+                    ->label(fn ($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
+                    ->color(fn ($record) => $record->est_public ? 'danger' : 'success')
                     ->button()
-                    ->action(fn($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
+                    ->action(fn ($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
                 ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make()
                     ->action(function ($record) {
                         Storage::disk('public')->delete($record->chemin_document);
+
                         return $record->delete();
                     }),
             ])

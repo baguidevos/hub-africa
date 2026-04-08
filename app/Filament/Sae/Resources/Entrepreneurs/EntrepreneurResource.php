@@ -1,6 +1,6 @@
 <?php
-namespace App\Filament\Sae\Resources\Entrepreneurs;
 
+namespace App\Filament\Sae\Resources\Entrepreneurs;
 
 use App\Filament\Sae\Resources\Entrepreneurs\Pages\CreateEntrepreneur;
 use App\Filament\Sae\Resources\Entrepreneurs\Pages\EditEntrepreneur;
@@ -24,13 +24,14 @@ use UnitEnum;
 class EntrepreneurResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Entrepreneur::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserCircle;
 
-    protected static ?string $label = "Entrepreneur";
+    protected static ?string $label = 'Entrepreneur';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Structure';
+    protected static string|UnitEnum|null $navigationGroup = 'Structure';
 
     protected static ?string $recordTitleAttribute = 'nom';
 

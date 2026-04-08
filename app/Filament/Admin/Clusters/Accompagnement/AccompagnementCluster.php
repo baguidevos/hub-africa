@@ -11,5 +11,6 @@ class AccompagnementCluster extends Cluster
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAcademicCap;
 
     protected static ?string $navigationLabel = 'Accompagnement';
+
     protected static ?int $navigationSort = 2;
 }

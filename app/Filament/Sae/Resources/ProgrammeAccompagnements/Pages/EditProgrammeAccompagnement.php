@@ -1,6 +1,6 @@
 <?php
-namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
+namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
 use App\Filament\Sae\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource;
 use Filament\Actions\DeleteAction;

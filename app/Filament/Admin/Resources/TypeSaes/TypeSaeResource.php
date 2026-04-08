@@ -21,7 +21,7 @@ class TypeSaeResource extends Resource
 {
     protected static ?string $model = TypeSae::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Paramètres;
 

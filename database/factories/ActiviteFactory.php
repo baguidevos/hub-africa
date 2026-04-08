@@ -14,7 +14,7 @@ class ActiviteFactory extends Factory
     public function definition(): array
     {
         $dateDebut = fake()->dateTimeBetween('-30 days', '+60 days');
-        $dateFin = (clone $dateDebut)->modify('+' . rand(1, 4) . ' hours');
+        $dateFin = (clone $dateDebut)->modify('+'.rand(1, 4).' hours');
 
         return [
             'evenement_id' => Evenement::factory(),

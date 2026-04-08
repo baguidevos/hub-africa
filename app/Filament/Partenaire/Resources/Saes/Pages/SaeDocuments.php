@@ -4,11 +4,10 @@ namespace App\Filament\Partenaire\Resources\Saes\Pages;
 
 use App\Filament\Partenaire\Resources\Saes\SaeResource;
 use App\Filament\Partenaire\Resources\Saes\Tables\SaeDocumentsTable;
+use BackedEnum;
 use Filament\Resources\Pages\ManageRelatedRecords;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use BackedEnum;
 
 class SaeDocuments extends ManageRelatedRecords
 {
@@ -27,5 +26,4 @@ class SaeDocuments extends ManageRelatedRecords
     {
         return SaeDocumentsTable::configure($table);
     }
-
 }

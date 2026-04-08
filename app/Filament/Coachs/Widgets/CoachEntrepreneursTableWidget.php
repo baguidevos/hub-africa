@@ -3,20 +3,17 @@
 namespace App\Filament\Coachs\Widgets;
 
 use App\Models\Entrepreneur;
-use Filament\Actions\BulkActionGroup;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
 class CoachEntrepreneursTableWidget extends TableWidget
 {
-
     public static function canView(): bool
     {
         $user = Auth::user();
+
         return $user && $user->isCoach();
     }
 
@@ -29,12 +26,12 @@ class CoachEntrepreneursTableWidget extends TableWidget
         $coach = Auth::user();
 
         return $table
-        ->deferLoading()
-        ->heading('Les derneirs entrepreneurs suivis')
+            ->deferLoading()
+            ->heading('Les derneirs entrepreneurs suivis')
             ->query(
-                fn() => Entrepreneur::query()
-                    ->whereHas('projet', function($query) use ($coach) {
-                        $query->whereHas('users', function($q) use ($coach) {
+                fn () => Entrepreneur::query()
+                    ->whereHas('projet', function ($query) use ($coach) {
+                        $query->whereHas('users', function ($q) use ($coach) {
                             $q->where('users.id', $coach->id);
                         });
                     })

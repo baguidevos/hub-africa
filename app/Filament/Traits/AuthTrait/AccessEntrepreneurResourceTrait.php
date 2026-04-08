@@ -1,15 +1,16 @@
 <?php
+
 namespace App\Filament\Traits\AuthTrait;
 
 use Illuminate\Support\Facades\Auth;
 
-trait AccessEntrepreneurResourceTrait {
-
+trait AccessEntrepreneurResourceTrait
+{
     public static function canAccess(): bool
     {
         $user = Auth::guard('entrepreneur')->user();
 
-        if (!$user) {
+        if (! $user) {
             return false;
         }
 

@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\Auth;
 
 class CoachStatsWidget extends StatsOverviewWidget
 {
-
     public static function canView(): bool
     {
         $user = Auth::user();
+
         return $user && $user->isCoach();
     }
 
@@ -24,8 +24,8 @@ class CoachStatsWidget extends StatsOverviewWidget
         $nbProjets = $coach->projets()->count();
 
         // Nombre d'entrepreneurs
-        $nbEntrepreneurs = Entrepreneur::whereHas('projet', function($query) use ($coach) {
-            $query->whereHas('users', function($q) use ($coach) {
+        $nbEntrepreneurs = Entrepreneur::whereHas('projet', function ($query) use ($coach) {
+            $query->whereHas('users', function ($q) use ($coach) {
                 $q->where('users.id', $coach->id);
             });
         })->count();

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Admin\Resources\AccompagnementActifs;
 
-
 use App\Filament\Admin\Resources\AccompagnementActifs\Pages\CreateAccompagnementActif;
 use App\Filament\Admin\Resources\AccompagnementActifs\Pages\EditAccompagnementActif;
 use App\Filament\Admin\Resources\AccompagnementActifs\Pages\ListAccompagnementActifs;

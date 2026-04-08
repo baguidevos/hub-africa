@@ -4,7 +4,6 @@ namespace App\Filament\Partenaire\Resources\Saes\Pages;
 
 use App\Filament\Partenaire\Resources\Saes\SaeResource;
 use Filament\Actions\Action;
-use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
@@ -23,7 +22,7 @@ class ViewSae extends ViewRecord
                 ->button()
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->color(Color::Emerald)
-                ->url(fn($record) => SaeResource::getUrl('documents', ['record' => $record])),
+                ->url(fn ($record) => SaeResource::getUrl('documents', ['record' => $record])),
         ];
     }
 

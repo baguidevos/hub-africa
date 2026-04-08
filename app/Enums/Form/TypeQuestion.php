@@ -2,9 +2,7 @@
 
 namespace App\Enums\Form;
 
-use Filament\Forms\Components\TextInput;
-
-enum TypeQuestion : string
+enum TypeQuestion: string
 {
     case Text = 'text';
     case Textarea = 'textarea';
@@ -12,7 +10,6 @@ enum TypeQuestion : string
     case Checkbox = 'checkbox';
     case Radio = 'radio';
     // case Text = 'text';
-
 
     //  public function getLabel(): string
     // {
@@ -35,5 +32,4 @@ enum TypeQuestion : string
             self::Radio->value => 'Boutons radio',
         ];
     }
-
 }

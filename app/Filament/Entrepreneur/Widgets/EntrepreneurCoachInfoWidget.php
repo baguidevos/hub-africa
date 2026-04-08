@@ -25,11 +25,11 @@ class EntrepreneurCoachInfoWidget extends Widget
         $entrepreneur = auth()->guard('entrepreneur')->user();
 
         // Récupérer le coach via les projets
-        $coach = User::whereHas('projets', function($query) use ($entrepreneur) {
+        $coach = User::whereHas('projets', function ($query) use ($entrepreneur) {
             $query->where('projets.id', $entrepreneur->projet?->id);
         })->first();
 
-        if (!$coach) {
+        if (! $coach) {
             return [
                 'hasCoach' => false,
                 'message' => 'Aucun coach assigné pour le moment',
@@ -41,7 +41,7 @@ class EntrepreneurCoachInfoWidget extends Widget
         return [
             'hasCoach' => true,
             'coach' => $coach,
-            'nomComplet' => trim($coach->name . ' ' . $coach->prenom),
+            'nomComplet' => trim($coach->name.' '.$coach->prenom),
             'email' => $coach->email,
             'telephone' => $coach->telephone,
             'nbProjets' => $nbProjetsCoach,

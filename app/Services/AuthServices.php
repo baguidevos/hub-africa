@@ -20,10 +20,12 @@ class AuthServices
     {
         return Auth::user()->sae;
     }
+
     public static function AuthEntrepreneur()
     {
         return Auth::guard('entrepreneur')->user()->load('sae');
     }
+
     public static function AuthEntrepreneurSae()
     {
         return Auth::user()->sae;

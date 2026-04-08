@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 
-enum GenreEnum: string implements HasLabel, HasIcon, HasDescription, HasColor
+enum GenreEnum: string implements HasColor, HasDescription, HasIcon, HasLabel
 {
     case Masculin = 'Masculin';
     case Feminin = 'Féminin';
@@ -18,8 +18,6 @@ enum GenreEnum: string implements HasLabel, HasIcon, HasDescription, HasColor
     {
         return $this->name;
     }
-
-
 
     public function getColor(): string|array|null
     {

@@ -44,7 +44,7 @@ class ActivitesTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make()
-                    ->schema(fn(Schema $schema) => ActiviteForm::configure($schema))
+                    ->schema(fn (Schema $schema) => ActiviteForm::configure($schema))
                     ->action(fn (array $data, $record) => UpdateActiviteAction::update($data, $record)
                     ),
             ])

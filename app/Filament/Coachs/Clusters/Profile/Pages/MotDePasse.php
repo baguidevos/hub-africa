@@ -5,7 +5,6 @@ namespace App\Filament\Coachs\Clusters\Profile\Pages;
 use App\Filament\Coachs\Clusters\Profile\ProfileCluster;
 use App\Filament\Traits\MotDePasseFormTrait;
 use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
 use Filament\Pages\Page;
 
 class MotDePasse extends Page

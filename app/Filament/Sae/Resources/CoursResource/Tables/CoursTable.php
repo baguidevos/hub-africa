@@ -24,13 +24,13 @@ class CoursTable
 
                 TextColumn::make('resume_du_cours')
                     ->label('Cours')
-                    ->formatStateUsing(fn($state) => str($state)->limit(10))
+                    ->formatStateUsing(fn ($state) => str($state)->limit(10))
                     ->markdown(),
 
                 ImageColumn::make('lien_video')
                     ->label('Aperçu Vidéo')
-                    ->getStateUsing(fn($record) => $record->getYoutubeThumbnailUrl())
-                    ->url(fn($record) => $record->lien_video)
+                    ->getStateUsing(fn ($record) => $record->getYoutubeThumbnailUrl())
+                    ->url(fn ($record) => $record->lien_video)
                     ->openUrlInNewTab()
                     ->square(),
 
@@ -41,22 +41,22 @@ class CoursTable
                     ->label('Niveau'),
                 TextColumn::make('ressources_count')
                     ->label('Nombre de ressource')
-                    ->counts('ressources')
+                    ->counts('ressources'),
             ])
             ->filters([
                 //
             ])
             ->emptyStateHeading('Aucun cours à ce jour')
-            ->emptyStateDescription("Veuillez créer un cours pour commencer !")
+            ->emptyStateDescription('Veuillez créer un cours pour commencer !')
             ->emptyStateActions([
                 Action::make('creer_cours')
                     ->label('Créer un cours')
-                    ->url(CoursResource::getUrl('create', panel: filament()->getPanel('saes')->getId()))
+                    ->url(CoursResource::getUrl('create', panel: filament()->getPanel('saes')->getId())),
             ])
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
-                ViewAction::make()
+                ViewAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

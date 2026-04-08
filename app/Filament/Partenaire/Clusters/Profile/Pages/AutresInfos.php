@@ -14,7 +14,7 @@ class AutresInfos extends Page
 
     protected static ?string $cluster = ProfileCluster::class;
 
-    protected static ?string $navigationLabel = "Autres informations";
+    protected static ?string $navigationLabel = 'Autres informations';
 
-    protected ?string $heading = "Autres informations";
+    protected ?string $heading = 'Autres informations';
 }

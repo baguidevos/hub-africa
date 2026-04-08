@@ -4,8 +4,8 @@ namespace App\Filament\Sae\Clusters\Evenement\Resources\Evenements\Schemas;
 
 use App\Enums\EvenementStatusEnum;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -70,8 +70,6 @@ class EvenementForm
                                     ]
                                 ),
 
-
-
                         ]
                     )->columns(1),
 
@@ -107,7 +105,7 @@ class EvenementForm
                             ->reorderable()
                             ->collapsible()
                             ->deletable()
-                            ->itemLabel(fn(array $state): ?string => $state['titre'] ?? null)
+                            ->itemLabel(fn (array $state): ?string => $state['titre'] ?? null)
                             ->addActionLabel('Ajouter une activité')
                             ->columns(1),
                     ])

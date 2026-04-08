@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\Form;
 use App\Models\ProgrammeAccompagnement;
-use App\Models\Formulaire;
 use App\Models\Sae;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;

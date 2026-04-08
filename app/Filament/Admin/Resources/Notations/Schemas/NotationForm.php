@@ -23,22 +23,21 @@ class NotationForm
                             ->required()
                             ->searchable()
                             ->preload()
-                            ->getOptionLabelFromRecordUsing(fn ($record) =>
-                                $record->entrepreneur->nom . ' - ' . $record->programmeAccompagnement->nom_du_programme
+                            ->getOptionLabelFromRecordUsing(fn ($record) => $record->entrepreneur->nom.' - '.$record->programmeAccompagnement->nom_du_programme
                             ),
 
-//                        Select::make('score')
-//                            ->label('Score')
-//                            ->options([
-//                                1 => '1 - Très insuffisant',
-//                                2 => '2 - Insuffisant',
-//                                3 => '3 - Satisfaisant',
-//                                4 => '4 - Bien',
-//                                5 => '5 - Excellent',
-//                            ])
-//                            ->required(),
-                    TextInput::make('score')
-                        ->required()
+                        //                        Select::make('score')
+                        //                            ->label('Score')
+                        //                            ->options([
+                        //                                1 => '1 - Très insuffisant',
+                        //                                2 => '2 - Insuffisant',
+                        //                                3 => '3 - Satisfaisant',
+                        //                                4 => '4 - Bien',
+                        //                                5 => '5 - Excellent',
+                        //                            ])
+                        //                            ->required(),
+                        TextInput::make('score')
+                            ->required(),
                     ])
                     ->columns(2),
 

@@ -21,13 +21,13 @@ class EditForm extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-           Action::make('preview')
+            Action::make('preview')
                 ->label('Aperçu du formulaire')
                 ->icon('heroicon-m-eye')
-                ->url(fn() => FormResource::getUrl('view',  ['record' => $this->getRecord()->uuid]))
+                ->url(fn () => FormResource::getUrl('view', ['record' => $this->getRecord()->uuid]))
                 ->openUrlInNewTab(),
 
-           DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 
@@ -39,7 +39,7 @@ class EditForm extends EditRecord
         if (isset($data['fields_definition'])) {
             foreach ($data['fields_definition'] as $index => &$field) {
                 if (empty($field['id'])) {
-                    $field['id'] = 'field_' . uniqid();
+                    $field['id'] = 'field_'.uniqid();
                 }
                 $field['order'] = $index;
             }

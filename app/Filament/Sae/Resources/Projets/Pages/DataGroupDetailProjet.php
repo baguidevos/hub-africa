@@ -50,15 +50,15 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                 ->label('Passer au niveau suivant')
                 ->color('success')
                 ->icon(Heroicon::ArrowTrendingUp)
-                ->disabled(fn() => !$this->projet->canMoveToNextLevel(auth()->user()->sae_id))
+                ->disabled(fn () => ! $this->projet->canMoveToNextLevel(auth()->user()->sae_id))
                 ->requiresConfirmation()
                 ->modalHeading('Passage au niveau supérieur')
-                ->modalDescription(fn() => new \Illuminate\Support\HtmlString(
-                    "Êtes-vous sûr de vouloir faire passer ce projet du niveau <strong>" .
-                    ($this->projet->etape_actuelle->name ?? $this->projet->niveau_accompagnement->name ?? 'Actuel') .
-                    "</strong> au niveau <strong>" .
-                    $this->projet->getNextLevel()?->name .
-                    "</strong> ?"
+                ->modalDescription(fn () => new \Illuminate\Support\HtmlString(
+                    'Êtes-vous sûr de vouloir faire passer ce projet du niveau <strong>'.
+                    ($this->projet->etape_actuelle->name ?? $this->projet->niveau_accompagnement->name ?? 'Actuel').
+                    '</strong> au niveau <strong>'.
+                    $this->projet->getNextLevel()?->name.
+                    '</strong> ?'
                 ))
                 ->action(function () {
                     $nextLevel = $this->projet->getNextLevel();
@@ -70,7 +70,7 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
 
                         Notification::make()
                             ->title('Niveau mis à jour')
-                            ->body("Le projet est passé au niveau : " . $nextLevel->name)
+                            ->body('Le projet est passé au niveau : '.$nextLevel->name)
                             ->success()
                             ->send();
                     }
@@ -81,7 +81,7 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
@@ -109,7 +109,7 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                         ->badge()
                         ->alignCenter(),
                     TextColumn::make('note')
-                        ->formatStateUsing(fn($record) => $record->note !== null ? $record->note . '/' . ($record->typeProjet?->note_max ?? 20) : '-')
+                        ->formatStateUsing(fn ($record) => $record->note !== null ? $record->note.'/'.($record->typeProjet?->note_max ?? 20) : '-')
                         ->alignCenter(),
                 ])
                     ->alignCenter()
@@ -134,7 +134,7 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                     ->hiddenLabel()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true, 'wire:navigate' => false])
-                    ->action(fn($record) => Storage::download($record->chemin_livrable))
+                    ->action(fn ($record) => Storage::download($record->chemin_livrable))
                 // ->url(fn ($record) => asset('storage/' . $record->chemin_livrable))
                 ,
                 //                Action::make('telecharger_livrable')
@@ -162,12 +162,12 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                     ->button()
                     ->color('warning')
                     ->icon(Heroicon::Pencil)
-                    ->fillForm(fn(LivrableProjet $record) => [
+                    ->fillForm(fn (LivrableProjet $record) => [
                         'statut' => $record->statut,
                         'note' => $record->note,
                         'commentaire_evaluation' => $record->commentaire_evaluation,
                     ])
-                    ->form(fn(LivrableProjet $record) => [
+                    ->form(fn (LivrableProjet $record) => [
                         \Filament\Forms\Components\Select::make('statut')
                             ->options(\App\Enums\StatutLivrableEnum::class)
                             ->required(),
@@ -175,8 +175,8 @@ class DataGroupDetailProjet extends \Filament\Resources\Pages\Page implements Ha
                             ->numeric()
                             ->maxValue($record->typeProjet?->note_max ?? 20)
                             ->minValue(0)
-                            ->suffix('/' . ($record->typeProjet?->note_max ?? 20))
-                            ->helperText('Note min. pour validation : ' . ($record->typeProjet?->note_min_validation ?? 10)),
+                            ->suffix('/'.($record->typeProjet?->note_max ?? 20))
+                            ->helperText('Note min. pour validation : '.($record->typeProjet?->note_min_validation ?? 10)),
                         \Filament\Forms\Components\Textarea::make('commentaire_evaluation')
                             ->label('Commentaire')
                             ->rows(3),

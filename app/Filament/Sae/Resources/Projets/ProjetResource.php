@@ -3,7 +3,6 @@
 namespace App\Filament\Sae\Resources\Projets;
 
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
-use App\Filament\Resources\Projets\Pages;
 use App\Filament\Sae\Resources\Projets\RelationManagers\ProgrammeAccompagnementsRelationManager;
 use App\Filament\Sae\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Sae\Resources\Projets\Tables\ProjetsTable;
@@ -26,10 +25,9 @@ class ProjetResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Gestion de projets';
+    protected static string|\UnitEnum|null $navigationGroup = 'Gestion de projets';
 
     protected static ?int $navigationSort = -2;
-
 
     public static function form(Schema $schema): Schema
     {
@@ -48,7 +46,7 @@ class ProjetResource extends Resource
 
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 
     public static function getRelations(): array
@@ -69,11 +67,10 @@ class ProjetResource extends Resource
         ];
     }
 
-
     public static function getEloquentQuery(): Builder
     {
         return static::getModel()::query()
-        ->whereAttachedTo(Auth::user()->sae, 'saes')
+            ->whereAttachedTo(Auth::user()->sae, 'saes')
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]);

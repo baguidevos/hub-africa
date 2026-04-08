@@ -9,15 +9,12 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum StatutDemandeEnum: string implements HasLabel, HasColor, HasIcon
+enum StatutDemandeEnum: string implements HasColor, HasIcon, HasLabel
 {
     case En_Attente = 'en_attente';
     case Accepte = 'acceptee';
     case Refuse = 'refusee';
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
@@ -35,9 +32,9 @@ enum StatutDemandeEnum: string implements HasLabel, HasColor, HasIcon
     public function getColor(): string|array|null
     {
         return match ($this) {
-            self::En_Attente => "warning",
-            self::Accepte => "success",
-            self::Refuse => "danger",
+            self::En_Attente => 'warning',
+            self::Accepte => 'success',
+            self::Refuse => 'danger',
         };
     }
 
@@ -49,8 +46,6 @@ enum StatutDemandeEnum: string implements HasLabel, HasColor, HasIcon
             self::Refuse => Heroicon::XCircle,
         };
     }
-
-
 
     public function badgeClass(): string
     {

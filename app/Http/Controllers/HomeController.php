@@ -7,7 +7,6 @@ use App\Models\Evenement;
 use App\Models\Post;
 use App\Models\Projet;
 use App\Models\Sae;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class HomeController extends Controller
@@ -54,20 +53,20 @@ class HomeController extends Controller
             ->get()
             ->map(function ($event) {
                 return [
-                    'id'               => $event->id,
-                    'title'            => $event->titre,
-                    'description'      => $event->description,
-                    'image'            => $event->affiche
-                        ? asset('storage/' . $event->affiche)
+                    'id' => $event->id,
+                    'title' => $event->titre,
+                    'description' => $event->description,
+                    'image' => $event->affiche
+                        ? asset('storage/'.$event->affiche)
                         : asset('images/event_default.png'),
-                    'category'         => 'Événement',
-                    'author'           => $event->sae ? $event->sae->nom_sae : 'Organisateur',
-                    'created_at'       => $event->created_at ? $event->created_at->format('d/m/Y') : null,
-                    'slug'             => (string) $event->id,
-                    'date_debut'       => $event->date_debut ? $event->date_debut->toISOString() : null,
-                    'date_fin'         => $event->date_fin ? $event->date_fin->toISOString() : null,
-                    'lieu'             => $event->lieu,
-                    'statut'           => $event->statut?->value ?? $event->statut,
+                    'category' => 'Événement',
+                    'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
+                    'created_at' => $event->created_at ? $event->created_at->format('d/m/Y') : null,
+                    'slug' => (string) $event->id,
+                    'date_debut' => $event->date_debut ? $event->date_debut->toISOString() : null,
+                    'date_fin' => $event->date_fin ? $event->date_fin->toISOString() : null,
+                    'lieu' => $event->lieu,
+                    'statut' => $event->statut?->value ?? $event->statut,
                     'max_participants' => $event->max_participants,
                 ];
             });
@@ -111,7 +110,7 @@ class HomeController extends Controller
             'projets' => $projets,
             'events' => $events,
             'saes' => $saes,
-            'articles' => $posts
+            'articles' => $posts,
         ]);
     }
 }

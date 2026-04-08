@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Form;
 use App\Models\ProgrammeAccompagnement;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class OutilsController extends Controller
 {
@@ -57,8 +55,9 @@ class OutilsController extends Controller
 
             return response()->json($outils);
         } catch (\Exception $e) {
-            \Log::error('Outils API Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Erreur lors du chargement des outils: ' . $e->getMessage()], 500);
+            \Log::error('Outils API Error: '.$e->getMessage());
+
+            return response()->json(['error' => 'Erreur lors du chargement des outils: '.$e->getMessage()], 500);
         }
     }
 }

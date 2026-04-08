@@ -54,7 +54,7 @@ class ProjetInfolist
                             TextEntry::make('etape_actuelle')
                                 ->label('Étape actuelle')
                                 ->badge()
-                                ->color(fn(string $state): string => match ($state) {
+                                ->color(fn (string $state): string => match ($state) {
                                     'Idéation' => 'gray',
                                     'Validation' => 'warning',
                                     'Développement' => 'info',
@@ -185,7 +185,7 @@ class ProjetInfolist
                             TextEntry::make('montant_levee_fonds')
                                 ->label('Montant levé')
                                 ->money('EUR')
-                                ->visible(fn($record) => $record->a_leve_des_fonds),
+                                ->visible(fn ($record) => $record->a_leve_des_fonds),
                         ])->columns(2),
 
                         TextEntry::make('montant_investi')

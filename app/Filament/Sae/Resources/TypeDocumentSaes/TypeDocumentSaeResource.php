@@ -25,13 +25,13 @@ class TypeDocumentSaeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::GlobeEuropeAfrica;
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Documentation';
+    protected static string|\UnitEnum|null $navigationGroup = 'Documentation';
 
-    protected static ?string $navigationLabel  = 'Vos Types de document';
+    protected static ?string $navigationLabel = 'Vos Types de document';
 
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 
     public static function form(Schema $schema): Schema

@@ -2,10 +2,9 @@
 
 namespace App\Mail;
 
-use App\Models\User;
 use App\Models\Sae;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -21,8 +20,7 @@ class SecondaryCoachAccepted extends Mailable
     public function __construct(
         public User $coach,
         public Sae $sae
-    ) {
-    }
+    ) {}
 
     /**
      * Get the message envelope.

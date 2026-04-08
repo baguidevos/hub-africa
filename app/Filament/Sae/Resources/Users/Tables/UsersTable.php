@@ -20,7 +20,7 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
-        ->deferLoading()
+            ->deferLoading()
             ->columns([
                 TextColumn::make('name')
                     ->label('Nom')
@@ -144,7 +144,6 @@ class UsersTable
                     ->label('Type d\'utilisateur')
                     ->collapsible(),
 
-
                 Group::make('is_active')
                     ->label('Statut d\'activité')
                     ->collapsible()
@@ -211,10 +210,10 @@ class UsersTable
             ])
             ->recordActions([
                 ActionGroup::make([
-                //     ViewAction::make()
-                //         ->color('info'),
-                //     EditAction::make()
-                //         ->color('warning'),
+                    //     ViewAction::make()
+                    //         ->color('info'),
+                    //     EditAction::make()
+                    //         ->color('warning'),
 
                     // Action pour désactiver/activer le compte
                     Action::make('toggle_active')
@@ -239,7 +238,7 @@ class UsersTable
                                 ->color($record->is_active ? 'success' : 'warning')
                                 ->send();
                         }),
-                        // ->visible(fn () => auth()->user()->can('manage_users')), // Optionnel: vérification de permission
+                    // ->visible(fn () => auth()->user()->can('manage_users')), // Optionnel: vérification de permission
 
                     // Action pour désapprouver/approuver le compte
                     Action::make('toggle_approval')
@@ -255,14 +254,14 @@ class UsersTable
                         ->modalSubmitActionLabel(fn ($record) => $record->statut_approbation ? 'Désapprouver' : 'Approuver')
                         ->action(function ($record) {
                             $isApproving = ! $record->statut_approbation;
-                            
+
                             $data = ['statut_approbation' => $isApproving];
-                            
+
                             if ($isApproving && $record->requested_sae_id) {
                                 $data['sae_id'] = $record->requested_sae_id;
                                 $data['requested_sae_id'] = null;
                             }
-                            
+
                             $record->update($data);
 
                             Notification::make()
@@ -272,7 +271,7 @@ class UsersTable
                                 ->color($record->statut_approbation ? 'success' : 'warning')
                                 ->send();
                         }),
-                        // ->visible(fn () => auth()->user()->can('approve_users')), // Optionnel: vérification de permission
+                    // ->visible(fn () => auth()->user()->can('approve_users')), // Optionnel: vérification de permission
 
                     // Action combinée pour désactiver ET désapprouver
                     Action::make('suspend_account')
@@ -295,8 +294,8 @@ class UsersTable
                                 ->color('danger')
                                 ->send();
                         }),
-                        // ->visible(fn ($record) => $record->is_active || $record->statut_approbation)
-                        // ->hidden(fn () => ! auth()->user()->can('suspend_users')), // Optionnel: vérification de permission
+                    // ->visible(fn ($record) => $record->is_active || $record->statut_approbation)
+                    // ->hidden(fn () => ! auth()->user()->can('suspend_users')), // Optionnel: vérification de permission
 
                     // Action pour réactiver complètement
                     Action::make('reactivate_account')
@@ -318,9 +317,9 @@ class UsersTable
                                 ->body("Le compte de {$record->name} {$record->prenom} a été réactivé avec succès.")
                                 ->color('success')
                                 ->send();
-                        })
-                        // ->visible(fn ($record) => ! $record->is_active || ! $record->statut_approbation)
-                        // ->hidden(fn () => ! auth()->user()->can('reactivate_users')), // Optionnel: vérification de permission
+                        }),
+                    // ->visible(fn ($record) => ! $record->is_active || ! $record->statut_approbation)
+                    // ->hidden(fn () => ! auth()->user()->can('reactivate_users')), // Optionnel: vérification de permission
                 ])
                     ->label('Actions')
                     ->icon('heroicon-m-ellipsis-vertical')

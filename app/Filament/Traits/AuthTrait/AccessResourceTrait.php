@@ -1,12 +1,13 @@
 <?php
+
 namespace App\Filament\Traits\AuthTrait;
 
 use Illuminate\Support\Facades\Auth;
 
-trait AccessResourceTrait {
-
+trait AccessResourceTrait
+{
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 }

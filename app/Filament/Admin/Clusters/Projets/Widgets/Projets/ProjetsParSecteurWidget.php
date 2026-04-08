@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class ProjetsParSecteurWidget extends ChartWidget
 {
-
-   protected ?string $heading = 'Projets par Secteur';
+    protected ?string $heading = 'Projets par Secteur';
     // protected int | string | array $columnSpan = 2;
 
     protected function getData(): array

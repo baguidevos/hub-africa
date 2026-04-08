@@ -28,23 +28,23 @@ class RessourceCoursTable
 
                 TextColumn::make('type_de_la_ressource')
                     ->label('Type de ressource')
-                    ->placeholder('N/D')
+                    ->placeholder('N/D'),
 
             ])
-             ->emptyStateHeading('Aucune resource disponible à ce jour')
-            ->emptyStateDescription("Veuillez créer une ressource pour commencer !")
+            ->emptyStateHeading('Aucune resource disponible à ce jour')
+            ->emptyStateDescription('Veuillez créer une ressource pour commencer !')
             ->emptyStateActions([
                 Action::make('creer_cours')
-                ->label('Créer une ressource')
-                ->url(RessourceCourResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
+                    ->label('Créer une ressource')
+                    ->url(RessourceCourResource::getUrl('create', panel: filament()->getPanel('saes')->getId())),
             ])
             ->filters([
                 //
             ])
             ->recordActions([
-//                EditAction::make(),
+                //                EditAction::make(),
                 DeleteAction::make(),
-                ViewAction::make()
+                ViewAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

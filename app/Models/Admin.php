@@ -6,17 +6,16 @@ use App\Enums\AdminEnum;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Notifications\Notifiable;
 
-class Admin extends Authenticatable implements FilamentUser, HasName, CanResetPassword
+class Admin extends Authenticatable implements CanResetPassword, FilamentUser, HasName
 {
     use HasFactory, Notifiable;
 
     protected $guarded = [];
-
 
     public function canAccessPanel(Panel $panel): bool
     {
@@ -51,6 +50,6 @@ class Admin extends Authenticatable implements FilamentUser, HasName, CanResetPa
 
     public function getFilamentName(): string
     {
-        return $this->prenom . ' ' . $this->nom;
+        return $this->prenom.' '.$this->nom;
     }
 }

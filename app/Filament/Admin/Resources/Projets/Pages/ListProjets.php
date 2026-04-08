@@ -14,6 +14,7 @@ class ListProjets extends ListRecords
 {
     use HasFiltersForm;
     use InteractsWithForms;
+
     protected static string $resource = ProjetResource::class;
 
     public $selectedCurrency = 'XOF';
@@ -29,18 +30,19 @@ class ListProjets extends ListRecords
             CreateAction::make(),
         ];
     }
+
     public function getTabs(): array
     {
         $now = now();
 
         // 🔹 Une seule requête groupée par étape + financement
         $rawStats = DB::table('projets')
-            ->selectRaw("
+            ->selectRaw('
                 etape_actuelle,
                 a_leve_des_fonds,
                 COUNT(*) as total,
                 SUM(CASE WHEN created_at >= ? THEN 1 ELSE 0 END) as recent_count
-            ", [$now->subDays(30)])
+            ', [$now->subDays(30)])
             ->groupBy('etape_actuelle', 'a_leve_des_fonds')
             ->get();
 
@@ -65,49 +67,49 @@ class ListProjets extends ListRecords
 
             Tab::make('ideation')
                 ->label('Idéation')
-                ->modifyQueryUsing(fn($query) => $query->where('etape_actuelle', 'Idéation'))
+                ->modifyQueryUsing(fn ($query) => $query->where('etape_actuelle', 'Idéation'))
                 ->badge($stats['ideation'])
                 ->badgeColor('gray'),
 
             Tab::make('validation')
                 ->label('Validation')
-                ->modifyQueryUsing(fn($query) => $query->where('etape_actuelle', 'Validation'))
+                ->modifyQueryUsing(fn ($query) => $query->where('etape_actuelle', 'Validation'))
                 ->badge($stats['validation'])
                 ->badgeColor('warning'),
 
             Tab::make('developpement')
                 ->label('Développement')
-                ->modifyQueryUsing(fn($query) => $query->where('etape_actuelle', 'Développement'))
+                ->modifyQueryUsing(fn ($query) => $query->where('etape_actuelle', 'Développement'))
                 ->badge($stats['developpement'])
                 ->badgeColor('info'),
 
             Tab::make('commercialisation')
                 ->label('Commercialisation')
-                ->modifyQueryUsing(fn($query) => $query->where('etape_actuelle', 'Commercialisation'))
+                ->modifyQueryUsing(fn ($query) => $query->where('etape_actuelle', 'Commercialisation'))
                 ->badge($stats['commercialisation'])
                 ->badgeColor('success'),
 
             Tab::make('expansion')
                 ->label('Expansion')
-                ->modifyQueryUsing(fn($query) => $query->where('etape_actuelle', 'Expansion'))
+                ->modifyQueryUsing(fn ($query) => $query->where('etape_actuelle', 'Expansion'))
                 ->badge($stats['expansion'])
                 ->badgeColor('primary'),
 
             Tab::make('finances')
                 ->label('Avec financement')
-                ->modifyQueryUsing(fn($query) => $query->where('a_leve_des_fonds', true))
+                ->modifyQueryUsing(fn ($query) => $query->where('a_leve_des_fonds', true))
                 ->badge($stats['finances'])
                 ->badgeColor('success'),
 
             Tab::make('sans_financement')
                 ->label('Sans financement')
-                ->modifyQueryUsing(fn($query) => $query->where('a_leve_des_fonds', false))
+                ->modifyQueryUsing(fn ($query) => $query->where('a_leve_des_fonds', false))
                 ->badge($stats['sans_financement'])
                 ->badgeColor('danger'),
 
             Tab::make('recent')
                 ->label('Récents (30j)')
-                ->modifyQueryUsing(fn($query) => $query->where('created_at', '>=', now()->subDays(30)))
+                ->modifyQueryUsing(fn ($query) => $query->where('created_at', '>=', now()->subDays(30)))
                 ->badge($stats['recent'])
                 ->badgeColor('info'),
         ];

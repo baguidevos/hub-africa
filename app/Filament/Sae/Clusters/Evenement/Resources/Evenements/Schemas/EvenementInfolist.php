@@ -26,7 +26,7 @@ class EvenementInfolist
                         TextEntry::make('lieu'),
                         TextEntry::make('statut'),
                         TextEntry::make('max_participants'),
-                    ])
+                    ]),
             ]);
     }
 }

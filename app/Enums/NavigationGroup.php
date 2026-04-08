@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 namespace App\Enums;
 
@@ -13,7 +14,7 @@ enum NavigationGroup: string implements HasColor, HasIcon, HasLabel
     case Entrepreneur = 'Entrepreneurs';
     case Saes = 'Saes';
     case Paramètres = 'Paramètres';
-//    case Business
+    //    case Business
 
     public function getLabel(): string
     {
@@ -21,17 +22,17 @@ enum NavigationGroup: string implements HasColor, HasIcon, HasLabel
             self::Entrepreneur => 'Entrepreneur',
             self::Saes => 'Saes',
             self::Paramètres => 'Paramètres',
-//            self::Business => 'Business',
+            //            self::Business => 'Business',
         };
     }
 
-    public function getIcon():string|\BackedEnum|null
+    public function getIcon(): string|\BackedEnum|null
     {
         return match ($this) {
             self::Entrepreneur => Heroicon::OutlinedUser,
             self::Saes => Heroicon::BuildingOffice,
             self::Paramètres => Heroicon::Cog8Tooth,
-//            self::Business => 'lucide-briefcase-business',
+            //            self::Business => 'lucide-briefcase-business',
         };
     }
 
@@ -41,8 +42,7 @@ enum NavigationGroup: string implements HasColor, HasIcon, HasLabel
             self::Entrepreneur => 'gray',
             self::Saes => 'danger',
             self::Paramètres => 'info',
-//            self::Business => 'success',
+            //            self::Business => 'success',
         };
     }
 }
-

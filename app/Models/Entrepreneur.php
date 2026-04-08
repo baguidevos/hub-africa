@@ -5,6 +5,7 @@ namespace App\Models;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -13,10 +14,9 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Notifications\Notifiable;
 
-class Entrepreneur extends Authenticatable implements FilamentUser, HasName, CanResetPassword
+class Entrepreneur extends Authenticatable implements CanResetPassword, FilamentUser, HasName
 {
     use HasFactory, Notifiable, SoftDeletes;
 
@@ -106,7 +106,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName, Can
      */
     public function getNomCompletAttribute(): string
     {
-        return $this->nom . '_' . $this->prenom;
+        return $this->nom.'_'.$this->prenom;
     }
 
     /**
@@ -114,7 +114,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName, Can
      */
     public function getInitialesAttribute(): string
     {
-        return substr($this->prenom, 0, 1) . substr($this->nom, 0, 1);
+        return substr($this->prenom, 0, 1).substr($this->nom, 0, 1);
     }
 
     /**
@@ -130,7 +130,7 @@ class Entrepreneur extends Authenticatable implements FilamentUser, HasName, Can
      */
     public function scopeByProfession($query, $profession)
     {
-        return $query->where('profession', 'like', '%' . $profession . '%');
+        return $query->where('profession', 'like', '%'.$profession.'%');
     }
 
     // Méthodes de logique métier pour les règles de validation

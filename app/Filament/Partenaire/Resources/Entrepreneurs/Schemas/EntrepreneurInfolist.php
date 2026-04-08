@@ -77,7 +77,7 @@ class EntrepreneurInfolist
                                 ->label('Vérifié le')
                                 ->dateTime('d/m/Y H:i')
                                 ->placeholder('Non vérifié')
-                                ->visible(fn($record) => $record->email_verified_at !== null),
+                                ->visible(fn ($record) => $record->email_verified_at !== null),
                         ])
                         ->grow(false),
                 ])
@@ -153,7 +153,7 @@ class EntrepreneurInfolist
                             ->icon('heroicon-o-building-library')
                             ->placeholder('Non renseigné'),
                     ])
-                    ->visible(fn($record) => $record->sae_id !== null)
+                    ->visible(fn ($record) => $record->sae_id !== null)
                     ->collapsible(),
 
             ]);

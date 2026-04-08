@@ -3,8 +3,8 @@
 namespace App\Filament\Admin\Resources\Saes\Schemas;
 
 use App\Livewire\RegistrationForm;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 
@@ -39,11 +39,11 @@ class SaeForm
                 // Textarea::make('description')
                 //     ->required()
                 //     ->columnSpanFull(),
-                 Grid::make(3)
-                        ->components(
+                Grid::make(3)
+                    ->components(
 
-                    RegistrationForm::getSaeSchema())
-                    ->columnSpanFull()
+                        RegistrationForm::getSaeSchema())
+                    ->columnSpanFull(),
             ]);
     }
 }

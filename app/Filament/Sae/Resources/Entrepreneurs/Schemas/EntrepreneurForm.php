@@ -17,7 +17,6 @@ use Illuminate\Validation\Rules\Password;
 
 class EntrepreneurForm
 {
-
     public static function getEntrepreneurFormSchema(): array
     {
         return [
@@ -31,7 +30,6 @@ class EntrepreneurForm
         return $schema
             ->components(self::getEntrepreneurFormSchema());
     }
-
 
     public static function getPersonalIformationsFields(?int $column, ?int $colSpan): array
     {
@@ -62,7 +60,7 @@ class EntrepreneurForm
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->rule(Password::default())
                         ->showAllValidationMessages()
-                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                         ->same('passwordConfirmation')
                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                     TextInput::make('passwordConfirmation')
@@ -74,11 +72,10 @@ class EntrepreneurForm
                         ->dehydrated(false),
                     Select::make('sae_provenance')
                         ->options(
-                            fn() => Sae::query()->pluck('nom_sae', 'id')
+                            fn () => Sae::query()->pluck('nom_sae', 'id')
                         )
                         ->required()
-                        ->searchable()
-
+                        ->searchable(),
 
                 ])->columns(2)
                 ->columnSpan(2)
@@ -91,12 +88,12 @@ class EntrepreneurForm
                 ->iconColor('primary')
                 ->components([
                     //                        Select::make('user_id')
-//                            ->relationship('user', 'name')
-//                            ->required(),
-//                    TextInput::make('nom')
-//                        ->required(),
-//                    TextInput::make('prenom')
-//                        ->required(),
+                    //                            ->relationship('user', 'name')
+                    //                            ->required(),
+                    //                    TextInput::make('nom')
+                    //                        ->required(),
+                    //                    TextInput::make('prenom')
+                    //                        ->required(),
                     Select::make('genre')
                         ->options(GenreEnum::class)
                         ->required(),
@@ -118,7 +115,7 @@ class EntrepreneurForm
                         ->required(),
                     TextInput::make('pays_residence')
                         ->required(),
-                ])
+                ]),
         ];
     }
 
@@ -144,6 +141,4 @@ class EntrepreneurForm
                 ])->columnSpanFull(),
         ];
     }
-
-
 }

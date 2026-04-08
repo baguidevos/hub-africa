@@ -68,7 +68,7 @@ class EntrepreneursTable
 
                 ColumnGroup::make('Projet', [
                     TextColumn::make('projet.nom_du_projet')
-                    ->placeholder('N/D')
+                        ->placeholder('N/D')
                         ->label('Nom du projet'),
                     TextColumn::make('projet.niveau_accompagnement')
                         ->label('Niveau d\'accompagnement')

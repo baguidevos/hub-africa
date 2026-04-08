@@ -63,10 +63,10 @@ class AccompagnementActifsTable
                     ->options(StatutAccompagnementActifEnum::class),
 
                 SelectFilter::make('programme_accompagnement_id')
-                ->native(false)
+                    ->native(false)
                     ->label('Programme')
                     ->relationship('programmeAccompagnement', 'nom_du_programme',
-                    modifyQueryUsing: fn (Builder $query) => $query->whereBelongsTo(AuthServices::AuthUserSae(), 'sae')),
+                        modifyQueryUsing: fn (Builder $query) => $query->whereBelongsTo(AuthServices::AuthUserSae(), 'sae')),
             ])
             ->recordActions([
                 ViewAction::make(),
@@ -74,7 +74,7 @@ class AccompagnementActifsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                        DeleteBulkAction::make(),
                 ]),
             ]);
     }

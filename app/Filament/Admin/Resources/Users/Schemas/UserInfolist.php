@@ -111,7 +111,7 @@ class UserInfolist
                         ])
                         ->grow(false),
                 ])
-                ->from('md'),
+                    ->from('md'),
 
                 Section::make('Rôle et Affiliation')
                     ->description('Type d\'utilisateur et SAE de rattachement')
@@ -191,11 +191,20 @@ class UserInfolist
                             ->label('Membre depuis')
                             ->state(function ($record) {
                                 $days = $record->created_at->diffInDays(now());
-                                if ($days === 0) return 'Aujourd\'hui';
-                                if ($days === 1) return '1 jour';
-                                if ($days < 30) return $days . ' jours';
-                                if ($days < 365) return round($days / 30) . ' mois';
-                                return round($days / 365, 1) . ' années';
+                                if ($days === 0) {
+                                    return 'Aujourd\'hui';
+                                }
+                                if ($days === 1) {
+                                    return '1 jour';
+                                }
+                                if ($days < 30) {
+                                    return $days.' jours';
+                                }
+                                if ($days < 365) {
+                                    return round($days / 30).' mois';
+                                }
+
+                                return round($days / 365, 1).' années';
                             })
                             ->badge()
                             ->color('info')
@@ -217,6 +226,7 @@ class UserInfolist
                                 if ($record->relationLoaded('projets')) {
                                     return $record->projets->count();
                                 }
+
                                 return $record->projets()->count() ?? 0;
                             }),
 

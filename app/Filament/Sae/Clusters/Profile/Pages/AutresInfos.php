@@ -12,17 +12,18 @@ use Filament\Support\Icons\Heroicon;
 
 class AutresInfos extends Page implements HasSchemas
 {
-    use InteractsWithSchemas;
     use AutresInfosFormTrait;
+    use InteractsWithSchemas;
 
     protected string $view = 'filament.pages.profile-form';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserCircle;
+
     protected static ?int $navigationSort = 2;
 
-    protected ?string $heading = "Autres informations personnelles";
+    protected ?string $heading = 'Autres informations personnelles';
 
-    protected static ?string $navigationLabel = "Informations personnelles";
+    protected static ?string $navigationLabel = 'Informations personnelles';
 
     protected static ?string $cluster = ProfileCluster::class;
 }

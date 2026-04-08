@@ -71,7 +71,7 @@ class Projet extends Model
      */
     public function getMontantLeveFormateAttribute(): string
     {
-        return number_format($this->montant_levee_fonds, 0, ',', ' ') . ' €';
+        return number_format($this->montant_levee_fonds, 0, ',', ' ').' €';
     }
 
     /**
@@ -79,7 +79,7 @@ class Projet extends Model
      */
     public function getMontantInvestiFormateAttribute(): string
     {
-        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ') . ' €' : 'N/A';
+        return $this->montant_investi ? number_format($this->montant_investi, 0, ',', ' ').' €' : 'N/A';
     }
 
     /**
@@ -100,12 +100,12 @@ class Projet extends Model
 
     public function getLogoUrlAttribute(): ?string
     {
-        return $this->attributes['logo'] ? asset('storage/' . $this->attributes['logo']) : null;
+        return $this->attributes['logo'] ? asset('storage/'.$this->attributes['logo']) : null;
     }
 
     public function getAfficheUrlAttribute(): ?string
     {
-        return $this->attributes['affiche'] ? asset('storage/' . $this->attributes['affiche']) : null;
+        return $this->attributes['affiche'] ? asset('storage/'.$this->attributes['affiche']) : null;
     }
 
     /**
@@ -128,7 +128,7 @@ class Projet extends Model
 
     public function canMoveToNextLevel($saeId): bool
     {
-        if (!$this->getNextLevel()) {
+        if (! $this->getNextLevel()) {
             return false;
         }
 
@@ -142,14 +142,14 @@ class Projet extends Model
                 ->where('type_livrable_entrepreneur_id', $type->id)
                 ->first();
 
-            if (!$livrable) {
+            if (! $livrable) {
                 return false;
             }
 
             $isValidByStatus = $livrable->statut === \App\Enums\StatutLivrableEnum::Valide;
             $isValidByNote = $livrable->note !== null && $livrable->note >= $type->note_min_validation;
 
-            if (!$isValidByStatus || !$isValidByNote) {
+            if (! $isValidByStatus || ! $isValidByNote) {
                 return false;
             }
         }

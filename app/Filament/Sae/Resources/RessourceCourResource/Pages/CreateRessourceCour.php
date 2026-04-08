@@ -9,8 +9,7 @@ class CreateRessourceCour extends CreateRecord
 {
     protected static string $resource = RessourceCourResource::class;
 
-    protected ?string $heading = "Ajouter des ressources";
-
+    protected ?string $heading = 'Ajouter des ressources';
 
     protected function getHeaderActions(): array
     {

@@ -58,8 +58,8 @@ trait MotDePasseFormTrait
                             ->revealable(filament()->arePasswordsRevealable())
                             ->required()
                             ->dehydrated(false),
-                        ]),
-                        $this->getFormActions(),
+                    ]),
+                $this->getFormActions(),
             ])
             ->statePath('data');
     }

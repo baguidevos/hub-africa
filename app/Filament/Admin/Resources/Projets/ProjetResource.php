@@ -11,6 +11,7 @@ use App\Filament\Admin\Resources\Projets\Pages\ViewProjet;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetInfolist;
 use App\Filament\Admin\Resources\Projets\Tables\ProjetsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Projet;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -20,17 +21,16 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class ProjetResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Projet::class;
 
     // protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Entrepreneur;
-
 
     // protected static ?string $recordTitleAttribute = 'odd';
 

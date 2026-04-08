@@ -16,23 +16,20 @@ class AccompagnementActif extends Model
         'date_debut',
         'date_fin_prevue',
         'date_fin_reelle',
-        'statut'
+        'statut',
     ];
 
     protected $casts = [
         'date_debut' => 'datetime',
         'date_fin_prevue' => 'datetime',
         'date_fin_reelle' => 'datetime',
-        'statut' => 'string'
+        'statut' => 'string',
     ];
 
     /**
      * ==============
      * Realtioions
      * ==============
-     */
-    /**
-     * @return BelongsTo
      */
     public function entrepreneur(): BelongsTo
     {
@@ -49,19 +46,19 @@ class AccompagnementActif extends Model
         return $this->belongsTo(ProgrammeAccompagnement::class);
     }
 
-    //====================
+    // ====================
     //       Scopes     //
-    //====================
+    // ====================
     public function scopeEnCours($query)
     {
         return $query->where('statut', StatutAccompagnementActifEnum::En_Cours->value)
-                    ->whereNull('date_fin_reelle');
+            ->whereNull('date_fin_reelle');
     }
 
     public function scopeTermines($query)
     {
         return $query->where('statut', StatutAccompagnementActifEnum::Termine->value)
-                    ->orWhereNotNull('date_fin_reelle');
+            ->orWhereNotNull('date_fin_reelle');
     }
 
     public function scopePourEntrepreneur($query, int $entrepreneurId)
@@ -81,14 +78,14 @@ class AccompagnementActif extends Model
 
     public function estTermine(): bool
     {
-        return $this->statut === StatutAccompagnementActifEnum::Termine->value || !is_null($this->date_fin_reelle);
+        return $this->statut === StatutAccompagnementActifEnum::Termine->value || ! is_null($this->date_fin_reelle);
     }
 
     public function terminer(?Carbon $dateFinReelle = null): void
     {
         $this->update([
             'statut' => StatutAccompagnementActifEnum::Termine->value,
-            'date_fin_reelle' => $dateFinReelle ?? now()
+            'date_fin_reelle' => $dateFinReelle ?? now(),
         ]);
     }
 }

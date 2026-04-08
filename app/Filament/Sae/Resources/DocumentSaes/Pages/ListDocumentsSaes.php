@@ -12,19 +12,20 @@ use Illuminate\Support\Facades\Auth;
 class ListDocumentsSaes extends ListRecords
 {
     protected static string $resource = DocumentsSaeResource::class;
+
     protected ?string $heading = 'Vos documents';
 
     protected function getHeaderActions(): array
     {
         return [
             CreateAction::make()
-            ->action(function (array $data) : Model {
-                $data['sae_id'] = Auth::user()->sae_id;
-                $data['user_id'] = Auth::user()->id;
-                $data['lien_drive'] = $data['lien_drive'] ?? 'N/D';
+                ->action(function (array $data): Model {
+                    $data['sae_id'] = Auth::user()->sae_id;
+                    $data['user_id'] = Auth::user()->id;
+                    $data['lien_drive'] = $data['lien_drive'] ?? 'N/D';
 
-                return DocumentsSae::create($data);
-            }),
+                    return DocumentsSae::create($data);
+                }),
         ];
     }
 }

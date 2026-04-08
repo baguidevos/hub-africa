@@ -7,12 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class Form extends Model
 {
-
     use HasFactory;
 
     protected $fillable = [
@@ -29,7 +28,7 @@ class Form extends Model
         'collect_email',
         'require_login',
         'closes_at',
-        'user_id'
+        'user_id',
     ];
 
     protected $casts = [
@@ -102,9 +101,9 @@ class Form extends Model
      * Récupérer le nombre de réponses
      */
     //    public function getResponsesCountAttribute(): int
-//    {
-//        return $this->responses()->count();
-//    }
+    //    {
+    //        return $this->responses()->count();
+    //    }
 
     // =====================
     // MÉTHODES UTILITAIRES
@@ -168,7 +167,7 @@ class Form extends Model
         $fields = $this->corps_formulaire ?? [];
 
         // Générer un ID unique si non fourni
-        $fieldData['id'] = $fieldData['id'] ?? 'field_' . uniqid();
+        $fieldData['id'] = $fieldData['id'] ?? 'field_'.uniqid();
         $fieldData['order'] = $fieldData['order'] ?? count($fields);
 
         $fields[] = $fieldData;
@@ -188,10 +187,12 @@ class Form extends Model
             if ($field['id'] === $fieldId) {
                 return array_merge($field, $updates);
             }
+
             return $field;
         });
 
         $this->update(['corps_formulaire' => $fields->all()]);
+
         return $this;
     }
 
@@ -201,9 +202,10 @@ class Form extends Model
     public function removeField(string $fieldId): self
     {
         $fields = collect($this->corps_formulaire ?? []);
-        $filtered = $fields->filter(fn($field) => $field['id'] !== $fieldId);
+        $filtered = $fields->filter(fn ($field) => $field['id'] !== $fieldId);
 
         $this->update(['corps_formulaire' => $filtered->values()->all()]);
+
         return $this;
     }
 
@@ -218,12 +220,15 @@ class Form extends Model
             $field = $fields->firstWhere('id', $fieldId);
             if ($field) {
                 $field['order'] = $index;
+
                 return $field;
             }
+
             return null;
         })->filter()->all();
 
         $this->update(['corps_formulaire' => $reordered]);
+
         return $this;
     }
 

@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\ProgrammeAccompagnements\Pages\ViewProgrammeAcc
 use App\Filament\Admin\Resources\ProgrammeAccompagnements\Schemas\ProgrammeAccompagnementForm;
 use App\Filament\Admin\Resources\ProgrammeAccompagnements\Schemas\ProgrammeAccompagnementInfolist;
 use App\Filament\Admin\Resources\ProgrammeAccompagnements\Tables\ProgrammeAccompagnementsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\ProgrammeAccompagnement;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,16 +20,17 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class ProgrammeAccompagnementResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = ProgrammeAccompagnement::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Saes;
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Saes;
+
     public static function form(Schema $schema): Schema
     {
         return ProgrammeAccompagnementForm::configure($schema);

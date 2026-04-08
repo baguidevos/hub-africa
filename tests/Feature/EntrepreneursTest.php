@@ -3,6 +3,7 @@
 use App\Filament\Coachs\Pages\Entrepreneurs;
 use App\Models\Projet;
 use App\Models\User;
+
 use function Pest\Livewire\livewire;
 
 it('can render the entrepreneurs page', function () {

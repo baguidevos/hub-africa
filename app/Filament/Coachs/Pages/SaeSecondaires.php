@@ -2,16 +2,15 @@
 
 namespace App\Filament\Coachs\Pages;
 
-use Filament\Pages\Page;
-use App\Filament\Coachs\Widgets\MySecondarySaesTableWidget;
 use App\Filament\Coachs\Widgets\AvailableSaesTableWidget;
+use App\Filament\Coachs\Widgets\MySecondarySaesTableWidget;
+use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use UnitEnum;
 
 class SaeSecondaires extends Page
 {
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
-
 
     protected string $view = 'filament.coachs.pages.sae-secondaires';
 
@@ -21,8 +20,7 @@ class SaeSecondaires extends Page
 
     protected static ?string $slug = 'saes-secondaires';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Mon Espace';
-
+    protected static string|UnitEnum|null $navigationGroup = 'Mon Espace';
 
     public function getHeaderWidgets(): array
     {

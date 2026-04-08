@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Models\DemandeAccompagnement;
@@ -12,10 +13,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class OverviewStatsWidget extends StatsOverviewWidget
 {
+    protected static ?int $sort = 2;
 
-   protected static ?int $sort = 2;
-
-     protected function getStats(): array
+    protected function getStats(): array
     {
         $totalEntrepreneurs = Entrepreneur::count();
         $totalCoachs = User::where('type_user_id', 2)->count();

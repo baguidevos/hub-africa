@@ -12,7 +12,7 @@ class AccompagnementActifInfolist
     {
         return $schema
             ->components([
-               Section::make('Informations de l\'accompagnement')
+                Section::make('Informations de l\'accompagnement')
                     ->schema([
                         TextEntry::make('entrepreneur.nom')
                             ->label('Entrepreneur'),

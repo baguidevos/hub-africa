@@ -3,13 +3,9 @@
 namespace App\Filament\Admin\Resources\DocumentsSaes\Schemas;
 
 use App\Helper\CompoenentHelper;
-use App\Models\Entrepreneur;
 use App\Models\Sae;
-use App\Services\AuthServices;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -26,7 +22,7 @@ class DocumentsSaeForm
                     ->schema([
                         Select::make('sae_id')
                             ->label('SAE')
-                            ->relationship('sae', 'nom_sae',)
+                            ->relationship('sae', 'nom_sae')
                             ->required()
                             ->searchable()
                             ->preload(),
@@ -34,14 +30,14 @@ class DocumentsSaeForm
                         Select::make('user_id')
                             ->label('Utilisateur')
                             ->relationship('user', 'name',
-                                modifyQueryUsing: fn(Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
+                                modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
                             ->searchable()
                             ->preload(),
 
                         Select::make('type_document_sae_id')
                             ->label('Type de document')
                             ->relationship('typeDocumentSae', 'libelle',
-                                modifyQueryUsing: fn(Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
+                                modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
                             ->required()
                             ->searchable()
                             ->preload(),
@@ -82,8 +78,7 @@ class DocumentsSaeForm
                         )
                             ->required()
                             ->label('Fichier')
-                        ->columnSpanFull(),
-
+                            ->columnSpanFull(),
 
                         TextInput::make('lien_drive')
                             ->label('Lien Google Drive')

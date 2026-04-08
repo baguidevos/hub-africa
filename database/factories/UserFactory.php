@@ -26,8 +26,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'type_user_id' => TypeUser::count() >0 ? TypeUser::inRandomOrder()->first()?->id : \App\Models\TypeUser::factory(),
-            'sae_id' => Sae::count() >0 ? Sae::inRandomOrder()->first()?->id : \App\Models\Sae::factory(),
+            'type_user_id' => TypeUser::count() > 0 ? TypeUser::inRandomOrder()->first()?->id : \App\Models\TypeUser::factory(),
+            'sae_id' => Sae::count() > 0 ? Sae::inRandomOrder()->first()?->id : \App\Models\Sae::factory(),
             'name' => fake()->lastName(),
             'prenom' => fake()->firstName(),
             'email' => fake()->unique()->safeEmail(),

@@ -10,7 +10,7 @@ class CourInfolist
     {
         return $schema
             ->components([
-                \App\Filament\Sae\Resources\CoursResource\Schemas\CourInfolist::getInfolistSchema()
+                \App\Filament\Sae\Resources\CoursResource\Schemas\CourInfolist::getInfolistSchema(),
             ]);
     }
 }

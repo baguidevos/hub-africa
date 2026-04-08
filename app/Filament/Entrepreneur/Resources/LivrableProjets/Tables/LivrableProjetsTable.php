@@ -4,7 +4,6 @@ namespace App\Filament\Entrepreneur\Resources\LivrableProjets\Tables;
 
 use App\Filament\Entrepreneur\Resources\LivrableProjets\LivrableProjetResource;
 use App\Models\LivrableProjet;
-use Filament\Facades\Filament;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -13,6 +12,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
@@ -35,15 +35,15 @@ class LivrableProjetsTable
                     ImageColumn::make('image')
                         ->getStateUsing(
                             function ($record): string {
-                                $fileExtension = pathinfo(storage_path('app/private/' . $record->chemin_livrable), PATHINFO_EXTENSION);
+                                $fileExtension = pathinfo(storage_path('app/private/'.$record->chemin_livrable), PATHINFO_EXTENSION);
 
-                                if ($fileExtension == "docx") {
+                                if ($fileExtension == 'docx') {
                                     return asset('images/icon/doc.png');
                                 }
-                                if ($fileExtension == "pdf") {
+                                if ($fileExtension == 'pdf') {
                                     return asset('images/icon/pdf1.png');
                                 }
-                                if ($fileExtension == "xls") {
+                                if ($fileExtension == 'xls') {
                                     return asset('images/icon/xls.png');
                                 }
 
@@ -57,17 +57,17 @@ class LivrableProjetsTable
                         ->badge()
                         ->alignCenter(),
                     TextColumn::make('note')
-                        ->formatStateUsing(fn($state) => $state !== null ? "Note : {$state}" : '')
-                        ->color(fn($state) => $state >= 12 ? 'success' : 'danger')
+                        ->formatStateUsing(fn ($state) => $state !== null ? "Note : {$state}" : '')
+                        ->color(fn ($state) => $state >= 12 ? 'success' : 'danger')
                         ->badge()
                         ->alignCenter(),
                 ])
                     ->alignCenter()
-                    ->alignment(Alignment::Center)
+                    ->alignment(Alignment::Center),
             ])
             ->recordActionsAlignment('center')
             ->contentGrid([
-                'md' => 4
+                'md' => 4,
             ])
             ->filters([
                 TrashedFilter::make(),
@@ -87,9 +87,9 @@ class LivrableProjetsTable
                     ->tooltip('Télécharger')
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->action(fn($record) => Storage::disk('public')->download($record->chemin_livrable)),
+                    ->action(fn ($record) => Storage::disk('public')->download($record->chemin_livrable)),
                 DeleteAction::make()
-                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
+                    ->hidden(fn () => Filament::getCurrentPanel()?->getId() === 'partenaire')
                     ->hiddenLabel()
                     ->button()
                     ->tooltip('Supprimer')
@@ -99,21 +99,21 @@ class LivrableProjetsTable
                         $record->delete();
 
                         Notification::make('sup_livrable')
-                            ->title("Suppression du livrable")
-                            ->body("Livrable supprimé avec succès")
+                            ->title('Suppression du livrable')
+                            ->body('Livrable supprimé avec succès')
                             ->icon(Heroicon::CheckCircle)
-                            ->iconColor("success")
+                            ->iconColor('success')
                             ->iconSize(IconSize::TwoExtraLarge)
-                            ->color("success")
+                            ->color('success')
                             ->send();
                     }),
                 ViewAction::make()
-                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
+                    ->hidden(fn () => Filament::getCurrentPanel()?->getId() === 'partenaire')
                     ->hiddenLabel()
                     ->button()
                     ->tooltip('Voir'),
                 EditAction::make()
-                    ->hidden(fn() => Filament::getCurrentPanel()?->getId() === 'partenaire')
+                    ->hidden(fn () => Filament::getCurrentPanel()?->getId() === 'partenaire')
                     ->hiddenLabel()
                     ->button()
                     ->tooltip('Modifier'),
@@ -121,8 +121,8 @@ class LivrableProjetsTable
             ->toolbarActions([
                 BulkActionGroup::make([
                     //                    DeleteBulkAction::make(),
-//                    ForceDeleteBulkAction::make(),
-//                    RestoreBulkAction::make(),
+                    //                    ForceDeleteBulkAction::make(),
+                    //                    RestoreBulkAction::make(),
                 ]),
             ]);
     }

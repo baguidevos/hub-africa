@@ -29,10 +29,10 @@ class ActiviteForm
                             ->native(false)
                             ->required(),
                         DateTimePicker::make('date_fin')
-                        ->native(false),
+                            ->native(false),
                         TextInput::make('lieu')
                             ->maxLength(255),
-                    ])
+                    ]),
             ]);
     }
 }

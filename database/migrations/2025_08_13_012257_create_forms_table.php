@@ -13,39 +13,39 @@ return new class extends Migration
      */
     public function up(): void
     {
-            Schema::create('forms', function (Blueprint $table) {
-                $table->id();
-                $table->foreignIdFor(Sae::class)->constrained()->cascadeOnDelete();
-                $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
-                $table->uuid('uuid')->unique()->index();
-                $table->string('title');
-                $table->text('description')->nullable();
+        Schema::create('forms', function (Blueprint $table) {
+            $table->id();
+            $table->foreignIdFor(Sae::class)->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
+            $table->uuid('uuid')->unique()->index();
+            $table->string('title');
+            $table->text('description')->nullable();
 
-                // Pour le stockage des fichiers et images du formulaire
-                $table->text('image')->nullable();
-                $table->json('fichiers')->nullable();
+            // Pour le stockage des fichiers et images du formulaire
+            $table->text('image')->nullable();
+            $table->json('fichiers')->nullable();
 
-                // ✅ STOCKAGE JSON - Tous les champs du formulaire
-                $table->json('corps_formulaire')->nullable()->comment('Définition de tous les champs en JSON');
+            // ✅ STOCKAGE JSON - Tous les champs du formulaire
+            $table->json('corps_formulaire')->nullable()->comment('Définition de tous les champs en JSON');
 
-                // ✅ Configuration avancée en JSON
-                $table->json('settings')->nullable()->comment('Paramètres du formulaire');
-                $table->json('theme')->nullable()->comment('Personnalisation visuelle');
+            // ✅ Configuration avancée en JSON
+            $table->json('settings')->nullable()->comment('Paramètres du formulaire');
+            $table->json('theme')->nullable()->comment('Personnalisation visuelle');
 
-                // Paramètres de base
-                $table->boolean('is_active')->default(true);
-                $table->boolean('allow_multiple_responses')->default(true);
-                $table->boolean('collect_email')->default(false);
-                $table->boolean('require_login')->default(false);
-                $table->datetime('closes_at')->nullable();
+            // Paramètres de base
+            $table->boolean('is_active')->default(true);
+            $table->boolean('allow_multiple_responses')->default(true);
+            $table->boolean('collect_email')->default(false);
+            $table->boolean('require_login')->default(false);
+            $table->datetime('closes_at')->nullable();
 
-                // Relations
-                $table->timestamps();
+            // Relations
+            $table->timestamps();
 
-                // Index d'optimisation
-                $table->index(['user_id', 'is_active'], 'idx_user_active');
-                $table->index('created_at', 'idx_created_at');
-            });
+            // Index d'optimisation
+            $table->index(['user_id', 'is_active'], 'idx_user_active');
+            $table->index('created_at', 'idx_created_at');
+        });
     }
 
     /**

@@ -5,7 +5,6 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Enums\TypeUserEnum;
-use App\Models\DemandeCoach;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -18,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 
 use function PHPUnit\Framework\matches;
 
-class User extends Authenticatable implements FilamentUser, CanResetPassword
+class User extends Authenticatable implements CanResetPassword, FilamentUser
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -35,7 +34,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
     //    ];
 
     protected $guarded = [];
-
 
     /**
      * The attributes that should be hidden for serialization.
@@ -62,7 +60,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
             'indicatif' => \App\Enums\IndicatifEnum::class,
         ];
     }
-
 
     public function canAccessPanel(Panel $panel): bool
     {
@@ -107,7 +104,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
     {
         return $this->belongsTo(Sae::class, 'requested_sae_id');
     }
-
 
     public function projets(): BelongsToMany
     {
@@ -161,7 +157,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
     //     return $this->hasMany(Opportunite::class);
     // }
 
-
     /**
      * les methodes pour de la logique metier
      */
@@ -207,7 +202,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
         return $this->sae_id === $sae->id;
     }
 
-
     public function isInAnySae(): bool
     {
         return $this->sae_id !== null;
@@ -215,6 +209,6 @@ class User extends Authenticatable implements FilamentUser, CanResetPassword
 
     public function getFilamentName(): string
     {
-        return $this->prenom . ' ' . $this->name;
+        return $this->prenom.' '.$this->name;
     }
 }

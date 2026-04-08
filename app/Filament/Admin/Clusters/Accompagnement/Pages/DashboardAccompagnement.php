@@ -13,6 +13,7 @@ class DashboardAccompagnement extends Page
 
     // protected static ?string $cluster = AccompagnementCluster::class;
     protected static BackedEnum|string|null $navigationIcon = Heroicon::PresentationChartBar;
+
     protected static ?string $title = 'Dashboard Accompagnement';
 
     public function getHeaderWidgets(): array

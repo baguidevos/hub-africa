@@ -2,7 +2,6 @@
 
 namespace App\Filament\Admin\Resources\Cours;
 
-use App\Enums\NavigationGroup;
 use App\Filament\Admin\Resources\Cours\Pages\CreateCour;
 use App\Filament\Admin\Resources\Cours\Pages\EditCour;
 use App\Filament\Admin\Resources\Cours\Pages\ListCours;
@@ -22,8 +21,8 @@ class CourResource extends Resource
     protected static ?string $model = Cour::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
-    protected static string|\UnitEnum|null $navigationGroup = 'Formations';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Formations';
 
     protected static ?string $recordTitleAttribute = 'nom_du_cours';
 

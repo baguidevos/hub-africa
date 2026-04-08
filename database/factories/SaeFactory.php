@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Sae;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\TypeSae;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
 class SaeFactory extends Factory

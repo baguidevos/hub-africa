@@ -62,7 +62,7 @@ class PostsTable
                 ])->label('Actions')
                     ->size(Size::ExtraSmall)
                     ->button()
-                ->icon(Heroicon::OutlinedEllipsisVertical)
+                    ->icon(Heroicon::OutlinedEllipsisVertical),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

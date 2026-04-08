@@ -14,7 +14,7 @@ class Compte extends Page
 
     protected static ?string $cluster = ProfileCluster::class;
 
-    protected static ?string $navigationLabel = "Informations de compte";
+    protected static ?string $navigationLabel = 'Informations de compte';
 
-    protected ?string $heading = "Informations de compte";
+    protected ?string $heading = 'Informations de compte';
 }

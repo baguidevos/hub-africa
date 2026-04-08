@@ -47,7 +47,7 @@ class DetailLivrablesProjet extends \Filament\Resources\Pages\Page implements Ha
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
@@ -95,7 +95,7 @@ class DetailLivrablesProjet extends \Filament\Resources\Pages\Page implements Ha
                     ->hiddenLabel()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true, 'wire:navigate' => false])
-                    ->action(fn($record) => Storage::disk('public')->download($record->chemin_livrable))
+                    ->action(fn ($record) => Storage::disk('public')->download($record->chemin_livrable))
                 // ->url(fn ($record) => asset('storage/' . $record->chemin_livrable))
                 ,
                 //                Action::make('telecharger_livrable')

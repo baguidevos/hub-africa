@@ -24,7 +24,7 @@ class SAEStatsOverview extends StatsOverviewWidget
     {
         $sae = Auth::user()->sae;
 
-        if (!$sae) {
+        if (! $sae) {
             return [];
         }
 
@@ -44,7 +44,7 @@ class SAEStatsOverview extends StatsOverviewWidget
 
             Stat::make(
                 'Projets Créés',
-                Projet::whereHas('entrepreneur', fn($q) => $q->where('sae_id', $saeId))->count()
+                Projet::whereHas('entrepreneur', fn ($q) => $q->where('sae_id', $saeId))->count()
             )
                 ->description('Total des projets')
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
@@ -65,7 +65,7 @@ class SAEStatsOverview extends StatsOverviewWidget
 
             Stat::make(
                 'Projets ce Mois',
-                Projet::whereHas('entrepreneur', fn($q) => $q->where('sae_id', $saeId))
+                Projet::whereHas('entrepreneur', fn ($q) => $q->where('sae_id', $saeId))
                     ->where('created_at', '>=', Carbon::now()->subDays(30))
                     ->count()
             )
@@ -100,7 +100,7 @@ class SAEStatsOverview extends StatsOverviewWidget
             Stat::make(
                 'Coachs de la SAE',
                 User::where('sae_id', $saeId)
-                    ->whereHas('typeUser', fn($q) => $q->where('libelle', TypeUserEnum::Coach->value))
+                    ->whereHas('typeUser', fn ($q) => $q->where('libelle', TypeUserEnum::Coach->value))
                     ->count()
             )
                 ->description('Coachs actifs')

@@ -93,7 +93,7 @@ class ProjetForm
                         $entrepreneur = $record->entrepreneur?->load('sae');
                         $sae_nom = Str::slug($entrepreneur->sae?->nom_sae);
 
-                        return $sae_nom . '/' . 'Livrable_projet/' . $entrepreneur->nom_complet;
+                        return $sae_nom.'/'.'Livrable_projet/'.$entrepreneur->nom_complet;
                     }
                 })
                 ->deleteUploadedFileUsing(function ($file) {
@@ -115,7 +115,7 @@ class ProjetForm
                         $entrepreneur = $record->entrepreneur?->load('sae');
                         $sae_nom = Str::slug($entrepreneur->sae?->nom_sae);
 
-                        return $sae_nom . '/' . 'Livrable_projet/' . $entrepreneur->nom_complet;
+                        return $sae_nom.'/'.'Livrable_projet/'.$entrepreneur->nom_complet;
                     }
                 })
                 ->columns(1),
@@ -228,7 +228,7 @@ class ProjetForm
                                         ->label('En savoir plus')
                                         ->color('warning')
                                         ->modalHeading('Les étapes d\'accompagnement')
-                                        ->modalContent(fn() => new HtmlString('
+                                        ->modalContent(fn () => new HtmlString('
                                             <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
                                                 <p>🚀 <strong>Préincubation</strong><br>
                                                 Vous êtes à l’étape d’idée ou de prototypage. Vous cherchez à valider votre concept.</p>

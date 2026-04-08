@@ -14,7 +14,7 @@ class Notation extends Model
         return $this->belongsTo(DemandeAccompagnement::class);
     }
 
-     /**
+    /**
      * Relation indirecte : Une évaluation appartient à un entrepreneur via la demande
      */
     public function entrepreneur(): BelongsTo

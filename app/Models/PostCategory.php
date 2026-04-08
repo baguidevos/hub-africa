@@ -11,12 +11,13 @@ class PostCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'slug', 'description','sae_id'];
+    protected $fillable = ['name', 'slug', 'description', 'sae_id'];
 
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);
     }
+
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);

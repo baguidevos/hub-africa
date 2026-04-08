@@ -7,17 +7,18 @@ use App\Filament\Admin\Clusters\Evenement\Resources\Participants\Pages\ListParti
 use App\Filament\Admin\Clusters\Evenement\Resources\Participants\Schemas\ParticipantForm;
 use App\Filament\Admin\Clusters\Evenement\Resources\Participants\Schemas\ParticipantInfolist;
 use App\Filament\Admin\Clusters\Evenement\Resources\Participants\Tables\ParticipantsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Participant;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class ParticipantResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Participant::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DeviceTablet;
@@ -25,7 +26,6 @@ class ParticipantResource extends Resource
     protected static ?string $recordTitleAttribute = 'nom';
 
     protected static ?string $cluster = EvenementCluster::class;
-
 
     public static function form(Schema $schema): Schema
     {
@@ -58,5 +58,4 @@ class ParticipantResource extends Resource
             // 'edit' => EditParticipant::route('/{record}/edit'),
         ];
     }
-
 }

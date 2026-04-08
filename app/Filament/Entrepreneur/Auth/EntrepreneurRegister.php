@@ -5,18 +5,16 @@ namespace App\Filament\Entrepreneur\Auth;
 use App\Filament\Admin\Resources\Entrepreneurs\Schemas\EntrepreneurForm;
 use App\Filament\Admin\Resources\Projets\Schemas\ProjetForm;
 use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
+use App\Mail\NewEntrepreneurRegistration;
 use App\Models\Entrepreneur;
 use App\Models\Projet;
 use App\Models\Sae;
-use App\Models\User;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Auth\Pages\Register;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
-use Filament\Pages\Page;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
@@ -30,7 +28,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\NewEntrepreneurRegistration;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
@@ -55,7 +52,7 @@ class EntrepreneurRegister extends Register implements HasActions, HasSchemas
 
     protected ?string $heading = "Lancez votre projet dès aujourd'hui";
 
-    protected ?string $subheading = "Rejoignez Hub-Africa et transformez votre vision en réalité.";
+    protected ?string $subheading = 'Rejoignez Hub-Africa et transformez votre vision en réalité.';
 
     public function getSubheading(): string|Htmlable|null
     {
@@ -114,7 +111,7 @@ Soumettre le fomulaire
 </x-filament::button>
 
 BLADE
-                            ))),
+                ))),
 
             ]
         )->statePath('data');
@@ -163,7 +160,7 @@ BLADE
             // Log l'erreur pour le debug
             \Log::error('Erreur inscription entrepreneur', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+                'trace' => $e->getTraceAsString(),
             ]);
 
             return null;
@@ -177,20 +174,18 @@ BLADE
      */
     private function findSae(?int $id): ?Sae
     {
-        if (!$id) {
+        if (! $id) {
             return null;
         }
 
         $sae = Sae::find($id);
 
-        if (!$sae) {
+        if (! $sae) {
             throw new \Exception("Le SAE sélectionné n'existe pas. Veuillez sélectionner un SAE valide.");
         }
 
         return $sae;
     }
-
-
 
     /**
      * Création de l'entrepreneur
@@ -258,8 +253,6 @@ BLADE
     //        return view('livewire.registration-form');
     //    }
 
-
-
     public function getAfficheAndLogoFieldForRegisterForm()
     {
         return [
@@ -270,7 +263,8 @@ BLADE
                 ->directory(function (Get $get, $operation) {
                     $sae = Sae::find($get('sae_provenance'));
                     $sae_nom = $sae ? $sae->nom_sae : 'Independant';
-                    return Str::slug($sae_nom) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
+
+                    return Str::slug($sae_nom).'/'.'Livrable_projet/'.Str::slug($get('nom')).'_'.Str::slug($get('prenom'));
                 })
                 ->visibility('public')
                 ->columns(1),
@@ -280,12 +274,11 @@ BLADE
                 ->directory(function (Get $get) {
                     $sae = Sae::find($get('sae_provenance'));
                     $sae_nom = $sae ? $sae->nom_sae : 'Independant';
-                    return Str::slug($sae_nom) . '/' . 'Livrable_projet/' . Str::slug($get('nom')) . '_' . Str::slug($get('prenom'));
+
+                    return Str::slug($sae_nom).'/'.'Livrable_projet/'.Str::slug($get('nom')).'_'.Str::slug($get('prenom'));
                 })
                 ->visibility('public')
                 ->columns(1),
         ];
     }
-
-
 }

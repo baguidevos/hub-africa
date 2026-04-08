@@ -11,13 +11,11 @@ use Filament\Schemas\Schema;
 
 class DashBoardSae extends Dashboard
 {
-
     use AccessResourceTrait;
+    use HasFiltersForm;
+    //    protected string $view = 'filament.pages.dash-board-sae';
 
-     use HasFiltersForm;
-//    protected string $view = 'filament.pages.dash-board-sae';
-
-      public function getColumns(): int | array
+    public function getColumns(): int|array
     {
         return [
             'sm' => 1,
@@ -27,6 +25,7 @@ class DashBoardSae extends Dashboard
     }
 
     protected static ?int $sort = -15;
+
     public function filtersForm(Schema $schema): Schema
     {
         return $schema

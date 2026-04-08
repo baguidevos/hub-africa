@@ -2,19 +2,18 @@
 
 namespace App\Filament\Coachs\Widgets;
 
+use App\Enums\TypeUserEnum;
 use App\Filament\Sae\Pages\CoachsSecondaires;
-use App\Filament\Sae\Resources\Users\UserResource;
+use App\Mail\NewCoachDemandeAppartenance;
 use App\Models\Sae;
 use App\Models\User;
-use App\Mail\NewCoachDemandeAppartenance;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use App\Enums\TypeUserEnum;
 
 class AvailableSaesTableWidget extends BaseWidget
 {
@@ -71,8 +70,8 @@ class AvailableSaesTableWidget extends BaseWidget
                         // 3. Envoyer une notification en base de données au responsable de la SAE
                         $responsables = User::where('sae_id', $record->id)
                             ->whereHas('typeUser', function ($query) {
-                            $query->where('libelle', TypeUserEnum::Responsable->value);
-                        })
+                                $query->where('libelle', TypeUserEnum::Responsable->value);
+                            })
                             ->get();
 
                         foreach ($responsables as $responsable) {
@@ -84,7 +83,7 @@ class AvailableSaesTableWidget extends BaseWidget
                                 ->actions([
                                     Action::make('voir')
                                         ->label('Gérer les accès')
-                                        ->url(fn() =>CoachsSecondaires::getUrl(panel:'saes')), // À adapter si besoin vers la page de gestion des users du panel SAE
+                                        ->url(fn () => CoachsSecondaires::getUrl(panel: 'saes')), // À adapter si besoin vers la page de gestion des users du panel SAE
                                 ])
                                 ->sendToDatabase($responsable);
                         }

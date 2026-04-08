@@ -2,7 +2,6 @@
 
 namespace App\Filament\Coachs\Widgets;
 
-use App\Models\Sae;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
@@ -24,7 +23,7 @@ class MySecondarySaesTableWidget extends BaseWidget
             )
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
-                    ->state(fn($record) => $record->logoUrl)
+                    ->state(fn ($record) => $record->logoUrl)
                     ->disk('public')
                     ->circular()
                     ->label('Logo'),
@@ -46,9 +45,9 @@ class MySecondarySaesTableWidget extends BaseWidget
                 //     ->getStateUsing(fn($record) => $record->is_active),
                 Tables\Columns\TextColumn::make('is_active')
                     ->label('État')
-                    ->formatStateUsing(fn(bool $state): string => $state ? 'Actif' : 'En attente')
+                    ->formatStateUsing(fn (bool $state): string => $state ? 'Actif' : 'En attente')
                     ->badge()
-                    ->color(fn(bool $state): string => $state ? 'success' : 'warning'),
+                    ->color(fn (bool $state): string => $state ? 'success' : 'warning'),
             ])
             ->emptyStateHeading('Aucune SAE secondaire pour le moment.');
     }

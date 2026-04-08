@@ -3,13 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Projet;
 use App\Models\Entrepreneur;
-use App\Models\Sae;
 use App\Models\Evenement;
 use App\Models\Post;
+use App\Models\Projet;
+use App\Models\Sae;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class PerformanceController extends Controller
 {
@@ -26,8 +25,9 @@ class PerformanceController extends Controller
 
             return response()->json($data);
         } catch (\Exception $e) {
-            \Log::error('Performance API Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Erreur lors du chargement des données: ' . $e->getMessage()], 500);
+            \Log::error('Performance API Error: '.$e->getMessage());
+
+            return response()->json(['error' => 'Erreur lors du chargement des données: '.$e->getMessage()], 500);
         }
     }
 
@@ -55,21 +55,22 @@ class PerformanceController extends Controller
 
                 $evolution[] = [
                     'mois' => $date->format('M'),
-                    'count' => $count
+                    'count' => $count,
                 ];
             }
 
             return [
                 'total' => $total,
                 'parSecteur' => $parSecteur,
-                'evolution' => $evolution
+                'evolution' => $evolution,
             ];
         } catch (\Exception $e) {
-            \Log::error('getProjetsData Error: ' . $e->getMessage());
+            \Log::error('getProjetsData Error: '.$e->getMessage());
+
             return [
                 'total' => 0,
                 'parSecteur' => [],
-                'evolution' => []
+                'evolution' => [],
             ];
         }
     }
@@ -89,7 +90,7 @@ class PerformanceController extends Controller
 
             $evolution[] = [
                 'mois' => $date->format('M'),
-                'count' => $count
+                'count' => $count,
             ];
         }
 
@@ -106,14 +107,14 @@ class PerformanceController extends Controller
             $parStatut = [
                 'Actif' => $total * 0.7,
                 'En cours' => $total * 0.2,
-                'Terminé' => $total * 0.1
+                'Terminé' => $total * 0.1,
             ];
         }
 
         return [
             'total' => $total,
             'evolution' => $evolution,
-            'parStatut' => $parStatut
+            'parStatut' => $parStatut,
         ];
     }
 
@@ -133,13 +134,14 @@ class PerformanceController extends Controller
 
             return [
                 'total' => $total,
-                'parUniversite' => $parUniversite
+                'parUniversite' => $parUniversite,
             ];
         } catch (\Exception $e) {
-            \Log::error('getSaesData Error: ' . $e->getMessage());
+            \Log::error('getSaesData Error: '.$e->getMessage());
+
             return [
                 'total' => 0,
-                'parUniversite' => []
+                'parUniversite' => [],
             ];
         }
     }
@@ -171,14 +173,14 @@ class PerformanceController extends Controller
 
             $evolution[] = [
                 'mois' => $date->format('M'),
-                'count' => $count
+                'count' => $count,
             ];
         }
 
         return [
             'total' => $total,
             'parCategorie' => $parCategorie,
-            'evolution' => $evolution
+            'evolution' => $evolution,
         ];
     }
 
@@ -198,13 +200,13 @@ class PerformanceController extends Controller
 
             $evolution[] = [
                 'mois' => $date->format('M'),
-                'count' => $count
+                'count' => $count,
             ];
         }
 
         return [
             'total' => $total,
-            'evolution' => $evolution
+            'evolution' => $evolution,
         ];
     }
 }

@@ -15,7 +15,7 @@ class AccompagnementActifFactory extends Factory
     public function definition(): array
     {
         $dateDebut = fake()->dateTimeBetween('-180 days', '-30 days');
-        $dateFinPrevue = (clone $dateDebut)->modify('+' . rand(90, 365) . ' days');
+        $dateFinPrevue = (clone $dateDebut)->modify('+'.rand(90, 365).' days');
 
         return [
             'entrepreneur_id' => Entrepreneur::factory(),

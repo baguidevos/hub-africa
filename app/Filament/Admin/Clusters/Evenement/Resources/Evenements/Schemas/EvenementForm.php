@@ -5,7 +5,6 @@ namespace App\Filament\Admin\Clusters\Evenement\Resources\Evenements\Schemas;
 use App\Enums\EvenementStatusEnum;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -29,10 +28,10 @@ class EvenementForm
                         RichEditor::make('description')
                             ->columnSpanFull(),
                         DateTimePicker::make('date_debut')
-                        ->native(false)
+                            ->native(false)
                             ->required(),
                         DateTimePicker::make('date_fin')
-                        ->native(false)
+                            ->native(false)
                             ->required(),
                         TextInput::make('lieu')
                             ->required()
@@ -48,7 +47,7 @@ class EvenementForm
                             ->disk('public')
                             ->directory('evenements/affiches')
                             ->columnSpanFull(),
-                    ])
+                    ]),
             ]);
     }
 }

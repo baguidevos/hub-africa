@@ -28,7 +28,7 @@ class TagsTable
             ])
             ->recordActions([
                 EditAction::make()
-                    ->action(fn($data, $record) => UpdatePostCategorieAction::update($data, $record)),
+                    ->action(fn ($data, $record) => UpdatePostCategorieAction::update($data, $record)),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

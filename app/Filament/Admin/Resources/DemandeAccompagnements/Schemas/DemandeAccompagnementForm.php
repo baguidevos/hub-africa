@@ -5,7 +5,6 @@ namespace App\Filament\Admin\Resources\DemandeAccompagnements\Schemas;
 use App\Enums\StatutDemandeEnum;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -38,7 +37,7 @@ class DemandeAccompagnementForm
                         Select::make('programme_accompagnement_id')
                             ->label('Programme d\'accompagnement')
                             ->relationship('programmeAccompagnement', 'nom_du_programme',
-                                modifyQueryUsing: fn(Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
+                                modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
                             ->required()
                             ->searchable()
                             ->preload(),

@@ -12,7 +12,9 @@ class EntrepreneursEvolutionChart extends ChartWidget
     // protected ?string $heading = 'Entrepreneurs Evolution Chart';
 
     protected ?string $heading = 'Évolution des Inscriptions Entrepreneurs';
+
     protected static ?int $sort = 2;
+
     protected int|string|array $columnSpan = 2;
 
     //  protected int | string | array $columnSpan = [
@@ -45,12 +47,11 @@ class EntrepreneursEvolutionChart extends ChartWidget
                     'borderColor' => '#3B82F6',
                     'backgroundColor' => 'rgba(59, 130, 246, 0.1)',
                     'fill' => true,
-                ]
+                ],
             ],
             'labels' => $labels,
         ];
     }
-
 
     protected function getType(): string
     {

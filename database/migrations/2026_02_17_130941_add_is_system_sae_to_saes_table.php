@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('saes', function (Blueprint $table) {
             $table->boolean('est_system_sae')->default(false)->after('est_officiel');
-            
+
         });
     }
 

@@ -15,9 +15,9 @@ class ListTags extends ListRecords
     {
         return [
             CreateAction::make()
-            ->action(function ($data){
-                CreatePostCategorieAction::create($data);
-            }),
+                ->action(function ($data) {
+                    CreatePostCategorieAction::create($data);
+                }),
         ];
     }
 }

@@ -14,13 +14,14 @@ class TypeDocumentSae extends Model
 
     protected $fillable = [
         'libelle',
-        'sae_id'
+        'sae_id',
     ];
 
     public function documents(): HasMany
     {
         return $this->hasMany(DocumentsSae::class);
     }
+
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);

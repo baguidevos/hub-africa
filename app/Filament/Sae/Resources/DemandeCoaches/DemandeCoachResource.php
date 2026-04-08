@@ -2,39 +2,30 @@
 
 namespace App\Filament\Sae\Resources\DemandeCoaches;
 
+use App\Enums\StatutDemandeEnum;
 use App\Filament\Sae\Resources\DemandeCoaches\Pages\ManageDemandeCoaches;
 use App\Filament\Sae\Resources\DemandeCoaches\Pages\ViewDemandeCoach;
 use App\Models\DemandeCoach;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ForceDeleteBulkAction;
-use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Filament\Infolists\Components\TextEntry;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\Facades\Auth;
-use App\Enums\StatutDemandeEnum;
-use App\Models\AccompagnementActif;
-use App\Enums\StatutAccompagnementActifEnum;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\DemandeCoachMailable;
 use UnitEnum;
 
 class DemandeCoachResource extends Resource
@@ -43,7 +34,8 @@ class DemandeCoachResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBoxArrowDown;
 
-    protected static string | UnitEnum | null $navigationGroup = 'Appels a candidature';
+    protected static string|UnitEnum|null $navigationGroup = 'Appels a candidature';
+
     protected static ?int $navigationSort = 35;
 
     public static function form(Schema $schema): Schema
@@ -52,11 +44,11 @@ class DemandeCoachResource extends Resource
             ->components([
                 TextInput::make('coach_name')
                     ->label('Coach')
-                    ->formatStateUsing(fn($record) => $record?->coach?->getFilamentName())
+                    ->formatStateUsing(fn ($record) => $record?->coach?->getFilamentName())
                     ->disabled(),
                 TextInput::make('entrepreneur_name')
                     ->label('Entrepreneur')
-                    ->formatStateUsing(fn($record) => $record?->entrepreneur?->getFilamentName())
+                    ->formatStateUsing(fn ($record) => $record?->entrepreneur?->getFilamentName())
                     ->disabled(),
                 Textarea::make('message_coach')
                     ->label('Message du coach')
@@ -83,10 +75,10 @@ class DemandeCoachResource extends Resource
                     ->schema([
                         TextEntry::make('coach.prenom')
                             ->label('Coach')
-                            ->formatStateUsing(fn($record) => $record->coach->getFilamentName()),
+                            ->formatStateUsing(fn ($record) => $record->coach->getFilamentName()),
                         TextEntry::make('entrepreneur.nom')
                             ->label('Entrepreneur')
-                            ->formatStateUsing(fn($record) => $record->entrepreneur->getFilamentName()),
+                            ->formatStateUsing(fn ($record) => $record->entrepreneur->getFilamentName()),
                         TextEntry::make('sae.nom_sae')
                             ->label('SAE'),
                         TextEntry::make('programmeAccompagnement.nom_du_programme')
@@ -105,7 +97,7 @@ class DemandeCoachResource extends Resource
                             ->columnSpanFull(),
                     ]),
                 Section::make('Réponse du responsable')
-                    ->hidden(fn($record) => blank($record->commentaire_responsable))
+                    ->hidden(fn ($record) => blank($record->commentaire_responsable))
                     ->schema([
                         TextEntry::make('commentaire_responsable')
                             ->label('')
@@ -121,12 +113,12 @@ class DemandeCoachResource extends Resource
             ->columns([
                 TextColumn::make('coach.prenom')
                     ->label('Coach')
-                    ->formatStateUsing(fn($record) => $record->coach->getFilamentName())
+                    ->formatStateUsing(fn ($record) => $record->coach->getFilamentName())
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('entrepreneur.nom')
                     ->label('Entrepreneur')
-                    ->formatStateUsing(fn($record) => $record->entrepreneur->getFilamentName())
+                    ->formatStateUsing(fn ($record) => $record->entrepreneur->getFilamentName())
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('statut')
@@ -142,7 +134,7 @@ class DemandeCoachResource extends Resource
             ])
             ->recordActions([
                 ViewAction::make(),
-                ...ManageDemandeCoaches::getTableRecordActions()
+                ...ManageDemandeCoaches::getTableRecordActions(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -156,6 +148,7 @@ class DemandeCoachResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         $saeId = Auth::user()->sae_id;
+
         return parent::getEloquentQuery()->where('sae_id', $saeId);
     }
 

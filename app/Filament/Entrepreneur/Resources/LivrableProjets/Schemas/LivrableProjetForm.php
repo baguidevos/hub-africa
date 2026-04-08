@@ -5,15 +5,12 @@ namespace App\Filament\Entrepreneur\Resources\LivrableProjets\Schemas;
 use App\Helper\CompoenentHelper;
 use App\Helper\GlobalFunctions;
 use App\Models\TypeLivrableEntrepreneur;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class LivrableProjetForm

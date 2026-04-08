@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Admin\Clusters\Accompagnement\Widgets\Accompagnement;
 
 use App\Models\AccompagnementActif;
@@ -9,7 +10,7 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class AccompagnementStatsWidget extends StatsOverviewWidget
 {
-   protected function getStats(): array
+    protected function getStats(): array
     {
         $accompagnementsActifs = AccompagnementActif::where('statut', 'en_cours')?->count();
         $accompagnementsTermines = AccompagnementActif::where('statut', 'termine')?->count();

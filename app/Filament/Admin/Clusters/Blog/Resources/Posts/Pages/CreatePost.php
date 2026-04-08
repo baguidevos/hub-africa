@@ -15,6 +15,7 @@ class CreatePost extends CreateRecord
         $user = AuthServices::AuthUser();
         $data['user_id'] = $user->id;
         $data['sae_id'] = $user->sae->id;
+
         return $data;
     }
 }

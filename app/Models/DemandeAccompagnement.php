@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\StatutAccompagnementActifEnum;
 use App\Enums\StatutDemandeEnum;
 use Filament\Panel\Concerns\HasNotifications;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class DemandeAccompagnement extends Model
 {
-    use HasFactory, SoftDeletes, HasNotifications;
+    use HasFactory, HasNotifications, SoftDeletes;
 
     protected $fillable = [
         'entrepreneur_id',
@@ -21,12 +20,12 @@ class DemandeAccompagnement extends Model
         'programme_accompagnement_id',
         'statut_demande',
         'date_demande',
-        'commentaire'
+        'commentaire',
     ];
 
     protected $casts = [
         'date_demande' => 'datetime',
-        'statut' => StatutDemandeEnum::class
+        'statut' => StatutDemandeEnum::class,
     ];
 
     public function entrepreneur(): BelongsTo
@@ -41,10 +40,9 @@ class DemandeAccompagnement extends Model
 
     public function programmeAccompagnement(): BelongsTo
     {
-        return $this->belongsTo(ProgrammeAccompagnement::class, )
-            //            ->whereHas('sae')
-//            ->where('sae_id', Auth::guard('entrepreneur')->user()->saes->last()->id)
-        ;
+        return $this->belongsTo(ProgrammeAccompagnement::class);
+        //            ->whereHas('sae')
+        //            ->where('sae_id', Auth::guard('entrepreneur')->user()->saes->last()->id)
     }
 
     public function notation()

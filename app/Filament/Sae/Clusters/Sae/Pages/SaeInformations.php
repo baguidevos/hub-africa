@@ -50,21 +50,20 @@ class SaeInformations extends Page
             ->model($this->getAuthenticatedUser()->sae);
     }
 
-
     public function save(): void
     {
         $sae = $this->getAuthenticatedUser()->sae;
         $data = $this->form->getState();
-        if (!isset($data['logo'])) {
+        if (! isset($data['logo'])) {
             Notification::make()
                 ->title('Fichier manquant ')
                 ->danger()
                 ->send();
+
             return;
         }
         $sae->update($data);
         $sae->typeSaes()->sync($data['type_sae_id']);
-
 
         Notification::make()
             ->title('Informations mises à jour')

@@ -10,7 +10,6 @@ use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAc
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementInfolist;
 use App\Filament\Entrepreneur\Resources\DemandeAccompagnements\Tables\DemandeAccompagnementsTable;
 use App\Filament\Traits\AuthTrait\AccessEntrepreneurResourceTrait;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\DemandeAccompagnement;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -30,12 +29,9 @@ class DemandeAccompagnementResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Envelope;
 
+    protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::EnvelopeOpen;
 
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::EnvelopeOpen;
-
-    protected static string | UnitEnum | null $navigationGroup = 'Projet';
-
-
+    protected static string|UnitEnum|null $navigationGroup = 'Projet';
 
     public static function form(Schema $schema): Schema
     {
@@ -74,12 +70,11 @@ class DemandeAccompagnementResource extends Resource
         ];
     }
 
-
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
             ->with(['entrepreneur', 'programmeAccompagnement', 'notation'])
-            ->where('entrepreneur_id', '=',Auth::guard('entrepreneur')->user()->id);
+            ->where('entrepreneur_id', '=', Auth::guard('entrepreneur')->user()->id);
     }
 
     public static function getRecordRouteBindingEloquentQuery(): Builder

@@ -9,7 +9,10 @@ use Filament\Support\Icons\Heroicon;
 class ProjetsCluster extends Cluster
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
-    protected static ?string $slug = "projets-cluster";
+
+    protected static ?string $slug = 'projets-cluster';
+
     protected static ?string $navigationLabel = 'Projets';
+
     protected static ?int $navigationSort = 3;
 }

@@ -18,6 +18,7 @@ class MotDePasse extends Page implements HasSchemas
     protected string $view = 'filament.pages.profile-form';
 
     protected static string|BackedEnum|null $navigationIcon = HeroIcon::LockClosed;
+
     protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::LockOpen;
 
     protected static ?string $cluster = ProfileCluster::class;

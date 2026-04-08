@@ -24,12 +24,14 @@ class DocumentsSaeResource extends Resource
     protected static ?string $model = DocumentsSae::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
+
     protected static string|UnitEnum|null $navigationGroup = 'Documentation';
-    protected static ?string $navigationLabel = "Vos Documents";
+
+    protected static ?string $navigationLabel = 'Vos Documents';
 
     public static function canAccess(): bool
     {
-        return !Auth::guest();
+        return ! Auth::guest();
     }
 
     public static function form(Schema $schema): Schema

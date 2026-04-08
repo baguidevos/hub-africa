@@ -15,7 +15,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
@@ -53,15 +52,15 @@ class DocumentsSaesTable
             ->filters([
                 SelectFilter::make('type_document_sae_id')
                     ->label('Type de document')
-                    ->relationship('typeDocumentSae', 'libelle', fn(Builder $query) => $query->where('sae_id', auth()->user()->sae_id)),
+                    ->relationship('typeDocumentSae', 'libelle', fn (Builder $query) => $query->where('sae_id', auth()->user()->sae_id)),
             ])
             ->recordActions([
                 Action::make('switch')
                     ->outlined()
-                    ->label(fn($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
-                    ->color(fn($record) => $record->est_public ? 'danger' : 'success')
+                    ->label(fn ($record) => $record->est_public ? 'Rendre non public' : 'Rendre public')
+                    ->color(fn ($record) => $record->est_public ? 'danger' : 'success')
                     ->button()
-                    ->action(fn($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
+                    ->action(fn ($record) => $record->est_public ? $record->update(['est_public' => false]) : $record->update(['est_public' => true])),
                 ActionGroup::make([
                     ViewAction::make(),
                     EditAction::make(),

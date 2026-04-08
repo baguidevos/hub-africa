@@ -3,13 +3,18 @@
 namespace App\Filament\Sae\Resources\Projets\Tables;
 
 use AlperenErsoy\FilamentExport\Actions\FilamentExportHeaderAction;
+use App\Enums\TypeUserEnum;
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
 use App\Filament\Resources\ProgrammeAccompagnementResource\RelationManagers\ProjetsRelationManager;
 use App\Filament\Sae\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
 use App\Helper\NotificationHelper;
+use App\Mail\CoachAssignedToEntrepreneur;
+use App\Mail\ProjectAssignedToCoach;
 use App\Models\Projet;
 use App\Models\TypeLivrableEntrepreneur;
+use App\Models\TypeUser;
 use App\Models\User;
+use App\Services\AuthServices;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\AttachAction;
@@ -38,11 +43,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\ProjectAssignedToCoach;
-use App\Mail\CoachAssignedToEntrepreneur;
-use App\Enums\TypeUserEnum;
-use App\Models\TypeUser;
-use App\Services\AuthServices;
 
 class ProjetsTable
 {
@@ -58,7 +58,7 @@ class ProjetsTable
             ])->contentGrid(['xs' => 1, 'md' => 2, 'lg' => 3])->extraAttributes(['class' => 'p-0'])
             ->filters([
                 SelectFilter::make('programme_accompagnements')
-                    ->relationship('programmeAccompagnements', 'nom_du_programme', fn(Builder $query) => $query->where('sae_id', Auth::user()->sae_id))
+                    ->relationship('programmeAccompagnements', 'nom_du_programme', fn (Builder $query) => $query->where('sae_id', Auth::user()->sae_id))
                     ->label('Filtrer par programme'),
                 SelectFilter::make('domaine_projet')
                     ->options(\App\Enums\DomaineProjetEnum::class)
@@ -75,7 +75,7 @@ class ProjetsTable
             ->emptyStateActions([
                 Action::make('acceptation')
                     ->label('Voir les demandes')
-                    ->url(fn() => DemandeAccompagnementResource::getUrl()),
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
             ])
             ->emptyStateDescription('Veuillez accepter un projet pour le voir apparaître ici !')
             ->recordActionsAlignment('center')
@@ -96,17 +96,17 @@ class ProjetsTable
                                     $coaches = User::query()
                                         ->where('type_user_id', $coachTypeId)
                                         ->where(
-                                            fn(Builder $query) => $query
+                                            fn (Builder $query) => $query
                                                 ->where('sae_id', $sae->id)
-                                                ->orWhereHas('saesSecondaires', fn(Builder $q) => $q->where('sae_id', $sae->id))
+                                                ->orWhereHas('saesSecondaires', fn (Builder $q) => $q->where('sae_id', $sae->id))
                                         )
                                         ->get();
 
                                     $principals = $coaches->where('sae_id', $sae->id)
-                                        ->mapWithKeys(fn(User $user) => [$user->id => $user->name]);
+                                        ->mapWithKeys(fn (User $user) => [$user->id => $user->name]);
 
                                     $secondaries = $coaches->where('sae_id', '!=', $sae->id)
-                                        ->mapWithKeys(fn(User $user) => [$user->id => $user->name]);
+                                        ->mapWithKeys(fn (User $user) => [$user->id => $user->name]);
 
                                     return [
                                         'Coachs Principaux' => $principals->toArray(),
@@ -114,7 +114,7 @@ class ProjetsTable
                                     ];
                                 }),
                         ])
-                        ->disabled(fn(Projet $record) => $record->users()->exists())
+                        ->disabled(fn (Projet $record) => $record->users()->exists())
                         ->attachAnother(false)
                         // ->disabled(fn($record)=> )
                         ->modalHeading("Attribution d'un coach au projet")
@@ -157,7 +157,7 @@ class ProjetsTable
                         ->modalHeading('Retirer le coach du projet ?')
                         ->modalDescription('Êtes-vous sûr de vouloir retirer le coach assigné à ce projet ?')
                         ->modalSubmitActionLabel('Retirer')
-                        ->visible(fn(Projet $record) => $record->users()->exists())
+                        ->visible(fn (Projet $record) => $record->users()->exists())
                         ->action(function (Projet $record) {
                             $record->users()->detach();
 
@@ -187,9 +187,9 @@ class ProjetsTable
                                             ->reactive()
                                             ->options(TypeLivrableEntrepreneur::pluck('libelle', 'id'))
                                             ->belowContent(
-                                                fn($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
+                                                fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire ? TextEntry::make('content')->hiddenLabel()->state('**Ce doc est obligatoire**')->color('danger') : ''
                                             )
-                                            ->required(fn($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
+                                            ->required(fn ($get) => TypeLivrableEntrepreneur::find($get('type_livrable_entrepreneur_id'))?->est_obligatoire),
                                         TextInput::make('lien_drive')
                                             ->nullable(),
                                     ]),
@@ -208,7 +208,7 @@ class ProjetsTable
                                             if (Filament::getCurrentPanel()->getId() == 'coachs' || Filament::getCurrentPanel()->getId() == 'saes') {
                                                 $nom_sae = Auth::user()->sae?->nom_sae;
 
-                                                return str($nom_sae)->slug() . '/' . 'Livrable_projet/' . str($record->entrepreneur->nom)->slug(separator: '_') . '_' . str($record->entrepreneur->prenom)->slug(separator: '_');
+                                                return str($nom_sae)->slug().'/'.'Livrable_projet/'.str($record->entrepreneur->nom)->slug(separator: '_').'_'.str($record->entrepreneur->prenom)->slug(separator: '_');
                                             }
                                         }
                                     )
@@ -227,7 +227,7 @@ class ProjetsTable
                                 //     'type_livrable_entrepreneur_id' => $data['chemin_livrable'],
                                 //     'titre_livrable' => end($dernier_element)
                                 // ]);
-                
+
                                 /**
                                  * @var Projet
                                  */
@@ -239,7 +239,7 @@ class ProjetsTable
                                     'text_du_lien' => end($dernier_element),
                                 ]);
                                 // dd($data, $record, );
-                
+
                                 NotificationHelper::displayNotification(
                                     'Soumission livrable',
                                     'Le livrable a été soumis avec succès',
@@ -248,7 +248,7 @@ class ProjetsTable
                                 )->iconSize(IconSize::TwoExtraLarge);
                             }
 
-                            if (!isset($data['chemin_livrable'])) {
+                            if (! isset($data['chemin_livrable'])) {
 
                                 // le content du modal lors de l'erreur (bug)
                                 $action->modalContent(Html::make('Erreur'));

@@ -2,14 +2,12 @@
 
 namespace App\Filament\Partenaire\Resources\Projets\Pages;
 
-use App\Livewire\ListLivrables;
 use App\Filament\Partenaire\Resources\Projets\ProjetResource;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
-use Illuminate\Contracts\View\View;
 
 class ViewProjet extends ViewRecord
 {
@@ -24,7 +22,7 @@ class ViewProjet extends ViewRecord
                 ->button()
                 ->icon(Heroicon::DocumentText)
                 ->color(Color::Emerald)
-                ->url(fn($record) => ProjetResource::getUrl('livrables', ['record' => $record])),
+                ->url(fn ($record) => ProjetResource::getUrl('livrables', ['record' => $record])),
         ];
     }
 }

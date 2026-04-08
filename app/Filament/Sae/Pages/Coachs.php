@@ -17,10 +17,9 @@ use UnitEnum;
 
 class Coachs extends Page implements HasTable
 {
-
     use AccessResourceTrait;
-
     use InteractsWithTable;
+
     protected string $view = 'filament.pages.coachs';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
@@ -29,7 +28,7 @@ class Coachs extends Page implements HasTable
 
     protected static ?int $navigationSort = -1;
 
-    protected static ?string $breadcrumb = "Liste des coachs de votre SAE";
+    protected static ?string $breadcrumb = 'Liste des coachs de votre SAE';
 
     protected function getHeaderActions(): array
     {
@@ -37,7 +36,7 @@ class Coachs extends Page implements HasTable
             CreateAction::make()
                 ->label('Ajouter un coach')
                 ->schema(
-                    fn(Schema $schema) => CoachHelper::formConfigure($schema)
+                    fn (Schema $schema) => CoachHelper::formConfigure($schema)
                 )
                 ->using(function (array $data) {
                     // Récupérer le TypeUser "Coach"
@@ -55,7 +54,7 @@ class Coachs extends Page implements HasTable
                 ->successNotificationTitle('Coach ajouté avec succès')
                 ->modalHeading('Ajouter un nouveau coach')
                 ->modalDescription('Remplissez le formulaire pour créer un nouveau compte coach pour votre SAE')
-                ->modalWidth('3xl')
+                ->modalWidth('3xl'),
         ];
     }
 

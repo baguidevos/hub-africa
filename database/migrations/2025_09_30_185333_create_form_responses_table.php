@@ -18,7 +18,6 @@ return new class extends Migration
             $table->foreignIdFor(Entrepreneur::class)->constrained()->cascadeOnDelete();
             $table->foreignId('form_id')->constrained('forms')->onDelete('cascade');
 
-
             // ✅ STOCKAGE JSON - Toutes les réponses
             $table->json('responses_data')->comment('Toutes les réponses en JSON');
             $table->json('metadata')->nullable()->comment('Métadonnées de soumission');

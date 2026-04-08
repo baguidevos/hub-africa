@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class DemandesParStatutWidget extends ChartWidget
 {
-   protected ?string $heading = 'Demandes par Statut';
+    protected ?string $heading = 'Demandes par Statut';
 
     protected function getData(): array
     {
@@ -24,8 +24,8 @@ class DemandesParStatutWidget extends ChartWidget
                     'backgroundColor' => ['#ef4444', '#10b981', '#f59e0b'],
                 ],
             ],
-            'labels' => $data->pluck('statut_demande')->map(function($statut) {
-                return match($statut) {
+            'labels' => $data->pluck('statut_demande')->map(function ($statut) {
+                return match ($statut) {
                     'en_attente' => 'En Attente',
                     'acceptee' => 'Acceptée',
                     'refusee' => 'Refusée',

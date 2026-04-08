@@ -18,6 +18,7 @@ use Filament\Tables\Table;
 class ParticipantResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Participant::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DeviceTablet;
@@ -25,7 +26,6 @@ class ParticipantResource extends Resource
     protected static ?string $recordTitleAttribute = 'nom';
 
     protected static ?string $cluster = EvenementCluster::class;
-
 
     public static function form(Schema $schema): Schema
     {
@@ -58,5 +58,4 @@ class ParticipantResource extends Resource
             // 'edit' => EditParticipant::route('/{record}/edit'),
         ];
     }
-
 }

@@ -38,7 +38,7 @@ class RessourceCoursForm
                                 ->preload()
                                 ->searchable()
                                 ->relationship('cour', 'nom_du_cours')
-                                ->getOptionLabelFromRecordUsing(fn($record) => $record->nom_du_cours . " - ({$record->sae->nom_sae})"),
+                                ->getOptionLabelFromRecordUsing(fn ($record) => $record->nom_du_cours." - ({$record->sae->nom_sae})"),
                             FileUpload::make('chemin_de_la_ressource')
                                 // ->placeholder('Parcourir')
                                 ->preserveFilenames()
@@ -49,9 +49,10 @@ class RessourceCoursForm
                                      */
                                     $cour = Cour::firstWhere('id', $get('cour_id'));
                                     $sae = $cour->sae;
+
                                     return str($sae?->nom_sae)
                                         ->slug()
-                                        ->append('/Cours' . $cour?->nom_du_cours);
+                                        ->append('/Cours'.$cour?->nom_du_cours);
                                 })
                                 ->visibility('public')
                                 ->disk('public')
@@ -68,7 +69,7 @@ class RessourceCoursForm
                                 ->options(TypeRessourceEnum::class),
                             //                                ])
                         ]),
-                ])->columnSpanFull()
+                ])->columnSpanFull(),
             ]);
     }
 }

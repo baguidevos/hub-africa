@@ -5,13 +5,13 @@ namespace App\Models;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
 use Filament\Panel;
+use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Contracts\Auth\CanResetPassword;
 use Illuminate\Notifications\Notifiable;
 
-class Partenaire extends Authenticatable implements FilamentUser, HasName, CanResetPassword
+class Partenaire extends Authenticatable implements CanResetPassword, FilamentUser, HasName
 {
     use HasFactory, Notifiable, SoftDeletes;
 
@@ -65,7 +65,7 @@ class Partenaire extends Authenticatable implements FilamentUser, HasName, CanRe
      */
     public function getInitialesAttribute(): string
     {
-        return strtoupper(substr($this->prenom, 0, 1) . substr($this->nom, 0, 1));
+        return strtoupper(substr($this->prenom, 0, 1).substr($this->nom, 0, 1));
     }
 
     /**

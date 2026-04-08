@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Auth;
 class ProjetsSecteurChart extends ChartWidget
 {
     protected ?string $heading = 'Répartition des Projets par Secteur';
+
     protected static ?int $sort = 3;
+
     protected int|string|array $columnSpan = 2;
     // protected int | string | array $columnSpan = [
     //     'md' => 6,
@@ -19,7 +21,7 @@ class ProjetsSecteurChart extends ChartWidget
     protected function getData(): array
     {
         // Grouper les projets par secteur d'activité
-        $projets = Projet::whereHas('entrepreneur', fn($q) => $q->where('sae_id', Auth::user()->sae_id))
+        $projets = Projet::whereHas('entrepreneur', fn ($q) => $q->where('sae_id', Auth::user()->sae_id))
             ->selectRaw('domaine_projet, COUNT(*) as count')
             ->groupBy('domaine_projet')
             ->pluck('count', 'domaine_projet')
@@ -33,7 +35,7 @@ class ProjetsSecteurChart extends ChartWidget
             '#8B5CF6',
             '#EC4899',
             '#06B6D4',
-            '#84CC16'
+            '#84CC16',
         ];
 
         return [
@@ -43,12 +45,11 @@ class ProjetsSecteurChart extends ChartWidget
                     'backgroundColor' => array_slice($colors, 0, count($projets)),
                     'borderColor' => '#ffffff',
                     'borderWidth' => 2,
-                ]
+                ],
             ],
             'labels' => array_keys($projets),
         ];
     }
-
 
     protected function getType(): string
     {

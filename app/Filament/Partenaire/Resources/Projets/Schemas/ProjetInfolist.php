@@ -53,9 +53,6 @@ class ProjetInfolist
                                     ->weight(FontWeight::Bold),
                             ]),
 
-                            
-
-
                         ])->from('lg'),
                     ])
                     ->columnSpanFull(),
@@ -66,7 +63,7 @@ class ProjetInfolist
 
                         ImageEntry::make('affiche')
                             ->hiddenLabel()
-                            ->state(fn() => $record?->afficheUrl ?? asset('placeholder.jpg'))
+                            ->state(fn () => $record?->afficheUrl ?? asset('placeholder.jpg'))
                             ->imageHeight(400)
                             ->imageWidth('full')
                             ->extraImgAttributes(['class' => 'rounded-2xl w-full'])
@@ -114,7 +111,6 @@ class ProjetInfolist
                                                 ->columnSpanFull(),
                                         ]),
                                 ]),
-
 
                             // Segments & Pitch
                             Grid::make(1)
@@ -166,7 +162,7 @@ class ProjetInfolist
                                         ->icon(Heroicon::Envelope)
                                         ->iconColor('gray')
                                         ->copyable()
-                                        ->visible(fn($record) => !empty($record->entrepreneur->email)),
+                                        ->visible(fn ($record) => ! empty($record->entrepreneur->email)),
 
                                     TextEntry::make('created_at')
                                         ->label('Membre depuis')
@@ -179,9 +175,9 @@ class ProjetInfolist
                                         ->label('Structure d\'accompagnement')
                                         ->weight(FontWeight::Bold)
                                         ->color('primary')
-                                        ->visible(fn($record) => !empty($record->entrepreneur->sae))
+                                        ->visible(fn ($record) => ! empty($record->entrepreneur->sae))
                                         ->url(
-                                            fn($record) => $record->entrepreneur->sae
+                                            fn ($record) => $record->entrepreneur->sae
                                             ? route('filament.admin.resources.saes.view', $record->entrepreneur->sae)
                                             : null
                                         ),
@@ -190,7 +186,7 @@ class ProjetInfolist
                                         ->hiddenLabel()
                                         ->icon(Heroicon::Briefcase)
                                         ->iconColor('gray')
-                                        ->visible(fn($record) => !empty($record->entrepreneur->sae)),
+                                        ->visible(fn ($record) => ! empty($record->entrepreneur->sae)),
                                 ])
                                 ->extraAttributes(['class' => 'lg:sticky lg:top-24']),
                         ])->columnSpan(1),

@@ -1,6 +1,6 @@
 <?php
-namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
+namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
 use App\Filament\Sae\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource;
 use Filament\Actions\CreateAction;
@@ -16,7 +16,7 @@ class ListProgrammeAccompagnements extends ListRecords
     {
         return [
             CreateAction::make()
-            ->label('Lancer un programme'),
+                ->label('Lancer un programme'),
         ];
     }
 }

@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\Auth;
 class RecentEntrepreneursTable extends TableWidget
 {
     protected static ?string $heading = 'Entrepreneurs Récents';
+
     protected static ?int $sort = -4;
+
     protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table

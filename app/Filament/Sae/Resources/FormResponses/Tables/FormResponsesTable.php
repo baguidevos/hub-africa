@@ -48,11 +48,11 @@ class FormResponsesTable
             ])
             ->filters([
                 SelectFilter::make('form_id')
-                    ->relationship('form', 'title', fn(Builder $query) => $query->where('sae_id', auth()->user()->sae_id))
+                    ->relationship('form', 'title', fn (Builder $query) => $query->where('sae_id', auth()->user()->sae_id))
                     ->label('Filtrer par formulaire'),
                 SelectFilter::make('programme')
                     ->label('Filtrer par programme')
-                    ->options(fn() => \App\Models\ProgrammeAccompagnement::where('sae_id', auth()->user()->sae_id)->pluck('nom_du_programme', 'id'))
+                    ->options(fn () => \App\Models\ProgrammeAccompagnement::where('sae_id', auth()->user()->sae_id)->pluck('nom_du_programme', 'id'))
                     ->query(function (Builder $query, array $data) {
                         if ($data['value']) {
                             $query->whereHas('form.programmeAccompagnement', function (Builder $query) use ($data) {
@@ -68,14 +68,14 @@ class FormResponsesTable
                     ->label('Formulaire')
                     ->icon('heroicon-o-document-text')
                     ->color('success')
-                    ->modalHeading(fn($record) => "Réponses au formulaire de {$record->entrepreneur->nom}")
+                    ->modalHeading(fn ($record) => "Réponses au formulaire de {$record->entrepreneur->nom}")
                     ->modalSubmitAction(false)
                     ->modalCancelAction(false)
                     ->slideOver()
                     ->modalWidth(Width::Full)
                     ->schema([
                         ViewEntry::make('form_response_preview')
-                            ->view('components.voir_formulaire_rempli', fn($record) => compact('record')),
+                            ->view('components.voir_formulaire_rempli', fn ($record) => compact('record')),
                     ])
                     // ->visible(fn ($record): bool => $record->formResponse()->exists())
                     ->button(),

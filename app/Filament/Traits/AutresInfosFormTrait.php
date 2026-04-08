@@ -27,7 +27,6 @@ trait AutresInfosFormTrait
     {
         $this->form->fill($this->getAuthenticatedUser()->attributesToArray());
 
-
         // dd($this->getAuthenticatedUser()->attributesToArray());
     }
 
@@ -71,7 +70,7 @@ trait AutresInfosFormTrait
 $get('profession') !== 'Autre'
 Js
                             )
-                            ->required(fn(Get $get) => $get('profession') === 'Autre')
+                            ->required(fn (Get $get) => $get('profession') === 'Autre')
                             ->validationMessages(['required' => 'Veuillez préciser votre profession']),
                         Select::make('nationalite')
                             ->options(NationaliteEnum::class)

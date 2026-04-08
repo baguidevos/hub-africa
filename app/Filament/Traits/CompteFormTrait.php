@@ -2,7 +2,6 @@
 
 namespace App\Filament\Traits;
 
-use App\Models\Admin;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
@@ -46,7 +45,7 @@ trait CompteFormTrait
                 ->iconSize(\Filament\Support\Enums\IconSize::TwoExtraLarge)
                 ->iconColor('info')
                 ->columnSpanFull(),
-            $this->getFormActions()
+            $this->getFormActions(),
         ])
             ->statePath('data')
             ->model($this->getAuthenticatedUser());
@@ -86,8 +85,7 @@ trait CompteFormTrait
             ->required()
             ->validationMessages(['required' => 'Ce champ est obligatoire'])
             ->maxLength(255)
-            ->unique(table: $table, column: 'email', ignorable: $user)
-        ;
+            ->unique(table: $table, column: 'email', ignorable: $user);
 
         return $emailTextInput;
     }

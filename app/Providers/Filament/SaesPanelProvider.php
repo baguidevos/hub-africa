@@ -36,20 +36,20 @@ class SaesPanelProvider extends PanelProvider
             ->passwordReset()
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
-                fn(): string => view('components.panels.saes.type_user')->render(),
+                fn (): string => view('components.panels.saes.type_user')->render(),
             )
             //            ->profile(isSimple: false)
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn(): string => Blade::render('<livewire:type-sae-component />')
+                fn (): string => Blade::render('<livewire:type-sae-component />')
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-                fn(): string => view('filament.components.auth_links_modal')->render(),
+                fn (): string => view('filament.components.auth_links_modal')->render(),
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE,
-                fn(): string => view('filament.components.register_links_modal')->render(),
+                fn (): string => view('filament.components.register_links_modal')->render(),
             )
             ->spa(hasPrefetching: true)
             //            ->simplePageMaxContentWidth('2rem')
@@ -61,8 +61,8 @@ class SaesPanelProvider extends PanelProvider
             //            ->registrationRouteSlug()
             ->databaseNotifications()
             ->databaseNotificationsPolling(null)
-            ->brandLogo(fn() => view('filament.sae.logo_view_sae'))
-            ->favicon(fn() => asset('favicon.svg'))
+            ->brandLogo(fn () => view('filament.sae.logo_view_sae'))
+            ->favicon(fn () => asset('favicon.svg'))
             ->sidebarCollapsibleOnDesktop()
             ->sidebarFullyCollapsibleOnDesktop()
             ->navigationGroups([
@@ -72,17 +72,17 @@ class SaesPanelProvider extends PanelProvider
                 'Formations',
                 'Rédactions',
                 'Structure',
-                'Profile'
+                'Profile',
             ])
             ->viteTheme([
                 'resources/css/filament/saes/theme.css',
-                'resources/js/sidebar.js'
+                'resources/js/sidebar.js',
             ])
             ->discoverResources(in: app_path('Filament/Sae/Resources'), for: 'App\Filament\Sae\Resources')
             ->discoverPages(in: app_path('Filament/Sae/Pages'), for: 'App\Filament\Sae\Pages')
             ->discoverClusters(app_path('Filament/Sae/Clusters'), for: 'App\Filament\Sae\Clusters')
             ->pages([
-                    //    Dashboard::class,
+                //    Dashboard::class,
                 DashBoardSae::class,
             ])->sidebarWidth(Auth::guest() ?? '0rem')
             ->discoverWidgets(in: app_path('Filament/Sae/Widgets'), for: 'App\Filament\Sae\Widgets')

@@ -49,11 +49,11 @@ class ProgrammeAccompagnementsRelationManager extends RelationManager
 
                 TextEntry::make('created_at')
                     ->label('Created Date')
-                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?ProgrammeAccompagnement $record): string => $record?->created_at?->diffForHumans() ?? '-'),
 
                 TextEntry::make('updated_at')
                     ->label('Last Modified Date')
-                    ->state(fn(?ProgrammeAccompagnement $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?ProgrammeAccompagnement $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
             ]);
     }
 
@@ -97,7 +97,7 @@ class ProgrammeAccompagnementsRelationManager extends RelationManager
                     ForceDeleteBulkAction::make(),
                 ]),
             ])
-            ->modifyQueryUsing(fn(Builder $query) => $query->withoutGlobalScopes([
+            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]));
     }

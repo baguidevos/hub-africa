@@ -1,7 +1,6 @@
 <?php
+
 namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\RelationManagers;
-
-
 
 use App\Filament\Sae\Resources\Projets\Schemas\ProjetForm;
 use Filament\Actions\AttachAction;
@@ -51,16 +50,16 @@ class ProjetsRelationManager extends RelationManager
                 TextColumn::make('odd'),
                 TextColumn::make('etape_actuelle'),
                 self::getTextColumnTableComponent('problematique'),
-//                self::getTextColumnTableComponent('presentation_produit_service'),
-//                self::getTextColumnTableComponent('segments_clients'),
-//                self::getTextColumnTableComponent('proposition_valeur'),
-//                self::getTextColumnTableComponent('resume_projet'),
-//                self::getTextColumnTableComponent('pitch_projet'),
-//                self::getTextColumnTableComponent('prochaines_etapes'),
-//                self::getTextColumnTableComponent('ce_que_vous_avez_realise'),
-//                self::getTextColumnTableComponent('blocages'),
+                //                self::getTextColumnTableComponent('presentation_produit_service'),
+                //                self::getTextColumnTableComponent('segments_clients'),
+                //                self::getTextColumnTableComponent('proposition_valeur'),
+                //                self::getTextColumnTableComponent('resume_projet'),
+                //                self::getTextColumnTableComponent('pitch_projet'),
+                //                self::getTextColumnTableComponent('prochaines_etapes'),
+                //                self::getTextColumnTableComponent('ce_que_vous_avez_realise'),
+                //                self::getTextColumnTableComponent('blocages'),
                 IconColumn::make('a_leve_des_fonds')
-                ->boolean(),
+                    ->boolean(),
                 TextColumn::make('montant_levee_fonds'),
                 TextColumn::make('montant_investi'),
             ])
@@ -68,9 +67,9 @@ class ProjetsRelationManager extends RelationManager
                 TrashedFilter::make(),
             ])
             ->headerActions([
-//                CreateAction::make(),
+                //                CreateAction::make(),
                 AttachAction::make()
-                    //TODO:Afficher l'email de l'entreprenur a côté
+                    // TODO:Afficher l'email de l'entreprenur a côté
 //                    ->schema(fn (AttachAction $action): array => [
 //                        $action->getRecordSelect()
 //                        ->live()
@@ -80,13 +79,13 @@ class ProjetsRelationManager extends RelationManager
                     ->preloadRecordSelect()
                     ->recordSelectSearchColumns(['nom_du_projet'])
                     ->multiple()
-                    ->label('Accompagné un projet')
+                    ->label('Accompagné un projet'),
             ])
             ->recordActions([
                 DetachAction::make()
-                ->label('Retirer du programme')
-                ->button()
-                ->icon(Heroicon::ArrowLeft),
+                    ->label('Retirer du programme')
+                    ->button()
+                    ->icon(Heroicon::ArrowLeft),
                 EditAction::make(),
                 DeleteAction::make(),
                 RestoreAction::make(),
@@ -99,15 +98,14 @@ class ProjetsRelationManager extends RelationManager
                     ForceDeleteBulkAction::make(),
                 ]),
             ])
-            ->modifyQueryUsing(fn(Builder $query) => $query->withoutGlobalScopes([
+            ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]));
     }
 
-
     public static function getTextColumnTableComponent(string $column)
     {
         return TextColumn::make($column)
-            ->formatStateUsing(fn($state) => Html::make($state));
+            ->formatStateUsing(fn ($state) => Html::make($state));
     }
 }

@@ -21,12 +21,10 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\MarkdownEditor;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
-use Filament\Pages\Page;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Components\Grid;
@@ -65,14 +63,13 @@ class RegistrationForm extends Register implements HasActions, HasSchemas
 
     protected ?string $heading = "Rejoignez notre réseau de structures d'accompagnement";
 
-    protected ?string $subheading = "Optimisez votre suivi et multipliez votre impact auprès des entrepreneurs.";
+    protected ?string $subheading = 'Optimisez votre suivi et multipliez votre impact auprès des entrepreneurs.';
 
     protected string $view = 'livewire.registration-form';
 
     public bool $belongsToSae = false;
 
     public ?array $data = [];
-
 
     public function getTitle(): string|Htmlable
     {
@@ -90,6 +87,7 @@ class RegistrationForm extends Register implements HasActions, HasSchemas
     }
 
     protected static bool $shouldRegisterNavigation = false;
+
     public function mount(): void
     {
         $this->form->fill();
@@ -150,7 +148,7 @@ class RegistrationForm extends Register implements HasActions, HasSchemas
                                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                         ->rule(Password::default())
                                         ->showAllValidationMessages()
-                                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                                         ->same('passwordConfirmation')
                                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                                     TextInput::make('passwordConfirmation')
@@ -190,7 +188,7 @@ Js
                             ImageRadioGroup::make('sae')
                                 ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
                                 ->label('Listes des Saes')
-                                ->disabled(fn(Get $get) => !$get('belongsToSae')),
+                                ->disabled(fn (Get $get) => ! $get('belongsToSae')),
 
                         ]),
                     Wizard\Step::make('Informations Sae')
@@ -199,7 +197,7 @@ Js
                             Grid::make(3)
                                 ->components(self::getSaeSchema()),
                         ])->icon(Heroicon::OutlinedBuildingOffice2)
-                        ->hidden(fn(Get $get) => $get('belongsToSae')),
+                        ->hidden(fn (Get $get) => $get('belongsToSae')),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
                                                 <x-filament::button
                                                     type='submit'
@@ -212,7 +210,7 @@ Js
                                                     Soumettre
                                                 </x-filament::button>
                 BLADE
-                            ))),
+                ))),
 
             ]
         )->statePath('data');
@@ -236,7 +234,7 @@ Js
 
                 $sae = Sae::find($data['sae']);
 
-                if (!$sae) {
+                if (! $sae) {
                     // Notif pour erreur
                     Notification::make('erreur_sae_inexistant')
                         ->title('Sae inexistant')
@@ -267,7 +265,7 @@ Js
 
         } else {
 
-            if (!isset($data['logo'])) {
+            if (! isset($data['logo'])) {
 
                 // Notif pour erreur
                 Notification::make('erreur_fichier_manquant')
@@ -294,7 +292,6 @@ Js
 
                 // Filament::auth()->loginUsingId($user->id);
 
-
                 Notification::make('enregistrement')
                     ->title('Enrégistrement effectué')
                     ->body('Votre compte a été créer avec succès')
@@ -306,7 +303,7 @@ Js
 
         }
 
-        if (!$user) {
+        if (! $user) {
             // Stoppe le processus (par exemple en empêchant la redirection)
             return;
         }
@@ -341,7 +338,6 @@ Js
 
     private function createUser(array $data, int $sae_id)
     {
-
 
         return User::create([
             'name' => $data['name'],
@@ -407,7 +403,7 @@ Js
 $get('profession') !== 'Autre'
 Js
                 )
-                ->required(fn(Get $get) => $get('profession') === 'Autre')
+                ->required(fn (Get $get) => $get('profession') === 'Autre')
                 ->validationMessages(['required' => 'Veuillez préciser votre profession']),
             Select::make('nationalite')
                 ->options(NationaliteEnum::class)
@@ -429,12 +425,11 @@ Js
             Checkbox::make('conditions_utilisation')
                 ->required()
                 ->accepted()
-                ->label(fn() => new HtmlString('J\'accepte les <a href="/terms" target="_blank" style="text-decoration-line: underline; color: #E44CBC">conditions d\'utilisation</a>'))
+                ->label(fn () => new HtmlString('J\'accepte les <a href="/terms" target="_blank" style="text-decoration-line: underline; color: #E44CBC">conditions d\'utilisation</a>'))
                 ->validationMessages(['accepted' => 'Vous devez accepter les conditions d\'utilisation']),
 
         ];
     }
-
 
     public static function getSaeSchema(bool $forEntrepreneur = false): array
     {
@@ -454,7 +449,7 @@ Js
                     ->options(
                         TypeSae::pluck('libelle', 'id')->toArray()
                     )
-                    ->required(!$forEntrepreneur)
+                    ->required(! $forEntrepreneur)
                     ->validationMessages([
                         'required' => 'Veuillez sélectionner au moins un type de SAE',
                     ]),
@@ -476,7 +471,7 @@ Js
                 ->label('Email address')
                 ->placeholder('Email du SAE')
                 ->email()
-                ->required(!$forEntrepreneur)
+                ->required(! $forEntrepreneur)
                 ->columns(1),
             FileUpload::make('logo')
                 ->required()
@@ -492,19 +487,19 @@ Js
                 ->columnSpanFull()
                 ->components([
                     MarkdownEditor::make('vision')
-                        ->required(!$forEntrepreneur)
+                        ->required(! $forEntrepreneur)
                         ->validationMessages(['required' => 'La vision est obligatoire']),
                     MarkdownEditor::make('mission')
-                        ->required(!$forEntrepreneur)
+                        ->required(! $forEntrepreneur)
                         ->validationMessages(['required' => 'La mission est obligatoire']),
                     MarkdownEditor::make('objectifs')
-                        ->required(!$forEntrepreneur)
+                        ->required(! $forEntrepreneur)
                         ->validationMessages(['required' => 'Les objectifs sont obligatoires']),
                     MarkdownEditor::make('services')
-                        ->required(!$forEntrepreneur)
+                        ->required(! $forEntrepreneur)
                         ->validationMessages(['required' => 'Les services sont obligatoires']),
                     MarkdownEditor::make('description')
-                        ->required(!$forEntrepreneur)
+                        ->required(! $forEntrepreneur)
                         ->validationMessages(['required' => 'La description est obligatoire']),
                 ]),
         ];

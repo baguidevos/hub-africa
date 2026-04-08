@@ -9,7 +9,7 @@ class AddSaeIdInTypeDocumentSaesTable extends Migration
     public function up(): void
     {
         Schema::table('type_document_saes', function (Blueprint $table) {
-            if (!Schema::hasColumn('type_document_saes', 'sae_id')) {
+            if (! Schema::hasColumn('type_document_saes', 'sae_id')) {
                 $table->foreignIdFor(\App\Models\Sae::class)->after('id')->constrained()->cascadeOnDelete();
             }
         });

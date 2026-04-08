@@ -9,16 +9,15 @@ class AddSaeIdInActivitesTable extends Migration
     public function up(): void
     {
         Schema::table('activites', function (Blueprint $table) {
-            if (!Schema::hasColumn('activites', 'sae_id')) {
+            if (! Schema::hasColumn('activites', 'sae_id')) {
 
-            $table->foreignIdFor(\App\Models\Sae::class)->after('id')->constrained()->cascadeOnDelete();
+                $table->foreignIdFor(\App\Models\Sae::class)->after('id')->constrained()->cascadeOnDelete();
             }
         });
     }
 
     public function down(): void
     {
-        Schema::table('activites', function (Blueprint $table) {
-        });
+        Schema::table('activites', function (Blueprint $table) {});
     }
 }

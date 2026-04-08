@@ -39,7 +39,7 @@ class AdminsTable
 
                 TextColumn::make('telephone')
                     ->label('Téléphone')
-                    ->formatStateUsing(fn($record) => ($record->indicatif?->value ?? '') . ' ' . $record->telephone)
+                    ->formatStateUsing(fn ($record) => ($record->indicatif?->value ?? '').' '.$record->telephone)
                     ->searchable(['telephone'])
                     ->sortable(),
 
@@ -101,8 +101,8 @@ class AdminsTable
                     ->trueLabel('Vérifiés uniquement')
                     ->falseLabel('Non vérifiés')
                     ->queries(
-                        true: fn($query) => $query->whereNotNull('email_verified_at'),
-                        false: fn($query) => $query->whereNull('email_verified_at'),
+                        true: fn ($query) => $query->whereNotNull('email_verified_at'),
+                        false: fn ($query) => $query->whereNull('email_verified_at'),
                     ),
 
                 SelectFilter::make('indicatif')

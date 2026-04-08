@@ -4,17 +4,16 @@ namespace App\Filament\Sae\Pages;
 
 use App\Filament\Sae\Resources\Forms\Schemas\FormForm;
 use App\Models\Form;
-use App\Models\Formulaire;
 use BackedEnum;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
-use Filament\Forms\Components\Placeholder;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
@@ -26,8 +25,11 @@ use UnitEnum;
 class FormulairePage extends Page
 {
     protected string $view = 'filament.pages.formulaire-page';
+
     protected static string|UnitEnum|null $navigationGroup = 'Appels a candidature';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
+
     protected static ?string $navigationLabel = 'Formulaire';
 
     protected function getHeaderActions(): array
@@ -39,7 +41,7 @@ class FormulairePage extends Page
                 ->icon(Heroicon::OutlinedEye)
                 ->modalHeading('Aperçu du formulaire (Vue Candidat)')
                 ->modalWidth('4xl')
-                ->form(fn() => $this->getPreviewSchema())
+                ->form(fn () => $this->getPreviewSchema())
                 ->modalSubmitAction(false)
                 ->modalCancelActionLabel('Fermer'),
 
@@ -48,10 +50,9 @@ class FormulairePage extends Page
                 ->color('success')
                 ->icon(Heroicon::OutlinedCheckCircle)
                 ->extraAttributes(['class' => 'font-bold'])
-                ->action(fn() => $this->save()),
+                ->action(fn () => $this->save()),
         ];
     }
-
 
     /**
      * @var array<string, mixed> | null
@@ -87,8 +88,8 @@ class FormulairePage extends Page
 
         $record = $this->getRecord();
 
-        if (!$record) {
-            $record = new Form();
+        if (! $record) {
+            $record = new Form;
         }
 
         $record->fill($data);
@@ -114,10 +115,10 @@ class FormulairePage extends Page
     protected function getPreviewSchema(): array
     {
         $record = $this->getRecord();
-        if (!$record || !$record->corps_formulaire) {
+        if (! $record || ! $record->corps_formulaire) {
             return [
                 Placeholder::make('empty')
-                    ->content('Aucun champ n\'a été défini pour le moment.')
+                    ->content('Aucun champ n\'a été défini pour le moment.'),
             ];
         }
 
@@ -126,7 +127,7 @@ class FormulairePage extends Page
         foreach ($record->corps_formulaire as $section) {
             $fields = [];
 
-            if (!isset($section['data']['fields_definition'])) {
+            if (! isset($section['data']['fields_definition'])) {
                 continue;
             }
 
@@ -134,7 +135,7 @@ class FormulairePage extends Page
                 $type = $field['type'] ?? 'text';
                 $data = $field['data'] ?? [];
 
-                if (!isset($data['id'])) {
+                if (! isset($data['id'])) {
                     continue;
                 }
 

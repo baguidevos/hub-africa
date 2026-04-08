@@ -25,13 +25,13 @@ class NotationInfolist
                             TextEntry::make('score')
                                 ->label('Score')
                                 ->badge()
-                                ->color(fn(string $state): string => match ((int)$state) {
+                                ->color(fn (string $state): string => match ((int) $state) {
                                     1, 2 => 'danger',
                                     3 => 'warning',
                                     4, 5 => 'success',
                                     default => 'gray',
                                 })
-                                ->formatStateUsing(fn(string $state): string => $state . '/5'),
+                                ->formatStateUsing(fn (string $state): string => $state.'/5'),
                         ])
                         ->columns(2),
 
@@ -62,7 +62,6 @@ class NotationInfolist
                             ->label('Actions correctives')
                             ->markdown(),
                     ]),
-
 
             ]);
     }

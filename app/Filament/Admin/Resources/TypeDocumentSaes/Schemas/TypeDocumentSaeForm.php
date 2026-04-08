@@ -17,12 +17,12 @@ class TypeDocumentSaeForm
                     ->required()
                     ->maxLength(255),
                 Select::make('sae_id')
-                ->label('SAE')
-                ->required()
-                ->relationship('sae', 'nom_sae')
+                    ->label('SAE')
+                    ->required()
+                    ->relationship('sae', 'nom_sae')
 //                ->searchable()
-                ->native(false)
-//                ->preload()
+                    ->native(false),
+                //                ->preload()
             ]);
     }
 }

@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\LivrableProjets\Pages\ViewLivrableProjet;
 use App\Filament\Admin\Resources\LivrableProjets\Schemas\LivrableProjetForm;
 use App\Filament\Admin\Resources\LivrableProjets\Schemas\LivrableProjetInfolist;
 use App\Filament\Admin\Resources\LivrableProjets\Tables\LivrableProjetsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\LivrableProjet;
 use App\Models\Projet;
 use BackedEnum;
@@ -19,17 +20,17 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Illuminate\Support\Facades\Auth;
 use UnitEnum;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class LivrableProjetResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = LivrableProjet::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Entrepreneur;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Entrepreneur;
+
     public static function form(Schema $schema): Schema
     {
         return LivrableProjetForm::configure($schema);

@@ -18,11 +18,11 @@ class SaeDocumentsTable
 {
     public static function configure(Table $table): Table
     {
-    
+
         return $table
-        ->modifyQueryUsing(function ($query) {
-            $query->where('est_public', true);
-        })
+            ->modifyQueryUsing(function ($query) {
+                $query->where('est_public', true);
+            })
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')
@@ -48,7 +48,7 @@ class SaeDocumentsTable
                         ->alignCenter(),
                 ])
                     ->alignCenter()
-                    ->alignment(Alignment::Center)
+                    ->alignment(Alignment::Center),
             ])
             ->recordActionsAlignment('center')
             ->contentGrid([
@@ -66,12 +66,12 @@ class SaeDocumentsTable
                     ->tooltip('Télécharger')
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->action(fn(DocumentsSae $record) => Storage::disk('public')->download($record->chemin_document)),
-               
+                    ->action(fn (DocumentsSae $record) => Storage::disk('public')->download($record->chemin_document)),
+
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    // 
+                    //
                 ]),
             ]);
     }

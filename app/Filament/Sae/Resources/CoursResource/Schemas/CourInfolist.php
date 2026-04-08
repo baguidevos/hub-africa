@@ -17,7 +17,7 @@ class CourInfolist
     {
         return $schema
             ->components([
-                self::getInfolistSchema()
+                self::getInfolistSchema(),
             ]);
     }
 
@@ -48,10 +48,10 @@ class CourInfolist
                                         TextEntry::make('chemin_de_la_ressource')
                                             ->hiddenLabel()
                                             ->label('Ressource')
-                                            ->url(fn($record) => $record->chemin_de_la_ressource, shouldOpenInNewTab: true)
+                                            ->url(fn ($record) => $record->chemin_de_la_ressource, shouldOpenInNewTab: true),
                                     ]),
 
-                            ])
+                            ]),
                     ]),
                 Section::make('Contenu vidéo et texte')
                     ->columnSpan(2)
@@ -66,11 +66,10 @@ class CourInfolist
                         TextEntry::make('resume_du_cours')
                             ->columnSpanFull()
                             ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state)),
-                    ])->columns(2)
-            ])
+                    ])->columns(2),
+            ]);
 
-//                IconEntry::make('est_public')
-//                    ->boolean(),
-            ;
+        //                IconEntry::make('est_public')
+        //                    ->boolean(),
     }
 }

@@ -13,7 +13,7 @@ class EvenementFactory extends Factory
     public function definition(): array
     {
         $dateDebut = fake()->dateTimeBetween('-30 days', '+90 days');
-        $dateFin = (clone $dateDebut)->modify('+' . rand(2, 10) . ' hours');
+        $dateFin = (clone $dateDebut)->modify('+'.rand(2, 10).' hours');
 
         return [
             'sae_id' => Sae::factory(),

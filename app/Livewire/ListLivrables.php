@@ -14,11 +14,11 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Livewire\Component;
 
-class ListLivrables extends Component implements HasForms, HasTable,HasActions
+class ListLivrables extends Component implements HasActions, HasForms, HasTable
 {
+    use InteractsWithActions;
     use InteractsWithForms;
     use InteractsWithTable;
-    use InteractsWithActions;
 
     public Projet $projet;
 

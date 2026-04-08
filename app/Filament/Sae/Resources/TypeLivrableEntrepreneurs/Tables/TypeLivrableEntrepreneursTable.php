@@ -42,7 +42,7 @@ class TypeLivrableEntrepreneursTable
             ->recordActions([
                 Action::make('obligatoire')
                     ->label('Rendre obligatoire')
-                    ->action(fn($record) => $record->update(['est_obligatoire' => !$record->est_obligatoire]))
+                    ->action(fn ($record) => $record->update(['est_obligatoire' => ! $record->est_obligatoire]))
                     ->color('info')
                     ->button(),
                 ActionGroup::make([
@@ -52,7 +52,7 @@ class TypeLivrableEntrepreneursTable
                 ])->button()
                     ->icon(Heroicon::OutlinedEllipsisVertical)
                     ->label('Autres actions')
-                    ->color('primary')
+                    ->color('primary'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

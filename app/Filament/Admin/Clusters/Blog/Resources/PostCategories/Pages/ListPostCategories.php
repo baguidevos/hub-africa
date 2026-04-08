@@ -20,20 +20,20 @@ class ListPostCategories extends ListRecords
     {
         return [
             CreateAction::make()
-                ->action(fn($data) => CreatePostCategorieAction::create($data))
-            ->schema([
-                Group::make([
-                    TextInput::make('name')
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn(Get $get, Set $set) => $set('slug', str($get('name'))->slug()))
-                        ->required(),
-                    TextInput::make('slug')
-                        ->readOnly()
-                        ->required(),
-                ])->columns(2),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-            ]),
+                ->action(fn ($data) => CreatePostCategorieAction::create($data))
+                ->schema([
+                    Group::make([
+                        TextInput::make('name')
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(fn (Get $get, Set $set) => $set('slug', str($get('name'))->slug()))
+                            ->required(),
+                        TextInput::make('slug')
+                            ->readOnly()
+                            ->required(),
+                    ])->columns(2),
+                    Textarea::make('description')
+                        ->columnSpanFull(),
+                ]),
         ];
     }
 }

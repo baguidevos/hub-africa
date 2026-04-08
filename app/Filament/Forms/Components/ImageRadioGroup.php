@@ -2,7 +2,6 @@
 
 namespace App\Filament\Forms\Components;
 
-use App\Models\Sae;
 use Filament\Forms\Components\Field;
 
 class ImageRadioGroup extends Field
@@ -14,7 +13,6 @@ class ImageRadioGroup extends Field
     public $est_coach = false;
 
     public bool $disabled = false;
-
 
     public function options(array $options): static
     {
@@ -39,9 +37,4 @@ class ImageRadioGroup extends Field
     {
         return $this->est_coach;
     }
-
-
-
 }
-
-

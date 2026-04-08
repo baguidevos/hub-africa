@@ -18,7 +18,7 @@ class RessourceCourResource extends Resource
 
     protected static ?string $slug = 'ressource-cours';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Formations';
+    protected static string|UnitEnum|null $navigationGroup = 'Formations';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Share;
 
@@ -37,7 +37,7 @@ class RessourceCourResource extends Resource
         return [
             'index' => \App\Filament\Sae\Resources\RessourceCourResource\Pages\ListRessourceCours::route('/'),
             'create' => \App\Filament\Sae\Resources\RessourceCourResource\Pages\CreateRessourceCour::route('/create'),
-//            'edit' => Pages\EditRessourceCour::route('/{record}/edit'),
+            //            'edit' => Pages\EditRessourceCour::route('/{record}/edit'),
         ];
     }
 

@@ -8,29 +8,29 @@ use App\Filament\Admin\Clusters\Blog\Resources\Posts\Pages\EditPost;
 use App\Filament\Admin\Clusters\Blog\Resources\Posts\Pages\ListPosts;
 use App\Filament\Admin\Clusters\Blog\Resources\Posts\Schemas\PostForm;
 use App\Filament\Admin\Clusters\Blog\Resources\Posts\Tables\PostsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Post;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class PostResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Post::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Newspaper;
 
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Newspaper;
+    protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::Newspaper;
 
     protected static ?string $recordTitleAttribute = 'title';
 
     protected static ?string $cluster = BlogCluster::class;
 
     protected static ?int $navigationSort = -2;
-
 
     public static function form(Schema $schema): Schema
     {

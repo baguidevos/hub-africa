@@ -21,26 +21,24 @@ class LivrableProjetsTable
             ->deferLoading()
             ->columns([
                 Stack::make([
-//                   Grid::make(2)->extraAttributes(['class' => 'gap-0'])
-//                    ->schema([
+                    //                   Grid::make(2)->extraAttributes(['class' => 'gap-0'])
+                    //                    ->schema([
                     IconColumn::make('nom_du_projet')
-                        ->url(fn($record) =>
-                        ProjetResource::getUrl('livrables',
+                        ->url(fn ($record) => ProjetResource::getUrl('livrables',
                             ['record' => $record],
                             panel: filament()->getPanel('admin')->getId()))
                         ->icon(Heroicon::Folder)
                         ->size(IconSize::TwoExtraLarge)->alignCenter(),
                     TextColumn::make('nom_du_projet')
-                        ->url(fn($record) =>
-                        ProjetResource::getUrl('livrables',
+                        ->url(fn ($record) => ProjetResource::getUrl('livrables',
                             ['record' => $record],
                             panel: filament()->getPanel('admin')->getId()))
                         ->alignCenter(),
-//                    ])
-                ])->alignCenter()
+                    //                    ])
+                ])->alignCenter(),
             ])
             ->emptyStateHeading('Aucun projet à ce jour')
-            ->emptyStateDescription("Il faut des inscrits !")
+            ->emptyStateDescription('Il faut des inscrits !')
             ->recordActionsAlignment('center')
             ->contentGrid(['xs' => 2, 'md' => 4, 'lg' => 6])
             ->filters([
@@ -51,11 +49,11 @@ class LivrableProjetsTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-//                BulkActionGroup::make([
-//                    DeleteBulkAction::make(),
-//                    ForceDeleteBulkAction::make(),
-//                    RestoreBulkAction::make(),
-//                ]),
+                //                BulkActionGroup::make([
+                //                    DeleteBulkAction::make(),
+                //                    ForceDeleteBulkAction::make(),
+                //                    RestoreBulkAction::make(),
+                //                ]),
             ]);
     }
 }

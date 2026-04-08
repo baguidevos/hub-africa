@@ -4,7 +4,6 @@ namespace App\Filament\Entrepreneur\Pages;
 
 use App\Filament\Coachs\Resources\Projets\ProjetResource;
 use App\Filament\Entrepreneur\Resources\LivrableProjets\LivrableProjetResource;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\LivrableProjet;
 use App\Models\Projet;
 use BackedEnum;
@@ -34,7 +33,6 @@ use UnitEnum;
 
 class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 {
-
     use InteractsWithActions;
     use InteractsWithSchemas;
     use InteractsWithTable;
@@ -43,7 +41,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
 
     protected static ?string $navigationLabel = 'Livrables';
 
-    protected ?string $heading = "Livrables du projet";
+    protected ?string $heading = 'Livrables du projet';
 
     protected static string|UnitEnum|null $navigationGroup = 'Projet';
 
@@ -69,7 +67,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
     public function table(Table $table): Table
     {
         return $table
-            ->query(fn(): Builder => $this->projet->livrables()->getQuery())
+            ->query(fn (): Builder => $this->projet->livrables()->getQuery())
             ->columns([
                 Stack::make([
                     ImageColumn::make('image')->state(asset('images/icon/word.jpeg'))->alignCenter()->imageSize(100),
@@ -104,7 +102,7 @@ class DataGroup extends Page implements HasActions, HasSchemas, HasTable
                     ->link()
                     ->icon(Heroicon::ArrowDownTray)
                     ->extraAttributes(['download' => true])
-                    ->url(fn($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
+                    ->url(fn ($record) => Storage::temporaryUrl($record->chemin_livrable, 3600)),
                 //                Action::make('telecharger_livrable')
                 //                    ->label('Voir')
                 //                    ->link()

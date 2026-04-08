@@ -19,18 +19,18 @@ use Filament\Tables\Table;
 class PostResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Post::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Newspaper;
 
-    protected static string | BackedEnum | null $activeNavigationIcon = Heroicon::Hashtag;
+    protected static string|BackedEnum|null $activeNavigationIcon = Heroicon::Hashtag;
 
     protected static ?string $recordTitleAttribute = 'title';
 
     protected static ?string $cluster = BlogCluster::class;
 
     protected static ?int $navigationSort = -2;
-
 
     public static function form(Schema $schema): Schema
     {

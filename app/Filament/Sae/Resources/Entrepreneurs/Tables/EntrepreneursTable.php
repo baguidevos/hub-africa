@@ -10,13 +10,13 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ColumnGroup;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Filament\Notifications\Notification;
-use Filament\Support\Icons\Heroicon;
 
 class EntrepreneursTable
 {
@@ -31,7 +31,7 @@ class EntrepreneursTable
                         ->searchable(isIndividual: true)
                         ->placeholder('En attente d\'adhésion')
                         ->color(fn ($record) => $record->sae_id ? 'primary' : 'warning')
-                        ->badge(fn ($record) => !$record->sae_id),
+                        ->badge(fn ($record) => ! $record->sae_id),
                     ImageColumn::make('sae.logo')
                         ->disk('public')
                         ->visibility('public')
@@ -74,7 +74,7 @@ class EntrepreneursTable
 
                 ColumnGroup::make('Projet', [
                     TextColumn::make('projet.nom_du_projet')
-                    ->placeholder('N/D')
+                        ->placeholder('N/D')
                         ->label('Nom du projet'),
                     TextColumn::make('projet.niveau_accompagnement')
                         ->label('Niveau d\'accompagnement')
@@ -127,7 +127,7 @@ class EntrepreneursTable
                                 ->success()
                                 ->send();
                         }),
-                ])
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

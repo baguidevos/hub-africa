@@ -22,11 +22,12 @@ use UnitEnum;
 class AccompagnementActifResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = AccompagnementActif::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleGroup;
 
-    protected static string | UnitEnum | null $navigationGroup = 'Gestion de projets';
+    protected static string|UnitEnum|null $navigationGroup = 'Gestion de projets';
 
     public static function form(Schema $schema): Schema
     {
@@ -54,7 +55,7 @@ class AccompagnementActifResource extends Resource
     {
         return [
             'index' => ListAccompagnementActifs::route('/'),
-//            'create' => CreateAccompagnementActif::route('/create'),
+            //            'create' => CreateAccompagnementActif::route('/create'),
             'view' => ViewAccompagnementActif::route('/{record}'),
             'edit' => EditAccompagnementActif::route('/{record}/edit'),
         ];

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Evenement;
 use App\Models\Entrepreneur;
+use App\Models\Evenement;
 use App\Models\Participant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

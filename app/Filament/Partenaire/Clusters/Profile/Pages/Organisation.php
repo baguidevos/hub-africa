@@ -14,7 +14,7 @@ class Organisation extends Page
 
     protected static ?string $cluster = ProfileCluster::class;
 
-    protected static ?string $navigationLabel = "Organisation";
+    protected static ?string $navigationLabel = 'Organisation';
 
     protected ?string $heading = "Informations sur l'organisation";
 }

@@ -3,20 +3,18 @@
 namespace App\Helper\Resources\Schemas;
 
 use App\Filament\Sae\Resources\DemandeAccompagnements\DemandeAccompagnementResource;
-use App\Models\Sae;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Notifications\Notification;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Support\Facades\Auth;
 
 class CoachHelper
 {
@@ -49,8 +47,8 @@ class CoachHelper
                     TextColumn::make('sae_status')
                         ->label('Affiliation')
                         ->badge()
-                        ->getStateUsing(fn($record) => $record->sae_id ? 'Affilié' : 'En attente d\'adhésion')
-                        ->color(fn($record) => $record->sae_id ? 'success' : 'warning'),
+                        ->getStateUsing(fn ($record) => $record->sae_id ? 'Affilié' : 'En attente d\'adhésion')
+                        ->color(fn ($record) => $record->sae_id ? 'success' : 'warning'),
                 ]
             )
             ->actions([
@@ -70,14 +68,14 @@ class CoachHelper
                         ->modalSubmitActionLabel(fn ($record) => $record->statut_approbation ? 'Désapprouver' : 'Approuver')
                         ->action(function ($record) {
                             $isApproving = ! $record->statut_approbation;
-                            
+
                             $data = ['statut_approbation' => $isApproving];
-                            
+
                             if ($isApproving && $record->requested_sae_id) {
                                 $data['sae_id'] = $record->requested_sae_id;
                                 $data['requested_sae_id'] = null;
                             }
-                            
+
                             $record->update($data);
 
                             Notification::make()
@@ -87,14 +85,14 @@ class CoachHelper
                                 ->color($record->statut_approbation ? 'success' : 'warning')
                                 ->send();
                         }),
-                ])
+                ]),
             ])
             ->emptyStateHeading('Aucun coach trouvé')
             ->emptyStateDescription('Vous n\'avez pas encore de coach affilié ou en attente d\'adhésion.')
             ->emptyStateActions([
                 Action::make('acceptation')
                     ->label('Voir les demandes')
-                    ->url(fn() => DemandeAccompagnementResource::getUrl()),
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
             ]);
     }
 

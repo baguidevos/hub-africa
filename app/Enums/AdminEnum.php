@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 
-enum AdminEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
+enum AdminEnum: string implements HasColor, HasDescription, HasIcon, HasLabel
 {
     case SuperAdmin = 'super_admin';
     case Admin = 'admin';
@@ -21,9 +21,7 @@ enum AdminEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
         };
     }
 
-
-
-      public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::SuperAdmin => 'gray',
@@ -31,7 +29,7 @@ enum AdminEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
         };
     }
 
-     public function getIcon(): \BackedEnum|null|string
+    public function getIcon(): \BackedEnum|null|string
     {
         return match ($this) {
             self::SuperAdmin => Heroicon::UserCircle,
@@ -39,7 +37,7 @@ enum AdminEnum : string implements HasLabel, HasIcon, HasDescription, HasColor
         };
     }
 
-      public function getDescription(): ?string
+    public function getDescription(): ?string
     {
         return match ($this) {
             self::SuperAdmin => 'Le régent du site',

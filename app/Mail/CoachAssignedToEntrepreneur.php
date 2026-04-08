@@ -5,7 +5,6 @@ namespace App\Mail;
 use App\Models\Projet;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -21,8 +20,7 @@ class CoachAssignedToEntrepreneur extends Mailable
     public function __construct(
         public Projet $projet,
         public User $coach
-    ) {
-    }
+    ) {}
 
     /**
      * Get the message envelope.

@@ -27,7 +27,7 @@ class Cour extends Model
         return [
             //            'ressources_du_cours' => 'array',
             'est_public' => 'boolean',
-            'etape_accompagnement' => NiveauAccompagnementEnum::class
+            'etape_accompagnement' => NiveauAccompagnementEnum::class,
         ];
     }
 

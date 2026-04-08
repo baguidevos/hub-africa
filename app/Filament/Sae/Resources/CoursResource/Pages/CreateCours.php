@@ -9,7 +9,8 @@ class CreateCours extends CreateRecord
 {
     protected static string $resource = CoursResource::class;
 
-    protected ?string $heading = "Ajouter un cour";
+    protected ?string $heading = 'Ajouter un cour';
+
     protected function getHeaderActions(): array
     {
         return [
@@ -21,7 +22,7 @@ class CreateCours extends CreateRecord
     {
         $data['sae_id'] = \Auth::user()->sae_id;
 
-//        ds($data);
+        //        ds($data);
 
         return $data;
     }

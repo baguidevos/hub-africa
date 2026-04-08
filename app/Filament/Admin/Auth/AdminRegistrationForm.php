@@ -12,9 +12,7 @@ use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
-use Filament\Pages\Page;
 use Filament\Pages\SimplePage;
-use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -95,7 +93,7 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
                     ->validationMessages(['required' => 'Ce champ est obligatoire', 'same' => 'Les mots de passe doivent correspondre'])
                     ->rule(Password::default())
                     ->showAllValidationMessages()
-                    ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                    ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                     ->same('passwordConfirmation')
                     ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                 TextInput::make('passwordConfirmation')
@@ -106,10 +104,9 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
                     ->validationMessages(['required' => 'Ce champ est obligatoire'])
                     ->dehydrated(false),
 
-                $this->getFormActions()
+                $this->getFormActions(),
             ])->statePath('data');
     }
-
 
     public function create()
     {
@@ -124,7 +121,7 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
             ->success()
             ->send();
 
-        if (!$admin) {
+        if (! $admin) {
             // Stoppe le processus (par exemple en empêchant la redirection)
             return;
         }
@@ -139,5 +136,4 @@ class AdminRegistrationForm extends SimplePage implements HasActions, HasSchemas
                 ->label('Soumettre')
                 ->submit('create');
     }
-
 }

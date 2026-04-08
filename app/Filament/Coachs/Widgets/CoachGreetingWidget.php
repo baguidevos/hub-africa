@@ -9,11 +9,12 @@ class CoachGreetingWidget extends Widget
 {
     protected string $view = 'filament.coachs.widgets.coach-greeting-widget';
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public static function canView(): bool
     {
         $user = Auth::user();
+
         return $user && $user->isCoach();
     }
 

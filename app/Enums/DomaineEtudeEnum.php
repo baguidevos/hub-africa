@@ -30,7 +30,7 @@ enum DomaineEtudeEnum: string implements HasLabel
     case Elevage = 'Élevage / Zootechnie';
     case Foresterie = 'Foresterie';
     case Veterinaire = 'Médecine vétérinaire';
-    
+
     // Santé
     case Sante = 'Santé';
     case Medecine = 'Médecine';
@@ -44,7 +44,7 @@ enum DomaineEtudeEnum: string implements HasLabel
     case Dentaire = 'Médecine dentaire';
     case Optometrie = 'Optométrie';
     case Psychologie = 'Psychologie';
-    
+
     // Sciences économiques & Gestion
     case Gestion = 'Gestion / Management';
     case Economie = 'Économie';
@@ -56,7 +56,7 @@ enum DomaineEtudeEnum: string implements HasLabel
     case Assurance = 'Assurance';
     case Logistique = 'Logistique / Supply Chain';
     case Tourisme = 'Tourisme / Hôtellerie';
-    
+
     // Droit & Sciences politiques
     case Droit = 'Droit';
     case DroitPrive = 'Droit privé';
@@ -65,7 +65,7 @@ enum DomaineEtudeEnum: string implements HasLabel
     case SciencesPolitiques = 'Sciences politiques';
     case RelationsInternationales = 'Relations internationales';
     case Administration = 'Administration publique';
-    
+
     // Sciences humaines & sociales
     case SciencesSociales = 'Sciences sociales';
     case Sociologie = 'Sociologie';
@@ -74,14 +74,14 @@ enum DomaineEtudeEnum: string implements HasLabel
     case Philosophie = 'Philosophie';
     case Archeologie = 'Archéologie';
     case ServiceSocial = 'Service social / Travail social';
-    
+
     // Lettres & Langues
     case Lettres = 'Lettres / Littérature';
     case Langues = 'Langues / Linguistique';
     case TraductionInterpretation = 'Traduction / Interprétation';
     case FLE = 'Français langue étrangère (FLE)';
     case Anglais = 'Études anglaises';
-    
+
     // Arts & Communication
     case Arts = 'Arts';
     case BeauxArts = 'Beaux-arts';
@@ -94,14 +94,14 @@ enum DomaineEtudeEnum: string implements HasLabel
     case Journalisme = 'Journalisme';
     case RelationsPubliques = 'Relations publiques';
     case Mode = 'Mode / Stylisme';
-    
+
     // Éducation
     case Education = 'Éducation / Sciences de l\'éducation';
     case Enseignement = 'Enseignement / Pédagogie';
     case EnseignementPrimaire = 'Enseignement primaire';
     case EnseignementSecondaire = 'Enseignement secondaire';
     case EducationSpecialisee = 'Éducation spécialisée';
-    
+
     // Autres domaines
     case Theologie = 'Théologie / Sciences religieuses';
     case Sport = 'Sport / Éducation physique (STAPS)';
@@ -139,7 +139,7 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::Elevage => 'Élevage / Zootechnie',
             self::Foresterie => 'Foresterie',
             self::Veterinaire => 'Médecine vétérinaire',
-            
+
             // Santé
             self::Sante => 'Santé',
             self::Medecine => 'Médecine',
@@ -153,7 +153,7 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::Dentaire => 'Médecine dentaire',
             self::Optometrie => 'Optométrie',
             self::Psychologie => 'Psychologie',
-            
+
             // Sciences économiques & Gestion
             self::Gestion => 'Gestion / Management',
             self::Economie => 'Économie',
@@ -165,7 +165,7 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::Assurance => 'Assurance',
             self::Logistique => 'Logistique / Supply Chain',
             self::Tourisme => 'Tourisme / Hôtellerie',
-            
+
             // Droit & Sciences politiques
             self::Droit => 'Droit',
             self::DroitPrive => 'Droit privé',
@@ -174,7 +174,7 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::SciencesPolitiques => 'Sciences politiques',
             self::RelationsInternationales => 'Relations internationales',
             self::Administration => 'Administration publique',
-            
+
             // Sciences humaines & sociales
             self::SciencesSociales => 'Sciences sociales',
             self::Sociologie => 'Sociologie',
@@ -183,14 +183,14 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::Philosophie => 'Philosophie',
             self::Archeologie => 'Archéologie',
             self::ServiceSocial => 'Service social / Travail social',
-            
+
             // Lettres & Langues
             self::Lettres => 'Lettres / Littérature',
             self::Langues => 'Langues / Linguistique',
             self::TraductionInterpretation => 'Traduction / Interprétation',
             self::FLE => 'Français langue étrangère (FLE)',
             self::Anglais => 'Études anglaises',
-            
+
             // Arts & Communication
             self::Arts => 'Arts',
             self::BeauxArts => 'Beaux-arts',
@@ -203,14 +203,14 @@ enum DomaineEtudeEnum: string implements HasLabel
             self::Journalisme => 'Journalisme',
             self::RelationsPubliques => 'Relations publiques',
             self::Mode => 'Mode / Stylisme',
-            
+
             // Éducation
             self::Education => 'Éducation / Sciences de l\'éducation',
             self::Enseignement => 'Enseignement / Pédagogie',
             self::EnseignementPrimaire => 'Enseignement primaire',
             self::EnseignementSecondaire => 'Enseignement secondaire',
             self::EducationSpecialisee => 'Éducation spécialisée',
-            
+
             // Autres domaines
             self::Theologie => 'Théologie / Sciences religieuses',
             self::Sport => 'Sport / Éducation physique (STAPS)',

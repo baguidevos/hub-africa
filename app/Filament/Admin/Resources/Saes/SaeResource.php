@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\Saes\Pages\ViewSae;
 use App\Filament\Admin\Resources\Saes\Schemas\SaeForm;
 use App\Filament\Admin\Resources\Saes\Schemas\SaeInfolist;
 use App\Filament\Admin\Resources\Saes\Tables\SaesTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Sae;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -17,15 +18,16 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class SaeResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Sae::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
     protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Saes;
+
     protected static ?string $recordTitleAttribute = 'nom_sae';
 
     public static function form(Schema $schema): Schema

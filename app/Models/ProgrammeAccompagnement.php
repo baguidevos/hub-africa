@@ -23,7 +23,7 @@ class ProgrammeAccompagnement extends Model
         'fin_inscription',
         'nom_du_programme',
         'description_du_programme',
-        'etat_de_fermeture'
+        'etat_de_fermeture',
     ];
 
     public function sae(): BelongsTo
@@ -43,7 +43,7 @@ class ProgrammeAccompagnement extends Model
 
     public function form(): BelongsTo
     {
-        return $this->belongsTo(Form::class,);
+        return $this->belongsTo(Form::class);
     }
 
     protected function casts(): array

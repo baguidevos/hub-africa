@@ -8,16 +8,13 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
+enum NiveauAccompagnementEnum: string implements HasColor, HasIcon, HasLabel
 {
-    case Preincubation = "pre_incubation";
-    case Incubation = "incubation";
-    case Acceleration = "accélération";
-    case Financement = "financement";
+    case Preincubation = 'pre_incubation';
+    case Incubation = 'incubation';
+    case Acceleration = 'accélération';
+    case Financement = 'financement';
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
@@ -36,10 +33,10 @@ enum NiveauAccompagnementEnum: string implements HasColor, HasLabel, HasIcon
     public function getColor(): string|array|null
     {
         return match ($this) {
-            self::Preincubation => "info",
-            self::Incubation => "danger",
-            self::Acceleration => "success",
-            self::Financement => "warning",
+            self::Preincubation => 'info',
+            self::Incubation => 'danger',
+            self::Acceleration => 'success',
+            self::Financement => 'warning',
         };
     }
 

@@ -5,8 +5,8 @@ namespace App\Filament\Partenaire\Resources\Saes;
 use App\Filament\Partenaire\Resources\Saes\Pages\CreateSae;
 use App\Filament\Partenaire\Resources\Saes\Pages\EditSae;
 use App\Filament\Partenaire\Resources\Saes\Pages\ListSaes;
-use App\Filament\Partenaire\Resources\Saes\Pages\ViewSae;
 use App\Filament\Partenaire\Resources\Saes\Pages\SaeDocuments;
+use App\Filament\Partenaire\Resources\Saes\Pages\ViewSae;
 use App\Filament\Partenaire\Resources\Saes\Schemas\SaeForm;
 use App\Filament\Partenaire\Resources\Saes\Schemas\SaeInfolist;
 use App\Filament\Partenaire\Resources\Saes\Tables\SaesTable;
@@ -22,9 +22,8 @@ class SaeResource extends Resource
     protected static ?string $model = Sae::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
-    protected static string|\UnitEnum|null $navigationGroup = 'Ressources';
-    
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Ressources';
 
     protected static ?string $recordTitleAttribute = 'nom_sae';
 

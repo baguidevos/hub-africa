@@ -5,12 +5,10 @@ namespace App\Filament\Sae\Resources\Forms\Schemas;
 use Carbon\Carbon;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
-use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -76,7 +74,7 @@ class FormForm
                                                     ->prefixIcon(Heroicon::Calendar)
                                                     ->validationMessages([
                                                         'required' => 'La date de clôture est obligatoire',
-                                                        'after_or_equal' => "La date doit être dans le futur."
+                                                        'after_or_equal' => 'La date doit être dans le futur.',
                                                     ])
                                                     ->required()
                                                     ->helperText('Le formulaire sera automatiquement fermé à cette date.'),
@@ -99,7 +97,7 @@ class FormForm
                                             ->addActionLabel('Ajouter une nouvelle section')
                                             ->blockNumbers(false)
                                             ->collapsible()
-                                            ->collapsed(fn($state) => count($state ?? []) > 1)
+                                            ->collapsed(fn ($state) => count($state ?? []) > 1)
                                             ->blocks([
                                                 Block::make('section')
                                                     ->label(function (?array $state): string {
@@ -107,7 +105,7 @@ class FormForm
                                                             return 'Nouvelle section';
                                                         }
 
-                                                        return ($state['nom_section'] ?? 'Sans titre') . ' (Section)';
+                                                        return ($state['nom_section'] ?? 'Sans titre').' (Section)';
                                                     })
                                                     ->icon(Heroicon::QueueList)
                                                     ->schema([
@@ -162,7 +160,7 @@ class FormForm
             ->icon(Heroicon::OutlinedPencilSquare)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('text'),
                 TextInput::make('label')
@@ -193,7 +191,7 @@ class FormForm
             ->icon(Heroicon::OutlinedDocumentText)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('textarea'),
                 TextInput::make('label')
@@ -222,7 +220,7 @@ class FormForm
             ->icon(Heroicon::OutlinedAtSymbol)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('email'),
                 TextInput::make('label')
@@ -248,7 +246,7 @@ class FormForm
             ->icon(Heroicon::OutlinedHashtag)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('number'),
                 TextInput::make('label')
@@ -280,7 +278,7 @@ class FormForm
             ->icon(Heroicon::OutlinedListBullet)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('select'),
                 TextInput::make('label')
@@ -305,7 +303,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -317,7 +315,7 @@ class FormForm
             ->icon(Heroicon::OutlinedCheckCircle)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('radio'),
                 TextInput::make('label')
@@ -342,7 +340,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -354,7 +352,7 @@ class FormForm
             ->icon(Heroicon::OutlinedSquaresPlus)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('checkbox'),
                 TextInput::make('label')
@@ -385,7 +383,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }
@@ -397,7 +395,7 @@ class FormForm
             ->icon(Heroicon::OutlinedCalendar)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('date'),
                 TextInput::make('label')
@@ -421,7 +419,7 @@ class FormForm
             ->icon(Heroicon::OutlinedClock)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('time'),
                 TextInput::make('label')
@@ -441,7 +439,7 @@ class FormForm
             ->icon(Heroicon::OutlinedCloudArrowUp)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('file'),
                 TextInput::make('label')
@@ -472,7 +470,7 @@ class FormForm
             ->icon(Heroicon::Link)
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('url'),
                 TextInput::make('label')
@@ -495,7 +493,7 @@ class FormForm
             ->icon('heroicon-m-chevron-down')
             ->schema([
                 Hidden::make('id')
-                    ->default(fn() => 'field_' . uniqid()),
+                    ->default(fn () => 'field_'.uniqid()),
                 Hidden::make('type')
                     ->default('select'),
 
@@ -532,7 +530,7 @@ class FormForm
                             ->required(),
                     ])
                     ->defaultItems(3)
-                    ->itemLabel(fn(array $state): ?string => $state['label'] ?? $state['value'] ?? null)
+                    ->itemLabel(fn (array $state): ?string => $state['label'] ?? $state['value'] ?? null)
                     ->columnSpanFull(),
             ]);
     }

@@ -49,7 +49,7 @@ class PostCategoriesTable
                         Group::make([
                             TextInput::make('name')
                                 ->live(onBlur: true)
-                                ->afterStateUpdated(fn(Get $get, Set $set) => $set('slug', str($get('name'))->slug()))
+                                ->afterStateUpdated(fn (Get $get, Set $set) => $set('slug', str($get('name'))->slug()))
                                 ->required(),
                             TextInput::make('slug')
                                 ->readOnly()
@@ -58,7 +58,7 @@ class PostCategoriesTable
                         Textarea::make('description')
                             ->columnSpanFull(),
                     ])
-                    ->action(fn($data, $record) => UpdatePostCategorieAction::update($data, $record)),
+                    ->action(fn ($data, $record) => UpdatePostCategorieAction::update($data, $record)),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

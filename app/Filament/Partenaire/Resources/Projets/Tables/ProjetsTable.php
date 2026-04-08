@@ -37,7 +37,7 @@ class ProjetsTable
             ->emptyStateActions([
                 Action::make('acceptation')
                     ->label('Voir les demandes')
-                    ->url(fn() => DemandeAccompagnementResource::getUrl()),
+                    ->url(fn () => DemandeAccompagnementResource::getUrl()),
             ])
             ->emptyStateDescription('Veuillez accepter un projet pour le voir apparaître ici !')
             ->recordActionsAlignment('start')
@@ -49,10 +49,10 @@ class ProjetsTable
                     ->color(Color::Purple),
                 Action::make('document')
                     ->label('Voir les documents')
-                    ->url(fn($record) => ProjetResource::getUrl('livrables', ['record' => $record]))
+                    ->url(fn ($record) => ProjetResource::getUrl('livrables', ['record' => $record]))
                     ->button()
                     ->icon(Heroicon::DocumentCheck)
-                    ->color(Color::Blue)
+                    ->color(Color::Blue),
 
             ])
             ->headerActions([

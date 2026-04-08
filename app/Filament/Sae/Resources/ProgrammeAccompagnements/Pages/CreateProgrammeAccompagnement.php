@@ -1,6 +1,6 @@
 <?php
-namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
+namespace App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages;
 
 use App\Filament\Sae\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource;
 use Filament\Resources\Pages\CreateRecord;
@@ -19,10 +19,8 @@ class CreateProgrammeAccompagnement extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
 
-
         // dd($data);
 
         return $data;
     }
-
 }

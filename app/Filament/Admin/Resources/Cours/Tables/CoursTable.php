@@ -24,13 +24,13 @@ class CoursTable
 
                 TextColumn::make('resume_du_cours')
                     ->label('Cours')
-                    ->formatStateUsing(fn($state) => str($state)->limit(10))
+                    ->formatStateUsing(fn ($state) => str($state)->limit(10))
                     ->markdown(),
 
                 ImageColumn::make('lien_video')
                     ->label('Aperçu Vidéo')
-                    ->getStateUsing(fn($record) => $record->getYoutubeThumbnailUrl())
-                    ->url(fn($record) => $record->lien_video)
+                    ->getStateUsing(fn ($record) => $record->getYoutubeThumbnailUrl())
+                    ->url(fn ($record) => $record->lien_video)
                     ->openUrlInNewTab()
                     ->square(),
 
@@ -41,17 +41,17 @@ class CoursTable
                     ->label('Niveau'),
                 TextColumn::make('ressources_count')
                     ->label('Nombre de ressource')
-                    ->counts('ressources')
+                    ->counts('ressources'),
             ])
             ->filters([
                 //
             ])
             ->emptyStateHeading('Aucun cour à ce jour')
-            ->emptyStateDescription("Veuillez créer un cour pour commencer !")
+            ->emptyStateDescription('Veuillez créer un cour pour commencer !')
             ->emptyStateActions([
                 Action::make('creer_cours')
                     ->label('Créer un cour')
-                    ->url(CoursResource::getUrl('create', panel: filament()->getPanel('saes')->getId()))
+                    ->url(CoursResource::getUrl('create', panel: filament()->getPanel('saes')->getId())),
             ])
             ->filters([
                 //

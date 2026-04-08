@@ -12,7 +12,7 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Evenement::with(['sae','activites'])
+        $events = Evenement::with(['sae', 'activites'])
             ->latest()
             ->get()
             ->map(function ($event) {
@@ -21,7 +21,7 @@ class EventController extends Controller
                     'title' => $event->titre,
                     'description' => $event->description,
                     'image' => $event->affiche
-                        ? asset('storage/' . $event->affiche)
+                        ? asset('storage/'.$event->affiche)
                         : asset('images/event_default.png'),
                     'category' => 'Événement',
                     'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',
@@ -51,7 +51,7 @@ class EventController extends Controller
             'title' => $event->titre,
             'description' => $event->description,
             'image' => $event->affiche
-                ? asset('storage/' . $event->affiche)
+                ? asset('storage/'.$event->affiche)
                 : asset('images/event_default.png'),
             'category' => 'Événement',
             'author' => $event->sae ? $event->sae->nom_sae : 'Organisateur',

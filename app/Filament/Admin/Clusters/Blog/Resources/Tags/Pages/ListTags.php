@@ -3,11 +3,8 @@
 namespace App\Filament\Admin\Clusters\Blog\Resources\Tags\Pages;
 
 use App\Filament\Admin\Clusters\Blog\Resources\Tags\TagResource;
-use App\Models\Tag;
-use App\Services\AuthServices;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
-use Illuminate\Support\Facades\Auth;
 
 class ListTags extends ListRecords
 {
@@ -17,9 +14,9 @@ class ListTags extends ListRecords
     {
         return [
             CreateAction::make()
-            ->action(function ($data){
-                \App\Actions\PostCategorieActions\CreatePostCategorieAction::create($data);
-            }),
+                ->action(function ($data) {
+                    \App\Actions\PostCategorieActions\CreatePostCategorieAction::create($data);
+                }),
         ];
     }
 }

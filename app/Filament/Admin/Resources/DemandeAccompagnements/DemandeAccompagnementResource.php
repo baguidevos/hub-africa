@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\DemandeAccompagnements\Pages\ViewDemandeAccompa
 use App\Filament\Admin\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementForm;
 use App\Filament\Admin\Resources\DemandeAccompagnements\Schemas\DemandeAccompagnementInfolist;
 use App\Filament\Admin\Resources\DemandeAccompagnements\Tables\DemandeAccompagnementsTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\DemandeAccompagnement;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,16 +20,17 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class DemandeAccompagnementResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = DemandeAccompagnement::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-protected static string | UnitEnum | null $navigationGroup = NavigationGroup::Saes;
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Saes;
+
     public static function form(Schema $schema): Schema
     {
         return DemandeAccompagnementForm::configure($schema);

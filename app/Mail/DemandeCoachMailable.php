@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\DemandeCoach;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -15,6 +14,7 @@ class DemandeCoachMailable extends Mailable
     use Queueable, SerializesModels;
 
     public $demande;
+
     public $type;
 
     /**
@@ -33,8 +33,8 @@ class DemandeCoachMailable extends Mailable
     {
 
         $subject = $this->type === 'created'
-            ? "Nouvelle proposition d'accompagnement de " . $this->demande->coach->getFilamentName()
-            : "Réponse à votre proposition d'accompagnement - " . $this->demande->statut->getLabel();
+            ? "Nouvelle proposition d'accompagnement de ".$this->demande->coach->getFilamentName()
+            : "Réponse à votre proposition d'accompagnement - ".$this->demande->statut->getLabel();
 
         return new Envelope(
             subject: $subject,

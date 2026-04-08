@@ -14,6 +14,7 @@ class CreateDocumentsSae extends CreateRecord
     {
         $data['sae_id'] = Auth::user()->sae_id;
         $data['user_id'] = Auth::user()->id;
+
         return $data;
     }
 }

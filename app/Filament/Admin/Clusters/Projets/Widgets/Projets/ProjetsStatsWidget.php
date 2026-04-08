@@ -23,15 +23,15 @@ class ProjetsStatsWidget extends StatsOverviewWidget
 
         return [
             Stat::make('Total Projets', $totalProjets)
-                ->description(($projetsAvecFonds ?? 0) . ' ont levé des fonds')
+                ->description(($projetsAvecFonds ?? 0).' ont levé des fonds')
                 ->color('primary'),
 
-            Stat::make('Levée de Fonds Totale', number_format($totalLeveeFonds ?? 0, 0, ',', ' ') . ' FCFA')
+            Stat::make('Levée de Fonds Totale', number_format($totalLeveeFonds ?? 0, 0, ',', ' ').' FCFA')
                 ->description('Montant total levé')
                 ->color('success'),
 
             Stat::make('Pays Principal', $entrepreneursParPays?->pays_residence ?? 'N/A')
-                ->description($entrepreneursParPays?->total . ' entrepreneurs')
+                ->description($entrepreneursParPays?->total.' entrepreneurs')
                 ->color('info'),
         ];
     }

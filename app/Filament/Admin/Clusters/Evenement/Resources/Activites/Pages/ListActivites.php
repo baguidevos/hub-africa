@@ -18,7 +18,7 @@ class ListActivites extends ListRecords
         return [
             CreateAction::make()
                 ->label('Ajouter une activité')
-                ->schema(fn(Schema $schema) => ActiviteForm::configure($schema))
+                ->schema(fn (Schema $schema) => ActiviteForm::configure($schema))
                 ->action(function (array $data) {
                     Activite::create($data);
                 }),

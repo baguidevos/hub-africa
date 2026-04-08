@@ -2,13 +2,13 @@
 
 namespace App\Filament\Coachs\Auth;
 
-
+use App\Actions\UserCreateAction;
 use App\Enums\TypeUserEnum;
-use App\Filament\Admin\Resources\Personas\Schemas\PersonaForm;
 use App\Filament\Forms\Components\ImageRadioGroup;
+use App\Livewire\RegistrationForm;
 use App\Mail\NewCoachDemandeAppartenance;
+use App\Mail\NewCoachRegistration;
 use App\Models\Sae;
-use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
@@ -21,28 +21,22 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Fieldset;
-use Filament\Schemas\Components\Html;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\IconSize;
-use Filament\Support\Enums\Size;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
-use App\Actions\UserCreateAction;
-use App\Livewire\RegistrationForm;
-use Illuminate\Contracts\Support\Htmlable;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\NewCoachRegistration;
 
 class CoachRegister extends Register implements HasActions, HasSchemas
 {
@@ -65,9 +59,9 @@ class CoachRegister extends Register implements HasActions, HasSchemas
         return "S'inscrire";
     }
 
-    protected ?string $heading = "Rejoignez notre réseau de coachs experts";
+    protected ?string $heading = 'Rejoignez notre réseau de coachs experts';
 
-    protected ?string $subheading = "Mettez votre expérience au service des entrepreneurs et boostez leur croissance.";
+    protected ?string $subheading = 'Mettez votre expérience au service des entrepreneurs et boostez leur croissance.';
 
     public function getSubheading(): string|Htmlable|null
     {
@@ -78,9 +72,10 @@ class CoachRegister extends Register implements HasActions, HasSchemas
     {
         return $this->heading;
     }
-    protected static bool $shouldRegisterNavigation = false;
-    public bool $hasFullPageLayout = true;
 
+    protected static bool $shouldRegisterNavigation = false;
+
+    public bool $hasFullPageLayout = true;
 
     public ?array $data = [];
 
@@ -88,7 +83,6 @@ class CoachRegister extends Register implements HasActions, HasSchemas
     {
         $this->form->fill();
     }
-
 
     public function form(Schema $schema): Schema
     {
@@ -134,7 +128,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                         ->rule(Password::default())
                                         ->showAllValidationMessages()
-                                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                                         ->same('passwordConfirmation')
                                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                                     TextInput::make('passwordConfirmation')
@@ -144,7 +138,6 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                         ->required()
                                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                         ->dehydrated(false),
-
 
                                 ])->columns(2)->skipRenderAfterStateUpdated(),
 
@@ -156,7 +149,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                         ->description('Sélectionnez votre structure d\'accompagnement (SAE) principale')
                         ->components([
                             Callout::make('info')
-                                ->description(fn() => (new HtmlString(" <div class='p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400'>
+                                ->description(fn () => (new HtmlString(" <div class='p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400'>
      <p>🚀 <strong>Sae principal</strong><br>
          Vous devez choisir la structure d'accompagnemant a laquelle vous appartenez.
         Si vous n'appartenez a aucune structure, choisissez <b>\"Structure système dans la liste des structures\"</b>.
@@ -175,7 +168,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                         ->color('warning')
                                         ->size('xl')
                                         ->modalHeading('Le rôle de la SAE principale')
-                                        ->modalContent(fn() => view('hint_views.sae_principal'))
+                                        ->modalContent(fn () => view('hint_views.sae_principal'))
                                         ->modalCancelActionLabel('Fermer')
                                         ->modalSubmitAction(false)
                                 )->hintIconTooltip('Cliquez moi')
@@ -188,16 +181,16 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                         ->skipRenderAfterStateUpdated()
                         ->description('Sélectionnez d\'autres structures avec lesquelles vous souhaitez collaborer (Optionnel)')
                         ->components([
-                             Callout::make('info')
-                                ->description(fn() => (new HtmlString("
-                                 <div class=\"p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400\">
+                            Callout::make('info')
+                                ->description(fn () => (new HtmlString('
+                                 <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
      <p>🚀 <strong>Sae Secondaires</strong><br>
          Veuillez choisir les SAES pour lesquelles vous voulez devenir <strong>COACH</strong>. Si aucune ne vous intéresse vous pouvez continuer. Vous
          avez la possibilité de le faire depuis votre panel plus tard.
         </p>
  </div>
 
-                                ")))
+                                ')))
                                 ->info()
                                 ->iconSize(IconSize::ExtraExtraLarge),
                             CheckboxList::make('saesSecondaires')
@@ -209,7 +202,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                         ->color('warning')
                                         ->size('xl')
                                         ->modalHeading('Le rôle des SAE secondaires')
-                                        ->modalContent(fn() => view('hint_views.saes_secondaires'))
+                                        ->modalContent(fn () => view('hint_views.saes_secondaires'))
                                         ->modalCancelActionLabel('Fermer')
                                         ->modalSubmitAction(false)
                                 )->hintIconTooltip('Cliquez moi')
@@ -225,8 +218,8 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                 ->allowHtml()
                                 ->searchable()
                                 ->label('Liste des SAE secondaires'),
-                        ])
-                ])->submitAction(new HtmlString(Blade::render(<<<BLADE
+                        ]),
+                ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
 
                                                <x-filament::button
                                                     type='submit'
@@ -240,12 +233,11 @@ class CoachRegister extends Register implements HasActions, HasSchemas
                                                 </x-filament::button>
 
                 BLADE
-                            )))
+                ))),
 
             ]
         )->statePath('data');
     }
-
 
     /**
      * @throws \Throwable
@@ -263,10 +255,9 @@ class CoachRegister extends Register implements HasActions, HasSchemas
 
             $user = UserCreateAction::createUser($data, null, TypeUserEnum::Coach, $sae_id);
 
-            if (isset($data['saesSecondaires']) && !empty($data['saesSecondaires'])) {
+            if (isset($data['saesSecondaires']) && ! empty($data['saesSecondaires'])) {
                 $user->saesSecondaires()->sync($data['saesSecondaires']);
             }
-
 
             event(new Registered($user));
 
@@ -292,8 +283,8 @@ class CoachRegister extends Register implements HasActions, HasSchemas
             }
 
             // Envoi d'email aux autres saes
-            if (!empty($user->saesSecondaires)) {
-                $user->saesSecondaires()->sync($user->sae_id);  //J'enleve la sae principal
+            if (! empty($user->saesSecondaires)) {
+                $user->saesSecondaires()->sync($user->sae_id);  // J'enleve la sae principal
 
                 $user->load('saesSecondaires');
                 foreach ($user->saesSecondaires as $saeSecondaire) {
@@ -305,7 +296,7 @@ class CoachRegister extends Register implements HasActions, HasSchemas
             return $user;
         });
 
-        //rediriger vers une page de message invitant a attendre a être approuvé
+        // rediriger vers une page de message invitant a attendre a être approuvé
         return to_route('filament.coachs.pages.coach-dashboard');
 
     }

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Sae\Clusters\Evenement\Resources\Activites\Schemas;
 
-use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid as ComponentsGrid;
 use Filament\Schemas\Schema;
@@ -14,7 +13,7 @@ class ActiviteInfolist
         return $schema
             ->components([
                 ComponentsGrid::make(2)
-                ->columnSpanFull()
+                    ->columnSpanFull()
                     ->schema([
                         TextEntry::make('evenement.titre'),
                         TextEntry::make('titre'),
@@ -26,7 +25,7 @@ class ActiviteInfolist
                         TextEntry::make('date_fin')
                             ->dateTime(),
                         TextEntry::make('lieu'),
-                    ])
+                    ]),
             ]);
     }
 }

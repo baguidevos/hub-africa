@@ -105,7 +105,7 @@ class PartenaireRegistrationForm extends Page implements HasActions, HasSchemas
                                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                                         ->rule(Password::default())
                                         ->showAllValidationMessages()
-                                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                                         ->same('passwordConfirmation')
                                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                                     TextInput::make('passwordConfirmation')
@@ -142,7 +142,7 @@ Js
                             ImageRadioGroup::make('sae')
                                 ->options(Sae::get(['nom_sae', 'nom_universite', 'logo', 'id'])->toArray())
                                 ->label('Listes des Saes')
-                                ->disabled(fn(Get $get) => !$get('belongsToSae')),
+                                ->disabled(fn (Get $get) => ! $get('belongsToSae')),
 
                         ]),
                     Wizard\Step::make('Informations Sae')
@@ -151,7 +151,7 @@ Js
                             Grid::make(3)
                                 ->components(self::getSaeSchema()),
                         ])->icon(Heroicon::OutlinedBuildingOffice2)
-                        ->hidden(fn(Get $get) => $get('belongsToSae')),
+                        ->hidden(fn (Get $get) => $get('belongsToSae')),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
                                                 <x-filament::button
                                                     type='submit'
@@ -164,7 +164,7 @@ Js
                                                     Submit
                                                 </x-filament::button>
                 BLADE
-                            ))),
+                ))),
 
             ]
         )->statePath('data');
@@ -186,7 +186,7 @@ Js
 
                 $sae = Sae::find($data['sae']);
 
-                if (!$sae) {
+                if (! $sae) {
                     // Notif pour erreur
                     Notification::make('erreur_sae_inexistant')
                         ->title('Sae inexistant')
@@ -217,7 +217,7 @@ Js
 
         } else {
 
-            if (!isset($data['logo'])) {
+            if (! isset($data['logo'])) {
 
                 // Notif pour erreur
                 Notification::make('erreur_fichier_manquant')
@@ -244,7 +244,6 @@ Js
 
                 Filament::auth()->loginUsingId($user->id);
 
-
                 Notification::make('enregistrement')
                     ->title('Enrégistrement effectué')
                     ->body('Votre compte a été créer avec succès')
@@ -256,7 +255,7 @@ Js
 
         }
 
-        if (!$user) {
+        if (! $user) {
             // Stoppe le processus (par exemple en empêchant la redirection)
             return;
         }
@@ -291,13 +290,12 @@ Js
     private function createUser(array $data, int $sae_id)
     {
 
-
         return User::create([
             'name' => $data['name'],
             'prenom' => $data['first_name'],
             'email' => $data['email'],
             'password' => $data['password'], // Il reste les conditions d'utilisation
-            'telephone' => '(' . ($data['indicatif']?->value ?? '') . ')' . $data['telephone'],
+            'telephone' => '('.($data['indicatif']?->value ?? '').')'.$data['telephone'],
             'genre' => $data['genre'],
             'profession' => $data['profession'],
             'nationalite' => $data['nationalite'],
@@ -353,7 +351,6 @@ Js
 
         ];
     }
-
 
     public static function getSaeSchema(): array
     {

@@ -48,13 +48,13 @@ trait PartenaireOrganisationFormTrait
                             ->placeholder('ex: Investisseur, Incubateur, Mentor')
                             ->options(
                                 [
-                                'investisseur' => 'Investisseur',
-                                'incubateur' => 'Incubateur',
-                                'accelerateur' => 'Accélérateur',
-                                'mentor' => 'Mentor',
-                                'organisation' => 'Organisation',
-                                'autre' => 'Autre',
-                            ]
+                                    'investisseur' => 'Investisseur',
+                                    'incubateur' => 'Incubateur',
+                                    'accelerateur' => 'Accélérateur',
+                                    'mentor' => 'Mentor',
+                                    'organisation' => 'Organisation',
+                                    'autre' => 'Autre',
+                                ]
                             ),
                         TextInput::make('secteur_activite')
                             ->label('Secteur d\'activité'),

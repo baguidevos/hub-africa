@@ -31,7 +31,6 @@ class EditEvenement extends EditRecord
         $activites = $data['activites'] ?? [];
         unset($data['activites']);
 
-
         // Associer les activités
         foreach ($activites as $activite) {
             $activite['sae_id'] = $sae_id;

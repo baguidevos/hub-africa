@@ -3,7 +3,6 @@
 namespace App\Filament\Entrepreneur\Pages;
 
 use App\Models\DemandeAccompagnement;
-use App\Models\Entrepreneur;
 use App\Models\Form as ModelsForm;
 use App\Models\FormResponse;
 use BackedEnum;
@@ -26,18 +25,18 @@ class CompleteForm extends Page
 
     protected static ?string $title = 'Compléter votre formulaire';
 
-    #[Computed(persist:true, cache:true)]
+    #[Computed(persist: true, cache: true)]
     public DemandeAccompagnement $demande;
+
     public ModelsForm $formulaire;
 
     public ?array $data = [];
 
-    #[Computed(persist:true, cache:true)]
+    #[Computed(persist: true, cache: true)]
     public function entrepreneur()
     {
         return Auth::guard('entrepreneur')->user();
     }
-
 
     public function mount(): void
     {
@@ -45,9 +44,10 @@ class CompleteForm extends Page
         // Récupérer la demande en attente de formulaire
         $pendingDemande = $this->entrepreneur->aPendingFormulaire();
 
-        if (!$pendingDemande) {
+        if (! $pendingDemande) {
             // Rediriger vers le dashboard si aucune demande en attente
             redirect()->route('filament.entrepreneur.pages.entrepreneur-dashboard');
+
             return;
         }
 

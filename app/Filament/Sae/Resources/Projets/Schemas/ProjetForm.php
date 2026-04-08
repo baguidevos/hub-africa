@@ -12,8 +12,6 @@ use Filament\Schemas\Schema;
 
 class ProjetForm
 {
-
-
     public static function configure(Schema $schema): Schema
     {
         return $schema
@@ -64,11 +62,11 @@ class ProjetForm
 
                 TextEntry::make('created_at')
                     ->label('Created Date')
-                    ->state(fn(?Projet $record): string => $record?->created_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?Projet $record): string => $record?->created_at?->diffForHumans() ?? '-'),
 
                 TextEntry::make('updated_at')
                     ->label('Last Modified Date')
-                    ->state(fn(?Projet $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
+                    ->state(fn (?Projet $record): string => $record?->updated_at?->diffForHumans() ?? '-'),
             ]);
     }
 }

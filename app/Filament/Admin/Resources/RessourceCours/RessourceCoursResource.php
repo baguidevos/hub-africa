@@ -21,8 +21,8 @@ class RessourceCoursResource extends Resource
     protected static ?string $model = RessourceCour::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Server;
-    protected static string|\UnitEnum|null $navigationGroup = 'Formations';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Formations';
 
     public static function form(Schema $schema): Schema
     {
@@ -52,7 +52,7 @@ class RessourceCoursResource extends Resource
             'index' => ListRessourceCours::route('/'),
             'create' => CreateRessourceCours::route('/create'),
             'view' => ViewRessourceCours::route('/{record}'),
-//            'edit' => EditRessourceCours::route('/{record}/edit'),
+            //            'edit' => EditRessourceCours::route('/{record}/edit'),
         ];
     }
 }

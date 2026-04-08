@@ -2,10 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Enums\TypeUserEnum;
 use App\Models\Form;
 use App\Models\FormResponse;
-use App\Models\TypeUser;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -13,7 +11,7 @@ class FormSeeder extends Seeder
 {
     public function run(): void
     {
-      // Créer un utilisateur test
+        // Créer un utilisateur test
         $user = User::find(1);
 
         // ✅ Formulaire d'exemple avec structure JSON
@@ -33,7 +31,7 @@ class FormSeeder extends Seeder
                     'help_text' => 'Saisissez votre nom complet',
                     'is_required' => true,
                     'validation' => ['min_length' => 2, 'max_length' => 100],
-                    'order' => 1
+                    'order' => 1,
                 ],
                 [
                     'id' => 'field_email',
@@ -42,7 +40,7 @@ class FormSeeder extends Seeder
                     'placeholder' => 'votre@email.com',
                     'is_required' => true,
                     'validation' => ['email' => true],
-                    'order' => 2
+                    'order' => 2,
                 ],
                 [
                     'id' => 'field_satisfaction',
@@ -54,9 +52,9 @@ class FormSeeder extends Seeder
                         ['value' => 'tres_bien', 'label' => 'Très bien'],
                         ['value' => 'correct', 'label' => 'Correct'],
                         ['value' => 'mediocre', 'label' => 'Médiocre'],
-                        ['value' => 'mauvais', 'label' => 'Mauvais']
+                        ['value' => 'mauvais', 'label' => 'Mauvais'],
                     ],
-                    'order' => 3
+                    'order' => 3,
                 ],
                 [
                     'id' => 'field_services',
@@ -67,9 +65,9 @@ class FormSeeder extends Seeder
                         ['value' => 'support', 'label' => 'Support technique'],
                         ['value' => 'formation', 'label' => 'Formation'],
                         ['value' => 'conseil', 'label' => 'Conseil'],
-                        ['value' => 'maintenance', 'label' => 'Maintenance']
+                        ['value' => 'maintenance', 'label' => 'Maintenance'],
                     ],
-                    'order' => 4
+                    'order' => 4,
                 ],
                 [
                     'id' => 'field_comments',
@@ -80,8 +78,8 @@ class FormSeeder extends Seeder
                     'is_required' => false,
                     'validation' => ['max_length' => 1000],
                     'rows' => 4,
-                    'order' => 5
-                ]
+                    'order' => 5,
+                ],
             ],
 
             // ✅ Configuration en JSON
@@ -89,15 +87,15 @@ class FormSeeder extends Seeder
                 'confirmation_message' => 'Merci pour votre participation !',
                 'send_notification' => true,
                 'notification_email' => 'admin@test.com',
-                'progress_bar' => true
+                'progress_bar' => true,
             ],
 
             // ✅ Thème en JSON
             'theme' => [
                 'primary_color' => '#6366f1',
                 'background_color' => '#ffffff',
-                'text_color' => '#1f2937'
-            ]
+                'text_color' => '#1f2937',
+            ],
         ]);
 
         // ✅ Réponses d'exemple avec structure JSON
@@ -114,7 +112,7 @@ class FormSeeder extends Seeder
                 'field_email' => 'jean@test.com',
                 'field_satisfaction' => 'excellent',
                 'field_services' => ['support', 'formation'],
-                'field_comments' => 'Service excellent, équipe très professionnelle !'
+                'field_comments' => 'Service excellent, équipe très professionnelle !',
             ],
 
             // ✅ Métadonnées en JSON
@@ -122,8 +120,8 @@ class FormSeeder extends Seeder
                 'browser' => 'Chrome 118.0',
                 'platform' => 'Windows',
                 'screen_resolution' => '1920x1080',
-                'referrer' => 'https://google.com'
-            ]
+                'referrer' => 'https://google.com',
+            ],
         ]);
 
         FormResponse::create([
@@ -137,13 +135,13 @@ class FormSeeder extends Seeder
                 'field_email' => 'marie@test.com',
                 'field_satisfaction' => 'tres_bien',
                 'field_services' => ['conseil'],
-                'field_comments' => 'Bon service, quelques améliorations possibles sur les délais.'
+                'field_comments' => 'Bon service, quelques améliorations possibles sur les délais.',
             ],
             'metadata' => [
                 'browser' => 'Firefox 119.0',
                 'platform' => 'MacOS',
-                'screen_resolution' => '1440x900'
-            ]
+                'screen_resolution' => '1440x900',
+            ],
         ]);
     }
 }

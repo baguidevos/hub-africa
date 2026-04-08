@@ -59,7 +59,7 @@ class CourForm
                 Toggle::make('est_public')
                     ->label('Le cours est-il public ?'),
 
-                self::getCourRessourceRepeter()
+                self::getCourRessourceRepeter(),
 
             ]);
     }
@@ -80,14 +80,13 @@ class CourForm
                 ->schema([
                     FileUpload::make('chemin_de_la_ressource')
                         ->preserveFilenames()
-                        ->directory(fn (?RessourceCour $record) =>
-                            str(Auth::user()->sae->nom_sae)
-                                ->slug()
+                        ->directory(fn (?RessourceCour $record) => str(Auth::user()->sae->nom_sae)
+                            ->slug()
                             ->append('/Cours'.$record?->cour?->nom_du_cours)
                         )
                         ->visibility('public')
                         ->disk('public')
-                        ->acceptedFileTypes(['application/pdf', 'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+                        ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
                         ->label('Votre ressource'),
                     //                            Grid::make([
                     TextInput::make('lien_drive_de_la_ressource')

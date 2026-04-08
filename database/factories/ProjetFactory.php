@@ -4,8 +4,8 @@ namespace Database\Factories;
 
 use App\Enums\NiveauAccompagnementEnum;
 use App\Models\Entrepreneur;
-use App\Models\Projet;
 use App\Models\ProgrammeAccompagnement;
+use App\Models\Projet;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
@@ -17,7 +17,7 @@ class ProjetFactory extends Factory
     public function definition(): array
     {
         return [
-            'entrepreneur_id' => Entrepreneur::count()>0 ? Entrepreneur::inRandomOrder()->first()->id : Entrepreneur::factory(),
+            'entrepreneur_id' => Entrepreneur::count() > 0 ? Entrepreneur::inRandomOrder()->first()->id : Entrepreneur::factory(),
             'logo' => $this->faker->imageUrl(),
             'affiche' => $this->faker->imageUrl(),
             'problematique' => $this->faker->paragraph,

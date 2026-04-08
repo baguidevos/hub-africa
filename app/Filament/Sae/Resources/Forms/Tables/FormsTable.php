@@ -81,21 +81,21 @@ class FormsTable
                         ->where('closes_at', '<', now()->addDays(7))),
             ])
             ->recordActions([
-               Action::make('preview')
+                Action::make('preview')
                     ->label('Aperçu')
                     ->icon('heroicon-m-eye')
                     ->url(fn (Form $record): string => FormResource::getUrl('view', ['record' => $record]))
                     ->openUrlInNewTab(),
 
-               Action::make('responses')
+                Action::make('responses')
                     ->label('Réponses')
                     ->icon('heroicon-m-chart-bar')
                     ->url(fn (Form $record): string => route('filament.saes.resources.form-responses.index', ['form' => $record->id]))
                     ->visible(fn (Form $record) => $record->responses()->count() > 0),
 
-               EditAction::make(),
+                EditAction::make(),
 
-               Action::make('duplicate')
+                Action::make('duplicate')
                     ->label('Dupliquer')
                     ->icon('heroicon-m-document-duplicate')
                     ->action(function (Form $record) {
@@ -111,13 +111,13 @@ class FormsTable
                     })
                     ->requiresConfirmation(),
 
-               DeleteAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
-               BulkActionGroup::make([
-                   DeleteBulkAction::make(),
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
 
-                   BulkAction::make('activate')
+                    BulkAction::make('activate')
                         ->label('Activer')
                         ->icon('heroicon-m-check')
                         ->action(function ($records) {
@@ -129,7 +129,7 @@ class FormsTable
                                 ->send();
                         }),
 
-                   BulkAction::make('deactivate')
+                    BulkAction::make('deactivate')
                         ->label('Désactiver')
                         ->icon('heroicon-m-x-mark')
                         ->action(function ($records) {

@@ -34,7 +34,7 @@ class DocumentsSaeInfolist
                     ->schema([
                         TextEntry::make('chemin_document')
                             ->label('Chemin du fichier')
-                            ->url(fn ($record) => asset('storage/' . $record->chemin_document))
+                            ->url(fn ($record) => asset('storage/'.$record->chemin_document))
                             ->openUrlInNewTab(),
 
                         TextEntry::make('text_du_lien')
@@ -43,7 +43,7 @@ class DocumentsSaeInfolist
 
                         TextEntry::make('lien_drive')
                             ->label('Lien Google Drive')
-                            ->url(fn($record) => $record->lien_drive)
+                            ->url(fn ($record) => $record->lien_drive)
                             ->openUrlInNewTab()
                             ->placeholder('Non défini'),
 

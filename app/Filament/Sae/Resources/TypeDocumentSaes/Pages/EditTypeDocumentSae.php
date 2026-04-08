@@ -27,6 +27,7 @@ class EditTypeDocumentSae extends EditRecord
     protected function mutateFormDataBeforeSave(array $data): array
     {
         $data['sae_id'] = AuthServices::AuthUserSae()->id;
+
         return $data;
     }
 }

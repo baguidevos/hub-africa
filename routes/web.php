@@ -1,16 +1,16 @@
 <?php
 
+use App\Http\Controllers\Api\EventController as ApiEventController;
+use App\Http\Controllers\Api\ProjetController as ApiProjetController;
+use App\Http\Controllers\Api\SaeController as ApiSaeController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\SaeController;
-use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\SystemController;
-use App\Http\Controllers\Api\ProjetController as ApiProjetController;
-use App\Http\Controllers\Api\SaeController as ApiSaeController;
-use App\Http\Controllers\Api\EventController as ApiEventController;
 use Illuminate\Support\Facades\Route;
 
 // Web Routes
@@ -53,7 +53,7 @@ Route::get('/api/events', [ApiEventController::class, 'index'])->name('api.event
 Route::get('/api/events/{id}', [ApiEventController::class, 'show'])->name('api.events.detail');
 Route::post('/events/{evenement}/participants', [ParticipantController::class, 'store'])
     ->name('events.participants.store');
- 
+
 // System & Utility Routes
 Route::get('/test-mail', [SystemController::class, 'testMail']);
 Route::get('maintenance', [SystemController::class, 'maintenanceDown'])->name('maintenance');
@@ -72,4 +72,3 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
-

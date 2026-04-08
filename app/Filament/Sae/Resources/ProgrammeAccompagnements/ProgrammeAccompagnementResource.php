@@ -47,7 +47,7 @@ class ProgrammeAccompagnementResource extends Resource
 
     protected static ?string $navigationLabel = "Programme d'accompagnements";
 
-    #[Computed(persist:true, cache:true)]
+    #[Computed(persist: true, cache: true)]
     public function getResponsibles()
     {
         return Auth::user();
@@ -123,7 +123,7 @@ class ProgrammeAccompagnementResource extends Resource
                                 $firstFormulaire = $sae->formulaires()
                                     ->actifsOuverts()
                                     ->first();
-                                    // dd($firstFormulaire);
+                                // dd($firstFormulaire);
 
                                 return $firstFormulaire?->id;
                             }),
@@ -170,12 +170,12 @@ class ProgrammeAccompagnementResource extends Resource
             ->columns([
                 TextColumn::make('sae.nom_sae'),
                 TextColumn::make('form.title')
-                ->label('Nom du formulaire'),
+                    ->label('Nom du formulaire'),
                 TextColumn::make('nom_du_programme'),
                 TextColumn::make('projets_count')
-                ->counts('projets')
-                ->badge()
-                ->label('Nombre de projets'),
+                    ->counts('projets')
+                    ->badge()
+                    ->label('Nombre de projets'),
 
                 TextColumn::make('fin_inscription')
                     ->date(),
@@ -191,20 +191,20 @@ class ProgrammeAccompagnementResource extends Resource
 
                 TextColumn::make('etat_de_fermeture')
                     ->label('Etat de fermeture')
-                    ->formatStateUsing(fn($state) => $state == false ? "Ouvert" : "Fermé")
+                    ->formatStateUsing(fn ($state) => $state == false ? 'Ouvert' : 'Fermé')
                     ->badge()
-                    ->color(fn($state) => $state == false ? "success" : "danger"),
+                    ->color(fn ($state) => $state == false ? 'success' : 'danger'),
 
             ])
             ->filters([
                 TrashedFilter::make(),
             ])
-             ->emptyStateHeading('Aucun programme d\'accompagnement à ce jour')
-            ->emptyStateDescription("Veuillez lancer un programme !")
+            ->emptyStateHeading('Aucun programme d\'accompagnement à ce jour')
+            ->emptyStateDescription('Veuillez lancer un programme !')
             ->emptyStateActions([
                 Action::make('lancer_programme')
-                ->label('Lancer un programme')
-                ->url(ProgrammeAccompagnementResource::getUrl('create', panel:filament()->getPanel('saes')->getId()))
+                    ->label('Lancer un programme')
+                    ->url(ProgrammeAccompagnementResource::getUrl('create', panel: filament()->getPanel('saes')->getId())),
             ])
             ->recordActions([
                 Action::make('FermetureAction')

@@ -36,9 +36,9 @@ class AdminForm
                             ->unique(ignoreRecord: true)
                             ->maxLength(255),
 
-//                        DateTimePicker::make('email_verified_at')
-//                            ->label('Email vérifié le')
-//                            ->native(false),
+                        //                        DateTimePicker::make('email_verified_at')
+                        //                            ->label('Email vérifié le')
+                        //                            ->native(false),
                     ])
                     ->columns(2),
 
@@ -67,7 +67,7 @@ class AdminForm
                         ->maxLength(20),
                 ])
                     ->label('Contact')
-                ->markAsRequired(),
+                    ->markAsRequired(),
 
                 Section::make('Rôle et permissions')
                     ->schema([
@@ -92,17 +92,17 @@ class AdminForm
                             ->label('Mot de passe')
                             ->password()
 //                            ->same('passwordConfirmation')
-                            ->dehydrateStateUsing(fn($state) => Hash::make($state))
-                            ->dehydrated(fn($state) => filled($state))
+                            ->dehydrateStateUsing(fn ($state) => Hash::make($state))
+                            ->dehydrated(fn ($state) => filled($state))
                             ->revealable()
-                            ->required(fn(string $operation): bool => $operation === 'create'),
+                            ->required(fn (string $operation): bool => $operation === 'create'),
 
-//                        TextInput::make('passwordConfirmation')
-//                            ->label('Confirmer le mot de passe')
-//                            ->password()
-//                            ->revealable()
-//                            ->dehydrated(false)
-//                            ->required(fn(string $operation): bool => $operation === 'create'),
+                        //                        TextInput::make('passwordConfirmation')
+                        //                            ->label('Confirmer le mot de passe')
+                        //                            ->password()
+                        //                            ->revealable()
+                        //                            ->dehydrated(false)
+                        //                            ->required(fn(string $operation): bool => $operation === 'create'),
                     ])
                     ->columns(2),
             ]);

@@ -18,7 +18,7 @@ class ListEvenements extends ListRecords
         return [
             CreateAction::make()
                 ->label('Ajouter un évènement')
-                ->schema(fn(Schema $schema) => EvenementForm::configure($schema))
+                ->schema(fn (Schema $schema) => EvenementForm::configure($schema))
                 ->action(function (array $data) {
                     Evenement::create($data);
                 }),

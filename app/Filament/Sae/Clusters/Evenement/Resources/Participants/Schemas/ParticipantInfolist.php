@@ -18,7 +18,7 @@ class ParticipantInfolist
                         TextEntry::make('nom'),
                         TextEntry::make('prenom'),
                         TextEntry::make('email'),
-                    ])
+                    ]),
             ]);
     }
 }

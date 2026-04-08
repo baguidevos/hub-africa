@@ -44,7 +44,7 @@ class ProgrammeAccompagnementForm
                         Select::make('form_id')
                             ->label('Formulaire')
                             ->relationship('form', 'title',
-                                modifyQueryUsing: fn(Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
+                                modifyQueryUsing: fn (Builder $query, Get $get) => $query->whereSaeId($get('sae_id')))
                             ->required()
                             ->searchable()
                             ->preload(),

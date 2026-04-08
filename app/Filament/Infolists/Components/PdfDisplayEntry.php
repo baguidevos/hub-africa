@@ -10,5 +10,5 @@ class PdfDisplayEntry extends Entry
 {
     protected string $view = 'filament.infolists.components.pdf-display-entry';
 
-    protected Width | string | Closure | null $maxWidth = Width::Full;
+    protected Width|string|Closure|null $maxWidth = Width::Full;
 }

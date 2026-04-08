@@ -1,6 +1,6 @@
 <?php
-namespace App\Filament\Admin\Resources\Entrepreneurs;
 
+namespace App\Filament\Admin\Resources\Entrepreneurs;
 
 use App\Enums\NavigationGroup;
 use App\Filament\Admin\Resources\Entrepreneurs\Pages\CreateEntrepreneur;
@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\Entrepreneurs\Pages\ViewEntrepreneur;
 use App\Filament\Admin\Resources\Entrepreneurs\Schemas\EntrepreneurForm;
 use App\Filament\Admin\Resources\Entrepreneurs\Schemas\EntrepreneurInfolist;
 use App\Filament\Admin\Resources\Entrepreneurs\Tables\EntrepreneursTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Entrepreneur;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -18,16 +19,15 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class EntrepreneurResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Entrepreneur::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-    protected static string | \UnitEnum | null $navigationGroup = NavigationGroup::Entrepreneur;
-
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Entrepreneur;
 
     protected static ?string $recordTitleAttribute = 'nom';
 

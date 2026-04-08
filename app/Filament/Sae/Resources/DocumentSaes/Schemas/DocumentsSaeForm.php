@@ -15,6 +15,7 @@ class DocumentsSaeForm
     public static function configure(Schema $schema): Schema
     {
         $sae = AuthServices::AuthUserSae();
+
         return $schema
             ->components([
                 TextInput::make('titre_document')
@@ -33,7 +34,7 @@ class DocumentsSaeForm
                 Select::make('type_document_sae_id')
                     ->label('Type de document')
                     ->relationship('typeDocumentSae', 'libelle',
-                        modifyQueryUsing: fn(Builder $query) => $query->whereSaeId($sae->id))
+                        modifyQueryUsing: fn (Builder $query) => $query->whereSaeId($sae->id))
                     ->required(),
                 // TODO: La visibilité et le disk est a revoir
                 FileUpload::make('chemin_document')
@@ -41,7 +42,7 @@ class DocumentsSaeForm
                     ->required()
                     ->disk('public')
                     ->preserveFilenames()
-                    ->directory(fn() => str($sae->nom_sae)->slug()->append('/Documents_Sae'))
+                    ->directory(fn () => str($sae->nom_sae)->slug()->append('/Documents_Sae'))
                     ->visibility('public')
                     ->validationMessages(['required' => 'Le fichier est obligatoire'])
                     ->columnSpanFull(),
@@ -54,7 +55,7 @@ class DocumentsSaeForm
                     ->belowContent('Coller le lien drive'),
                 Toggle::make('est_public')
                     ->label('Est public ?')
-                    ->belowContent('Cocher si vous voulez rendre le document public')
+                    ->belowContent('Cocher si vous voulez rendre le document public'),
 
             ]);
     }

@@ -20,8 +20,8 @@ use Pojet;
 class DataGroup extends Component implements HasActions, HasSchemas, HasTable
 {
     use InteractsWithActions;
-    use InteractsWithTable;
     use InteractsWithSchemas;
+    use InteractsWithTable;
 
     public function table(Table $table): Table
     {
@@ -29,7 +29,7 @@ class DataGroup extends Component implements HasActions, HasSchemas, HasTable
             ->query(fn (): Builder => Pojet::query())
             ->columns([
                 IconColumn::make('nom_projet')
-                ->icon(Heroicon::Folder)
+                    ->icon(Heroicon::Folder),
             ])
             ->filters([
                 //

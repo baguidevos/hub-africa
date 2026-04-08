@@ -20,6 +20,7 @@ use Filament\Tables\Table;
 class EvenementResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = ModelsEvenement::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BugAnt;
@@ -27,7 +28,6 @@ class EvenementResource extends Resource
     protected static ?string $cluster = EvenementCluster::class;
 
     protected static ?int $navigationSort = -2;
-
 
     protected static ?string $recordTitleAttribute = 'titre';
 
@@ -63,6 +63,4 @@ class EvenementResource extends Resource
             'edit' => EditEvenement::route('/{record}/edit'),
         ];
     }
-
-
 }

@@ -38,15 +38,15 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->renderHook(
                 \Filament\View\PanelsRenderHook::USER_MENU_BEFORE,
-                fn(): string => view('components.panels.admin.type_user')->render(),
+                fn (): string => view('components.panels.admin.type_user')->render(),
             )
             ->authGuard('admin')
             //            ->registration()
-            ->brandLogo(fn() => view('logo_views.logo_view_admin'))
-            ->favicon(fn() => asset('favicon.svg'))
+            ->brandLogo(fn () => view('logo_views.logo_view_admin'))
+            ->favicon(fn () => asset('favicon.svg'))
             ->viteTheme([
                 'resources/css/filament/admin/theme.css',
-                'resources/js/sidebar.js'
+                'resources/js/sidebar.js',
             ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
@@ -79,7 +79,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 \Filament\Tables\View\TablesRenderHook::TOOLBAR_GROUPING_SELECTOR_AFTER,
-                fn(): string => \Illuminate\Support\Facades\Blade::render('@livewire(\'currency-selector\')'),
+                fn (): string => \Illuminate\Support\Facades\Blade::render('@livewire(\'currency-selector\')'),
                 scopes: \App\Filament\Admin\Resources\Projets\Pages\ListProjets::class,
             );
     }

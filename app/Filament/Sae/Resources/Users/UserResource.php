@@ -22,15 +22,15 @@ use UnitEnum;
 
 class UserResource extends Resource
 {
-
     use AccessResourceTrait;
+
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Structure';
+    protected static string|UnitEnum|null $navigationGroup = 'Structure';
 
     public static function form(Schema $schema): Schema
     {

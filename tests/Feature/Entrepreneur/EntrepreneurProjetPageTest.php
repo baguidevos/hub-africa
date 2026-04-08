@@ -4,8 +4,9 @@ use App\Filament\Entrepreneur\Pages\Projet;
 use App\Models\Entrepreneur;
 use App\Models\Projet as ModelsProjet;
 use Filament\Facades\Filament;
-use function Pest\Livewire\livewire;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+
+use function Pest\Livewire\livewire;
 
 uses(RefreshDatabase::class);
 

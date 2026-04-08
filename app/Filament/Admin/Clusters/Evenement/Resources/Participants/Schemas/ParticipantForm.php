@@ -2,7 +2,6 @@
 
 namespace App\Filament\Admin\Clusters\Evenement\Resources\Participants\Schemas;
 
-use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid as ComponentsGrid;

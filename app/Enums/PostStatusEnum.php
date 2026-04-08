@@ -9,15 +9,11 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum PostStatusEnum: string implements HasColor, HasLabel, HasIcon
+enum PostStatusEnum: string implements HasColor, HasIcon, HasLabel
 {
     case DRAFT = 'draft';
     case PUBLISHED = 'published';
 
-
-        /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
@@ -34,16 +30,16 @@ enum PostStatusEnum: string implements HasColor, HasLabel, HasIcon
     public function getColor(): string|array|null
     {
         return match ($this) {
-            self::DRAFT => "warning",
-            self::PUBLISHED => "success",
+            self::DRAFT => 'warning',
+            self::PUBLISHED => 'success',
         };
     }
 
     public function getIcon(): string|BackedEnum|null
     {
-       return match ($this) {
-         self::DRAFT => Heroicon::Wrench,
-           self::PUBLISHED => Heroicon::CheckCircle,
-       };
+        return match ($this) {
+            self::DRAFT => Heroicon::Wrench,
+            self::PUBLISHED => Heroicon::CheckCircle,
+        };
     }
 }

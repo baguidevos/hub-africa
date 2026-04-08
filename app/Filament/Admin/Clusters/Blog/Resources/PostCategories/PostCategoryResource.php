@@ -8,17 +8,18 @@ use App\Filament\Admin\Clusters\Blog\Resources\PostCategories\Pages\EditPostCate
 use App\Filament\Admin\Clusters\Blog\Resources\PostCategories\Pages\ListPostCategories;
 use App\Filament\Admin\Clusters\Blog\Resources\PostCategories\Schemas\PostCategoryForm;
 use App\Filament\Admin\Clusters\Blog\Resources\PostCategories\Tables\PostCategoriesTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\PostCategory;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class PostCategoryResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = PostCategory::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::CircleStack;
@@ -26,7 +27,6 @@ class PostCategoryResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     protected static ?string $cluster = BlogCluster::class;
-
 
     public static function form(Schema $schema): Schema
     {
@@ -49,8 +49,8 @@ class PostCategoryResource extends Resource
     {
         return [
             'index' => ListPostCategories::route('/'),
-//            'create' => CreatePostCategory::route('/create'),
-//            'edit' => EditPostCategory::route('/{record}/edit'),
+            //            'create' => CreatePostCategory::route('/create'),
+            //            'edit' => EditPostCategory::route('/{record}/edit'),
         ];
     }
 }

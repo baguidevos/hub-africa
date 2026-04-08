@@ -7,7 +7,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\ImageColumn;
@@ -25,10 +24,10 @@ class CoursTable
                 Stack::make([
                     ImageColumn::make('lien_video')
                         ->label('Aperçu Vidéo')
-                        ->getStateUsing(fn($record) => $record->getYoutubeThumbnailUrl())
+                        ->getStateUsing(fn ($record) => $record->getYoutubeThumbnailUrl())
                         ->extraAttributes(['class' => 'mb-2'])
                         ->extraImgAttributes(['class' => 'rounded-md'])
-                        ->url(fn($record) => $record->lien_video)
+                        ->url(fn ($record) => $record->lien_video)
                         ->openUrlInNewTab()
                         ->square()
                         ->imageSize(170)
@@ -41,13 +40,13 @@ class CoursTable
                     Grid::make()
                         ->schema([
                             TextColumn::make('niveau')
-                                ->getStateUsing(fn() => "Niveau :"),
-                            TextColumn::make('etape_accompagnement')
+                                ->getStateUsing(fn () => 'Niveau :'),
+                            TextColumn::make('etape_accompagnement'),
                         ])->grow(false)
-                        ->extraAttributes(['class' => 'gap-0'])
+                        ->extraAttributes(['class' => 'gap-0']),
                 ])
                     ->alignCenter()
-                    ->alignment(Alignment::Center)
+                    ->alignment(Alignment::Center),
             ])
             ->emptyStateHeading('Aucun cour disponible')
             ->emptyStateDescription('Vous êtes inscrits a aucun cours pour l\'instant !')
@@ -57,7 +56,7 @@ class CoursTable
             ->recordActionsAlignment('end')
             ->contentGrid([
                 'md' => 4,
-                'xs' => 1
+                'xs' => 1,
             ])
             ->filters([
                 //

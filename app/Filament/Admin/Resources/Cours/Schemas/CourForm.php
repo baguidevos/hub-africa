@@ -50,7 +50,7 @@ class CourForm
                             ->default(false),
                     ])
                     ->columns(2)
-                ->columnSpanFull(),
+                    ->columnSpanFull(),
 
                 Section::make('Contenu')
                     ->schema([
@@ -64,13 +64,13 @@ class CourForm
                                 ['table', 'attachFiles'],
                                 // ['table', 'grid', 'gridDelete', 'attachFiles'],
                                 ['undo', 'redo'],
-                            ])
+                            ]),
                     ])->columnSpanFull(),
 
                 Section::make('Ressorces')
-                ->schema([
-                    \App\Filament\Sae\Resources\CoursResource\Schemas\CourForm::getCourRessourceRepeter()
-                ])->columnSpanFull()
+                    ->schema([
+                        \App\Filament\Sae\Resources\CoursResource\Schemas\CourForm::getCourRessourceRepeter(),
+                    ])->columnSpanFull(),
 
             ]);
     }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Admin\Clusters\Projets\Widgets\Projets;
 
 use App\Models\Projet;
@@ -7,9 +8,8 @@ use Illuminate\Support\Facades\DB;
 
 class ProjetsParEtapeWidget extends ChartWidget
 {
-     protected ?string $heading = 'Projets par Étape';
+    protected ?string $heading = 'Projets par Étape';
     // protected int | string | array $columnSpan = 2;
-
 
     protected function getData(): array
     {

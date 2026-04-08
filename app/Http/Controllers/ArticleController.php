@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Enums\PostStatusEnum;
 use App\Models\Post;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ArticleController extends Controller

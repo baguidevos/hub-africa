@@ -3,7 +3,6 @@
 use App\Filament\Entrepreneur\Pages\EntrepreneurDashboard;
 use App\Models\Entrepreneur;
 use Filament\Facades\Filament;
-use function Pest\Livewire\livewire;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -21,7 +20,7 @@ it('can render entrepreneur dashboard', function () {
 });
 
 it('has the correct header widgets', function () {
-    $dashboard = new EntrepreneurDashboard();
+    $dashboard = new EntrepreneurDashboard;
 
     expect($dashboard->getHeaderWidgets())
         ->toContain(\App\Filament\Entrepreneur\Widgets\EntrepreneurGreetingWidget::class)
@@ -31,7 +30,7 @@ it('has the correct header widgets', function () {
 });
 
 it('has the correct subheading', function () {
-    $dashboard = new EntrepreneurDashboard();
+    $dashboard = new EntrepreneurDashboard;
 
     expect($dashboard->getSubheading())
         ->toBe('Gérez vos projets et suivez votre accompagnement !');

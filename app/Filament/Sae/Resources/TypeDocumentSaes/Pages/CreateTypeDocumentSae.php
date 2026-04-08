@@ -13,6 +13,7 @@ class CreateTypeDocumentSae extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['sae_id'] = AuthServices::AuthUserSae()->id;
+
         return $data;
     }
 }

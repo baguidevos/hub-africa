@@ -19,7 +19,7 @@ class RessourceCour extends Model
 
     public function cour(): BelongsTo
     {
-        return $this->belongsTo(Cour::class, );
+        return $this->belongsTo(Cour::class);
     }
 
     public function getCheminDeLaRessourceAttribute(): ?string

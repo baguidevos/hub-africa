@@ -15,7 +15,7 @@ class PostCategoryForm
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->afterStateUpdated(fn(Get $get, Set $set) => $set('slug', str($get('title'))->slug()))
+                    ->afterStateUpdated(fn (Get $get, Set $set) => $set('slug', str($get('title'))->slug()))
                     ->required(),
                 TextInput::make('slug')
                     ->readOnly()

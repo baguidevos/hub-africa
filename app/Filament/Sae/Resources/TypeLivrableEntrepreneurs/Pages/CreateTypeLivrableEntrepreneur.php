@@ -14,6 +14,7 @@ class CreateTypeLivrableEntrepreneur extends CreateRecord
         $data['sae_id'] = \Auth::user()->sae_id;
 
         dd($data);
+
         return $data;
     }
 }

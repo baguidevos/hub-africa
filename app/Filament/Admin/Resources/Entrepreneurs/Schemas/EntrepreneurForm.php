@@ -14,8 +14,6 @@ use App\Models\Sae;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -29,7 +27,6 @@ use Illuminate\Validation\Rules\Password;
 
 class EntrepreneurForm
 {
-
     public static function getEntrepreneurFormSchema(): array
     {
         return [
@@ -43,7 +40,6 @@ class EntrepreneurForm
         return $schema
             ->components(self::getEntrepreneurFormSchema());
     }
-
 
     public static function getPersonalIformationsFields(?int $column, ?int $colSpan): array
     {
@@ -87,7 +83,7 @@ class EntrepreneurForm
                         ->validationMessages(['required' => 'Ce champ est obligatoire'])
                         ->rule(Password::default())
                         ->showAllValidationMessages()
-                        ->dehydrateStateUsing(fn($state) => Hash::make($state))
+                        ->dehydrateStateUsing(fn ($state) => Hash::make($state))
                         ->same('passwordConfirmation')
                         ->validationAttribute(__('filament-panels::auth/pages/register.form.password.validation_attribute')),
                     TextInput::make('passwordConfirmation')
@@ -100,7 +96,7 @@ class EntrepreneurForm
                     Select::make('sae_provenance')
                         ->label('Structure d\'accompagnement (SAE)')
                         ->options(
-                            fn() => Sae::query()->pluck('nom_sae', 'id')
+                            fn () => Sae::query()->pluck('nom_sae', 'id')
                         )
                         ->required()
                         ->validationMessages(['required' => 'La SAE est obligatoire'])
@@ -111,7 +107,7 @@ class EntrepreneurForm
                                 ->color('warning')
                                 ->label('En savoir plus')
                                 ->modalHeading('Informations sur la structure d\'accompagnement')
-                                ->modalContent(fn() => new HtmlString('
+                                ->modalContent(fn () => new HtmlString('
                                     <div class="p-4 space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
                                         <p>🔍 <strong>Vous ne trouvez pas votre structure ?</strong><br>
                                         Si votre structure d\'accompagnement ne figure pas dans la liste ci-dessus, vous pouvez l\'ajouter vous-même en cliquant sur le bouton <span class="px-2 py-0.5 rounded bg-danger-50 text-danger-600 font-bold border border-danger-200">+ (en rouge)</span> situé juste à droite de ce champ.</p>
@@ -123,9 +119,9 @@ class EntrepreneurForm
                                 ->modalCancelActionLabel('Fermer')
                                 ->modalSubmitAction(false)
                         )
-                        ->createOptionForm(fn() => \App\Livewire\RegistrationForm::getSaeSchema(forEntrepreneur: true))
+                        ->createOptionForm(fn () => \App\Livewire\RegistrationForm::getSaeSchema(forEntrepreneur: true))
                         ->createOptionAction(
-                            fn(Action $action) => $action
+                            fn (Action $action) => $action
                                 ->modalWidth(Width::FitContent)
                                 ->button()
                                 ->hiddenLabel()
@@ -138,9 +134,9 @@ class EntrepreneurForm
                             if (isset($data['type_sae_id'])) {
                                 $sae->typeSaes()->attach($data['type_sae_id']);
                             }
-                            return $sae->id;
-                        })
 
+                            return $sae->id;
+                        }),
 
                 ])->columns(2)
                 ->columnSpan(2)
@@ -179,7 +175,7 @@ class EntrepreneurForm
 $get('profession') !== 'Autre'
 Js
                         )
-                        ->required(fn(Get $get) => $get('profession') === 'Autre')
+                        ->required(fn (Get $get) => $get('profession') === 'Autre')
                         ->validationMessages(['required' => 'Veuillez préciser votre profession']),
                     Select::make('nationalite')
                         ->options(NationaliteEnum::class)
@@ -194,7 +190,7 @@ Js
                         ->searchable()
                         ->required()
                         ->validationMessages(['required' => 'Le pays de résidence est obligatoire']),
-                ])
+                ]),
         ];
     }
 
@@ -231,16 +227,16 @@ Js
                                         'Doctorat',
                                         'Autre',
                                     ];
-                                    if ($state && !in_array($state, $options)) {
+                                    if ($state && ! in_array($state, $options)) {
                                         $component->state('Autre');
                                     }
                                 })
                                 ->required()
                                 ->validationMessages(['required' => 'Le niveau d\'étude est obligatoire'])
-                                ->dehydrateStateUsing(fn($state, Get $get) => $state === 'Autre' ? $get('autre_niveau_etude') : $state),
+                                ->dehydrateStateUsing(fn ($state, Get $get) => $state === 'Autre' ? $get('autre_niveau_etude') : $state),
                             TextInput::make('autre_niveau_etude')
                                 ->label("Précisez votre niveau d'étude")
-                                ->visible(fn(Get $get) => $get('niveau_etude') === 'Autre')
+                                ->visible(fn (Get $get) => $get('niveau_etude') === 'Autre')
                                 // ->required(fn(Get $get) => $get('niveau_etude') === 'Autre')
                                 ->validationMessages(['required' => 'Veuillez préciser votre niveau d\'étude'])
                                 ->dehydrated(false)
@@ -255,7 +251,7 @@ Js
                                         'Doctorat',
                                         'Autre',
                                     ];
-                                    if ($record && $record->niveau_etude && !in_array($record->niveau_etude, $options)) {
+                                    if ($record && $record->niveau_etude && ! in_array($record->niveau_etude, $options)) {
                                         $component->state($record->niveau_etude);
                                     }
                                 }),
@@ -281,6 +277,4 @@ Js
                 ])->columnSpanFull(),
         ];
     }
-
-
 }

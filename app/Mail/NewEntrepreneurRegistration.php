@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\Entrepreneur;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -19,8 +18,7 @@ class NewEntrepreneurRegistration extends Mailable
      */
     public function __construct(
         public Entrepreneur $entrepreneur
-    ) {
-    }
+    ) {}
 
     /**
      * Get the message envelope.

@@ -7,10 +7,8 @@ use App\Filament\Sae\Resources\DemandeCoaches\DemandeCoachResource;
 use App\Mail\DemandeCoachMailable;
 use App\Models\DemandeCoach;
 use Filament\Actions\Action;
-use Filament\Actions\EditAction;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ManageRecords;
 use Filament\Support\Icons\Heroicon;
@@ -25,10 +23,12 @@ class ManageDemandeCoaches extends ManageRecords
     {
         return [];
     }
-   public function hasResourceBreadcrumbs(): bool
+
+    public function hasResourceBreadcrumbs(): bool
     {
         return true;
     }
+
     public static function getTableRecordActions(): array
     {
         return [
@@ -36,8 +36,8 @@ class ManageDemandeCoaches extends ManageRecords
                 ->label('Répondre')
                 ->icon(Heroicon::ChatBubbleLeftEllipsis)
                 ->button()
-                ->color(fn(DemandeCoach $record) => $record->statut === StatutDemandeEnum::En_Attente ? 'warning' : 'gray')
-                ->disabled(fn(DemandeCoach $record) => $record->statut !== StatutDemandeEnum::En_Attente)
+                ->color(fn (DemandeCoach $record) => $record->statut === StatutDemandeEnum::En_Attente ? 'warning' : 'gray')
+                ->disabled(fn (DemandeCoach $record) => $record->statut !== StatutDemandeEnum::En_Attente)
                 ->schema([
                     Select::make('statut')
                         ->label('Décision')
@@ -89,4 +89,3 @@ class ManageDemandeCoaches extends ManageRecords
         ];
     }
 }
-

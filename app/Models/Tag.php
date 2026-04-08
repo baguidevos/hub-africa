@@ -21,10 +21,12 @@ class Tag extends Model
     {
         return $this->belongsToMany(Post::class, 'post_tag', 'tag_id', 'post_id');
     }
+
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);
     }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

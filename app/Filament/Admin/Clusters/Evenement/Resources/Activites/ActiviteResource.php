@@ -7,17 +7,18 @@ use App\Filament\Admin\Clusters\Evenement\Resources\Activites\Pages\ListActivite
 use App\Filament\Admin\Clusters\Evenement\Resources\Activites\Schemas\ActiviteForm;
 use App\Filament\Admin\Clusters\Evenement\Resources\Activites\Schemas\ActiviteInfolist;
 use App\Filament\Admin\Clusters\Evenement\Resources\Activites\Tables\ActivitesTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\Activite;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class ActiviteResource extends Resource
 {
     use AccessResourceTrait;
+
     protected static ?string $model = Activite::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
@@ -25,7 +26,6 @@ class ActiviteResource extends Resource
     protected static ?string $recordTitleAttribute = 'titre';
 
     protected static ?string $cluster = EvenementCluster::class;
-
 
     public static function form(Schema $schema): Schema
     {
@@ -58,6 +58,4 @@ class ActiviteResource extends Resource
             // 'edit' => EditActivite::route('/{record}/edit'),
         ];
     }
-
-
 }

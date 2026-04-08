@@ -42,9 +42,9 @@ class RessourceCourForm
                     FileUpload::make('chemin_de_la_ressource')
                         // ->placeholder('Parcourir')
                         ->preserveFilenames()
-                        ->directory(fn(?RessourceCour $record) => str(Auth::user()->sae->nom_sae)
+                        ->directory(fn (?RessourceCour $record) => str(Auth::user()->sae->nom_sae)
                             ->slug()
-                            ->append('/Cours' . $record?->cour?->nom_du_cours))
+                            ->append('/Cours'.$record?->cour?->nom_du_cours))
                         ->visibility('public')
                         ->disk('public')
                         ->label('Votre ressource')->columnSpan(1),
@@ -59,7 +59,7 @@ class RessourceCourForm
                         ->preload()
                         ->searchable()
                         ->relationship('cour', 'nom_du_cours')
-                    ->getOptionLabelFromRecordUsing(fn($record) => $record->nom_du_cours." - ({$record->sae->nom_sae})"),
+                        ->getOptionLabelFromRecordUsing(fn ($record) => $record->nom_du_cours." - ({$record->sae->nom_sae})"),
 
                     Select::make('type_de_la_ressource')
                         ->label('Types de la ressource')

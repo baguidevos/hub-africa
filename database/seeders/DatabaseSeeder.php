@@ -2,23 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Enums\TypeUserEnum;
 use App\Enums\NiveauAccompagnementEnum;
-use App\Models\Cour;
+use App\Enums\TypeUserEnum;
 use App\Models\Entrepreneur;
-use App\Models\ProgrammeAccompagnement;
 use App\Models\Projet;
 use App\Models\Sae;
 use App\Models\TypeUser;
 use App\Models\User;
-use Illuminate\Support\Str;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-
     protected static ?string $password;
 
     /**
@@ -45,13 +42,13 @@ class DatabaseSeeder extends Seeder
 
         // Création manuelle d'un utilisateur
         User::firstOrCreate([
-            'email' => "davidadmin@gmail.com",
+            'email' => 'davidadmin@gmail.com',
         ], [
             'type_user_id' => TypeUser::first()->id,
             'sae_id' => $sae->id,
-            'name' => "HIDA",
-            'prenom' => "David",
-            'telephone' => "+228 92407089",
+            'name' => 'HIDA',
+            'prenom' => 'David',
+            'telephone' => '+228 92407089',
             'genre' => 'male',
             'is_active' => true,
             'statut_approbation' => true,
@@ -108,4 +105,3 @@ class DatabaseSeeder extends Seeder
 
     }
 }
-

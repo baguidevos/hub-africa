@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Evenement;
 use App\Models\Participant;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class ParticipantController extends Controller
 {
@@ -15,9 +14,9 @@ class ParticipantController extends Controller
     public function store(Request $request, Evenement $evenement)
     {
         $validated = $request->validate([
-            'nom'    => ['required', 'string', 'max:255'],
+            'nom' => ['required', 'string', 'max:255'],
             'prenom' => ['required', 'string', 'max:255'],
-            'email'  => ['required', 'email', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
         ]);
 
         // Vérifier si l'événement est complet

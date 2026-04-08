@@ -27,14 +27,14 @@ class TypeSaesTable
                     ->label('Description')
                     ->limit(10, '...plus')
                     ->markdown()
-//                    ->tooltip(function (TextColumn $column): ?string {
-//                        $state = $column->getState();
-//                        if (strlen(strip_tags($state)) <= 80) {
-//                            return null;
-//                        }
-//                        return strip_tags($state);
-//                    }),
-,
+                //                    ->tooltip(function (TextColumn $column): ?string {
+                //                        $state = $column->getState();
+                //                        if (strlen(strip_tags($state)) <= 80) {
+                //                            return null;
+                //                        }
+                //                        return strip_tags($state);
+                //                    }),
+                ,
                 TextColumn::make('saes_count')
                     ->label('Nombre de SAE')
                     ->counts('saes')

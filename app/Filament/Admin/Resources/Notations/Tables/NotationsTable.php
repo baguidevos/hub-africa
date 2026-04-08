@@ -37,7 +37,7 @@ class NotationsTable
                         4, 5 => 'success',
                         default => 'gray',
                     })
-                    ->formatStateUsing(fn (string $state): string => $state . '/20')
+                    ->formatStateUsing(fn (string $state): string => $state.'/20')
                     ->sortable(),
 
                 TextColumn::make('feedback')
@@ -49,6 +49,7 @@ class NotationsTable
                         if (strlen($state) <= 50) {
                             return null;
                         }
+
                         return $state;
                     }),
 
@@ -59,15 +60,15 @@ class NotationsTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-//                SelectFilter::make('score')
-//                    ->label('Score')
-//                    ->options([
-//                        1 => '1 - 10',
-//                        2 => '2 - 15',
-//                        3 => '3 - Satisfaisant',
-//                        4 => '4 - Bien',
-//                        5 => '5 - Excellent',
-//                    ]),
+                //                SelectFilter::make('score')
+                //                    ->label('Score')
+                //                    ->options([
+                //                        1 => '1 - 10',
+                //                        2 => '2 - 15',
+                //                        3 => '3 - Satisfaisant',
+                //                        4 => '4 - Bien',
+                //                        5 => '5 - Excellent',
+                //                    ]),
 
                 SelectFilter::make('demande_accompagnement_id')
                     ->label('Programme')
@@ -76,7 +77,7 @@ class NotationsTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make()
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

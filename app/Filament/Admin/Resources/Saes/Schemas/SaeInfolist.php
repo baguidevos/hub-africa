@@ -37,7 +37,7 @@ class SaeInfolist
                                 ->badge()
                                 ->default('Aucune'),
 
-                                TextEntry::make('email_sae')
+                            TextEntry::make('email_sae')
                                 ->label('Email de contact')
                                 ->iconColor('warning')
                                 ->icon(Heroicon::OutlinedEnvelope)
@@ -50,14 +50,14 @@ class SaeInfolist
                         ->schema([
                             ImageEntry::make('logo')
                                 ->label('Logo du SAE')
-                                ->state(fn($record) => $record->logoUrl)
+                                ->state(fn ($record) => $record->logoUrl)
                                 ->circular()
                                 ->size(150)
                                 ->placeholder('Aucun logo'),
                         ])
                         ->grow(false),
                 ])
-                ->from('md'),
+                    ->from('md'),
 
                 Section::make('Vision et Mission')
                     ->description('Orientation stratégique du SAE')
@@ -65,13 +65,13 @@ class SaeInfolist
                         TextEntry::make('vision')
                             ->label('Vision')
                             ->prose()
-                            ->beforeLabel( Action::make('vision')
-                            ->hiddenLabel()
+                            ->beforeLabel(Action::make('vision')
+                                ->hiddenLabel()
                                 ->icon(Heroicon::OutlinedEye)
                                 ->disabled()
                                 ->size('sm')
-                             )
-                             ->markdown()
+                            )
+                            ->markdown()
                             ->iconPosition(IconPosition::Before)
                             ->color('primary'),
 
@@ -79,11 +79,11 @@ class SaeInfolist
                             ->label('Mission')
                             ->prose()
                             ->beforeLabel(Action::make('mission')
-                            ->hiddenLabel()
-                                ->icon(Heroicon::OutlinedFlag)
-                                ->disabled()
-                                ->size('sm')
-                             )
+                               ->hiddenLabel()
+                               ->icon(Heroicon::OutlinedFlag)
+                               ->disabled()
+                               ->size('sm')
+                            )
                             ->markdown()
                             ->color('success'),
 
@@ -137,7 +137,7 @@ class SaeInfolist
                                     ->latest()
                                     ->limit(10)
                                     ->get()
-                                    ->map(fn ($entrepreneur) => $entrepreneur->nom . ' ' . $entrepreneur->prenom)
+                                    ->map(fn ($entrepreneur) => $entrepreneur->nom.' '.$entrepreneur->prenom)
                                     ->toArray();
                             })
                             ->visible(fn ($record) => $record->entrepreneurs()->count() > 0),

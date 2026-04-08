@@ -12,7 +12,7 @@ class TagForm
         return $schema
             ->components([
                 TextInput::make('libelle')
-                ->columnSpanFull()
+                    ->columnSpanFull(),
             ]);
     }
 }

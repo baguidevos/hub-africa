@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
-
 class FormResponse extends Model
 {
     protected $fillable = [
@@ -23,7 +22,7 @@ class FormResponse extends Model
         'user_agent',
         'completion_time',
         'is_complete',
-        'submitted_at'
+        'submitted_at',
     ];
 
     protected $casts = [
@@ -120,6 +119,7 @@ class FormResponse extends Model
                 // Chercher le libellé correspondant à la valeur
                 $options = $field['options'] ?? [];
                 $option = collect($options)->firstWhere('value', $value);
+
                 return $option['label'] ?? (string) $value;
 
             default:
@@ -164,7 +164,7 @@ class FormResponse extends Model
      */
     public function getFormattedCompletionTimeAttribute(): string
     {
-        if (!$this->completion_time) {
+        if (! $this->completion_time) {
             return 'Non disponible';
         }
 

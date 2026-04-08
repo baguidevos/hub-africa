@@ -21,7 +21,6 @@ class AdminLogin extends Login
         return "Gérez l'écosystème Hub-Africa avec efficacité.";
     }
 
-
     public function formActions()
     {
         return $this->getAuthenticateFormAction()->withAttributes([

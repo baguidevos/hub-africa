@@ -10,6 +10,7 @@ use App\Filament\Admin\Resources\TypeDocumentSaes\Pages\ViewTypeDocumentSae;
 use App\Filament\Admin\Resources\TypeDocumentSaes\Schemas\TypeDocumentSaeForm;
 use App\Filament\Admin\Resources\TypeDocumentSaes\Schemas\TypeDocumentSaeInfolist;
 use App\Filament\Admin\Resources\TypeDocumentSaes\Tables\TypeDocumentSaesTable;
+use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 use App\Models\TypeDocumentSae;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -18,7 +19,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use App\Filament\Traits\AuthTrait\AccessResourceTrait;
 
 class TypeDocumentSaeResource extends Resource
 {
@@ -26,10 +26,9 @@ class TypeDocumentSaeResource extends Resource
 
     protected static ?string $model = TypeDocumentSae::class;
 
-//    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    //    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Paramètres;
-
 
     public static function form(Schema $schema): Schema
     {

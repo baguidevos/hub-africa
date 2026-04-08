@@ -22,8 +22,8 @@ class ProjetResource extends Resource
     protected static ?string $model = Projet::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Briefcase;
-    protected static string|\UnitEnum|null $navigationGroup = 'Ressources';
 
+    protected static string|\UnitEnum|null $navigationGroup = 'Ressources';
 
     public static function form(Schema $schema): Schema
     {

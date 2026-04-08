@@ -18,7 +18,7 @@ class ListParticipants extends ListRecords
         return [
             CreateAction::make()
                 ->label('Ajouter un participant')
-                ->schema(fn(Schema $schema) => ParticipantForm::configure($schema))
+                ->schema(fn (Schema $schema) => ParticipantForm::configure($schema))
                 ->action(function (array $data) {
                     Participant::create($data);
                 }),
