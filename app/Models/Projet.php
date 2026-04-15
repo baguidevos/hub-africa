@@ -21,7 +21,6 @@ class Projet extends Model
     protected $casts = [
         'a_leve_des_fonds' => 'boolean',
         'niveau_accompagnement' => NiveauAccompagnementEnum::class,
-        'etape_actuelle' => NiveauAccompagnementEnum::class,
         'montant_levee_fonds' => 'decimal:2',
         'montant_investi' => 'decimal:2',
         'odd' => 'array',
