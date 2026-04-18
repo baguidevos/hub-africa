@@ -1,6 +1,16 @@
-# Changelog - 23 Mars 2026
+# Changelog - 18 Avril 2026
 
-## [En cours] - 2026-03-23
+## [En cours] - 2026-04-18
+
+### Ajouté
+- **Suivi en temps réel des participants aux événements :**
+  - Mise à jour du `EventController` pour inclure le compte exact des participants via `withCount('participants')` dans les vues liste et détail.
+  - Implémentation d'un état local (`useState`) dans `event-detail.tsx` pour permettre une mise à jour instantanée du nombre d'inscrits et de la barre de progression sans rechargement de page.
+  - Correction de la logique de fermeture de la `RegistrationModal` : la modale reste désormais ouverte 2 secondes après le succès pour afficher le message de confirmation avant de se fermer automatiquement.
+
+---
+
+# Changelog - 23 Mars 2026
 
 - **Ajustements UI & Communication (Entrepreneur) :**
   - Mise à jour du template d'email `new-entrepreneur-registration` : le bouton redirige désormais vers la vue (`view`) au lieu de l'édition (`edit`) pour plus de sécurité.
