@@ -8,6 +8,18 @@
   - Implémentation d'un état local (`useState`) dans `event-detail.tsx` pour permettre une mise à jour instantanée du nombre d'inscrits et de la barre de progression sans rechargement de page.
   - Correction de la logique de fermeture de la `RegistrationModal` : la modale reste désormais ouverte 2 secondes après le succès pour afficher le message de confirmation avant de se fermer automatiquement.
 
+### Modifié
+- **Refonte du processus d'inscription Entrepreneur :**
+  - Simplification du tunnel d'inscription : suppression de l'étape obligatoire de création de projet pour réduire la friction.
+  - Activation de la connexion automatique (`auto-login`) dès la validation du compte.
+  - Optimisation de la logique de sélection de la SAE de provenance (`requested_sae_id`).
+- **Expérience Utilisateur (Inertia) :**
+  - Personnalisation de la barre de progression globale : couleur émeraude (`#34d399`), délai de 250ms et activation du spinner.
+- **Formulaires Filament :**
+  - `EntrepreneurForm` : Rendu du champ SAE optionnel dans les informations personnelles pour plus de flexibilité.
+- **Maintenance :**
+  - Application de Laravel Pint sur l'ensemble de la base de code pour standardiser l'indentation (method chaining, arrays).
+
 ---
 
 # Changelog - 23 Mars 2026

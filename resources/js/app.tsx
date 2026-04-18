@@ -50,7 +50,12 @@ createInertiaApp({
 
         root.render(<AppWrapper App={App} props={props} />);
     },
-    progress: false,
+    progress: {
+        delay: 250,
+        color: '#34d399',
+        includeCSS: true,
+        showSpinner: true,
+    },
 });
 
 // This will set light / dark mode on load...

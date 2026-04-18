@@ -74,7 +74,7 @@ class AccompagnementActifsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                        DeleteBulkAction::make(),
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

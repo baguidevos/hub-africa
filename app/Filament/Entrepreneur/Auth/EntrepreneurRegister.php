@@ -90,13 +90,13 @@ class EntrepreneurRegister extends Register implements HasActions, HasSchemas
                             ...EntrepreneurForm::getAdditionalFields(),
                         ])->columns(2)->icon(Heroicon::UserCircle),
 
-                    Wizard\Step::make('Informations sur votre projet')
-                        ->description('Prière de remplir les bonnes informations concernant votre projet')
-                        ->components([
-                            ProjetForm::getTitleAndFilesSection($this->getAfficheAndLogoFieldForRegisterForm()),
-                            ProjetForm::getProjectDetailSection(),
-                            ProjetForm::getFinanceSection(),
-                        ]),
+                    // Wizard\Step::make('Informations sur votre projet')
+                    //     ->description('Prière de remplir les bonnes informations concernant votre projet')
+                    //     ->components([
+                    //         ProjetForm::getTitleAndFilesSection($this->getAfficheAndLogoFieldForRegisterForm()),
+                    //         ProjetForm::getProjectDetailSection(),
+                    //         ProjetForm::getFinanceSection(),
+                    //     ]),
                 ])->submitAction(new HtmlString(Blade::render(<<<'BLADE'
 
 <x-filament::button
@@ -130,7 +130,7 @@ BLADE
                 $entrepreneur = $this->createEntrepreneur($data);
 
                 // Création du projet
-                $this->createProject($data, $entrepreneur);
+                // $this->createProject($data, $entrepreneur);
 
                 return $entrepreneur;
             });
@@ -141,7 +141,7 @@ BLADE
                 ->success()
                 ->send();
 
-            // Filament::auth()->loginUsingId($user->id);
+            Filament::auth()->loginUsingId($user->id);
 
             // Envoi d'un email au SAE si présent
             if ($user->sae?->email_sae) {
@@ -195,11 +195,11 @@ BLADE
      */
     private function createEntrepreneur(array $data): \Illuminate\Foundation\Auth\User
     {
-        $sae = $this->findSae($data['sae_provenance'] ?? null);
+        // $sae = $this->findSae($data['sae_provenance'] ?? null);
 
         return Entrepreneur::create([
             'sae_id' => null,
-            'requested_sae_id' => $sae?->id,
+            'requested_sae_id' => $data['sae_provenance'],
             'nom' => $data['nom'],
             'prenom' => $data['prenom'],
             'email' => $data['email'],

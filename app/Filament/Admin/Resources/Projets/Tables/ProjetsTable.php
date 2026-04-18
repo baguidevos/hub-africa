@@ -231,8 +231,8 @@ class ProjetsTable
                     RestoreBulkAction::make(),
 
                     FilamentExportBulkAction::make('exporter_selection')
-                    ->label('Exporter la sélection')
-                    ->icon(Heroicon::ArrowDownTray),
+                        ->label('Exporter la sélection')
+                        ->icon(Heroicon::ArrowDownTray),
                 ]),
             ])
             ->defaultSort('created_at', 'desc')
