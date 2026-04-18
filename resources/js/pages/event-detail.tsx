@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import AppBar from '../components/AppBar';
 import Footer from '../components/Footer';
@@ -34,6 +34,13 @@ interface Event {
 export default function EventDetail({ event, mail }: { event: Event, mail: any }) {
     const [participating, setParticipating] = useState(false);
     const [showRegisterModal, setShowRegisterModal] = useState(false);
+    const [currentParticipants, setCurrentParticipants] = useState(event?.current_participants || 0);
+
+    useEffect(() => {
+        if (event) {
+            setCurrentParticipants(event.current_participants || 0);
+        }
+    }, [event]);
 
     const handleParticipate = () => {
 
@@ -185,13 +192,13 @@ export default function EventDetail({ event, mail }: { event: Event, mail: any }
                                 <div className="flex items-center justify-between mb-2">
                                     <span className="text-sm text-gray-600">Inscrits</span>
                                     <span className="font-semibold text-lime-600">
-                                        {event.current_participants || 0} / {event.max_participants}
+                                        {currentParticipants} / {event.max_participants}
                                     </span>
                                 </div>
                                 <div className="w-full bg-gray-200 rounded-full h-2">
                                     <div
                                         className="bg-lime-400 h-2 rounded-full"
-                                        style={{ width: `${((event.current_participants || 0) / event.max_participants) * 100}%` }}
+                                        style={{ width: `${(currentParticipants / event.max_participants) * 100}%` }}
                                     ></div>
                                 </div>
                             </div>
@@ -248,17 +255,17 @@ export default function EventDetail({ event, mail }: { event: Event, mail: any }
                     <div className="text-center">
                         <button
                             onClick={handleParticipate}
-                            disabled={participating || (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)}
+                            disabled={participating || (!!event.max_participants && currentParticipants >= event.max_participants)}
                             className={`px-8 py-4 font-semibold text-lg transition-colors ${participating
                                 ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-                                : (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)
+                                : (!!event.max_participants && currentParticipants >= event.max_participants)
                                     ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
                                     : 'bg-lime-400 text-black hover:bg-lime-500'
                                 }`}
                         >
                             {participating
                                 ? 'Inscription en cours...'
-                                : (!!event.max_participants && (event.current_participants || 0) >= event.max_participants)
+                                : (!!event.max_participants && currentParticipants >= event.max_participants)
                                     ? 'Complet'
                                     : 'S\'inscrire à l\'événement'
                             }
@@ -269,8 +276,7 @@ export default function EventDetail({ event, mail }: { event: Event, mail: any }
                         onClose={() => setShowRegisterModal(false)}
                         eventId={event.id}
                         onSuccess={() => {
-                            // Increment participant count locally – simple UI update
-                            // In a full app you might refetch the event data.
+                            setCurrentParticipants(prev => prev + 1);
                         }}
                     />
                 </div>

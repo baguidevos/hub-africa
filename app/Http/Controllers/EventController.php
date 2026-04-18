@@ -13,6 +13,7 @@ class EventController extends Controller
     public function index()
     {
         $events = Evenement::with(['sae', 'activites'])
+            ->withCount('participants')
             ->latest()
             ->get()
             ->map(function ($event) {
@@ -32,6 +33,7 @@ class EventController extends Controller
                     'lieu' => $event->lieu,
                     'statut' => $event->statut?->value ?? $event->statut,
                     'max_participants' => $event->max_participants,
+                    'current_participants' => $event->participants_count,
                 ];
             });
 
@@ -43,7 +45,7 @@ class EventController extends Controller
      */
     public function show($id)
     {
-        $event = Evenement::with(['sae', 'activites'])->findOrFail($id);
+        $event = Evenement::with(['sae', 'activites'])->withCount('participants')->findOrFail($id);
         $mail = config('mail.from.address');
 
         $data = [
@@ -62,6 +64,7 @@ class EventController extends Controller
             'lieu' => $event->lieu,
             'statut' => $event->statut?->value ?? $event->statut,
             'max_participants' => $event->max_participants,
+            'current_participants' => $event->participants_count,
             'activites' => $event->activites->map(function ($activite) {
                 return [
                     'id' => $activite->id,
