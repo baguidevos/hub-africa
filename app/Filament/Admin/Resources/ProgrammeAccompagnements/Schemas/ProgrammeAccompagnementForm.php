@@ -62,7 +62,8 @@ class ProgrammeAccompagnementForm
                             ->label('Date de fin')
                             ->required()
                             ->native(false)
-                            ->after('date_debut'),
+//                            ->after('date_debut')
+                        ,
 
                         DatePicker::make('debut_inscription')
                             ->label('Début des inscriptions')
@@ -71,7 +72,8 @@ class ProgrammeAccompagnementForm
                         DatePicker::make('fin_inscription')
                             ->label('Fin des inscriptions')
                             ->native(false)
-                            ->before('date_debut'),
+//                            ->before('date_debut')
+                        ,
                     ])
                     ->columns(2),
 

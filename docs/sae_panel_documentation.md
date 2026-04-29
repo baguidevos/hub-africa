@@ -191,3 +191,51 @@ La vue détaillée d'un projet utilise une vue personnalisée `components.vue-pr
     - `problematique`, `presentation_produit_service`, `segments_clients`, `proposition_valeur`, `domaine_projet`, `odd`, `resume_projet`, `pitch_projet`, `etape_actuelle`, `prochaines_etapes`, `ce_que_vous_avez_realise`, `blocages` (champs de texte)
     - `a_leve_des_fonds` (case à cocher)
     - `montant_levee_fonds`, `montant_investi` (champs numériques)
+
+
+
+
+    C'est une question typique de formulaire de candidature. Voici une réponse réaliste et bien structurée pour HUB-AFRICA :
+
+---
+
+## Réponse — Emplois (ETP) créés d'ici le 30 avril 2027
+
+### Emplois directs (équipe HUB-AFRICA)
+
+| Poste | Type | ETP |
+|---|---|---|
+| Lead Développeur / Architecte technique | CDI / Permanent | 1,0 |
+| Responsable Produit & UX | CDI / Permanent | 1,0 |
+| Chargé(e) de déploiement & support client SAE | CDI / Permanent | 1,0 |
+| Chargé(e) de communication & partenariats | CDI / Permanent | 1,0 |
+| Développeur(s) junior(s) / stagiaires long terme | CDD / Stage | 0,5 |
+
+**Total emplois directs : 4,5 ETP**
+
+---
+
+### Emplois indirects (générés via la plateforme)
+
+HUB-AFRICA n'est pas qu'un employeur direct. En structurant l'accompagnement de **500 à 1 000 entrepreneurs actifs** d'ici avril 2027, la plateforme contribue à la création d'emplois dans les entreprises accompagnées :
+
+- Estimation conservatrice : **10 % des projets accompagnés** aboutissent à une création d'au moins 1 emploi
+- Sur une base de 500 entrepreneurs actifs → **50 emplois indirects minimum** générés dans les entreprises accompagnées
+
+**Total emplois indirects estimés : 50+ ETP**
+
+---
+
+### Ce qu'il faut mettre dans le formulaire
+
+Si le formulaire demande **uniquement les emplois directs** créés au sein du projet HUB-AFRICA lui-même :
+
+> **Réponse courte : 4 à 5 ETP d'ici le 30 avril 2027**
+
+Si tu peux mentionner l'impact indirect, ajoute :
+
+> *"Outre les 4,5 ETP créés au sein de l'équipe HUB-AFRICA, la plateforme contribuera indirectement à la création d'au moins 50 emplois générés par les entrepreneurs accompagnés via les SAE clientes, soit un impact total estimé à plus de 55 ETP d'ici avril 2027."*
+
+---
+
+> ⚠️ **Note** : Ces chiffres sont des estimations provisoires à affiner selon les engagements réels de l'équipe (contrats signés, conventions de stage, etc.). Il vaut mieux rester conservateur et crédible plutôt que surestimer.

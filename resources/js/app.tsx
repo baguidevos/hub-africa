@@ -52,7 +52,7 @@ createInertiaApp({
     },
     progress: {
         delay: 250,
-        color: '#34d399',
+        color: '#131537',
         includeCSS: true,
         showSpinner: true,
     },
