@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\NiveauAccompagnementEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,11 +22,6 @@ class TypeLivrableEntrepreneur extends Model
         'niveau_concerne',
     ];
 
-    protected $casts = [
-        'est_obligatoire' => 'boolean',
-        'niveau_concerne' => NiveauAccompagnementEnum::class,
-    ];
-
     public function sae(): BelongsTo
     {
         return $this->belongsTo(Sae::class);
@@ -40,6 +36,7 @@ class TypeLivrableEntrepreneur extends Model
     {
         return [
             'est_obligatoire' => 'boolean',
+            'niveau_concerne' => NiveauAccompagnementEnum::class,
         ];
     }
 }
