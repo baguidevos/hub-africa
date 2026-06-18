@@ -4,6 +4,7 @@ namespace App\Filament\Sae\Resources\Entrepreneurs\Tables;
 
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -131,6 +132,37 @@ class EntrepreneursTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('approuver_adhesions')
+                        ->label('Approuver les adhésions')
+                        ->icon(Heroicon::CheckBadge)
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->action(function (\Illuminate\Support\Collection $records) {
+                            $approvedCount = 0;
+
+                            $records->each(function ($record) use (&$approvedCount) {
+                                if ($record->sae_id === null && $record->requested_sae_id !== null) {
+                                    $record->update([
+                                        'sae_id' => $record->requested_sae_id,
+                                        'requested_sae_id' => null,
+                                        'statut_approbation' => true,
+                                    ]);
+                                    $approvedCount++;
+                                }
+                            });
+
+                            if ($approvedCount > 0) {
+                                Notification::make()
+                                    ->title("{$approvedCount} adhésion(s) approuvée(s) avec succès !")
+                                    ->success()
+                                    ->send();
+                            } else {
+                                Notification::make()
+                                    ->title("Aucune adhésion n'a été approuvée.")
+                                    ->warning()
+                                    ->send();
+                            }
+                        }),
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),
