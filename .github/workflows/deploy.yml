@@ -10,6 +10,8 @@ jobs:
   FTP-Deploy:
     name: Déployer fichiers modifiés via FTP
     runs-on: ubuntu-latest
+    env:
+      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: "true"
     steps:
       # 1. Récupérer le code avec historique
       - name: Checkout code
@@ -44,23 +46,21 @@ jobs:
           php-version: "8.4"
           extensions: mbstring, pdo, pdo_mysql, bcmath
 
-      # 4. Installer Node.js si package.json modifié
-      # - name: Setup Node.js
-      #   if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
-      #   uses: actions/setup-node@v4
-      #   with:z
-      #     node-version: "18"
+      # 4. Installer Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
 
       # 5. Installer dépendances Composer
       - name: Install Composer dependencies
-        # if: contains(steps.changed-files.outputs.all_changed_files, 'composer.json')
         run: composer install --no-dev --optimize-autoloader
 
       # 6. Installer NPM et compiler les assets
-      - name: Build assets (Inertia.js)
-        # if: contains(steps.changed-files.outputs.all_changed_files, 'package.json') || contains(steps.changed-files.outputs.all_changed_files, 'resources/')
+      - name: Build assets (Inertia.js & Vite)
         run: |
-          npm install
+          npm ci || npm install
           npm run build
 
       # 7. Lister les fichiers qui seront déployés
@@ -69,7 +69,7 @@ jobs:
           echo "=== FICHIERS À DÉPLOYER ==="
           echo "${{ steps.changed-files.outputs.all_changed_files }}"
 
-      # 8. Déployer UNIQUEMENT les fichiers modifiés
+      # 8. Déployer les fichiers modifiés via FTP
       - name: Deploy modified files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -99,36 +99,31 @@ jobs:
             **/.vscode/**
             **/storage/**
             **/bootstrap/cache/**
-            **/bootstrap/cache/**
-            **/bootstrap/cache/**
-            **/bootstrap/cache/**
-            **/bootstrap/cache/**
-            **/bootstrap/cache/**
             **/_bmad/**
             **/.agent/**
             **/_bmad-output/**
             **.claude/**
-            **ARCHITETURE.md**
+            **ARCHITECTURE.md**
 
-      # 10. migrations
+      # 9. Exécuter les migrations si des fichiers de migration ont changé
       - name: Run database migrations
         if: contains(steps.changed-files.outputs.all_changed_files, 'database/migrations/')
-        run: php artisan migrate
+        run: php artisan migrate --force
 
-      # 9. Vider le cache Laravel (optionnel)
-      - name: Clear Laravel cache
-        if: contains(steps.changed-files.outputs.all_changed_files, 'app/') || contains(steps.changed-files.outputs.all_changed_files, 'config/')
+      # 10. Vider et régénérer le cache Laravel
+      - name: Clear & Cache Laravel
+        if: contains(steps.changed-files.outputs.all_changed_files, 'app/') || contains(steps.changed-files.outputs.all_changed_files, 'config/') || contains(steps.changed-files.outputs.all_changed_files, 'routes/')
         run: |
           php artisan config:cache
           php artisan route:cache
           php artisan view:cache
 
-      # 10. Notification de succès
+      # 11. Notification de succès
       - name: ✅ Success Notification
         if: success()
         run: echo "Déploiement réussi !"
 
-      # 11. Notification d'erreur
+      # 12. Notification d'erreur
       - name: ❌ Failure Notification
         if: failure()
         run: echo "Erreur lors du déploiement !"
