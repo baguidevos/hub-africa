@@ -8,9 +8,10 @@ interface WelcomeProps {
     events: any[];
     saes: any[];
     articles: any[];
+    programmes?: any[];
 }
 
-export default function Welcome({ projets, events, saes, articles, mail }: WelcomeProps) {
+export default function Welcome({ projets, events, saes, articles, mail, programmes = [] }: WelcomeProps) {
     return (
         <>
             <Head title="Bienvenue">
@@ -29,6 +30,7 @@ export default function Welcome({ projets, events, saes, articles, mail }: Welco
                 events={events}
                 saes={saes}
                 articles={articles}
+                programmes={programmes}
             />
         </>
     );

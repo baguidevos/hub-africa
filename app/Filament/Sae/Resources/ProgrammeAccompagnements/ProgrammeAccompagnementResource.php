@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -136,11 +137,21 @@ class ProgrammeAccompagnementResource extends Resource
                     ->label('Date de début des inscriptions au programme')
                     ->required()
                     ->minDate(Carbon::now())
+                    ->validationMessages([
+                        'required' => 'Veuillez renseigner cette date.',
+                        'minDate' => 'La date doit être supérieure ou égale à la date actuelle.',
+
+                    ])
                     ->native(false),
                 DatePicker::make('fin_inscription')
                     ->label('Date de fin des inscriptions au programme')
                     ->required()
                     ->minDate(Carbon::now()->addDay())
+                    ->validationMessages([
+                        'required' => 'Veuillez renseigner cette date.',
+                        'minDate' => 'La date doit être supérieure ou égale à la date actuelle.',
+
+                    ])
                     ->maxDate(Carbon::now()->addYear())
                     ->native(false),
 
@@ -202,9 +213,11 @@ class ProgrammeAccompagnementResource extends Resource
             ->emptyStateHeading('Aucun programme d\'accompagnement à ce jour')
             ->emptyStateDescription('Veuillez lancer un programme !')
             ->emptyStateActions([
-                Action::make('lancer_programme')
+                CreateAction::make()
                     ->label('Lancer un programme')
-                    ->url(ProgrammeAccompagnementResource::getUrl('create', panel: filament()->getPanel('saes')->getId())),
+                    ->slideOver()
+                    ->icon('heroicon-o-plus')
+                    ->color('primary'),
             ])
             ->recordActions([
                 Action::make('FermetureAction')
@@ -244,7 +257,7 @@ class ProgrammeAccompagnementResource extends Resource
     {
         return [
             'index' => \App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages\ListProgrammeAccompagnements::route('/'),
-            'create' => \App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages\CreateProgrammeAccompagnement::route('/create'),
+            // 'create' => \App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages\CreateProgrammeAccompagnement::route('/create'),
             'edit' => \App\Filament\Sae\Resources\ProgrammeAccompagnements\Pages\EditProgrammeAccompagnement::route('/{record}/edit'),
         ];
     }

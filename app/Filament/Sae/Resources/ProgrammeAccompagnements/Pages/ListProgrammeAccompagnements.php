@@ -16,7 +16,10 @@ class ListProgrammeAccompagnements extends ListRecords
     {
         return [
             CreateAction::make()
-                ->label('Lancer un programme'),
+                ->label('Lancer un programme')
+                ->slideOver()
+                ->icon('heroicon-o-plus')
+                ->color('primary'),
         ];
     }
 }

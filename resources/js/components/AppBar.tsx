@@ -78,6 +78,14 @@ export default function AppBar({
                     <nav className="hidden md:flex items-center space-x-8">
                         {isHomePage ? (
                             <>
+                                <Link
+                                    href="/programmes"
+                                    className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
+                                >
+                                    Programmes
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+
                                 <button
                                     onClick={() => handleScrollToSection('events')}
                                     className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group"
@@ -114,11 +122,14 @@ export default function AppBar({
                                     FAQ
                                     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </button>
-
-
                             </>
                         ) : (
                             <>
+                                <Link href="/programmes" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
+                                    Programmes
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
+                                </Link>
+
                                 <Link href="/#events" className="relative text-gray-700 hover:text-brand-secondary transition-colors duration-200 font-medium group">
                                     Événements
                                     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
@@ -140,7 +151,6 @@ export default function AppBar({
                                     FAQ
                                     <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></span>
                                 </Link>
-
                             </>
                         )}
                     </nav>
@@ -182,6 +192,14 @@ export default function AppBar({
                             <nav className="space-y-3">
                                 {isHomePage ? (
                                     <>
+                                        <Link
+                                            href="/programmes"
+                                            className="block w-full text-left text-gray-600 hover:text-gray-900 font-medium transition-all duration-200 py-2 hover:translate-x-1"
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                        >
+                                            Programmes
+                                        </Link>
+
                                         <button
                                             onClick={() => handleScrollToSection('events')}
                                             className="block w-full text-left text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1"
@@ -214,17 +232,21 @@ export default function AppBar({
                                         >
                                             FAQ
                                         </Link>
-
                                     </>
                                 ) : (
                                     <>
+                                        <Link 
+                                            href="/programmes" 
+                                            className="block text-gray-600 hover:text-gray-900 font-medium transition-all duration-200 py-2 hover:translate-x-1"
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                        >
+                                            Programmes
+                                        </Link>
                                         <Link href="/#events" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Événements</Link>
-
                                         <Link href="/#projects" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Projets</Link>
                                         <Link href="/#structures" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">SAEs</Link>
                                         <Link href="/#contact" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">Contact</Link>
                                         <Link href="/faq" className="block text-gray-600 hover:text-gray-900 transition-all duration-200 py-2 hover:translate-x-1">FAQ</Link>
-
                                     </>
                                 )}
                             </nav>

@@ -51,6 +51,8 @@ class ProgrammeAccompagnement extends Model
         return [
             'date_debut' => 'date',
             'date_fin' => 'date',
+            'debut_inscription' => 'date',
+            'fin_inscription' => 'date',
             'etat_de_fermeture' => 'boolean',
         ];
     }

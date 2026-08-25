@@ -105,12 +105,36 @@ class HomeController extends Controller
                 ];
             });
 
+        $programmes = \App\Models\ProgrammeAccompagnement::with('sae')
+            ->where('etat_de_fermeture', false)
+            ->latest('debut_inscription')
+            ->take(3)
+            ->get()
+            ->map(function ($prog) {
+                return [
+                    'id' => $prog->id,
+                    'nom_du_programme' => $prog->nom_du_programme,
+                    'description' => $prog->description_du_programme,
+                    'debut_inscription' => $prog->debut_inscription ? \Carbon\Carbon::parse($prog->debut_inscription)->format('d/m/Y') : null,
+                    'fin_inscription' => $prog->fin_inscription ? \Carbon\Carbon::parse($prog->fin_inscription)->format('d/m/Y') : null,
+                    'date_debut' => $prog->date_debut ? \Carbon\Carbon::parse($prog->date_debut)->format('d/m/Y') : null,
+                    'date_fin' => $prog->date_fin ? \Carbon\Carbon::parse($prog->date_fin)->format('d/m/Y') : null,
+                    'sae' => $prog->sae ? [
+                        'id' => $prog->sae->id,
+                        'nom_sae' => $prog->sae->nom_sae,
+                        'logo' => $prog->sae->logo ? asset('storage/'.$prog->sae->logo) : null,
+                        'nom_universite' => $prog->sae->nom_universite,
+                    ] : null,
+                ];
+            });
+
         return Inertia::render('welcome', [
             'mail' => $mail,
             'projets' => $projets,
             'events' => $events,
             'saes' => $saes,
             'articles' => $posts,
+            'programmes' => $programmes,
         ]);
     }
 }

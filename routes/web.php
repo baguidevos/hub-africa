@@ -36,6 +36,11 @@ Route::get('/article/{slug}', [ArticleController::class, 'show'])->name('article
 Route::get('/all-events', [EventController::class, 'index'])->name('all.events');
 Route::get('/event/{slug}', [EventController::class, 'show'])->name('event.detail');
 
+// Programme Routes
+Route::get('/programmes', [\App\Http\Controllers\ProgrammeController::class, 'index'])->name('all.programmes');
+Route::get('/programme/{id}', [\App\Http\Controllers\ProgrammeController::class, 'show'])->name('programme.detail');
+Route::post('/programme/{id}/candidature', [\App\Http\Controllers\ProgrammeController::class, 'submitCandidature'])->name('programme.candidature.store');
+
 // Auth Related Routes (Simple redirection to components)
 Route::get('/sae/login', [PageController::class, 'saeLogin'])->name('sae.login');
 Route::get('/sae/register', [PageController::class, 'saeRegister'])->name('sae.register');

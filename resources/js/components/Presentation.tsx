@@ -1,4 +1,5 @@
 import Events from './Events';
+import Programmes from './Programmes';
 import CTA from './CTA';
 import SupportStructures from './SupportStructures';
 import Projects from './Projects';
@@ -16,20 +17,26 @@ interface PresentationProps {
     events: any[];
     saes: any[];
     articles: any[];
+    programmes?: any[];
 }
 
-export default function Presentation({ projets, events, saes, articles, mail}: PresentationProps) {
+export default function Presentation({ projets, events, saes, articles, mail, programmes = [] }: PresentationProps) {
     return (
         <div className="min-h-screen bg-white">
             {/* Mission Section */}
             <Mission />
 
+            {/* Programmes Section */}
+            {programmes && programmes.length > 0 && (
+                <div id="programmes">
+                    <Programmes programmes={programmes} />
+                </div>
+            )}
+
             {/* Events Section */}
             <div id="events">
                 <Events events={events} />
             </div>
-
- 
 
             {/* Projects Section */}
             <div id="projects">
