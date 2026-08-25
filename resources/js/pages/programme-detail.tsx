@@ -54,7 +54,7 @@ export default function ProgrammeDetail({ programme }: { programme: Programme })
     if (!programme) {
         return (
             <div className="min-h-screen bg-gray-50 flex flex-col justify-between">
-                <AppBar showBackButton={true} backHref="/programmes" backText="Tous les programmes" />
+                <AppBar showBackButton={false} />
                 <div className="pt-32 pb-16 px-6 text-center">
                     <h1 className="text-2xl font-bold text-gray-900 mb-4">Programme introuvable</h1>
                     <p className="text-gray-600 mb-8">Le programme que vous recherchez n'existe pas ou a été désactivé.</p>
@@ -74,7 +74,7 @@ export default function ProgrammeDetail({ programme }: { programme: Programme })
         <div className="min-h-screen bg-gray-50 flex flex-col justify-between font-sans">
             <Head title={`${programme.nom_du_programme} - Programmes d'Accompagnement`} />
             
-            <AppBar showBackButton={true} backHref="/programmes" backText="Tous les programmes" />
+            <AppBar showBackButton={false} />
 
             <main className="pt-28 pb-20 px-6 lg:px-12 flex-grow">
                 <div className="max-w-5xl mx-auto space-y-10">
