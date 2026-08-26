@@ -8,7 +8,7 @@
         </x-slot>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <x-filament::button href="{{ route('filament.saes.resources.programme_accompagnements.create') }}"
+            <x-filament::button href="{{ \App\Filament\Sae\Resources\ProgrammeAccompagnements\ProgrammeAccompagnementResource::getUrl('index') }}"
                 icon="heroicon-o-plus-circle" tag="a" color="primary" outlined>
                 Lancer un Programme
             </x-filament::button>

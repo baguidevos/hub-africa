@@ -12,13 +12,51 @@ use App\Models\ProgrammeAccompagnement;
 use App\Models\Projet;
 use App\Models\User;
 use Carbon\Carbon;
+use Filament\Actions\Action;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Section;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Facades\Auth;
 
-class SAEStatsOverview extends StatsOverviewWidget
+class SAEStatsOverview extends StatsOverviewWidget implements HasActions
 {
+    use InteractsWithActions;
+
+    protected ?string $pollingInterval = null;
+
     protected static ?int $sort = -78;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('refresh')
+                ->label('Actualiser')
+                ->icon('heroicon-m-arrow-path')
+                ->color('gray')
+                ->size('sm')
+                ->tooltip('Actualiser les statistiques')
+                ->action(fn () => $this->refreshStats()),
+        ];
+    }
+
+    public function getSectionContentComponent(): Component
+    {
+        return Section::make()
+            ->heading('Statistiques Clés')
+            ->headerActions($this->getHeaderActions())
+            ->schema($this->getCachedStats())
+            ->columns($this->getColumns())
+            ->contained(false)
+            ->gridContainer();
+    }
+
+    public function refreshStats(): void
+    {
+        $this->cachedStats = null;
+    }
 
     protected function getStats(): array
     {

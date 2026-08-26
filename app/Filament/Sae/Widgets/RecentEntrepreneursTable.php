@@ -3,6 +3,7 @@
 namespace App\Filament\Sae\Widgets;
 
 use App\Models\Entrepreneur;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class RecentEntrepreneursTable extends TableWidget
 {
+    protected ?string $pollingInterval = null;
+
     protected static ?string $heading = 'Entrepreneurs Récents';
 
     protected static ?int $sort = -4;
@@ -25,6 +28,15 @@ class RecentEntrepreneursTable extends TableWidget
                     ->latest()
                     ->limit(10)
             )
+            ->headerActions([
+                Action::make('refresh')
+                    ->label('Actualiser')
+                    ->icon('heroicon-m-arrow-path')
+                    ->color('gray')
+                    ->iconButton()
+                    ->tooltip('Actualiser la liste')
+                    ->action(fn () => null),
+            ])
             ->columns([
                 TextColumn::make('nom')
                     ->label('Nom')
