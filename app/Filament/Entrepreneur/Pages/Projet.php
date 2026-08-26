@@ -46,16 +46,13 @@ class Projet extends Page
         return [
             Action::make('aff_projet')
                 ->label('Afficher le projet')
-                //            ->url(route('entrepreneur.projet-record.view',['record' => $this->getRecord()->id ?? 'null'] )
                 ->slideOver()
-                ->modalHeading("Demande d'accompagnement de {$this->projet?->nom_du_proje}")
+                ->modalHeading(fn () => "Demande d'accompagnement de " . ($this->projet?->nom_du_projet ?? 'votre projet'))
                 ->modalSubmitAction(false)
                 ->modalFooterActions([])
                 ->modalCancelAction(false)
-                //            ->modalContent()
-                ->schema(fn (Schema $schema) => ProjetInfolist::configure($schema)->record($this->projet)),
-            // ->button()
-
+                ->visible(fn () => $this->projet !== null)
+                ->schema(fn (Schema $schema) => $this->projet ? ProjetInfolist::configure($schema)->record($this->projet) : $schema),
         ];
     }
 

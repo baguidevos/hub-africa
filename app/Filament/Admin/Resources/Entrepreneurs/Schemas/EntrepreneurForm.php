@@ -99,6 +99,11 @@ class EntrepreneurForm
                             fn () => Sae::query()->pluck('nom_sae', 'id')
                         )
                         ->searchable()
+                        ->preload()
+                        ->required()
+                        ->validationMessages([
+                            'required' => 'La sélection d\'une structure d\'accompagnement (SAE) est obligatoire.',
+                        ])
                         ->hintAction(
                             Action::make('instructions')
                                 ->icon('heroicon-m-question-mark-circle')

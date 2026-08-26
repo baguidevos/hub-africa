@@ -9,6 +9,7 @@ import {
     CheckCircle2, 
     Clock, 
     ArrowLeft, 
+    ArrowRight,
     Info, 
     FileSpreadsheet,
     Mail,
@@ -156,6 +157,27 @@ export default function ProgrammeDetail({ programme }: { programme: Programme })
                                 </div>
                             </div>
                         </div>
+
+                        {/* CTA Postuler */}
+                        {programme.is_open ? (
+                            <div className="pt-6 mt-4 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 className="text-base font-bold text-gray-900">Ce programme vous intéresse ?</h3>
+                                    <p className="text-sm text-gray-500">Connectez-vous à votre espace entrepreneur pour soumettre votre dossier.</p>
+                                </div>
+                                <a
+                                    href="/entrepreneur/login"
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-lime-400 text-black font-bold text-sm hover:bg-lime-500 shadow-md shadow-lime-400/20 transition hover:scale-105"
+                                >
+                                    <span>Postuler au programme</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </a>
+                            </div>
+                        ) : (
+                            <div className="pt-6 mt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span className="text-sm font-semibold text-gray-500">Les inscriptions pour ce programme sont actuellement clôturées.</span>
+                            </div>
+                        )}
                     </div>
 
                     {/* Présentation du programme */}

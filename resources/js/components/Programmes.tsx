@@ -88,13 +88,21 @@ export default function Programmes({ programmes = [] }: ProgrammesProps) {
                                     </div>
                                 </div>
 
-                                <Link
-                                    href={`/programme/${prog.id}`}
-                                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm bg-lime-400 text-black hover:bg-lime-500 shadow-md shadow-lime-400/20 transition duration-200"
-                                >
-                                    <span>Postuler maintenant</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </Link>
+                                <div className="flex items-center gap-2 pt-2">
+                                    <Link
+                                        href={`/programme/${prog.id}`}
+                                        className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl font-semibold text-xs bg-gray-100 text-gray-700 hover:bg-gray-200 transition"
+                                    >
+                                        En savoir plus
+                                    </Link>
+                                    <a
+                                        href="/entrepreneur/login"
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs bg-lime-400 text-black hover:bg-lime-500 shadow-md shadow-lime-400/20 transition duration-200"
+                                    >
+                                        <span>Postuler</span>
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     ))}

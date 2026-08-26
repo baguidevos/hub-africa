@@ -206,18 +206,28 @@ export default function AllProgrammes({ programmes = [], saes = [] }: AllProgram
                                             )}
                                         </div>
 
-                                        {/* Bouton d'action */}
-                                        <Link
-                                            href={`/programme/${prog.id}`}
-                                            className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-sm transition duration-200 ${
-                                                prog.is_open 
-                                                    ? 'bg-lime-400 text-black hover:bg-lime-500 shadow-sm shadow-lime-400/20' 
-                                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                            }`}
-                                        >
-                                            <span>{prog.is_open ? 'Postuler au programme' : 'En savoir plus'}</span>
-                                            <ArrowRight className="w-4 h-4" />
-                                        </Link>
+                                        {/* Boutons d'action */}
+                                        <div className="flex items-center gap-2 pt-2">
+                                            <Link
+                                                href={`/programme/${prog.id}`}
+                                                className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl font-semibold text-xs bg-gray-100 text-gray-700 hover:bg-gray-200 transition"
+                                            >
+                                                En savoir plus
+                                            </Link>
+                                            {prog.is_open ? (
+                                                <a
+                                                    href="/entrepreneur/login"
+                                                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-bold text-xs bg-lime-400 text-black hover:bg-lime-500 shadow-sm shadow-lime-400/20 transition duration-200"
+                                                >
+                                                    <span>Postuler</span>
+                                                    <ArrowRight className="w-3.5 h-3.5" />
+                                                </a>
+                                            ) : (
+                                                <span className="flex-1 inline-flex items-center justify-center py-2.5 px-3 rounded-xl font-semibold text-xs bg-gray-50 text-gray-400 border border-gray-100">
+                                                    Clôturé
+                                                </span>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
                             ))}

@@ -1,8 +1,17 @@
 @php
-    $projet = $record->load('entrepreneur');
-    $entrepreneur = $projet->entrepreneur;
-    // $entrepreneur = $projet->entrepreneur;
+    $projet = $record ? $record->loadMissing('entrepreneur') : null;
+    $entrepreneur = $projet?->entrepreneur ?? (auth()->guard('entrepreneur')->user() ?? auth()->user());
 @endphp
+
+@if (!$projet)
+    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div class="w-12 h-12 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-3">
+            <x-heroicon-o-document-magnifying-glass class="w-6 h-6 text-gray-400" />
+        </div>
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-1">Aucun projet configuré</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Veuillez renseigner les informations de votre projet dans le formulaire et enregistrer.</p>
+    </div>
+@else
 
 {{-- Vue principale avec les 3 tabs --}}
 <div x-data="{ activeTab: 'projet' }" class="space-y-6">
@@ -361,3 +370,4 @@
     </div>
 
 </div>
+@endif
