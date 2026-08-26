@@ -33,7 +33,7 @@ class RecentEntrepreneursTable extends TableWidget
                     ->label('Actualiser')
                     ->icon('heroicon-m-arrow-path')
                     ->color('gray')
-                    ->iconButton()
+                    ->button()
                     ->tooltip('Actualiser la liste')
                     ->action(fn () => null),
             ])
